@@ -6,6 +6,7 @@
 import { runSoqlQuery, runToolingQuery } from "../salesforce/cli.js";
 import { fetchCategories, isNavTab } from "../studio/collectors/shared.js";
 import { lintPage } from "../studio/ipad-page-lint.js";
+import { CACHE_BUILTIN } from "./cache-builtin-checks.js";
 import { OM_BUILTIN } from "./om-builtin-checks.js";
 import type { CheckContext, CheckOutcome } from "./rules-executor.js";
 
@@ -283,6 +284,7 @@ const BUILTIN: Record<string, (targetOrg: string, context: CheckContext) => Prom
     "named-tab": namedTab,
     "named-tab-object": namedTabObject,
     ...OM_BUILTIN,
+    ...CACHE_BUILTIN,
   };
 
 /** The names a `builtin` check can use. */

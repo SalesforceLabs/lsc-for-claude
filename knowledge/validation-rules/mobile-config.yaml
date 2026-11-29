@@ -130,25 +130,17 @@ rules:
     name: No metadata cache stuck in processing
     description: |
       Checks for metadata cache records stuck in 'New', 'Validating', or
-      'Processing' status for extended periods. Stuck records indicate
-      backend processing issues.
+      'Processing' status since before today. Stuck records indicate
+      backend processing issues. A record left behind by a publish that a
+      newer active cache for the same profile has replaced doesn't count.
     category: metadata-cache
     severity: warning
     stage: mobile
     studio_surface: metadataCache
     check:
-      type: soql
-      query: >
-        SELECT Id, Name, Status, CreatedDate, LastModifiedDate
-        FROM LifeSciMobileMetadataRecord
-        WHERE Status IN ('New', 'Validating', 'Processing')
-        AND LastModifiedDate < TODAY
-      expect: "records.length == 0"
-      error_detail_query: >
-        SELECT Id, Name, Status, CreatedDate, LastModifiedDate,
-               IntegrationStatus, IntegrationErrorMessage
-        FROM LifeSciMobileMetadataRecord
-        WHERE Status IN ('New', 'Validating', 'Processing')
+      type: builtin
+      name: stuck-cache-jobs
+      expect: "none"
     symptoms:
       - "Metadata cache stuck in New status"
       - "Metadata cache stuck in Validating status"

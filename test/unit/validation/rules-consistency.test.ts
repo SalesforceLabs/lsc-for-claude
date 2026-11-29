@@ -52,6 +52,7 @@ const VALID_CHECK_TYPES = [
   "api",
   "cli",
   "composite",
+  "builtin",
 ] as const;
 
 // ---------------------------------------------------------------------------
