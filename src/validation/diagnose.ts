@@ -139,7 +139,9 @@ export async function diagnose(
       );
       let status = statusOf(outcome);
       // A failed linked rule is evidence of the cause even when the cause has no check of its own.
-      if (failedRules.length > 0 && status !== "found") status = "found";
+      // Not for a by-design cause: there is nothing to find, so the rule is something else the org
+      // has, shown beside the explanation, and it doesn't put the cause first or count as found.
+      if (failedRules.length > 0 && status !== "found" && !cause.by_design) status = "found";
       return { match, status, outcome, failedRules };
     })
   );
@@ -237,9 +239,12 @@ function formatFinding(finding: CauseFinding, connected: boolean): string {
         .map((n) => `- ${n}`)
         .join("\n")}\n\n`;
     }
+    if (cause.by_design && finding.failedRules.length > 0)
+      out += `Also in your org, though it may not be what the user means:\n`;
     for (const { rule, outcome } of finding.failedRules) {
-      out += `Failed check ${rule.id} (${rule.name}): ${outcome.message}\n\n`;
+      out += `${cause.by_design ? "- " : ""}Failed check ${rule.id} (${rule.name}): ${outcome.message}\n${cause.by_design ? "" : "\n"}`;
     }
+    if (cause.by_design && finding.failedRules.length > 0) out += "\n";
     out += `**Why:** ${oneLine(cause.cause)}\n\n`;
     out += `**${cause.by_design ? "What to do" : "Fix"}:**\n`;
     cause.fix.forEach((step, i) => (out += `${i + 1}. ${step}\n`));
