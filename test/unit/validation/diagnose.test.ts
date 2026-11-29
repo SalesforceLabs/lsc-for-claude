@@ -150,6 +150,26 @@ describe("diagnose() with causes the model suggested", () => {
     expect(d.findings.slice(0, linked).every((f) => !f.possible)).toBe(true);
   });
 
+  it("puts the model's picks ahead of a weak word match the org shows", async () => {
+    const weakCauses: KnownCause[] = [
+      {
+        ...causes[0],
+        id: "weak-found",
+        symptoms: ["unlock request approver territory field missing error on quoted order submit"],
+      },
+      { ...causes[1], id: "picked", symptoms: ["completely different wording entirely"] },
+    ];
+    const d = await diagnose("unlock request goes nowhere", "org", {
+      causes: weakCauses,
+      rules: [],
+      run,
+      suggested: ["picked"],
+    });
+    expect(d.findings.every((f) => f.possible)).toBe(true);
+    expect(d.findings.map((f) => f.match.item.id)).toEqual(["picked", "weak-found"]);
+    expect(d.findings[1].status).toBe("found");
+  });
+
   it("says in the report that a suggestion matched no wording", async () => {
     const text = formatDiagnosis(
       await diagnose("the weather is nice", undefined, {

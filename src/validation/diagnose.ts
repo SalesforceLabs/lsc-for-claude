@@ -149,20 +149,21 @@ export async function diagnose(
       : f
   );
 
-  // Matches first, then possible causes; within each, what the org shows first, then the best
-  // match. A possible cause the org shows stays behind the matches: its check finds a problem
-  // the org has whatever the user typed, so it is a lead, not the answer to this message.
-  // Among possible causes, the model's picks come before weak word matches: on paraphrases its
-  // first pick was right far more often than the best weak match.
+  // Matches first, then possible causes. Among matches, what the org shows comes first, then
+  // the best match. A possible cause the org shows stays behind the matches: its check finds a
+  // problem the org has whatever the user typed, so it is a lead, not the answer to this message.
+  // For the same reason, among possible causes the model's picks come before weak word matches
+  // even when the org shows a weak match: the pick was chosen for this message, the org's
+  // finding wasn't. On paraphrases the model's first pick was right far more often.
   const rank = (f: CauseFinding) => (f.possible ? 1 : 0);
   const pick = (f: CauseFinding) => (f.suggested ? 0 : 1);
   const order = new Map([...suggested].map((m, i) => [m, i]));
   findings.sort(
     (a, b) =>
       rank(a) - rank(b) ||
-      (targetOrg ? STATUS_ORDER[a.status] - STATUS_ORDER[b.status] : 0) ||
       pick(a) - pick(b) ||
       (order.get(a.match) ?? 0) - (order.get(b.match) ?? 0) ||
+      (targetOrg ? STATUS_ORDER[a.status] - STATUS_ORDER[b.status] : 0) ||
       b.match.score - a.match.score
   );
   return { symptom, targetOrg, findings };
