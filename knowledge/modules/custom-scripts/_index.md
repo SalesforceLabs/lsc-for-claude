@@ -29,3 +29,4 @@ Every accessor method has **namespace-prefixed** and **`noNs_`** variants — us
 
 - [Validations using Custom Scripts](./support-engineering-validations-custom-scripts.md) — three script types, execution context, deployment workflow (LWC → Workbench → Admin Console → Refresh), troubleshooting (namespace mismatches, action label mismatches, missed Refresh, access issues)
 - [Visit script passes every institution](../visit-management/support-engineering-visit-script-institution-guard.md) — the customer's Visit Action Validation script inverts the institution check. A missing Save dispatch is a second cause. The customer corrects the script.
+- [Visit Save hangs on iPadOS 27](../visit-management/support-engineering-visit-submit-async-lws.md) — Safari and Chrome on iPadOS 27.0.1 leave Save and Submit spinning. An `async` promise in the custom validation script never settles under Lightning Web Security on WebKit 27. The same save works on iPadOS 26.6.1. Remove `async`.

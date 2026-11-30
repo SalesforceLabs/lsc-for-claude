@@ -1,6 +1,6 @@
 ---
 name: lsc-product-management
-description: Guides Life Sciences Cloud (LSC) Product Management configuration. Use when user asks about product hierarchy, LifeSciMarketableProduct, product territory alignment, product messages, product objectives, product restrictions, product account restrictions, territory product priorities, ProductGuidance, TerritoryProdtQtyAllocation, Admin Console > Product Hierarchy, product guidance that appears from a presentation but not when the product is added directly, or an error selecting a Brand whose parent therapeutic area is not assigned to the territory.
+description: Guides Life Sciences Cloud (LSC) Product Management configuration. Use when user asks about product hierarchy, LifeSciMarketableProduct, product territory alignment, product messages, product objectives, product restrictions, product account restrictions, territory product priorities, ProductGuidance, TerritoryProdtQtyAllocation, Admin Console > Product Hierarchy, product guidance that appears from a presentation but not when the product is added directly, an error selecting a Brand whose parent therapeutic area is not assigned to the territory, or Product Detail Messages missing on web when the Visit is created from the Account quick action.
 ---
 
 ## How to Answer Product Management Questions
@@ -13,6 +13,7 @@ description: Guides Life Sciences Cloud (LSC) Product Management configuration. 
 | Specific product topic (restrictions, priorities, messages, etc.) | `search_lsc_knowledge({ query: "<topic>" })` |
 | Product guidance appears from a presentation and is hidden when the product is added directly | `search_lsc_knowledge({ query: "presentation ProductGuidance EffectiveEndDate IsActive" })` then follow **Presentation guidance dates** below. Compare both paths before asking for a component name. |
 | Selecting a product errors because its therapeutic area is not assigned to the territory | `search_lsc_knowledge({ query: "parent therapeutic area not on territory Brand" })` then follow **Unaligned parent therapeutic area** below. Compare web and mobile on that Brand before field-level security, dates, or the metadata cache. |
+| Product Detail Messages are missing on web when the Visit is created from the Account quick action | `search_lsc_knowledge({ query: "Account quick action Visit layout Product Messages related list" })` then follow **Account quick action product messages** below. Open the layout for that record type before a product-message cache or HAR check. |
 | Admin Console product settings | `list_admin_settings({ category: "ProductManagement" })` |
 | Trigger handler status | `list_trigger_handlers()` |
 | Object fields and relationships | `describe_sobject({ sobject: "LifeSciMarketableProduct" })` |
@@ -103,6 +104,10 @@ ProductTerrDtlAvailability (PTDA)      ← read-only, cannot insert directly
 ## Presentation guidance dates
 
 Load `knowledge/modules/product-management/support-engineering-presentation-guidance-dates.md`. Query `ProductGuidance` and the `PresentationPageProduct` that points at it. The reply must name `PresentationItemService.isActiveProductGuidance` and its DAO: they filter `IsActive` only and omit `EffectiveStartDate` and `EffectiveEndDate`. The direct product path applies those dates. Cite one guidance that is outside its window, present from the presentation, and absent when the product is added directly. An empty code search is not a reason to stop.
+
+## Account quick action product messages
+
+Load `knowledge/modules/visit-management/support-engineering-visit-quick-action-product-messages.md`. The reply must say the Account quick action's Visit record type loads a page layout with no Product Messages related list (`ProviderVisitDtlProductMsg`), so Product Detail Messages are not displayed on web. Add that related list, or assign a layout that already has it. Do not explain this as a product-message cache miss.
 
 ## Unaligned parent therapeutic area
 

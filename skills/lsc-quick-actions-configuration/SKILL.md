@@ -1,6 +1,6 @@
 ---
 name: lsc-quick-actions-configuration
-description: Guides Life Sciences Cloud (LSC) Quick Actions and Custom Actions configuration for web and mobile apps. Use when user asks about quick actions, custom actions, floating action button, Admin Console action administration, a Visit quick action that is missing or will not open on iPad, or Last Visit missing from the HCP attendee actions menu.
+description: Guides Life Sciences Cloud (LSC) Quick Actions and Custom Actions configuration for web and mobile apps. Use when user asks about quick actions, custom actions, floating action button, Admin Console action administration, a Visit quick action that is missing or will not open on iPad, Last Visit missing from the HCP attendee actions menu, or Product Detail Messages missing on web when the Visit is created from the Account quick action.
 ---
 
 ## How to Answer Quick Actions Questions
@@ -13,6 +13,7 @@ description: Guides Life Sciences Cloud (LSC) Quick Actions and Custom Actions c
 | Specific action topic (deep links, Agentforce, etc.) | `search_lsc_knowledge({ query: "<topic>" })` |
 | A Visit quick action is missing on iPad, or the button shows and the layout will not open | `search_lsc_knowledge({ query: "FlexiPage Highlights Panel Cancel_visit SalesforceTesting" })` then follow **Visit Highlights Panel action** below. Open the page assigned to the record type before a GoTo or metadata-cache check. |
 | Last Visit, Send Email, Inquiry, or Survey is missing from the HCP attendee actions menu | `search_lsc_knowledge({ query: "Person Account layout Last Visit attendee actions" })` then follow **Attendee Last Visit** below. Open the Person Account page layout before any Quick Action record. |
+| Product Detail Messages are missing on web when the Visit is created from the Account quick action | `search_lsc_knowledge({ query: "Account quick action Visit layout Product Messages related list" })` then follow **Account quick action product messages** below. Open the layout for that record type before a product-message cache or HAR check. |
 | Current org actions | `list_lsc_actions({ actionType: "both" })` |
 | Admin Console action settings | `list_admin_settings({ category: "QuickActions" })` |
 | Trigger handler status | `list_trigger_handlers()` |
@@ -532,6 +533,10 @@ Common permission set API names:
 | Commercial Admin | `force__LifeSciencesCommercialAdmin` |
 
 ---
+
+## Account quick action product messages
+
+Load `knowledge/modules/visit-management/support-engineering-visit-quick-action-product-messages.md`. Finish only when the reply states every fact under **Required answer**. The Account quick action's Visit record type loads a page layout with no Product Messages related list, so Product Detail Messages are not displayed on web. Add the related list, or assign a layout that already has it. Do not call this a product-message cache miss.
 
 ## Visit Highlights Panel action
 

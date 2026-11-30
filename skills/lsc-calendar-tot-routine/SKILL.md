@@ -1,6 +1,6 @@
 ---
 name: lsc-calendar-tot-routine
-description: Guides Life Sciences Cloud (LSC) Calendar, Time Off Territory, Routine, and My Team configuration. Use when user asks about calendar settings, Planner Administration, time off territory (TOT), routines, shared calendar, colleague visits, calendar event types, Time Off Territory events, business hours, slot-based TOT, or My Team in LSC.
+description: Guides Life Sciences Cloud (LSC) Calendar, Time Off Territory, Routine, and My Team configuration. Use when user asks about calendar settings, Planner Administration, time off territory (TOT), routines, shared calendar, colleague visits, calendar event types, Time Off Territory events, business hours, slot-based TOT, My Team in LSC, or a shared Visit that is on the Activity Timeline and missing from Calendar.
 ---
 
 ## How to Answer Calendar / TOT / Routine Questions
@@ -11,6 +11,7 @@ description: Guides Life Sciences Cloud (LSC) Calendar, Time Off Territory, Rout
 |---------------------|---------------|
 | Calendar, TOT, routine concepts, best practices | `get_lsc_module_docs({ module: "calendar-tot-routine-myteam" })` |
 | Specific topic (slot-based TOT, shared calendar, My Team, etc.) | `search_lsc_knowledge({ query: "<topic>" })` |
+| A shared Visit is on the Activity Timeline and missing from Calendar | `search_lsc_knowledge({ query: "VisitChangedEventShareHandler Calendar territory Visit Colleague" })` then follow **Shared Visit on Calendar** below. Compare the Visit territory with the selected Calendar territory before changing the share handler. |
 | Admin Console calendar settings | `list_admin_settings({ category: "Calendar" })` |
 | Trigger handler status | `list_trigger_handlers()` |
 | Object fields and relationships | `describe_sobject({ sobject: "Event" })` or `describe_sobject({ sobject: "Visit" })` |
@@ -51,6 +52,12 @@ update_admin_setting({ recordId: "...", fields: { ... } })
 
 #### Step 5: Verify
 Re-run the checks from Step 1 to confirm everything is configured correctly.
+
+---
+
+## Shared Visit on Calendar
+
+Load `knowledge/modules/visit-management/support-engineering-visit-share-not-calendar.md`. The reply must say `VisitChangedEventShareHandler` shares the Visit from Account and Territory sharing so it can appear on the Activity Timeline, and that this share does not put the Visit on Calendar. A shared Visit may appear when its Territory is the user's selected territory and the other Calendar filters pass. A Visit in a different territory stays off the main Calendar unless the user is a Visit Colleague or Mirror Territory applies. **Show Colleague's Visits in Calendar Grid** applies only to a Visit Colleague. Do not change the handler to override Calendar filtering.
 
 ---
 
