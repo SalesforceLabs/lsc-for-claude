@@ -100994,7 +100994,7 @@ async function diagnose(symptom, targetOrg, deps = {}) {
         (r) => r !== null && !r.outcome.passed && !r.outcome.unavailable
       );
       let status = statusOf(outcome);
-      if (failedRules.length > 0 && status !== "found") status = "found";
+      if (failedRules.length > 0 && status !== "found" && !cause.by_design) status = "found";
       return { match, status, outcome, failedRules };
     })
   );
@@ -101059,11 +101059,14 @@ ${names5.slice(0, 10).map((n2) => `- ${n2}`).join("\n")}
 
 `;
     }
-    for (const { rule, outcome } of finding.failedRules) {
-      out += `Failed check ${rule.id} (${rule.name}): ${outcome.message}
-
+    if (cause.by_design && finding.failedRules.length > 0)
+      out += `Also in your org, though it may not be what the user means:
 `;
+    for (const { rule, outcome } of finding.failedRules) {
+      out += `${cause.by_design ? "- " : ""}Failed check ${rule.id} (${rule.name}): ${outcome.message}
+${cause.by_design ? "" : "\n"}`;
     }
+    if (cause.by_design && finding.failedRules.length > 0) out += "\n";
     out += `**Why:** ${oneLine(cause.cause)}
 
 `;

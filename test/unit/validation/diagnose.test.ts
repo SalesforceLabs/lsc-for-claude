@@ -59,6 +59,16 @@ const causes: KnownCause[] = [
     fix: ["Fix it"],
     rules: ["rule-x"],
   },
+  {
+    id: "by-design-linked",
+    title: "Designed behavior",
+    module: "test",
+    symptoms: ["Waiting on the nightly refresh"],
+    cause: "Intended",
+    fix: ["Explain"],
+    by_design: true,
+    rules: ["rule-x"],
+  },
 ];
 
 const rules: ValidationRule[] = [
@@ -94,6 +104,18 @@ describe("diagnose()", () => {
     expect(byId.gated.notApplicable).toBe(true);
     expect(byId["by-design"].status).toBe("no-check");
     expect(run).not.toHaveBeenCalledWith(expect.objectContaining({ query: "SELECT Id FROM Gated" }), "org");
+  });
+
+  it("doesn't count a failed linked rule as a by-design cause found", async () => {
+    const d = await diagnose("Waiting on the nightly refresh", "org", { causes, rules, run });
+    const f = d.findings.find((x) => x.match.item.id === "by-design-linked")!;
+    expect(f.status).toBe("no-check");
+    expect(f.failedRules.map((r) => r.rule.id)).toEqual(["rule-x"]);
+    const text = formatDiagnosis(d);
+    expect(text).toContain("This is how LSC works.");
+    expect(text).toContain("Also in your org");
+    expect(text).not.toContain("found in the org.");
+    expect(diagnosisItems(d)[0]).toMatchObject({ status: "no-check", byDesign: true });
   });
 
   it("counts a failed linked rule as the cause found, and doesn't list the rule again", async () => {
