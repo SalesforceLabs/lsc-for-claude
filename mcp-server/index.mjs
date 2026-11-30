@@ -101005,7 +101005,7 @@ async function diagnose(symptom, targetOrg, deps = {}) {
   const pick2 = (f) => f.suggested ? 0 : 1;
   const order = new Map([...suggested].map((m, i) => [m, i]));
   findings.sort(
-    (a, b) => rank(a) - rank(b) || (targetOrg ? STATUS_ORDER[a.status] - STATUS_ORDER[b.status] : 0) || pick2(a) - pick2(b) || (order.get(a.match) ?? 0) - (order.get(b.match) ?? 0) || b.match.score - a.match.score
+    (a, b) => rank(a) - rank(b) || pick2(a) - pick2(b) || (order.get(a.match) ?? 0) - (order.get(b.match) ?? 0) || (targetOrg ? STATUS_ORDER[a.status] - STATUS_ORDER[b.status] : 0) || b.match.score - a.match.score
   );
   return { symptom, targetOrg, findings };
 }
