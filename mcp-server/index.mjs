@@ -108,7 +108,7 @@ var require_code = __commonJS({
     }
     exports2._ = _2;
     var plus = new _Code("+");
-    function str34(strs, ...args) {
+    function str35(strs, ...args) {
       const expr = [safeStringify(strs[0])];
       let i = 0;
       while (i < args.length) {
@@ -119,7 +119,7 @@ var require_code = __commonJS({
       optimize(expr);
       return new _Code(expr);
     }
-    exports2.str = str34;
+    exports2.str = str35;
     function addCodeArg(code, arg) {
       if (arg instanceof _Code)
         code.push(...arg._items);
@@ -162,7 +162,7 @@ var require_code = __commonJS({
       return;
     }
     function strConcat(c1, c2) {
-      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str34`${c1}${c2}`;
+      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str35`${c1}${c2}`;
     }
     exports2.strConcat = strConcat;
     function interpolate(x) {
@@ -1124,22 +1124,22 @@ var require_util = __commonJS({
       return (0, codegen_1._)`${topSchemaRef}${schemaPath}${(0, codegen_1.getProperty)(keyword)}`;
     }
     exports2.schemaRefOrVal = schemaRefOrVal;
-    function unescapeFragment(str34) {
-      return unescapeJsonPointer(decodeURIComponent(str34));
+    function unescapeFragment(str35) {
+      return unescapeJsonPointer(decodeURIComponent(str35));
     }
     exports2.unescapeFragment = unescapeFragment;
-    function escapeFragment(str34) {
-      return encodeURIComponent(escapeJsonPointer(str34));
+    function escapeFragment(str35) {
+      return encodeURIComponent(escapeJsonPointer(str35));
     }
     exports2.escapeFragment = escapeFragment;
-    function escapeJsonPointer(str34) {
-      if (typeof str34 == "number")
-        return `${str34}`;
-      return str34.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPointer(str35) {
+      if (typeof str35 == "number")
+        return `${str35}`;
+      return str35.replace(/~/g, "~0").replace(/\//g, "~1");
     }
     exports2.escapeJsonPointer = escapeJsonPointer;
-    function unescapeJsonPointer(str34) {
-      return str34.replace(/~1/g, "/").replace(/~0/g, "~");
+    function unescapeJsonPointer(str35) {
+      return str35.replace(/~1/g, "/").replace(/~0/g, "~");
     }
     exports2.unescapeJsonPointer = unescapeJsonPointer;
     function eachItem(xs, f) {
@@ -2164,8 +2164,8 @@ var require_json_schema_traverse = __commonJS({
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
       }
     }
-    function escapeJsonPtr(str34) {
-      return str34.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPtr(str35) {
+      return str35.replace(/~/g, "~0").replace(/\//g, "~1");
     }
   }
 });
@@ -3226,10 +3226,10 @@ var require_utils = __commonJS({
         return { host, isIPV6: false };
       }
     }
-    function findToken(str34, token) {
+    function findToken(str35, token) {
       let ind = 0;
-      for (let i = 0; i < str34.length; i++) {
-        if (str34[i] === token) ind++;
+      for (let i = 0; i < str35.length; i++) {
+        if (str35[i] === token) ind++;
       }
       return ind;
     }
@@ -3882,7 +3882,7 @@ var require_core = __commonJS({
     var util_1 = require_util();
     var $dataRefSchema = require_data();
     var uri_1 = require_uri();
-    var defaultRegExp = (str34, flags) => new RegExp(str34, flags);
+    var defaultRegExp = (str35, flags) => new RegExp(str35, flags);
     defaultRegExp.code = "new RegExp";
     var META_IGNORE_OPTIONS = ["removeAdditional", "useDefaults", "coerceTypes"];
     var EXT_SCOPE_NAMES = /* @__PURE__ */ new Set([
@@ -4677,16 +4677,16 @@ var require_ucs2length = __commonJS({
   "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    function ucs2length(str34) {
-      const len = str34.length;
+    function ucs2length(str35) {
+      const len = str35.length;
       let length = 0;
       let pos = 0;
       let value4;
       while (pos < len) {
         length++;
-        value4 = str34.charCodeAt(pos++);
+        value4 = str35.charCodeAt(pos++);
         if (value4 >= 55296 && value4 <= 56319 && pos < len) {
-          value4 = str34.charCodeAt(pos);
+          value4 = str35.charCodeAt(pos);
           if ((value4 & 64512) === 56320)
             pos++;
         }
@@ -6569,8 +6569,8 @@ var require_formats = __commonJS({
     }
     var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
     var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    function date3(str34) {
-      const matches = DATE.exec(str34);
+    function date3(str35) {
+      const matches = DATE.exec(str35);
       if (!matches)
         return false;
       const year = +matches[1];
@@ -6589,8 +6589,8 @@ var require_formats = __commonJS({
     }
     var TIME = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function getTime(strictTimeZone) {
-      return function time3(str34) {
-        const matches = TIME.exec(str34);
+      return function time3(str35) {
+        const matches = TIME.exec(str35);
         if (!matches)
           return false;
         const hr = +matches[1];
@@ -6636,8 +6636,8 @@ var require_formats = __commonJS({
     var DATE_TIME_SEPARATOR = /t|\s/i;
     function getDateTime(strictTimeZone) {
       const time3 = getTime(strictTimeZone);
-      return function date_time(str34) {
-        const dateTime = str34.split(DATE_TIME_SEPARATOR);
+      return function date_time(str35) {
+        const dateTime = str35.split(DATE_TIME_SEPARATOR);
         return dateTime.length === 2 && date3(dateTime[0]) && time3(dateTime[1]);
       };
     }
@@ -6662,13 +6662,13 @@ var require_formats = __commonJS({
     }
     var NOT_URI_FRAGMENT = /\/|:/;
     var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-    function uri(str34) {
-      return NOT_URI_FRAGMENT.test(str34) && URI.test(str34);
+    function uri(str35) {
+      return NOT_URI_FRAGMENT.test(str35) && URI.test(str35);
     }
     var BYTE = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/gm;
-    function byte(str34) {
+    function byte(str35) {
       BYTE.lastIndex = 0;
-      return BYTE.test(str34);
+      return BYTE.test(str35);
     }
     var MIN_INT32 = -(2 ** 31);
     var MAX_INT32 = 2 ** 31 - 1;
@@ -6682,11 +6682,11 @@ var require_formats = __commonJS({
       return true;
     }
     var Z_ANCHOR = /[^\\]\\Z/;
-    function regex(str34) {
-      if (Z_ANCHOR.test(str34))
+    function regex(str35) {
+      if (Z_ANCHOR.test(str35))
         return false;
       try {
-        new RegExp(str34);
+        new RegExp(str35);
         return true;
       } catch (e) {
         return false;
@@ -8097,29 +8097,29 @@ var init_EntityDecoder = __esm({
        * @param {string} str
        * @returns {string}
        */
-      decode(str34) {
-        if (typeof str34 !== "string" || str34.length === 0) return str34;
-        if (str34.indexOf("&") === -1) return str34;
-        const original = str34;
+      decode(str35) {
+        if (typeof str35 !== "string" || str35.length === 0) return str35;
+        if (str35.indexOf("&") === -1) return str35;
+        const original = str35;
         const chunks8 = [];
-        const len = str34.length;
+        const len = str35.length;
         let last = 0;
         let i = 0;
         const limitExpansions = this._maxTotalExpansions > 0;
         const limitLength = this._maxExpandedLength > 0;
         const checkLimits = limitExpansions || limitLength;
         while (i < len) {
-          if (str34.charCodeAt(i) !== 38) {
+          if (str35.charCodeAt(i) !== 38) {
             i++;
             continue;
           }
           let j = i + 1;
-          while (j < len && str34.charCodeAt(j) !== 59 && j - i <= 32) j++;
-          if (j >= len || str34.charCodeAt(j) !== 59) {
+          while (j < len && str35.charCodeAt(j) !== 59 && j - i <= 32) j++;
+          if (j >= len || str35.charCodeAt(j) !== 59) {
             i++;
             continue;
           }
-          const token = str34.slice(i + 1, j);
+          const token = str35.slice(i + 1, j);
           if (token.length === 0) {
             i++;
             continue;
@@ -8151,7 +8151,7 @@ var init_EntityDecoder = __esm({
             i++;
             continue;
           }
-          if (i > last) chunks8.push(str34.slice(last, i));
+          if (i > last) chunks8.push(str35.slice(last, i));
           chunks8.push(replacement);
           last = j + 1;
           i = last;
@@ -8177,8 +8177,8 @@ var init_EntityDecoder = __esm({
             }
           }
         }
-        if (last < len) chunks8.push(str34.slice(last));
-        const result2 = chunks8.length === 0 ? str34 : chunks8.join("");
+        if (last < len) chunks8.push(str35.slice(last));
+        const result2 = chunks8.length === 0 ? str35 : chunks8.join("");
         return this._postCheck(result2, original);
       }
       // -------------------------------------------------------------------------
@@ -8520,7 +8520,7 @@ var init_src2 = __esm({
       if (asciiOnly) return regexesAscii;
       return xmlVersion === "1.1" ? regexes11 : regexes10;
     };
-    qName = (str34, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str34);
+    qName = (str35, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str35);
   }
 });
 
@@ -8977,13 +8977,13 @@ var init_digitTable = __esm({
 });
 
 // node_modules/anynum/anynum.js
-function anynum(str34) {
-  if (typeof str34 !== "string") return str34;
-  const len = str34.length;
-  if (len === 0) return str34;
+function anynum(str35) {
+  if (typeof str35 !== "string") return str35;
+  const len = str35.length;
+  if (len === 0) return str35;
   let firstHit = -1;
   for (let i = 0; i < len; i++) {
-    const cc = str34.charCodeAt(i);
+    const cc = str35.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) continue;
     if (cc < TABLE_OFFSET) {
       if (MINUS_SET.has(cc)) {
@@ -8994,7 +8994,7 @@ function anynum(str34) {
     }
     if (cc >= 55296 && cc <= 56319) {
       if (i + 1 < len) {
-        const low = str34.charCodeAt(i + 1);
+        const low = str35.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
           if (HIGH_MAP.has(cp)) {
@@ -9010,22 +9010,22 @@ function anynum(str34) {
       break;
     }
   }
-  if (firstHit === -1) return str34;
+  if (firstHit === -1) return str35;
   const chars = [];
-  if (firstHit > 0) chars.push(str34.slice(0, firstHit));
+  if (firstHit > 0) chars.push(str35.slice(0, firstHit));
   for (let i = firstHit; i < len; i++) {
-    const cc = str34.charCodeAt(i);
+    const cc = str35.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) {
-      chars.push(str34[i]);
+      chars.push(str35[i]);
       continue;
     }
     if (cc < TABLE_OFFSET) {
-      chars.push(MINUS_SET.has(cc) ? "-" : str34[i]);
+      chars.push(MINUS_SET.has(cc) ? "-" : str35[i]);
       continue;
     }
     if (cc >= 55296 && cc <= 56319) {
       if (i + 1 < len) {
-        const low = str34.charCodeAt(i + 1);
+        const low = str35.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
           const d2 = HIGH_MAP.get(cp);
@@ -9036,7 +9036,7 @@ function anynum(str34) {
           }
         }
       }
-      chars.push(str34[i]);
+      chars.push(str35[i]);
       continue;
     }
     if (MINUS_SET.has(cc)) {
@@ -9044,7 +9044,7 @@ function anynum(str34) {
       continue;
     }
     const d = TABLE[cc - TABLE_OFFSET];
-    chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str34[i]);
+    chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str35[i]);
   }
   return chars.join("");
 }
@@ -9062,12 +9062,12 @@ var init_anynum = __esm({
 });
 
 // node_modules/strnum/strnum.js
-function toNumber(str34, options2 = {}) {
+function toNumber(str35, options2 = {}) {
   options2 = Object.assign({}, consider, options2);
-  if (!str34 || typeof str34 !== "string") return str34;
-  let trimmedStr = str34.trim();
-  if (trimmedStr.length === 0) return str34;
-  else if (options2.skipLike !== void 0 && options2.skipLike.test(trimmedStr)) return str34;
+  if (!str35 || typeof str35 !== "string") return str35;
+  let trimmedStr = str35.trim();
+  if (trimmedStr.length === 0) return str35;
+  else if (options2.skipLike !== void 0 && options2.skipLike.test(trimmedStr)) return str35;
   else if (trimmedStr === "0") return 0;
   if (options2.unicode) {
     trimmedStr = anynum_default(trimmedStr);
@@ -9081,10 +9081,10 @@ function toNumber(str34, options2 = {}) {
     return parse_int(trimmedStr, 8);
   } else if (!isFinite(trimmedStr)) {
     const num6 = Number(trimmedStr);
-    if (Number.isNaN(num6)) return str34;
-    return handleInfinity(str34, num6, options2);
+    if (Number.isNaN(num6)) return str35;
+    return handleInfinity(str35, num6, options2);
   } else if (trimmedStr.includes("e") || trimmedStr.includes("E")) {
-    return resolveEnotation(str34, trimmedStr, options2);
+    return resolveEnotation(str35, trimmedStr, options2);
   } else {
     const match = numRegex.exec(trimmedStr);
     if (match) {
@@ -9096,34 +9096,34 @@ function toNumber(str34, options2 = {}) {
         trimmedStr[leadingZeros.length + 1] === "."
       ) : trimmedStr[leadingZeros.length] === ".";
       if (!options2.leadingZeros && (leadingZeros.length > 1 || leadingZeros.length === 1 && !decimalAdjacentToLeadingZeros)) {
-        return str34;
+        return str35;
       } else {
         const num6 = Number(trimmedStr);
         const parsedStr = String(num6);
         if (num6 === 0) return num6;
         if (parsedStr.search(/[eE]/) !== -1) {
           if (options2.eNotation) return num6;
-          else return str34;
+          else return str35;
         } else if (trimmedStr.indexOf(".") !== -1) {
           if (parsedStr === "0") return num6;
           else if (parsedStr === numTrimmedByZeros) return num6;
           else if (parsedStr === `${sign}${numTrimmedByZeros}`) return num6;
-          else return str34;
+          else return str35;
         }
         let n2 = leadingZeros ? numTrimmedByZeros : trimmedStr;
         if (leadingZeros) {
-          return n2 === parsedStr || sign + n2 === parsedStr ? num6 : str34;
+          return n2 === parsedStr || sign + n2 === parsedStr ? num6 : str35;
         } else {
-          return n2 === parsedStr || n2 === sign + parsedStr ? num6 : str34;
+          return n2 === parsedStr || n2 === sign + parsedStr ? num6 : str35;
         }
       }
     } else {
-      return str34;
+      return str35;
     }
   }
 }
-function resolveEnotation(str34, trimmedStr, options2) {
-  if (!options2.eNotation) return str34;
+function resolveEnotation(str35, trimmedStr, options2) {
+  if (!options2.eNotation) return str35;
   const notation = trimmedStr.match(eNotationRegx);
   if (notation) {
     let sign = notation[1] || "";
@@ -9133,18 +9133,18 @@ function resolveEnotation(str34, trimmedStr, options2) {
       // 0E.
       trimmedStr[leadingZeros.length + 1] === eChar
     ) : trimmedStr[leadingZeros.length] === eChar;
-    if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str34;
+    if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str35;
     else if (leadingZeros.length === 1 && (notation[3].startsWith(`.${eChar}`) || notation[3][0] === eChar)) {
       return Number(trimmedStr);
     } else if (leadingZeros.length > 0) {
       if (options2.leadingZeros && !eAdjacentToLeadingZeros) {
         return Number(trimmedStr);
-      } else return str34;
+      } else return str35;
     } else {
       return Number(trimmedStr);
     }
   } else {
-    return str34;
+    return str35;
   }
 }
 function trimZeros(numStr) {
@@ -9160,14 +9160,14 @@ function trimZeros(numStr) {
   return numStr;
 }
 function parse_int(numStr, base2) {
-  const str34 = numStr.trim();
-  if (base2 === 2 || base2 === 8) numStr = str34.substring(2);
+  const str35 = numStr.trim();
+  if (base2 === 2 || base2 === 8) numStr = str35.substring(2);
   if (parseInt) return parseInt(numStr, base2);
   else if (Number.parseInt) return Number.parseInt(numStr, base2);
   else if (window && window.parseInt) return window.parseInt(numStr, base2);
   else throw new Error("parseInt, Number.parseInt, window.parseInt are not supported");
 }
-function handleInfinity(str34, num6, options2) {
+function handleInfinity(str35, num6, options2) {
   const isPositive = num6 === Infinity;
   switch (options2.infinity.toLowerCase()) {
     case "null":
@@ -9178,7 +9178,7 @@ function handleInfinity(str34, num6, options2) {
       return isPositive ? "Infinity" : "-Infinity";
     case "original":
     default:
-      return str34;
+      return str35;
   }
 }
 var hexRegex, binRegex, octRegex, numRegex, consider, eNotationRegx;
@@ -11095,12 +11095,12 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
     }
   }
 }
-function findClosingIndex(xmlData, str34, i, errMsg) {
-  const closingIndex = xmlData.indexOf(str34, i);
+function findClosingIndex(xmlData, str35, i, errMsg) {
+  const closingIndex = xmlData.indexOf(str35, i);
   if (closingIndex === -1) {
     throw new Error(errMsg);
   } else {
-    return closingIndex + str34.length - 1;
+    return closingIndex + str35.length - 1;
   }
 }
 function findClosingChar(xmlData, char, i, errMsg) {
@@ -15072,13 +15072,13 @@ var require_Collection = __commonJS({
 var require_stringifyComment = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
     "use strict";
-    var stringifyComment = (str34) => str34.replace(/^(?!$)(?: $)?/gm, "#");
+    var stringifyComment = (str35) => str35.replace(/^(?!$)(?: $)?/gm, "#");
     function indentComment(comment, indent) {
       if (/^\n+$/.test(comment))
         return comment.substring(1);
       return indent ? comment.replace(/^(?! *$)/gm, indent) : comment;
     }
-    var lineComment = (str34, indent, comment) => str34.endsWith("\n") ? indentComment(comment, indent) : comment.includes("\n") ? "\n" + indentComment(comment, indent) : (str34.endsWith(" ") ? "" : " ") + comment;
+    var lineComment = (str35, indent, comment) => str35.endsWith("\n") ? indentComment(comment, indent) : comment.includes("\n") ? "\n" + indentComment(comment, indent) : (str35.endsWith(" ") ? "" : " ") + comment;
     exports2.indentComment = indentComment;
     exports2.lineComment = lineComment;
     exports2.stringifyComment = stringifyComment;
@@ -15232,16 +15232,16 @@ var require_stringifyString = __commonJS({
       lineWidth: ctx.options.lineWidth,
       minContentWidth: ctx.options.minContentWidth
     });
-    var containsDocumentMarker = (str34) => /^(%|---|\.\.\.)/m.test(str34);
-    function lineLengthOverLimit(str34, lineWidth, indentLength) {
+    var containsDocumentMarker = (str35) => /^(%|---|\.\.\.)/m.test(str35);
+    function lineLengthOverLimit(str35, lineWidth, indentLength) {
       if (!lineWidth || lineWidth < 0)
         return false;
       const limit = lineWidth - indentLength;
-      const strLen = str34.length;
+      const strLen = str35.length;
       if (strLen <= limit)
         return false;
       for (let i = 0, start = 0; i < strLen; ++i) {
-        if (str34[i] === "\n") {
+        if (str35[i] === "\n") {
           if (i - start > limit)
             return true;
           start = i + 1;
@@ -15258,11 +15258,11 @@ var require_stringifyString = __commonJS({
       const { implicitKey } = ctx;
       const minMultiLineLength = ctx.options.doubleQuotedMinMultiLineLength;
       const indent = ctx.indent || (containsDocumentMarker(value4) ? "  " : "");
-      let str34 = "";
+      let str35 = "";
       let start = 0;
       for (let i = 0, ch = json2[i]; ch; ch = json2[++i]) {
         if (ch === " " && json2[i + 1] === "\\" && json2[i + 2] === "n") {
-          str34 += json2.slice(start, i) + "\\ ";
+          str35 += json2.slice(start, i) + "\\ ";
           i += 1;
           start = i;
           ch = "\\";
@@ -15271,38 +15271,38 @@ var require_stringifyString = __commonJS({
           switch (json2[i + 1]) {
             case "u":
               {
-                str34 += json2.slice(start, i);
+                str35 += json2.slice(start, i);
                 const code = json2.substr(i + 2, 4);
                 switch (code) {
                   case "0000":
-                    str34 += "\\0";
+                    str35 += "\\0";
                     break;
                   case "0007":
-                    str34 += "\\a";
+                    str35 += "\\a";
                     break;
                   case "000b":
-                    str34 += "\\v";
+                    str35 += "\\v";
                     break;
                   case "001b":
-                    str34 += "\\e";
+                    str35 += "\\e";
                     break;
                   case "0085":
-                    str34 += "\\N";
+                    str35 += "\\N";
                     break;
                   case "00a0":
-                    str34 += "\\_";
+                    str35 += "\\_";
                     break;
                   case "2028":
-                    str34 += "\\L";
+                    str35 += "\\L";
                     break;
                   case "2029":
-                    str34 += "\\P";
+                    str35 += "\\P";
                     break;
                   default:
                     if (code.substr(0, 2) === "00")
-                      str34 += "\\x" + code.substr(2);
+                      str35 += "\\x" + code.substr(2);
                     else
-                      str34 += json2.substr(i, 6);
+                      str35 += json2.substr(i, 6);
                 }
                 i += 5;
                 start = i + 1;
@@ -15312,14 +15312,14 @@ var require_stringifyString = __commonJS({
               if (implicitKey || json2[i + 2] === '"' || json2.length < minMultiLineLength) {
                 i += 1;
               } else {
-                str34 += json2.slice(start, i) + "\n\n";
+                str35 += json2.slice(start, i) + "\n\n";
                 while (json2[i + 2] === "\\" && json2[i + 3] === "n" && json2[i + 4] !== '"') {
-                  str34 += "\n";
+                  str35 += "\n";
                   i += 2;
                 }
-                str34 += indent;
+                str35 += indent;
                 if (json2[i + 2] === " ")
-                  str34 += "\\";
+                  str35 += "\\";
                 i += 1;
                 start = i + 1;
               }
@@ -15328,8 +15328,8 @@ var require_stringifyString = __commonJS({
               i += 1;
           }
       }
-      str34 = start ? str34 + json2.slice(start) : json2;
-      return implicitKey ? str34 : foldFlowLines.foldFlowLines(str34, indent, foldFlowLines.FOLD_QUOTED, getFoldOptions(ctx, false));
+      str35 = start ? str35 + json2.slice(start) : json2;
+      return implicitKey ? str35 : foldFlowLines.foldFlowLines(str35, indent, foldFlowLines.FOLD_QUOTED, getFoldOptions(ctx, false));
     }
     function singleQuotedString(value4, ctx) {
       if (ctx.options.singleQuote === false || ctx.implicitKey && value4.includes("\n") || /[ \t]\n|\n[ \t]/.test(value4))
@@ -15457,15 +15457,15 @@ ${indent}${start}${value4}${end}`;
           return quotedString(value4, ctx);
         }
       }
-      const str34 = value4.replace(/\n+/g, `$&
+      const str35 = value4.replace(/\n+/g, `$&
 ${indent}`);
       if (actualString) {
-        const test = (tag) => tag.default && tag.tag !== "tag:yaml.org,2002:str" && tag.test?.test(str34);
+        const test = (tag) => tag.default && tag.tag !== "tag:yaml.org,2002:str" && tag.test?.test(str35);
         const { compat, tags } = ctx.doc.schema;
         if (tags.some(test) || compat?.some(test))
           return quotedString(value4, ctx);
       }
-      return implicitKey ? str34 : foldFlowLines.foldFlowLines(str34, indent, foldFlowLines.FOLD_FLOW, getFoldOptions(ctx, false));
+      return implicitKey ? str35 : foldFlowLines.foldFlowLines(str35, indent, foldFlowLines.FOLD_FLOW, getFoldOptions(ctx, false));
     }
     function stringifyString(item2, ctx, onComment, onChompKeep) {
       const { implicitKey, inFlow } = ctx;
@@ -15616,11 +15616,11 @@ var require_stringify = __commonJS({
       const props = stringifyProps(node, tagObj, ctx);
       if (props.length > 0)
         ctx.indentAtStart = (ctx.indentAtStart ?? 0) + props.length + 1;
-      const str34 = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
+      const str35 = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
       if (!props)
-        return str34;
-      return identity.isScalar(node) || str34[0] === "{" || str34[0] === "[" ? `${props} ${str34}` : `${props}
-${ctx.indent}${str34}`;
+        return str35;
+      return identity.isScalar(node) || str35[0] === "{" || str35[0] === "[" ? `${props} ${str35}` : `${props}
+${ctx.indent}${str35}`;
     }
     exports2.createStringifyContext = createStringifyContext;
     exports2.stringify = stringify;
@@ -15655,8 +15655,8 @@ var require_stringifyPair = __commonJS({
       });
       let keyCommentDone = false;
       let chompKeep = false;
-      let str34 = stringify.stringify(key5, ctx, () => keyCommentDone = true, () => chompKeep = true);
-      if (!explicitKey && !ctx.inFlow && str34.length > 1024) {
+      let str35 = stringify.stringify(key5, ctx, () => keyCommentDone = true, () => chompKeep = true);
+      if (!explicitKey && !ctx.inFlow && str35.length > 1024) {
         if (simpleKeys)
           throw new Error("With simple keys, single line scalar must not span more than 1024 characters");
         explicitKey = true;
@@ -15665,27 +15665,27 @@ var require_stringifyPair = __commonJS({
         if (allNullValues || value4 == null) {
           if (keyCommentDone && onComment)
             onComment();
-          return str34 === "" ? "?" : explicitKey ? `? ${str34}` : str34;
+          return str35 === "" ? "?" : explicitKey ? `? ${str35}` : str35;
         }
       } else if (allNullValues && !simpleKeys || value4 == null && explicitKey) {
-        str34 = `? ${str34}`;
+        str35 = `? ${str35}`;
         if (keyComment && !keyCommentDone) {
-          str34 += stringifyComment.lineComment(str34, ctx.indent, commentString(keyComment));
+          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
         } else if (chompKeep && onChompKeep)
           onChompKeep();
-        return str34;
+        return str35;
       }
       if (keyCommentDone)
         keyComment = null;
       if (explicitKey) {
         if (keyComment)
-          str34 += stringifyComment.lineComment(str34, ctx.indent, commentString(keyComment));
-        str34 = `? ${str34}
+          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
+        str35 = `? ${str35}
 ${indent}:`;
       } else {
-        str34 = `${str34}:`;
+        str35 = `${str35}:`;
         if (keyComment)
-          str34 += stringifyComment.lineComment(str34, ctx.indent, commentString(keyComment));
+          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
       }
       let vsb, vcb, valueComment;
       if (identity.isNode(value4)) {
@@ -15701,7 +15701,7 @@ ${indent}:`;
       }
       ctx.implicitKey = false;
       if (!explicitKey && !keyComment && identity.isScalar(value4))
-        ctx.indentAtStart = str34.length + 1;
+        ctx.indentAtStart = str35.length + 1;
       chompKeep = false;
       if (!indentSeq && indentStep.length >= 2 && !ctx.inFlow && !explicitKey && identity.isSeq(value4) && !value4.flow && !value4.tag && !value4.anchor) {
         ctx.indent = ctx.indent.substring(2);
@@ -15745,16 +15745,16 @@ ${ctx.indent}`;
       } else if (valueStr === "" || valueStr[0] === "\n") {
         ws = "";
       }
-      str34 += ws + valueStr;
+      str35 += ws + valueStr;
       if (ctx.inFlow) {
         if (valueCommentDone && onComment)
           onComment();
       } else if (valueComment && !valueCommentDone) {
-        str34 += stringifyComment.lineComment(str34, ctx.indent, commentString(valueComment));
+        str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(valueComment));
       } else if (chompKeep && onChompKeep) {
         onChompKeep();
       }
-      return str34;
+      return str35;
     }
     exports2.stringifyPair = stringifyPair;
   }
@@ -15978,31 +15978,31 @@ var require_stringifyCollection = __commonJS({
           }
         }
         chompKeep = false;
-        let str35 = stringify.stringify(item2, itemCtx, () => comment2 = null, () => chompKeep = true);
+        let str36 = stringify.stringify(item2, itemCtx, () => comment2 = null, () => chompKeep = true);
         if (comment2)
-          str35 += stringifyComment.lineComment(str35, itemIndent, commentString(comment2));
+          str36 += stringifyComment.lineComment(str36, itemIndent, commentString(comment2));
         if (chompKeep && comment2)
           chompKeep = false;
-        lines2.push(blockItemPrefix + str35);
+        lines2.push(blockItemPrefix + str36);
       }
-      let str34;
+      let str35;
       if (lines2.length === 0) {
-        str34 = flowChars.start + flowChars.end;
+        str35 = flowChars.start + flowChars.end;
       } else {
-        str34 = lines2[0];
+        str35 = lines2[0];
         for (let i = 1; i < lines2.length; ++i) {
           const line = lines2[i];
-          str34 += line ? `
+          str35 += line ? `
 ${indent}${line}` : "\n";
         }
       }
       if (comment) {
-        str34 += "\n" + stringifyComment.indentComment(commentString(comment), indent);
+        str35 += "\n" + stringifyComment.indentComment(commentString(comment), indent);
         if (onComment)
           onComment();
       } else if (chompKeep && onChompKeep)
         onChompKeep();
-      return str34;
+      return str35;
     }
     function stringifyFlowCollection({ items }, ctx, { flowChars, itemIndent }) {
       const { indent, indentStep, flowCollectionPadding: fcPadding, options: { commentString } } = ctx;
@@ -16045,14 +16045,14 @@ ${indent}${line}` : "\n";
         }
         if (comment)
           reqNewline = true;
-        let str34 = stringify.stringify(item2, itemCtx, () => comment = null);
+        let str35 = stringify.stringify(item2, itemCtx, () => comment = null);
         if (i < items.length - 1)
-          str34 += ",";
+          str35 += ",";
         if (comment)
-          str34 += stringifyComment.lineComment(str34, itemIndent, commentString(comment));
-        if (!reqNewline && (lines2.length > linesAtValue || str34.includes("\n")))
+          str35 += stringifyComment.lineComment(str35, itemIndent, commentString(comment));
+        if (!reqNewline && (lines2.length > linesAtValue || str35.includes("\n")))
           reqNewline = true;
-        lines2.push(str34);
+        lines2.push(str35);
         linesAtValue = lines2.length;
       }
       const { start, end } = flowChars;
@@ -16064,11 +16064,11 @@ ${indent}${line}` : "\n";
           reqNewline = ctx.options.lineWidth > 0 && len > ctx.options.lineWidth;
         }
         if (reqNewline) {
-          let str34 = start;
+          let str35 = start;
           for (const line of lines2)
-            str34 += line ? `
+            str35 += line ? `
 ${indentStep}${indent}${line}` : "\n";
-          return `${str34}
+          return `${str35}
 ${indent}${end}`;
         } else {
           return `${start}${fcPadding}${lines2.join(" ")}${fcPadding}${end}`;
@@ -16400,7 +16400,7 @@ var require_string = __commonJS({
       identify: (value4) => typeof value4 === "string",
       default: true,
       tag: "tag:yaml.org,2002:str",
-      resolve: (str34) => str34,
+      resolve: (str35) => str35,
       stringify(item2, ctx, onComment, onChompKeep) {
         ctx = Object.assign({ actualString: true }, ctx);
         return stringifyString.stringifyString(item2, ctx, onComment, onChompKeep);
@@ -16438,7 +16438,7 @@ var require_bool = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$/,
-      resolve: (str34) => new Scalar.Scalar(str34[0] === "t" || str34[0] === "T"),
+      resolve: (str35) => new Scalar.Scalar(str35[0] === "t" || str35[0] === "T"),
       stringify({ source, value: value4 }, ctx) {
         if (source && boolTag.test.test(source)) {
           const sv = source[0] === "t" || source[0] === "T";
@@ -16490,7 +16490,7 @@ var require_float = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,
-      resolve: (str34) => str34.slice(-3).toLowerCase() === "nan" ? NaN : str34[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
+      resolve: (str35) => str35.slice(-3).toLowerCase() === "nan" ? NaN : str35[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
       stringify: stringifyNumber.stringifyNumber
     };
     var floatExp = {
@@ -16499,7 +16499,7 @@ var require_float = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "EXP",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)[eE][-+]?[0-9]+$/,
-      resolve: (str34) => parseFloat(str34),
+      resolve: (str35) => parseFloat(str35),
       stringify(node) {
         const num6 = Number(node.value);
         return isFinite(num6) ? num6.toExponential() : stringifyNumber.stringifyNumber(node);
@@ -16510,11 +16510,11 @@ var require_float = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$/,
-      resolve(str34) {
-        const node = new Scalar.Scalar(parseFloat(str34));
-        const dot = str34.indexOf(".");
-        if (dot !== -1 && str34[str34.length - 1] === "0")
-          node.minFractionDigits = str34.length - dot - 1;
+      resolve(str35) {
+        const node = new Scalar.Scalar(parseFloat(str35));
+        const dot = str35.indexOf(".");
+        if (dot !== -1 && str35[str35.length - 1] === "0")
+          node.minFractionDigits = str35.length - dot - 1;
         return node;
       },
       stringify: stringifyNumber.stringifyNumber
@@ -16531,7 +16531,7 @@ var require_int = __commonJS({
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value4) => typeof value4 === "bigint" || Number.isInteger(value4);
-    var intResolve = (str34, offset2, radix, { intAsBigInt }) => intAsBigInt ? BigInt(str34) : parseInt(str34.substring(offset2), radix);
+    var intResolve = (str35, offset2, radix, { intAsBigInt }) => intAsBigInt ? BigInt(str35) : parseInt(str35.substring(offset2), radix);
     function intStringify(node, radix, prefix) {
       const { value: value4 } = node;
       if (intIdentify(value4) && value4 >= 0)
@@ -16544,7 +16544,7 @@ var require_int = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "OCT",
       test: /^0o[0-7]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 2, 8, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 2, 8, opt),
       stringify: (node) => intStringify(node, 8, "0o")
     };
     var int4 = {
@@ -16552,7 +16552,7 @@ var require_int = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:int",
       test: /^[-+]?[0-9]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 0, 10, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 0, 10, opt),
       stringify: stringifyNumber.stringifyNumber
     };
     var intHex = {
@@ -16561,7 +16561,7 @@ var require_int = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "HEX",
       test: /^0x[0-9a-fA-F]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 2, 16, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 2, 16, opt),
       stringify: (node) => intStringify(node, 16, "0x")
     };
     exports2.int = int4;
@@ -16614,7 +16614,7 @@ var require_schema2 = __commonJS({
         identify: (value4) => typeof value4 === "string",
         default: true,
         tag: "tag:yaml.org,2002:str",
-        resolve: (str34) => str34,
+        resolve: (str35) => str35,
         stringify: stringifyJSON
       },
       {
@@ -16631,7 +16631,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:bool",
         test: /^true$|^false$/,
-        resolve: (str34) => str34 === "true",
+        resolve: (str35) => str35 === "true",
         stringify: stringifyJSON
       },
       {
@@ -16639,7 +16639,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:int",
         test: /^-?(?:0|[1-9][0-9]*)$/,
-        resolve: (str34, _onError, { intAsBigInt }) => intAsBigInt ? BigInt(str34) : parseInt(str34, 10),
+        resolve: (str35, _onError, { intAsBigInt }) => intAsBigInt ? BigInt(str35) : parseInt(str35, 10),
         stringify: ({ value: value4 }) => intIdentify(value4) ? value4.toString() : JSON.stringify(value4)
       },
       {
@@ -16647,7 +16647,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:float",
         test: /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]*)?(?:[eE][-+]?[0-9]+)?$/,
-        resolve: (str34) => parseFloat(str34),
+        resolve: (str35) => parseFloat(str35),
         stringify: stringifyJSON
       }
     ];
@@ -16655,9 +16655,9 @@ var require_schema2 = __commonJS({
       default: true,
       tag: "",
       test: /^/,
-      resolve(str34, onError) {
-        onError(`Unresolved plain scalar ${JSON.stringify(str34)}`);
-        return str34;
+      resolve(str35, onError) {
+        onError(`Unresolved plain scalar ${JSON.stringify(str35)}`);
+        return str35;
       }
     };
     var schema = [map.map, seq.seq].concat(jsonScalars, jsonError2);
@@ -16689,10 +16689,10 @@ var require_binary = __commonJS({
         if (typeof node_buffer.Buffer === "function") {
           return node_buffer.Buffer.from(src, "base64");
         } else if (typeof atob === "function") {
-          const str34 = atob(src.replace(/[\n\r]/g, ""));
-          const buffer = new Uint8Array(str34.length);
-          for (let i = 0; i < str34.length; ++i)
-            buffer[i] = str34.charCodeAt(i);
+          const str35 = atob(src.replace(/[\n\r]/g, ""));
+          const buffer = new Uint8Array(str35.length);
+          for (let i = 0; i < str35.length; ++i)
+            buffer[i] = str35.charCodeAt(i);
           return buffer;
         } else {
           onError("This environment does not support reading binary tags; either Buffer or atob is required");
@@ -16703,28 +16703,28 @@ var require_binary = __commonJS({
         if (!value4)
           return "";
         const buf = value4;
-        let str34;
+        let str35;
         if (typeof node_buffer.Buffer === "function") {
-          str34 = buf instanceof node_buffer.Buffer ? buf.toString("base64") : node_buffer.Buffer.from(buf.buffer).toString("base64");
+          str35 = buf instanceof node_buffer.Buffer ? buf.toString("base64") : node_buffer.Buffer.from(buf.buffer).toString("base64");
         } else if (typeof btoa === "function") {
           let s11 = "";
           for (let i = 0; i < buf.length; ++i)
             s11 += String.fromCharCode(buf[i]);
-          str34 = btoa(s11);
+          str35 = btoa(s11);
         } else {
           throw new Error("This environment does not support writing binary tags; either Buffer or btoa is required");
         }
         type ?? (type = Scalar.Scalar.BLOCK_LITERAL);
         if (type !== Scalar.Scalar.QUOTE_DOUBLE) {
           const lineWidth = Math.max(ctx.options.lineWidth - ctx.indent.length, ctx.options.minContentWidth);
-          const n2 = Math.ceil(str34.length / lineWidth);
+          const n2 = Math.ceil(str35.length / lineWidth);
           const lines2 = new Array(n2);
           for (let i = 0, o = 0; i < n2; ++i, o += lineWidth) {
-            lines2[i] = str34.substr(o, lineWidth);
+            lines2[i] = str35.substr(o, lineWidth);
           }
-          str34 = lines2.join(type === Scalar.Scalar.BLOCK_LITERAL ? "\n" : " ");
+          str35 = lines2.join(type === Scalar.Scalar.BLOCK_LITERAL ? "\n" : " ");
         }
-        return stringifyString.stringifyString({ comment, type, value: str34 }, ctx, onComment, onChompKeep);
+        return stringifyString.stringifyString({ comment, type, value: str35 }, ctx, onComment, onChompKeep);
       }
     };
     exports2.binary = binary;
@@ -16930,7 +16930,7 @@ var require_float2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,
-      resolve: (str34) => str34.slice(-3).toLowerCase() === "nan" ? NaN : str34[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
+      resolve: (str35) => str35.slice(-3).toLowerCase() === "nan" ? NaN : str35[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
       stringify: stringifyNumber.stringifyNumber
     };
     var floatExp = {
@@ -16939,7 +16939,7 @@ var require_float2 = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "EXP",
       test: /^[-+]?(?:[0-9][0-9_]*)?(?:\.[0-9_]*)?[eE][-+]?[0-9]+$/,
-      resolve: (str34) => parseFloat(str34.replace(/_/g, "")),
+      resolve: (str35) => parseFloat(str35.replace(/_/g, "")),
       stringify(node) {
         const num6 = Number(node.value);
         return isFinite(num6) ? num6.toExponential() : stringifyNumber.stringifyNumber(node);
@@ -16950,11 +16950,11 @@ var require_float2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$/,
-      resolve(str34) {
-        const node = new Scalar.Scalar(parseFloat(str34.replace(/_/g, "")));
-        const dot = str34.indexOf(".");
+      resolve(str35) {
+        const node = new Scalar.Scalar(parseFloat(str35.replace(/_/g, "")));
+        const dot = str35.indexOf(".");
         if (dot !== -1) {
-          const f = str34.substring(dot + 1).replace(/_/g, "");
+          const f = str35.substring(dot + 1).replace(/_/g, "");
           if (f[f.length - 1] === "0")
             node.minFractionDigits = f.length;
         }
@@ -16974,34 +16974,34 @@ var require_int2 = __commonJS({
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value4) => typeof value4 === "bigint" || Number.isInteger(value4);
-    function intResolve(str34, offset2, radix, { intAsBigInt }) {
-      const sign = str34[0];
+    function intResolve(str35, offset2, radix, { intAsBigInt }) {
+      const sign = str35[0];
       if (sign === "-" || sign === "+")
         offset2 += 1;
-      str34 = str34.substring(offset2).replace(/_/g, "");
+      str35 = str35.substring(offset2).replace(/_/g, "");
       if (intAsBigInt) {
         switch (radix) {
           case 2:
-            str34 = `0b${str34}`;
+            str35 = `0b${str35}`;
             break;
           case 8:
-            str34 = `0o${str34}`;
+            str35 = `0o${str35}`;
             break;
           case 16:
-            str34 = `0x${str34}`;
+            str35 = `0x${str35}`;
             break;
         }
-        const n3 = BigInt(str34);
+        const n3 = BigInt(str35);
         return sign === "-" ? BigInt(-1) * n3 : n3;
       }
-      const n2 = parseInt(str34, radix);
+      const n2 = parseInt(str35, radix);
       return sign === "-" ? -1 * n2 : n2;
     }
     function intStringify(node, radix, prefix) {
       const { value: value4 } = node;
       if (intIdentify(value4)) {
-        const str34 = value4.toString(radix);
-        return value4 < 0 ? "-" + prefix + str34.substr(1) : prefix + str34;
+        const str35 = value4.toString(radix);
+        return value4 < 0 ? "-" + prefix + str35.substr(1) : prefix + str35;
       }
       return stringifyNumber.stringifyNumber(node);
     }
@@ -17011,7 +17011,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "BIN",
       test: /^[-+]?0b[0-1_]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 2, 2, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 2, 2, opt),
       stringify: (node) => intStringify(node, 2, "0b")
     };
     var intOct = {
@@ -17020,7 +17020,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "OCT",
       test: /^[-+]?0[0-7_]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 1, 8, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 1, 8, opt),
       stringify: (node) => intStringify(node, 8, "0")
     };
     var int4 = {
@@ -17028,7 +17028,7 @@ var require_int2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:int",
       test: /^[-+]?[0-9][0-9_]*$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 0, 10, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 0, 10, opt),
       stringify: stringifyNumber.stringifyNumber
     };
     var intHex = {
@@ -17037,7 +17037,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "HEX",
       test: /^[-+]?0x[0-9a-fA-F_]+$/,
-      resolve: (str34, _onError, opt) => intResolve(str34, 2, 16, opt),
+      resolve: (str35, _onError, opt) => intResolve(str35, 2, 16, opt),
       stringify: (node) => intStringify(node, 16, "0x")
     };
     exports2.int = int4;
@@ -17141,9 +17141,9 @@ var require_timestamp = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
-    function parseSexagesimal(str34, asBigInt) {
-      const sign = str34[0];
-      const parts = sign === "-" || sign === "+" ? str34.substring(1) : str34;
+    function parseSexagesimal(str35, asBigInt) {
+      const sign = str35[0];
+      const parts = sign === "-" || sign === "+" ? str35.substring(1) : str35;
       const num6 = (n2) => asBigInt ? BigInt(n2) : Number(n2);
       const res = parts.replace(/_/g, "").split(":").reduce((res2, p) => res2 * num6(60) + num6(p), num6(0));
       return sign === "-" ? num6(-1) * res : res;
@@ -17180,7 +17180,7 @@ var require_timestamp = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "TIME",
       test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+$/,
-      resolve: (str34, _onError, { intAsBigInt }) => parseSexagesimal(str34, intAsBigInt),
+      resolve: (str35, _onError, { intAsBigInt }) => parseSexagesimal(str35, intAsBigInt),
       stringify: stringifySexagesimal
     };
     var floatTime = {
@@ -17189,7 +17189,7 @@ var require_timestamp = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "TIME",
       test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*$/,
-      resolve: (str34) => parseSexagesimal(str34, false),
+      resolve: (str35) => parseSexagesimal(str35, false),
       stringify: stringifySexagesimal
     };
     var timestamp = {
@@ -17200,8 +17200,8 @@ var require_timestamp = __commonJS({
       // may be omitted altogether, resulting in a date format. In such a case, the time part is
       // assumed to be 00:00:00Z (start of day, UTC).
       test: RegExp("^([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})(?:(?:t|T|[ \\t]+)([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2}(\\.[0-9]+)?)(?:[ \\t]*(Z|[-+][012]?[0-9](?::[0-9]{2})?))?)?$"),
-      resolve(str34) {
-        const match = str34.match(timestamp.test);
+      resolve(str35) {
+        const match = str35.match(timestamp.test);
         if (!match)
           throw new Error("!!timestamp expects a date, starting with yyyy-mm-dd");
         const [, year, month, day4, hour, minute, second] = match.map(Number);
@@ -31433,6 +31433,81 @@ var init_ipad_page_lint = __esm({
   }
 });
 
+// src/validation/cache-builtin-checks.ts
+async function stuckCacheJobs(org) {
+  const stuckRes = await runSoqlQuery(
+    `SELECT Id, Name, Status, ProfileId, Profile.Name, CreatedDate, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status IN ('New', 'Validating', 'Processing') AND LastModifiedDate < TODAY ORDER BY CreatedDate DESC LIMIT ${STUCK_LIMIT}`,
+    org
+  );
+  if (!stuckRes.success || !stuckRes.data)
+    return {
+      passed: false,
+      message: `Couldn't read the metadata cache records: ${stuckRes.error ?? "no result"}`,
+      unavailable: true
+    };
+  const stuck = stuckRes.data.records;
+  if (!stuck.length)
+    return {
+      passed: true,
+      message: "No metadata cache record is stuck in New, Validating or Processing."
+    };
+  const profileIds = [...new Set(stuck.map((r) => str19(r.ProfileId)).filter(Boolean))];
+  const hasParents = stuck.some((r) => !r.ProfileId);
+  const [byProfile, parents] = await Promise.all([
+    profileIds.length ? runSoqlQuery(
+      `SELECT ProfileId, MAX(CreatedDate) latest FROM LifeSciMobileMetadataRecord WHERE Status = 'Active' AND ProfileId IN (${quoteList(profileIds)}) GROUP BY ProfileId`,
+      org
+    ) : null,
+    hasParents ? runSoqlQuery(
+      `SELECT MAX(CreatedDate) latest FROM LifeSciMobileMetadataRecord WHERE Status = 'Active' AND ProfileId = null`,
+      org
+    ) : null
+  ]);
+  if (byProfile && !byProfile.success || parents && !parents.success)
+    return {
+      passed: false,
+      message: `Couldn't read the active metadata caches: ${(byProfile?.error ?? parents?.error) || "no result"}`,
+      unavailable: true
+    };
+  const latest = /* @__PURE__ */ new Map();
+  for (const r of byProfile?.data?.records ?? [])
+    latest.set(str19(r.ProfileId), Date.parse(str19(r.latest)));
+  const parentLatest = Date.parse(str19((parents?.data?.records ?? [])[0]?.latest));
+  const replaced = (r) => {
+    const newest2 = r.ProfileId ? latest.get(str19(r.ProfileId)) : parentLatest;
+    return newest2 !== void 0 && !Number.isNaN(newest2) && newest2 > Date.parse(str19(r.CreatedDate));
+  };
+  const live = stuck.filter((r) => !replaced(r));
+  const leftovers = stuck.length - live.length;
+  const leftoverNote = leftovers ? ` ${leftovers} older record${leftovers === 1 ? " is" : "s are"} still marked New, Validating or Processing, but a newer publish for the same profile is active, so ${leftovers === 1 ? "it is a leftover" : "they are leftovers"} and can be ignored.` : "";
+  if (!live.length)
+    return { passed: true, message: `No metadata cache job is stuck.${leftoverNote}` };
+  const more = stuck.length === STUCK_LIMIT ? " (the newest " + STUCK_LIMIT + " were read)" : "";
+  return {
+    passed: false,
+    message: `${live.length} metadata cache record${live.length === 1 ? " has" : "s have"} been New, Validating or Processing since before today with no newer active cache for ${live.length === 1 ? "its" : "their"} profile${more}.${leftoverNote}`,
+    details: {
+      records: live.map((r) => ({
+        Name: `${str19(r.Name)} (${str19(r.Status)}, ${str19(r.Profile?.Name) || "publish job"}, started ${str19(r.CreatedDate).slice(0, 10)})`,
+        Id: r.Id
+      }))
+    }
+  };
+}
+var STUCK_LIMIT, str19, quoteList, CACHE_BUILTIN;
+var init_cache_builtin_checks = __esm({
+  "src/validation/cache-builtin-checks.ts"() {
+    "use strict";
+    init_cli();
+    STUCK_LIMIT = 200;
+    str19 = (v) => v == null ? "" : String(v);
+    quoteList = (ids) => ids.map((i) => `'${i.replace(/'/g, "\\'")}'`).join(",");
+    CACHE_BUILTIN = {
+      "stuck-cache-jobs": stuckCacheJobs
+    };
+  }
+});
+
 // src/validation/om-builtin-checks.ts
 import fs8 from "fs";
 import path7 from "path";
@@ -31461,7 +31536,7 @@ function chunks5(list2, size) {
 }
 async function inChunks(what, ids, org, build2) {
   const out = [];
-  for (const part of chunks5(ids, 200)) out.push(...await soql2(what, build2(quoteList(part)), org));
+  for (const part of chunks5(ids, 200)) out.push(...await soql2(what, build2(quoteList2(part)), org));
   return out;
 }
 async function retrieveFiles(org, members) {
@@ -31498,7 +31573,7 @@ async function permissionSetsOf(org, userIds) {
     org,
     (list2) => `SELECT AssigneeId, PermissionSetId, PermissionSetGroupId FROM PermissionSetAssignment WHERE AssigneeId IN (${list2})`
   );
-  const groupIds = [...new Set(assigned.map((a) => str19(a.PermissionSetGroupId)).filter(Boolean))];
+  const groupIds = [...new Set(assigned.map((a) => str20(a.PermissionSetGroupId)).filter(Boolean))];
   const inGroup = /* @__PURE__ */ new Map();
   if (groupIds.length) {
     const comps = await inChunks(
@@ -31508,16 +31583,16 @@ async function permissionSetsOf(org, userIds) {
       (list2) => `SELECT PermissionSetGroupId, PermissionSetId FROM PermissionSetGroupComponent WHERE PermissionSetGroupId IN (${list2})`
     );
     for (const c of comps) {
-      const g = str19(c.PermissionSetGroupId);
-      inGroup.set(g, [...inGroup.get(g) ?? [], str19(c.PermissionSetId)]);
+      const g = str20(c.PermissionSetGroupId);
+      inGroup.set(g, [...inGroup.get(g) ?? [], str20(c.PermissionSetId)]);
     }
   }
   const out = /* @__PURE__ */ new Map();
   for (const a of assigned) {
-    const set = out.get(str19(a.AssigneeId)) ?? /* @__PURE__ */ new Set();
-    if (a.PermissionSetId) set.add(str19(a.PermissionSetId));
-    for (const id2 of inGroup.get(str19(a.PermissionSetGroupId)) ?? []) set.add(id2);
-    out.set(str19(a.AssigneeId), set);
+    const set = out.get(str20(a.AssigneeId)) ?? /* @__PURE__ */ new Set();
+    if (a.PermissionSetId) set.add(str20(a.PermissionSetId));
+    for (const id2 of inGroup.get(str20(a.PermissionSetGroupId)) ?? []) set.add(id2);
+    out.set(str20(a.AssigneeId), set);
   }
   return out;
 }
@@ -31527,18 +31602,18 @@ async function ownersWithout(org, grantQuery, what, lack) {
     return pass("No quotes were created in the last year, so there are no owners to check.");
   const held = await permissionSetsOf(
     org,
-    owners.map((o) => str19(o.Id))
+    owners.map((o) => str20(o.Id))
   );
   const all = [...new Set([...held.values()].flatMap((s11) => [...s11]))];
   const granting = new Set(
-    (await inChunks(what, all, org, grantQuery)).map((r) => str19(r.ParentId))
+    (await inChunks(what, all, org, grantQuery)).map((r) => str20(r.ParentId))
   );
   const lacking = owners.filter(
-    (o) => ![...held.get(str19(o.Id)) ?? []].some((id2) => granting.has(id2))
+    (o) => ![...held.get(str20(o.Id)) ?? []].some((id2) => granting.has(id2))
   );
   return lacking.length ? fail(
     `${lacking.length} of ${owners.length} quote owners ${lack}.`,
-    lacking.map((o) => str19(o.Name || o.Id))
+    lacking.map((o) => str20(o.Name || o.Id))
   ) : pass(`All ${owners.length} quote owners get it through a permission set.`);
 }
 function settingFlag(settings, flag2, label2) {
@@ -31548,7 +31623,7 @@ function settingFlag(settings, flag2, label2) {
     if (!text12)
       throw new ReadError(`Couldn't read the ${settings} settings: the retrieve returned no file.`);
     const root2 = Object.values(xml.parse(text12)).find((v) => v && typeof v === "object");
-    return str19(root2?.[flag2]) === "true" ? pass(`${label2} is on.`) : fail(`${label2} is off.`, [`${label2} (${settings} settings, ${flag2})`]);
+    return str20(root2?.[flag2]) === "true" ? pass(`${label2} is on.`) : fail(`${label2} is off.`, [`${label2} (${settings} settings, ${flag2})`]);
   });
 }
 async function activeProcedureSteps(org) {
@@ -31557,7 +31632,7 @@ async function activeProcedureSteps(org) {
     "SELECT ApiName FROM ExpressionSet WHERE UsageSubtype = 'LifeSciencesCommercial' AND Id IN (SELECT ExpressionSetId FROM ExpressionSetVersion WHERE IsActive = true)",
     org
   );
-  const names5 = list2.map((r) => str19(r.ApiName)).filter(Boolean);
+  const names5 = list2.map((r) => str20(r.ApiName)).filter(Boolean);
   const read2 = names5.slice(0, PROCEDURE_LIMIT);
   const note = names5.length > read2.length ? ` Only the first ${read2.length} of ${names5.length} procedures were read.` : "";
   if (!read2.length) return { steps: [], note };
@@ -31576,7 +31651,7 @@ async function activeProcedureSteps(org) {
   }
   return { steps, note };
 }
-var ReadError, pass, fail, soql2, tooling, str19, quoteList, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
+var ReadError, pass, fail, soql2, tooling, str20, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
 var init_om_builtin_checks = __esm({
   "src/validation/om-builtin-checks.ts"() {
     "use strict";
@@ -31592,8 +31667,8 @@ var init_om_builtin_checks = __esm({
     });
     soql2 = async (what, query2, org) => rows(what, await runSoqlQuery(query2, org));
     tooling = async (what, query2, org) => rows(what, await runToolingQuery(query2, org));
-    str19 = (v) => v == null ? "" : String(v);
-    quoteList = (ids) => ids.map((i) => `'${i.replace(/'/g, "\\'")}'`).join(",");
+    str20 = (v) => v == null ? "" : String(v);
+    quoteList2 = (ids) => ids.map((i) => `'${i.replace(/'/g, "\\'")}'`).join(",");
     xml = new XMLParser({
       ignoreAttributes: true,
       parseTagValue: false,
@@ -31620,7 +31695,7 @@ var init_om_builtin_checks = __esm({
     stepName = (s11) => `${s11.procedure}: ${s11.step.label ?? s11.step.name ?? s11.step.actionType}`;
     pricingRoundingStep = guarded(async (org) => {
       const { steps, note } = await activeProcedureSteps(org);
-      const found = steps.filter((s11) => /round/i.test(str19(s11.step.actionType)));
+      const found = steps.filter((s11) => /round/i.test(str20(s11.step.actionType)));
       return found.length ? fail(
         `${found.length} active pricing procedure steps round values.${note}`,
         found.map(stepName)
@@ -31638,17 +31713,17 @@ var init_om_builtin_checks = __esm({
       if (!tables.size) return pass(`No active procedure has a Price Adjustment Matrix step.${note}`);
       const params = await soql2(
         "decision table parameters",
-        `SELECT DecisionTable.DeveloperName, DecisionTable.SourceObject, FieldName FROM DecisionTableParameter WHERE DecisionTable.DeveloperName IN (${quoteList([...tables.keys()])}) AND FieldName IN ('EffectiveFrom','EffectiveTo')`,
+        `SELECT DecisionTable.DeveloperName, DecisionTable.SourceObject, FieldName FROM DecisionTableParameter WHERE DecisionTable.DeveloperName IN (${quoteList2([...tables.keys()])}) AND FieldName IN ('EffectiveFrom','EffectiveTo')`,
         org
       );
       const flagged = params.filter(
-        (p) => str19(p.DecisionTable?.SourceObject) !== "PriceAdjustmentTier"
+        (p) => str20(p.DecisionTable?.SourceObject) !== "PriceAdjustmentTier"
       );
       return flagged.length ? fail(
         `${flagged.length} Price Adjustment Matrix lookups use effective dates.${note}`,
         flagged.map((p) => {
-          const t = str19(p.DecisionTable?.DeveloperName);
-          return `${t} (${[...tables.get(t) ?? []].join(", ")}): ${str19(p.FieldName)}`;
+          const t = str20(p.DecisionTable?.DeveloperName);
+          return `${t} (${[...tables.get(t) ?? []].join(", ")}): ${str20(p.FieldName)}`;
         })
       ) : pass(`${tables.size} Price Adjustment Matrix lookup tables use no effective dates.${note}`);
     });
@@ -31661,8 +31736,8 @@ var init_om_builtin_checks = __esm({
       );
       for (const v of views)
         named2.push({
-          selector: `Product Views ${str19(v.LifeSciConfigRecord?.DeveloperName)}`,
-          procedure: str19(v.PicklistValue) || null
+          selector: `Product Views ${str20(v.LifeSciConfigRecord?.DeveloperName)}`,
+          procedure: str20(v.PicklistValue) || null
         });
       const stts = await soql2(
         "Sales Transaction Types used by quotes",
@@ -31672,7 +31747,7 @@ var init_om_builtin_checks = __esm({
       const defIds = [
         ...new Set(
           stts.map(
-            (r) => str19(
+            (r) => str20(
               r.SalesTransactionType?.PricingProcedureId ?? r.PricingProcedureId
             )
           ).filter(Boolean)
@@ -31682,15 +31757,15 @@ var init_om_builtin_checks = __esm({
       if (defIds.length)
         for (const d of await soql2(
           "pricing procedure definitions",
-          `SELECT Id, DeveloperName FROM ExpressionSetDefinition WHERE Id IN (${quoteList(defIds)})`,
+          `SELECT Id, DeveloperName FROM ExpressionSetDefinition WHERE Id IN (${quoteList2(defIds)})`,
           org
         ))
-          defs.set(str19(d.Id), str19(d.DeveloperName));
+          defs.set(str20(d.Id), str20(d.DeveloperName));
       for (const r of stts) {
         const t = r.SalesTransactionType ?? r;
-        const id2 = str19(t.PricingProcedureId);
+        const id2 = str20(t.PricingProcedureId);
         named2.push({
-          selector: `Sales Transaction Type ${str19(t.Name)}`,
+          selector: `Sales Transaction Type ${str20(t.Name)}`,
           procedure: id2 ? defs.get(id2) ?? `(unknown ${id2})` : null
         });
       }
@@ -31701,16 +31776,16 @@ var init_om_builtin_checks = __esm({
       if (apiNames.length) {
         for (const s11 of await soql2(
           "pricing procedures",
-          `SELECT ApiName, UsageSubtype FROM ExpressionSet WHERE ApiName IN (${quoteList(apiNames)})`,
+          `SELECT ApiName, UsageSubtype FROM ExpressionSet WHERE ApiName IN (${quoteList2(apiNames)})`,
           org
         ))
-          sets.set(str19(s11.ApiName), str19(s11.UsageSubtype));
+          sets.set(str20(s11.ApiName), str20(s11.UsageSubtype));
         for (const v of await soql2(
           "pricing procedure versions",
-          `SELECT ExpressionSet.ApiName FROM ExpressionSetVersion WHERE IsActive = true AND ExpressionSet.ApiName IN (${quoteList(apiNames)})`,
+          `SELECT ExpressionSet.ApiName FROM ExpressionSetVersion WHERE IsActive = true AND ExpressionSet.ApiName IN (${quoteList2(apiNames)})`,
           org
         ))
-          active2.add(str19(v.ExpressionSet?.ApiName));
+          active2.add(str20(v.ExpressionSet?.ApiName));
       }
       const problems = [];
       for (const n2 of named2) {
@@ -31731,7 +31806,7 @@ var init_om_builtin_checks = __esm({
         "SELECT ApiName FROM FlowDefinitionView WHERE ProcessType = 'ApprovalWorkflow' AND IsActive = true AND TriggerObjectOrEventId = 'Quote'",
         org
       );
-      const names5 = flows.map((f) => str19(f.ApiName)).filter(Boolean);
+      const names5 = flows.map((f) => str20(f.ApiName)).filter(Boolean);
       if (!names5.length) return pass("No active approval flow on Quote.");
       const files = await retrieveFiles(
         org,
@@ -31746,8 +31821,8 @@ var init_om_builtin_checks = __esm({
         const flow = xml.parse(text12).Flow;
         for (const stage of asList(flow?.orchestratedStages))
           for (const step2 of asList(stage.stageSteps))
-            if (step2.stepSubtype === "BackgroundStep" && str19(step2.runAsUser) !== "true")
-              found.push(`${name}: ${str19(step2.label || step2.name)}`);
+            if (step2.stepSubtype === "BackgroundStep" && str20(step2.runAsUser) !== "true")
+              found.push(`${name}: ${str20(step2.label || step2.name)}`);
       }
       if (!read2)
         throw new ReadError("Couldn't read the Quote approval flow: the retrieve returned no file.");
@@ -31777,7 +31852,7 @@ var init_om_builtin_checks = __esm({
         read2(false, ENTRY_LIMIT.custom),
         read2(true, ENTRY_LIMIT.standard)
       ]);
-      const key5 = (r) => [str19(r.Product2Id), str19(r.CurrencyIsoCode), str19(r.ProductSellingModelId)].join("|");
+      const key5 = (r) => [str20(r.Product2Id), str20(r.CurrencyIsoCode), str20(r.ProductSellingModelId)].join("|");
       const have = new Set(standard.map(key5));
       const missing = custom3.filter((r) => !have.has(key5(r)));
       const cut = [
@@ -31787,7 +31862,7 @@ var init_om_builtin_checks = __esm({
       const note = cut.length ? ` Not every entry was read (${cut.join("; ")}).` : "";
       return missing.length ? fail(
         `${missing.length} of ${custom3.length} custom price book entries have no active standard entry.${note}`,
-        missing.map((r) => str19(r.Name || r.Id))
+        missing.map((r) => str20(r.Name || r.Id))
       ) : pass(
         `All ${custom3.length} custom price book entries read have an active standard entry.${note}`
       );
@@ -32038,6 +32113,7 @@ var init_builtin_checks = __esm({
     init_cli();
     init_shared();
     init_ipad_page_lint();
+    init_cache_builtin_checks();
     init_om_builtin_checks();
     IPAD_PAGES_LIMIT = 40;
     NOT_TAB_NAMES = /* @__PURE__ */ new Set([
@@ -32061,7 +32137,8 @@ var init_builtin_checks = __esm({
       "ipad-pages": ipadPages,
       "named-tab": namedTab,
       "named-tab-object": namedTabObject,
-      ...OM_BUILTIN
+      ...OM_BUILTIN,
+      ...CACHE_BUILTIN
     };
     BUILTIN_CHECKS = Object.keys(BUILTIN);
   }
@@ -32494,10 +32571,10 @@ var require_strings = __commonJS({
       }
       return padding + value4;
     };
-    exports2.copyStringIntoBuffer = function(str34, buffer, offset2) {
-      var length = str34.length;
+    exports2.copyStringIntoBuffer = function(str35, buffer, offset2) {
+      var length = str35.length;
       for (var idx = 0; idx < length; idx++) {
-        buffer[offset2++] = str34.charCodeAt(idx);
+        buffer[offset2++] = str35.charCodeAt(idx);
       }
       return length;
     };
@@ -32507,8 +32584,8 @@ var require_strings = __commonJS({
       }
       return prefix + "-" + Math.floor(Math.random() * Math.pow(10, suffixLength));
     };
-    exports2.escapeRegExp = function(str34) {
-      return str34.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    exports2.escapeRegExp = function(str35) {
+      return str35.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     };
     exports2.cleanText = function(text12) {
       return text12.replace(/\t|\u0085|\u2028|\u2029/g, "    ").replace(/[\b\v]/g, "");
@@ -32676,11 +32753,11 @@ var require_arrays = __commonJS({
       return mergedBuffer;
     };
     exports2.arrayAsString = function(array2) {
-      var str34 = "";
+      var str35 = "";
       for (var idx = 0, len = array2.length; idx < len; idx++) {
-        str34 += strings_1.charFromCode(array2[idx]);
+        str35 += strings_1.charFromCode(array2[idx]);
       }
-      return str34;
+      return str35;
     };
     exports2.byAscendingId = function(a, b) {
       return a.id - b.id;
@@ -33931,7 +34008,7 @@ var require_deflate = __commonJS({
     }
     function fill_window(s11) {
       var _w_size = s11.w_size;
-      var p, n2, m, more, str34;
+      var p, n2, m, more, str35;
       do {
         more = s11.window_size - s11.lookahead - s11.strstart;
         if (s11.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
@@ -33959,14 +34036,14 @@ var require_deflate = __commonJS({
         n2 = read_buf(s11.strm, s11.window, s11.strstart + s11.lookahead, more);
         s11.lookahead += n2;
         if (s11.lookahead + s11.insert >= MIN_MATCH) {
-          str34 = s11.strstart - s11.insert;
-          s11.ins_h = s11.window[str34];
-          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str34 + 1]) & s11.hash_mask;
+          str35 = s11.strstart - s11.insert;
+          s11.ins_h = s11.window[str35];
+          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + 1]) & s11.hash_mask;
           while (s11.insert) {
-            s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str34 + MIN_MATCH - 1]) & s11.hash_mask;
-            s11.prev[str34 & s11.w_mask] = s11.head[s11.ins_h];
-            s11.head[s11.ins_h] = str34;
-            str34++;
+            s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + MIN_MATCH - 1]) & s11.hash_mask;
+            s11.prev[str35 & s11.w_mask] = s11.head[s11.ins_h];
+            s11.head[s11.ins_h] = str35;
+            str35++;
             s11.insert--;
             if (s11.lookahead + s11.insert < MIN_MATCH) {
               break;
@@ -34742,7 +34819,7 @@ var require_deflate = __commonJS({
     function deflateSetDictionary(strm, dictionary) {
       var dictLength = dictionary.length;
       var s11;
-      var str34, n2;
+      var str35, n2;
       var wrap;
       var avail;
       var next;
@@ -34780,15 +34857,15 @@ var require_deflate = __commonJS({
       strm.input = dictionary;
       fill_window(s11);
       while (s11.lookahead >= MIN_MATCH) {
-        str34 = s11.strstart;
+        str35 = s11.strstart;
         n2 = s11.lookahead - (MIN_MATCH - 1);
         do {
-          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str34 + MIN_MATCH - 1]) & s11.hash_mask;
-          s11.prev[str34 & s11.w_mask] = s11.head[s11.ins_h];
-          s11.head[s11.ins_h] = str34;
-          str34++;
+          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + MIN_MATCH - 1]) & s11.hash_mask;
+          s11.prev[str35 & s11.w_mask] = s11.head[s11.ins_h];
+          s11.head[s11.ins_h] = str35;
+          str35++;
         } while (--n2);
-        s11.strstart = str34;
+        s11.strstart = str35;
         s11.lookahead = MIN_MATCH - 1;
         fill_window(s11);
       }
@@ -34839,12 +34916,12 @@ var require_strings2 = __commonJS({
     }
     var q2;
     _utf8len[254] = _utf8len[254] = 1;
-    exports2.string2buf = function(str34) {
-      var buf, c, c2, m_pos, i, str_len = str34.length, buf_len = 0;
+    exports2.string2buf = function(str35) {
+      var buf, c, c2, m_pos, i, str_len = str35.length, buf_len = 0;
       for (m_pos = 0; m_pos < str_len; m_pos++) {
-        c = str34.charCodeAt(m_pos);
+        c = str35.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str34.charCodeAt(m_pos + 1);
+          c2 = str35.charCodeAt(m_pos + 1);
           if ((c2 & 64512) === 56320) {
             c = 65536 + (c - 55296 << 10) + (c2 - 56320);
             m_pos++;
@@ -34854,9 +34931,9 @@ var require_strings2 = __commonJS({
       }
       buf = new utils.Buf8(buf_len);
       for (i = 0, m_pos = 0; i < buf_len; m_pos++) {
-        c = str34.charCodeAt(m_pos);
+        c = str35.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str34.charCodeAt(m_pos + 1);
+          c2 = str35.charCodeAt(m_pos + 1);
           if ((c2 & 64512) === 56320) {
             c = 65536 + (c - 55296 << 10) + (c2 - 56320);
             m_pos++;
@@ -34895,10 +34972,10 @@ var require_strings2 = __commonJS({
     exports2.buf2binstring = function(buf) {
       return buf2binstring(buf, buf.length);
     };
-    exports2.binstring2buf = function(str34) {
-      var buf = new utils.Buf8(str34.length);
+    exports2.binstring2buf = function(str35) {
+      var buf = new utils.Buf8(str35.length);
       for (var i = 0, len = buf.length; i < len; i++) {
-        buf[i] = str34.charCodeAt(i);
+        buf[i] = str35.charCodeAt(i);
       }
       return buf;
     };
@@ -37200,11 +37277,11 @@ var require_utils2 = __commonJS({
       return bytes;
     };
     var arrayToString = function(array2) {
-      var str34 = "";
+      var str35 = "";
       for (var i2 = 0; i2 < array2.length; i2++) {
-        str34 += String.fromCharCode(array2[i2]);
+        str35 += String.fromCharCode(array2[i2]);
       }
-      return str34;
+      return str35;
     };
     exports2.decompressJson = function(compressedJson) {
       return arrayToString(pako_1.default.inflate(exports2.decodeFromBase64(compressedJson)));
@@ -37443,9 +37520,9 @@ var require_Encoding = __commonJS({
           this.encodeUnicodeCodePoint = function(codePoint) {
             var mapped = _this.unicodeMappings[codePoint];
             if (!mapped) {
-              var str34 = String.fromCharCode(codePoint);
+              var str35 = String.fromCharCode(codePoint);
               var hexCode = "0x" + utils_1.padStart(codePoint.toString(16), 4, "0");
-              var msg = _this.name + ' cannot encode "' + str34 + '" (' + hexCode + ")";
+              var msg = _this.name + ' cannot encode "' + str35 + '" (' + hexCode + ")";
               throw new Error(msg);
             }
             return { code: mapped[0], name: mapped[1] };
@@ -44381,7 +44458,7 @@ var require_FlateStream = __commonJS({
         FlateStream2.prototype.readBlock = function() {
           var buffer;
           var len;
-          var str34 = this.stream;
+          var str35 = this.stream;
           var hdr = this.getBits(3);
           if (hdr & 1) {
             this.eof = true;
@@ -44389,19 +44466,19 @@ var require_FlateStream = __commonJS({
           hdr >>= 1;
           if (hdr === 0) {
             var b = void 0;
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             var blockLen = b;
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             blockLen |= b << 8;
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             var check2 = b;
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             check2 |= b << 8;
@@ -44415,12 +44492,12 @@ var require_FlateStream = __commonJS({
             var end = bufferLength + blockLen;
             this.bufferLength = end;
             if (blockLen === 0) {
-              if (str34.peekByte() === -1) {
+              if (str35.peekByte() === -1) {
                 this.eof = true;
               }
             } else {
               for (var n2 = bufferLength; n2 < end; ++n2) {
-                if ((b = str34.getByte()) === -1) {
+                if ((b = str35.getByte()) === -1) {
                   this.eof = true;
                   break;
                 }
@@ -44520,12 +44597,12 @@ var require_FlateStream = __commonJS({
           }
         };
         FlateStream2.prototype.getBits = function(bits) {
-          var str34 = this.stream;
+          var str35 = this.stream;
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
           var b;
           while (codeSize < bits) {
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               throw new Error("Bad encoding in flate stream");
             }
             codeBuf |= b << codeSize;
@@ -44537,14 +44614,14 @@ var require_FlateStream = __commonJS({
           return b;
         };
         FlateStream2.prototype.getCode = function(table) {
-          var str34 = this.stream;
+          var str35 = this.stream;
           var codes = table[0];
           var maxLen = table[1];
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
           var b;
           while (codeSize < maxLen) {
-            if ((b = str34.getByte()) === -1) {
+            if ((b = str35.getByte()) === -1) {
               break;
             }
             codeBuf |= b << codeSize;
@@ -54038,38 +54115,38 @@ var require_balanced_match = __commonJS({
   "node_modules/balanced-match/index.js"(exports2, module) {
     "use strict";
     module.exports = balanced;
-    function balanced(a, b, str34) {
-      if (a instanceof RegExp) a = maybeMatch(a, str34);
-      if (b instanceof RegExp) b = maybeMatch(b, str34);
-      var r = range2(a, b, str34);
+    function balanced(a, b, str35) {
+      if (a instanceof RegExp) a = maybeMatch(a, str35);
+      if (b instanceof RegExp) b = maybeMatch(b, str35);
+      var r = range2(a, b, str35);
       return r && {
         start: r[0],
         end: r[1],
-        pre: str34.slice(0, r[0]),
-        body: str34.slice(r[0] + a.length, r[1]),
-        post: str34.slice(r[1] + b.length)
+        pre: str35.slice(0, r[0]),
+        body: str35.slice(r[0] + a.length, r[1]),
+        post: str35.slice(r[1] + b.length)
       };
     }
-    function maybeMatch(reg, str34) {
-      var m = str34.match(reg);
+    function maybeMatch(reg, str35) {
+      var m = str35.match(reg);
       return m ? m[0] : null;
     }
     balanced.range = range2;
-    function range2(a, b, str34) {
+    function range2(a, b, str35) {
       var begs, beg, left, right, result2;
-      var ai = str34.indexOf(a);
-      var bi = str34.indexOf(b, ai + 1);
+      var ai = str35.indexOf(a);
+      var bi = str35.indexOf(b, ai + 1);
       var i = ai;
       if (ai >= 0 && bi > 0) {
         if (a === b) {
           return [ai, bi];
         }
         begs = [];
-        left = str34.length;
+        left = str35.length;
         while (i >= 0 && !result2) {
           if (i == ai) {
             begs.push(i);
-            ai = str34.indexOf(a, i + 1);
+            ai = str35.indexOf(a, i + 1);
           } else if (begs.length == 1) {
             result2 = [begs.pop(), bi];
           } else {
@@ -54078,7 +54155,7 @@ var require_balanced_match = __commonJS({
               left = beg;
               right = bi;
             }
-            bi = str34.indexOf(b, i + 1);
+            bi = str35.indexOf(b, i + 1);
           }
           i = ai < bi && ai >= 0 ? ai : bi;
         }
@@ -54101,22 +54178,22 @@ var require_brace_expansion = __commonJS({
     var escClose = "\0CLOSE" + Math.random() + "\0";
     var escComma = "\0COMMA" + Math.random() + "\0";
     var escPeriod = "\0PERIOD" + Math.random() + "\0";
-    function numeric(str34) {
-      return parseInt(str34, 10) == str34 ? parseInt(str34, 10) : str34.charCodeAt(0);
+    function numeric(str35) {
+      return parseInt(str35, 10) == str35 ? parseInt(str35, 10) : str35.charCodeAt(0);
     }
-    function escapeBraces(str34) {
-      return str34.split("\\\\").join(escSlash).split("\\{").join(escOpen).split("\\}").join(escClose).split("\\,").join(escComma).split("\\.").join(escPeriod);
+    function escapeBraces(str35) {
+      return str35.split("\\\\").join(escSlash).split("\\{").join(escOpen).split("\\}").join(escClose).split("\\,").join(escComma).split("\\.").join(escPeriod);
     }
-    function unescapeBraces(str34) {
-      return str34.split(escSlash).join("\\").split(escOpen).join("{").split(escClose).join("}").split(escComma).join(",").split(escPeriod).join(".");
+    function unescapeBraces(str35) {
+      return str35.split(escSlash).join("\\").split(escOpen).join("{").split(escClose).join("}").split(escComma).join(",").split(escPeriod).join(".");
     }
-    function parseCommaParts(str34) {
-      if (!str34)
+    function parseCommaParts(str35) {
+      if (!str35)
         return [""];
       var parts = [];
-      var m = balanced("{", "}", str34);
+      var m = balanced("{", "}", str35);
       if (!m)
-        return str34.split(",");
+        return str35.split(",");
       var pre = m.pre;
       var body = m.body;
       var post = m.post;
@@ -54130,16 +54207,16 @@ var require_brace_expansion = __commonJS({
       parts.push.apply(parts, p);
       return parts;
     }
-    function expandTop(str34) {
-      if (!str34)
+    function expandTop(str35) {
+      if (!str35)
         return [];
-      if (str34.substr(0, 2) === "{}") {
-        str34 = "\\{\\}" + str34.substr(2);
+      if (str35.substr(0, 2) === "{}") {
+        str35 = "\\{\\}" + str35.substr(2);
       }
-      return expand(escapeBraces(str34), true).map(unescapeBraces);
+      return expand(escapeBraces(str35), true).map(unescapeBraces);
     }
-    function embrace(str34) {
-      return "{" + str34 + "}";
+    function embrace(str35) {
+      return "{" + str35 + "}";
     }
     function isPadded(el) {
       return /^-?0\d/.test(el);
@@ -54150,10 +54227,10 @@ var require_brace_expansion = __commonJS({
     function gte(i, y) {
       return i >= y;
     }
-    function expand(str34, isTop) {
+    function expand(str35, isTop) {
       var expansions = [];
-      var m = balanced("{", "}", str34);
-      if (!m) return [str34];
+      var m = balanced("{", "}", str35);
+      if (!m) return [str35];
       var pre = m.pre;
       var post = m.post.length ? expand(m.post, false) : [""];
       if (/\$$/.test(m.pre)) {
@@ -54168,10 +54245,10 @@ var require_brace_expansion = __commonJS({
         var isOptions = m.body.indexOf(",") >= 0;
         if (!isSequence && !isOptions) {
           if (m.post.match(/,(?!,).*\}/)) {
-            str34 = m.pre + "{" + m.body + escClose + m.post;
-            return expand(str34);
+            str35 = m.pre + "{" + m.body + escClose + m.post;
+            return expand(str35);
           }
-          return [str34];
+          return [str35];
         }
         var n2;
         if (isSequence) {
@@ -59419,19 +59496,19 @@ var require_stream_readable = __commonJS({
       var ret = p.data;
       n2 -= ret.length;
       while (p = p.next) {
-        var str34 = p.data;
-        var nb = n2 > str34.length ? str34.length : n2;
-        if (nb === str34.length) ret += str34;
-        else ret += str34.slice(0, n2);
+        var str35 = p.data;
+        var nb = n2 > str35.length ? str35.length : n2;
+        if (nb === str35.length) ret += str35;
+        else ret += str35.slice(0, n2);
         n2 -= nb;
         if (n2 === 0) {
-          if (nb === str34.length) {
+          if (nb === str35.length) {
             ++c;
             if (p.next) list2.head = p.next;
             else list2.head = list2.tail = null;
           } else {
             list2.head = p;
-            p.data = str34.slice(nb);
+            p.data = str35.slice(nb);
           }
           break;
         }
@@ -60898,7 +60975,7 @@ var require_errors6 = __commonJS({
     );
     E(
       "ERR_OUT_OF_RANGE",
-      (str34, range2, input) => {
+      (str35, range2, input) => {
         assert2(range2, 'Missing "range" argument');
         let received;
         if (Number.isInteger(input) && Math.abs(input) > 2 ** 32) {
@@ -60913,7 +60990,7 @@ var require_errors6 = __commonJS({
         } else {
           received = inspect(input);
         }
-        return `The value of "${str34}" is out of range. It must be ${range2}. Received ${received}`;
+        return `The value of "${str35}" is out of range. It must be ${range2}. Received ${received}`;
       },
       RangeError
     );
@@ -62960,20 +63037,20 @@ var require_buffer_list = __commonJS({
         let p = this.head;
         let c = 0;
         do {
-          const str34 = p.data;
-          if (n2 > str34.length) {
-            ret += str34;
-            n2 -= str34.length;
+          const str35 = p.data;
+          if (n2 > str35.length) {
+            ret += str35;
+            n2 -= str35.length;
           } else {
-            if (n2 === str34.length) {
-              ret += str34;
+            if (n2 === str35.length) {
+              ret += str35;
               ++c;
               if (p.next) this.head = p.next;
               else this.head = this.tail = null;
             } else {
-              ret += StringPrototypeSlice(str34, 0, n2);
+              ret += StringPrototypeSlice(str35, 0, n2);
               this.head = p;
-              p.data = StringPrototypeSlice(str34, n2);
+              p.data = StringPrototypeSlice(str35, n2);
             }
             break;
           }
@@ -67986,7 +68063,7 @@ var require_ast = __commonJS({
         }
         return c;
       }
-      static #parseAST(str34, ast, pos, opt) {
+      static #parseAST(str35, ast, pos, opt) {
         let escaping = false;
         let inBrace = false;
         let braceStart = -1;
@@ -67994,8 +68071,8 @@ var require_ast = __commonJS({
         if (ast.type === null) {
           let i2 = pos;
           let acc2 = "";
-          while (i2 < str34.length) {
-            const c = str34.charAt(i2++);
+          while (i2 < str35.length) {
+            const c = str35.charAt(i2++);
             if (escaping || c === "\\") {
               escaping = !escaping;
               acc2 += c;
@@ -68018,11 +68095,11 @@ var require_ast = __commonJS({
               acc2 += c;
               continue;
             }
-            if (!opt.noext && isExtglobType(c) && str34.charAt(i2) === "(") {
+            if (!opt.noext && isExtglobType(c) && str35.charAt(i2) === "(") {
               ast.push(acc2);
               acc2 = "";
               const ext = new _AST(c, ast);
-              i2 = _AST.#parseAST(str34, ext, i2, opt);
+              i2 = _AST.#parseAST(str35, ext, i2, opt);
               ast.push(ext);
               continue;
             }
@@ -68035,8 +68112,8 @@ var require_ast = __commonJS({
         let part = new _AST(null, ast);
         const parts = [];
         let acc = "";
-        while (i < str34.length) {
-          const c = str34.charAt(i++);
+        while (i < str35.length) {
+          const c = str35.charAt(i++);
           if (escaping || c === "\\") {
             escaping = !escaping;
             acc += c;
@@ -68059,12 +68136,12 @@ var require_ast = __commonJS({
             acc += c;
             continue;
           }
-          if (isExtglobType(c) && str34.charAt(i) === "(") {
+          if (isExtglobType(c) && str35.charAt(i) === "(") {
             part.push(acc);
             acc = "";
             const ext = new _AST(c, part);
             part.push(ext);
-            i = _AST.#parseAST(str34, ext, i, opt);
+            i = _AST.#parseAST(str35, ext, i, opt);
             continue;
           }
           if (c === "|") {
@@ -68087,7 +68164,7 @@ var require_ast = __commonJS({
         }
         ast.type = null;
         ast.#hasMagic = void 0;
-        ast.#parts = [str34.substring(pos - 1)];
+        ast.#parts = [str35.substring(pos - 1)];
         return i;
       }
       static fromGlob(pattern, options2 = {}) {
@@ -74513,8 +74590,8 @@ var require_archiver_utils = __commonJS({
     utils.sanitizePath = function(filepath) {
       return normalizePath(filepath, false).replace(/^\w+:/, "").replace(/^(\.\.\/|\/)+/, "");
     };
-    utils.trailingSlashIt = function(str34) {
-      return str34.slice(-1) !== "/" ? str34 + "/" : str34;
+    utils.trailingSlashIt = function(str35) {
+      return str35.slice(-1) !== "/" ? str35 + "/" : str35;
     };
     utils.unixifyPath = function(filepath) {
       return normalizePath(filepath, false).replace(/^\w+:/, "");
@@ -75774,10 +75851,10 @@ var require_crc322 = __commonJS({
         while (i < L) C = C >>> 8 ^ T0[(C ^ B[i++]) & 255];
         return ~C;
       }
-      function crc32_str(str34, seed2) {
+      function crc32_str(str35, seed2) {
         var C = seed2 ^ -1;
-        for (var i = 0, L = str34.length, c = 0, d = 0; i < L; ) {
-          c = str34.charCodeAt(i++);
+        for (var i = 0, L = str35.length, c = 0, d = 0; i < L; ) {
+          c = str35.charCodeAt(i++);
           if (c < 128) {
             C = C >>> 8 ^ T0[(C ^ c) & 255];
           } else if (c < 2048) {
@@ -75785,7 +75862,7 @@ var require_crc322 = __commonJS({
             C = C >>> 8 ^ T0[(C ^ (128 | c & 63)) & 255];
           } else if (c >= 55296 && c < 57344) {
             c = (c & 1023) + 64;
-            d = str34.charCodeAt(i++) & 1023;
+            d = str35.charCodeAt(i++) & 1023;
             C = C >>> 8 ^ T0[(C ^ (240 | c >> 8 & 7)) & 255];
             C = C >>> 8 ^ T0[(C ^ (128 | c >> 2 & 63)) & 255];
             C = C >>> 8 ^ T0[(C ^ (128 | d >> 6 & 15 | (c & 3) << 4)) & 255];
@@ -78032,11 +78109,11 @@ var require_headers = __commonJS({
     function decodeStr(val, offset2, length, encoding) {
       return b4a.toString(val.subarray(offset2, indexOf(val, 0, offset2, offset2 + length)), encoding);
     }
-    function addLength(str34) {
-      const len = b4a.byteLength(str34);
+    function addLength(str35) {
+      const len = b4a.byteLength(str35);
       let digits = Math.floor(Math.log(len) / Math.log(10)) + 1;
       if (len + digits >= Math.pow(10, digits)) digits++;
-      return len + digits + str34;
+      return len + digits + str35;
     }
   }
 });
@@ -83375,14 +83452,14 @@ function promiseAllObject(promisesObj) {
 }
 function randomString(length = 10) {
   const chars = "abcdefghijklmnopqrstuvwxyz";
-  let str34 = "";
+  let str35 = "";
   for (let i = 0; i < length; i++) {
-    str34 += chars[Math.floor(Math.random() * chars.length)];
+    str35 += chars[Math.floor(Math.random() * chars.length)];
   }
-  return str34;
+  return str35;
 }
-function esc(str34) {
-  return JSON.stringify(str34);
+function esc(str35) {
+  return JSON.stringify(str35);
 }
 var captureStackTrace = Error.captureStackTrace ? Error.captureStackTrace : (..._args) => {
 };
@@ -83470,8 +83547,8 @@ var getParsedType2 = (data2) => {
 };
 var propertyKeyTypes = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
 var primitiveTypes = /* @__PURE__ */ new Set(["string", "number", "bigint", "boolean", "symbol", "undefined"]);
-function escapeRegex(str34) {
-  return str34.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function escapeRegex(str35) {
+  return str35.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function clone(inst, def, params) {
   const cl = new inst._zod.constr(def ?? inst._zod.def);
@@ -103611,20 +103688,20 @@ async function loadAppsViaTooling(org) {
         const m = row?.Metadata;
         if (!m) throw new Error(`No metadata for app ${id2}`);
         const rowsOf = (v) => Array.isArray(v) ? v : [];
-        const str34 = (v) => typeof v === "string" ? v : void 0;
+        const str35 = (v) => typeof v === "string" ? v : void 0;
         const dev = String(row.DeveloperName ?? "");
         const ns3 = typeof row.NamespacePrefix === "string" && row.NamespacePrefix ? row.NamespacePrefix : "";
         const app = {
           fullName: ns3 ? `${ns3}__${dev}` : dev,
-          label: str34(m.label) || dev,
+          label: str35(m.label) || dev,
           profileActionOverrides: rowsOf(m.profileActionOverrides).map((o) => ({
-            content: str34(o.content),
-            profile: str34(o.profile),
-            formFactor: str34(o.formFactor)
+            content: str35(o.content),
+            profile: str35(o.profile),
+            formFactor: str35(o.formFactor)
           })),
           actionOverrides: rowsOf(m.actionOverrides).map((o) => ({
-            content: str34(o.content),
-            formFactor: str34(o.formFactor)
+            content: str35(o.content),
+            formFactor: str35(o.formFactor)
           }))
         };
         apps[i] = app;
@@ -111068,9 +111145,9 @@ pp.getTokenFromCode = function(code) {
   this.raise(this.pos, "Unexpected character '" + codePointToString(code) + "'");
 };
 pp.finishOp = function(type, size) {
-  var str34 = this.input.slice(this.pos, this.pos + size);
+  var str35 = this.input.slice(this.pos, this.pos + size);
   this.pos += size;
-  return this.finishToken(type, str34);
+  return this.finishToken(type, str35);
 };
 pp.readRegexp = function() {
   var escaped, inClass, start = this.pos;
@@ -111156,17 +111233,17 @@ pp.readInt = function(radix, len, maybeLegacyOctalNumericLiteral) {
   }
   return total;
 };
-function stringToNumber(str34, isLegacyOctalNumericLiteral) {
+function stringToNumber(str35, isLegacyOctalNumericLiteral) {
   if (isLegacyOctalNumericLiteral) {
-    return parseInt(str34, 8);
+    return parseInt(str35, 8);
   }
-  return parseFloat(str34.replace(/_/g, ""));
+  return parseFloat(str35.replace(/_/g, ""));
 }
-function stringToBigInt(str34) {
+function stringToBigInt(str35) {
   if (typeof BigInt !== "function") {
     return null;
   }
-  return BigInt(str34.replace(/_/g, ""));
+  return BigInt(str35.replace(/_/g, ""));
 }
 pp.readRadixNumber = function(radix) {
   var start = this.pos;
@@ -120423,7 +120500,7 @@ var STALE_SYNC_DAYS = 14;
 function rel3(r, path25) {
   return path25.split(".").reduce((v, k) => v?.[k], r);
 }
-var str20 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+var str21 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
 var ieq2 = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 var PUBLISHED_TIMEOUT_MS = 6e4;
 async function traceUser(userId, featureId, org) {
@@ -120438,13 +120515,13 @@ async function traceUser(userId, featureId, org) {
   if (!u) throw new Error(`User ${userId} not found`);
   const user = {
     id: userId,
-    name: str20(u.Name),
-    username: str20(u.Username),
+    name: str21(u.Name),
+    username: str21(u.Username),
     active: u.IsActive === true,
-    profileId: str20(u.ProfileId) || null,
-    profile: str20(rel3(u, "Profile.Name")) || null,
-    license: str20(rel3(u, "Profile.UserLicense.Name")) || null,
-    role: str20(rel3(u, "UserRole.Name")) || null
+    profileId: str21(u.ProfileId) || null,
+    profile: str21(rel3(u, "Profile.Name")) || null,
+    license: str21(rel3(u, "Profile.UserLicense.Name")) || null,
+    role: str21(rel3(u, "UserRole.Name")) || null
   };
   const base2 = gather(user, feature, org);
   const facts = {
@@ -120514,7 +120591,7 @@ function gather(user, feature, org) {
       org
     ).then(
       (rows4) => {
-        const have = new Set(rows4.map((r) => str20(r.QualifiedApiName).toLowerCase()));
+        const have = new Set(rows4.map((r) => str21(r.QualifiedApiName).toLowerCase()));
         return {
           present: objects.filter((o) => have.has(o.toLowerCase())),
           absent: objects.filter((o) => !have.has(o.toLowerCase()))
@@ -120527,7 +120604,7 @@ function gather(user, feature, org) {
 }
 function setsNote(assignments) {
   const labels2 = [
-    ...new Set(assignments.map((a) => str20(rel3(a, "PermissionSet.Label"))).filter(Boolean))
+    ...new Set(assignments.map((a) => str21(rel3(a, "PermissionSet.Label"))).filter(Boolean))
   ];
   if (!labels2.length) return "No permission sets assigned.";
   const lsc = (l) => /life ?sci|\blsc\b/i.test(l);
@@ -120588,14 +120665,14 @@ function checkLscPsl(user, facts, _org) {
     async () => {
       const { assigned, available } = await facts.psls;
       const have = assigned.filter(
-        (a) => LSC_PSL2.test(str20(rel3(a, "PermissionSetLicense.DeveloperName")))
+        (a) => LSC_PSL2.test(str21(rel3(a, "PermissionSetLicense.DeveloperName")))
       );
       if (have.length)
         return {
           pass: true,
-          detail: have.map((a) => str20(rel3(a, "PermissionSetLicense.MasterLabel"))).join(", ")
+          detail: have.map((a) => str21(rel3(a, "PermissionSetLicense.MasterLabel"))).join(", ")
         };
-      const lsc = available.filter((p) => LSC_PSL2.test(str20(p.DeveloperName)));
+      const lsc = available.filter((p) => LSC_PSL2.test(str21(p.DeveloperName)));
       const withSeats = lsc.filter(
         (p) => p.Status === "Active" && Number(p.TotalLicenses) > Number(p.UsedLicenses)
       );
@@ -120603,22 +120680,22 @@ function checkLscPsl(user, facts, _org) {
       if (withSeats.length > 1) {
         return {
           pass: false,
-          detail: `None assigned. ${withSeats.length} LSC licenses have free seats: ${withSeats.map((p) => str20(p.MasterLabel)).join(", ")}.`
+          detail: `None assigned. ${withSeats.length} LSC licenses have free seats: ${withSeats.map((p) => str21(p.MasterLabel)).join(", ")}.`
         };
       }
       const fixes = open ? [
         {
           kind: "assignPsl",
-          label: `Assign ${str20(open.MasterLabel)} to ${user.name}`,
+          label: `Assign ${str21(open.MasterLabel)} to ${user.name}`,
           userId: user.id,
           userName: user.name,
-          pslId: str20(open.Id),
-          pslLabel: str20(open.MasterLabel)
+          pslId: str21(open.Id),
+          pslLabel: str21(open.MasterLabel)
         }
       ] : [];
       return {
         pass: false,
-        detail: open ? `None assigned. ${str20(open.MasterLabel)} has ${Number(open.TotalLicenses) - Number(open.UsedLicenses)} of ${open.TotalLicenses} seats free.` : lsc.length ? "None assigned, and no Life Sciences Commercial licenses are free \u2014 buy or release seats first." : "None assigned, and the org has no Life Sciences Commercial license.",
+        detail: open ? `None assigned. ${str21(open.MasterLabel)} has ${Number(open.TotalLicenses) - Number(open.UsedLicenses)} of ${open.TotalLicenses} seats free.` : lsc.length ? "None assigned, and no Life Sciences Commercial licenses are free \u2014 buy or release seats first." : "None assigned, and the org has no Life Sciences Commercial license.",
         fixes
       };
     }
@@ -120646,7 +120723,7 @@ function checkPermissions(user, feature, facts, org) {
         facts.objects
       ]);
       const setNames = [
-        ...new Set(assignments.map((a) => str20(rel3(a, "PermissionSet.Label"))).filter(Boolean))
+        ...new Set(assignments.map((a) => str21(rel3(a, "PermissionSet.Label"))).filter(Boolean))
       ];
       if (!feature?.objects.length) {
         return {
@@ -120665,7 +120742,7 @@ function checkPermissions(user, feature, facts, org) {
         org
       );
       const readable3 = new Set(
-        rows4.filter((r) => r.IsReadable === true).map((r) => str20(rel3(r, "EntityDefinition.QualifiedApiName")).toLowerCase())
+        rows4.filter((r) => r.IsReadable === true).map((r) => str21(rel3(r, "EntityDefinition.QualifiedApiName")).toLowerCase())
       );
       const missing = objects.filter((o) => !readable3.has(o.toLowerCase()));
       return {
@@ -120690,9 +120767,9 @@ function checkTerritory(user, facts) {
     async () => {
       const rows4 = await facts.territories;
       const active2 = rows4.filter(
-        (r) => str20(rel3(r, "Territory2.Territory2Model.State")) === "Active"
+        (r) => str21(rel3(r, "Territory2.Territory2Model.State")) === "Active"
       );
-      const names5 = active2.map((r) => str20(rel3(r, "Territory2.Name")));
+      const names5 = active2.map((r) => str21(rel3(r, "Territory2.Name")));
       if (active2.length)
         return {
           pass: true,
@@ -120709,7 +120786,7 @@ var MAX_FILTER_TERRITORIES = 5;
 var MAX_REACH_TERRITORIES = 200;
 function tableFor(records, sobject2, user, setNames) {
   const candidates = records.filter(
-    (r2) => r2.isActive && r2.fields.Type !== "CONFIGURATION" && ieq2(str20(r2.fields.SObject), sobject2) && reaches2(audienceOf(r2), user, setNames)
+    (r2) => r2.isActive && r2.fields.Type !== "CONFIGURATION" && ieq2(str21(r2.fields.SObject), sobject2) && reaches2(audienceOf(r2), user, setNames)
   ).sort((a, b) => a.developerName.localeCompare(b.developerName));
   const byProfile = candidates.find((r2) => {
     const a = audienceOf(r2);
@@ -120721,8 +120798,8 @@ function tableFor(records, sobject2, user, setNames) {
     entry: {
       developerName: r.developerName,
       sobject: sobject2,
-      type: str20(r.fields.Type),
-      whereSoql: str20(r.fields.WhereSoql).trim() || null,
+      type: str21(r.fields.Type),
+      whereSoql: str21(r.fields.WhereSoql).trim() || null,
       profileIds: /* @__PURE__ */ new Set(),
       profileNames: /* @__PURE__ */ new Set(),
       permissionSets: /* @__PURE__ */ new Set()
@@ -120736,7 +120813,7 @@ async function accountReach(user, facts, org) {
     facts.dbSchema,
     facts.assignments
   ]);
-  const territories = rows4.filter((r) => str20(rel3(r, "Territory2.Territory2Model.State")) === "Active").map((r) => ({ id: str20(r.Territory2Id), name: str20(rel3(r, "Territory2.Name")) })).sort((a, b) => a.name.localeCompare(b.name));
+  const territories = rows4.filter((r) => str21(rel3(r, "Territory2.Territory2Model.State")) === "Active").map((r) => ({ id: str21(r.Territory2Id), name: str21(rel3(r, "Territory2.Name")) })).sort((a, b) => a.name.localeCompare(b.name));
   if (!territories.length) return null;
   const list2 = inList(territories.slice(0, MAX_REACH_TERRITORIES).map((t) => t.id));
   const ot2a = `FROM ObjectTerritory2Association WHERE SobjectType = 'Account' AND Territory2Id IN (${list2})`;
@@ -120744,7 +120821,7 @@ async function accountReach(user, facts, org) {
   const pati = `FROM ProviderAcctTerritoryInfo WHERE Territory2Id IN (${list2})`;
   const hidden = `${pati} AND IsAvailableOffline = false`;
   const unaligned = `AccountId NOT IN (SELECT ObjectId ${ot2a})`;
-  const setNames = assignments.flatMap((a) => [str20(rel3(a, "PermissionSet.Label")), str20(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+  const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
   const accountTable = tableFor(records, "Account", user, setNames);
   const ot2aTable = tableFor(records, "ObjectTerritory2Association", user, setNames);
   const querier2 = {
@@ -120774,7 +120851,7 @@ async function accountReach(user, facts, org) {
     return acc?.status === "counted" && !acc.lowerBound ? { territory: t.name, records: acc.records } : { territory: t.name, records: null, note: acc?.note ?? "not counted" };
   };
   const names5 = (soql6, field3) => query(soql6, org).then(
-    (rows5) => [...new Set(rows5.map((r) => str20(rel3(r, field3))).filter(Boolean))],
+    (rows5) => [...new Set(rows5.map((r) => str21(rel3(r, field3))).filter(Boolean))],
     () => []
   );
   const [
@@ -120929,7 +121006,7 @@ function checkDbSchema(user, feature, facts) {
         facts.assignments,
         facts.objects
       ]);
-      const setNames = assignments.flatMap((a) => [str20(rel3(a, "PermissionSet.Label")), str20(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+      const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
       const mine = records.filter(
         (r) => r.isActive && r.fields.Type !== "CONFIGURATION" && reaches2(audienceOf(r), user, setNames)
       );
@@ -120944,7 +121021,7 @@ function checkDbSchema(user, feature, facts) {
           skip: true,
           detail: `None of ${feature.title}'s objects are in this org (${absent.join(", ")}).`
         };
-      const synced = new Set(mine.map((r) => str20(r.fields.SObject).toLowerCase()));
+      const synced = new Set(mine.map((r) => str21(r.fields.SObject).toLowerCase()));
       const missing = objects.filter((o) => !synced.has(o.toLowerCase()));
       const primaryMissing = missing.includes(objects[0]);
       return {
@@ -120968,7 +121045,7 @@ function checkActions(user, feature, facts) {
     },
     async () => {
       const [records, assignments] = await Promise.all([facts.actions, facts.assignments]);
-      const setNames = assignments.flatMap((a) => [str20(rel3(a, "PermissionSet.Label")), str20(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+      const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
       const related = records.filter(
         (r) => r.isActive && matchesAny(
           `${r.developerName} ${r.label ?? ""} ${Object.values(r.fields).filter((v) => typeof v === "string").join(" ")}`,
@@ -121082,10 +121159,10 @@ function checkCache(user, facts) {
         const latest = rows4[0];
         return {
           pass: false,
-          detail: latest ? `No Active cache for ${user.profile}; the latest is ${str20(latest.Status)}${latest.IntegrationErrorMessage ? ` (${str20(latest.IntegrationErrorMessage)})` : ""}.` : `${user.profile} has never been published.`
+          detail: latest ? `No Active cache for ${user.profile}; the latest is ${str21(latest.Status)}${latest.IntegrationErrorMessage ? ` (${str21(latest.IntegrationErrorMessage)})` : ""}.` : `${user.profile} has never been published.`
         };
       }
-      return { pass: true, detail: `Active since ${str20(active2.LastModifiedDate).slice(0, 10)}.` };
+      return { pass: true, detail: `Active since ${str21(active2.LastModifiedDate).slice(0, 10)}.` };
     }
   );
 }
@@ -121113,15 +121190,15 @@ function checkLastSync(user, facts) {
           pass: false,
           detail: `${plural(rows4.length, "sync")} reported, none finished downloading.`
         };
-      const days = Math.floor((Date.now() - Date.parse(str20(done.DownloadEnd))) / 864e5);
-      const when = str20(done.DownloadEnd).slice(0, 10);
+      const days = Math.floor((Date.now() - Date.parse(str21(done.DownloadEnd))) / 864e5);
+      const when = str21(done.DownloadEnd).slice(0, 10);
       if (days > STALE_SYNC_DAYS)
         return { pass: false, detail: `Last finished sync was ${when} (${days} days ago).` };
-      const inProgress = Date.now() - Date.parse(str20(latest.DownloadStart || latest.CreatedDate)) < 30 * 6e4;
+      const inProgress = Date.now() - Date.parse(str21(latest.DownloadStart || latest.CreatedDate)) < 30 * 6e4;
       const failedSince = latest !== done && !latest.DownloadEnd && !inProgress;
       return {
         pass: !failedSince,
-        detail: failedSince ? `Last finished sync ${when}, but the latest attempt (${str20(latest.CreatedDate).slice(0, 10)}) didn't finish.` : `Last finished sync ${when}.`
+        detail: failedSince ? `Last finished sync ${when}, but the latest attempt (${str21(latest.CreatedDate).slice(0, 10)}) didn't finish.` : `Last finished sync ${when}.`
       };
     }
   );
@@ -123480,8 +123557,8 @@ function buildSlideHtml(title, pngBase64) {
 </body>
 </html>`;
 }
-function escapeHtml(str34) {
-  return str34.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function escapeHtml(str35) {
+  return str35.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function createSlideZipFromDir(zipPath, slideDir, thumbnailPath) {
   return new Promise((resolve4, reject) => {
@@ -129126,13 +129203,13 @@ function isAfter(modifiedIso, boundaryMs) {
 function soqlTime2(ms2) {
   return new Date(ms2).toISOString().replace(/\.\d{3}Z$/, ".000Z");
 }
-var str21 = (v) => typeof v === "string" ? v : "";
+var str22 = (v) => typeof v === "string" ? v : "";
 var nested = (r, key5) => r[key5] && typeof r[key5] === "object" ? r[key5] : {};
 function modifiedBy(r) {
-  return str21(nested(r, "LastModifiedBy").Name) || null;
+  return str22(nested(r, "LastModifiedBy").Name) || null;
 }
 function isoTime(v) {
-  const at2 = Date.parse(str21(v));
+  const at2 = Date.parse(str22(v));
   return Number.isFinite(at2) ? new Date(at2).toISOString() : "";
 }
 function build(kind, name, label2, r, type, live = false) {
@@ -129151,8 +129228,8 @@ function build(kind, name, label2, r, type, live = false) {
 function layoutItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const entity = str21(nested(r, "EntityDefinition").QualifiedApiName) || str21(r.TableEnumOrId);
-    const label2 = str21(r.Name);
+    const entity = str22(nested(r, "EntityDefinition").QualifiedApiName) || str22(r.TableEnumOrId);
+    const label2 = str22(r.Name);
     if (!entity || !label2) continue;
     const name = resolveName(scope2, `${entity}-${label2}`);
     if (name !== null) out.push(build("layout", name, label2, r, "Layout"));
@@ -129162,23 +129239,23 @@ function layoutItems(rows4, scope2) {
 function compactLayoutItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const object3 = str21(r.SobjectType);
-    const dev = str21(r.DeveloperName);
+    const object3 = str22(r.SobjectType);
+    const dev = str22(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
     if (name !== null)
-      out.push(build("compactLayout", name, str21(r.MasterLabel) || dev, r, "CompactLayout"));
+      out.push(build("compactLayout", name, str22(r.MasterLabel) || dev, r, "CompactLayout"));
   }
   return out;
 }
 function flexiPageItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const dev = str21(r.DeveloperName);
+    const dev = str22(r.DeveloperName);
     if (!dev) continue;
     const name = resolveName(scope2, dev);
     if (name !== null)
-      out.push(build("flexiPage", name, str21(r.MasterLabel) || dev, r, "FlexiPage"));
+      out.push(build("flexiPage", name, str22(r.MasterLabel) || dev, r, "FlexiPage"));
   }
   return out;
 }
@@ -129186,44 +129263,44 @@ function appItems(rows4, app) {
   if (!app) return [];
   const out = [];
   for (const r of rows4) {
-    const dev = str21(r.DeveloperName);
+    const dev = str22(r.DeveloperName);
     if (!dev) continue;
-    const ns3 = str21(r.NamespacePrefix);
+    const ns3 = str22(r.NamespacePrefix);
     const fullName = ns3 ? `${ns3}__${dev}` : dev;
     if (fullName !== app) continue;
-    out.push(build("app", fullName, str21(r.Label) || dev, r, "CustomApplication"));
+    out.push(build("app", fullName, str22(r.Label) || dev, r, "CustomApplication"));
   }
   return out;
 }
 function recordTypeItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const object3 = str21(r.SobjectType);
-    const dev = str21(r.DeveloperName);
+    const object3 = str22(r.SobjectType);
+    const dev = str22(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
-    if (name !== null) out.push(build("recordType", name, str21(r.Name) || dev, r, "RecordType"));
+    if (name !== null) out.push(build("recordType", name, str22(r.Name) || dev, r, "RecordType"));
   }
   return out;
 }
 function listViewItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const object3 = str21(r.SobjectType);
-    const dev = str21(r.DeveloperName);
+    const object3 = str22(r.SobjectType);
+    const dev = str22(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
-    if (name !== null) out.push(build("listView", name, str21(r.Name) || dev, r, "ListView", true));
+    if (name !== null) out.push(build("listView", name, str22(r.Name) || dev, r, "ListView", true));
   }
   return out;
 }
 function tabItems(rows4, scope2) {
   const out = [];
   for (const r of rows4) {
-    const dev = str21(r.DeveloperName);
+    const dev = str22(r.DeveloperName);
     if (!dev) continue;
     const name = resolveName(scope2, dev);
-    if (name !== null) out.push(build("tab", name, str21(r.MasterLabel) || dev, r, "CustomTab"));
+    if (name !== null) out.push(build("tab", name, str22(r.MasterLabel) || dev, r, "CustomTab"));
   }
   return out;
 }
@@ -131328,7 +131405,7 @@ var unused = (d, ipadNote = "The iPad ignores this.") => ({
   ipad: "unused",
   ipadNote
 });
-var str22 = (name, label2, description) => used({ name, label: label2, type: "String", ...description ? { description } : {} });
+var str23 = (name, label2, description) => used({ name, label: label2, type: "String", ...description ? { description } : {} });
 var bool2 = (name, label2, def = "false", description) => used({ name, label: label2, type: "Boolean", default: def, ...description ? { description } : {} });
 var int3 = (name, label2, min = 1, max = 9999, description) => used({ name, label: label2, type: "Integer", min, max, ...description ? { description } : {} });
 var MOBILE_HEIGHT = used({
@@ -131345,29 +131422,29 @@ var INLINE_LWC_NOTE = "The iPad runs this inline LWC but passes it only its heig
 var NO_PROPERTIES_NOTE = "The iPad draws this component but doesn't read any of its properties.";
 var UNTRACED_NOTE = "Studio hasn't traced which properties the iPad reads for this component.";
 var GRL_KEYS = [
-  str22("objectName", "Object"),
-  str22("fieldSetName", "Field set"),
-  str22("label", "Label"),
-  str22("whereClause", "Where clause"),
-  str22("relationshipFieldName", "Relationship field"),
-  str22("allowedRecordTypes", "Allowed record types"),
-  str22("newActionComponent", "New action component"),
-  str22("handlerForUpdateDelete", "Update and delete handler"),
-  str22("viewAllComponent", "View all component"),
-  str22("DisplayAsMobile", "Display as (mobile)")
+  str23("objectName", "Object"),
+  str23("fieldSetName", "Field set"),
+  str23("label", "Label"),
+  str23("whereClause", "Where clause"),
+  str23("relationshipFieldName", "Relationship field"),
+  str23("allowedRecordTypes", "Allowed record types"),
+  str23("newActionComponent", "New action component"),
+  str23("handlerForUpdateDelete", "Update and delete handler"),
+  str23("viewAllComponent", "View all component"),
+  str23("DisplayAsMobile", "Display as (mobile)")
 ];
 var range = (prefix, label2, n2) => Array.from({ length: n2 }, (_2, i) => bool2(`${prefix}${i + 1}`, `${label2} ${i + 1}`, "false"));
 var DYNAMIC_LIST_PROPS = [
-  str22("relatedListApiName", "Related list"),
-  str22("parentFieldApiName", "Parent field"),
-  str22("relatedListLabel", "Label"),
-  str22(
+  str23("relatedListApiName", "Related list"),
+  str23("parentFieldApiName", "Parent field"),
+  str23("relatedListLabel", "Label"),
+  str23(
     "relatedListDisplayType",
     "Display type",
     "The iPad draws a grid whatever this says; it only picks the list component."
   ),
-  str22("sortFieldAlias", "Sort column"),
-  str22("sortFieldOrder", "Sort order"),
+  str23("sortFieldAlias", "Sort column"),
+  str23("sortFieldOrder", "Sort order"),
   int3("maxRecordsToDisplay", "Records to show", 1, 9999, "Same as Rows to show."),
   bool2(
     "showActionBar",
@@ -131408,10 +131485,10 @@ var CURATED = {
   // SFComponentAccordion/SFComponentAccordion.swift:94 (defaultSectionName)
   "flexipage:accordion": {
     label: "Accordion",
-    properties: [str22("defaultSectionName", "Section open at first")]
+    properties: [str23("defaultSectionName", "Section open at first")]
   },
   // DynamicForms/ViewModels/FieldSectionLayoutViewModel.swift:23 (label)
-  "flexipage:fieldSection": { label: "Field section", properties: [str22("label", "Label")] },
+  "flexipage:fieldSection": { label: "Field section", properties: [str23("label", "Label")] },
   // OCE/Classes/UI/RichText/RichTextCoordinator.swift:32-33 (richTextValue, decorate); :41 decorate matters off the Home page
   "flexipage:richText": {
     label: "Rich text",
@@ -131444,7 +131521,7 @@ var CURATED = {
         9999,
         "The iPad shows 5 rows unless the list is dynamic or an advanced grid."
       ),
-      str22("relatedListComponentOverride", "Component override")
+      str23("relatedListComponentOverride", "Component override")
     ]
   },
   // Core/DynamicRelatedLists/DynamicRelatedListProperties.swift:15-26, 96-100; SFComponentRelatedListVC.swift:769-779
@@ -131458,7 +131535,7 @@ var CURATED = {
         9999,
         "The iPad shows 5 rows unless the list is dynamic or an advanced grid."
       ),
-      str22("relatedListComponentOverride", "Component override"),
+      str23("relatedListComponentOverride", "Component override"),
       ...DYNAMIC_LIST_PROPS
     ]
   },
@@ -131466,7 +131543,7 @@ var CURATED = {
     label: "Related list",
     properties: [
       int3("rowsToDisplay", "Rows to show", 1, 9999),
-      str22("relatedListComponentOverride", "Component override"),
+      str23("relatedListComponentOverride", "Component override"),
       ...DYNAMIC_LIST_PROPS
     ]
   },
@@ -131482,10 +131559,10 @@ var CURATED = {
     label: "Report chart",
     properties: [
       used({ name: "reportName", label: "Report", type: "String", required: true }),
-      str22("label", "Label"),
+      str23("label", "Label"),
       int3("cacheAge", "Cache age", 0, 9999999),
       bool2("showRefreshButton", "Show refresh button"),
-      str22(
+      str23(
         "reportFilter",
         "Report filter column",
         "On a record page the report is filtered to the record on this column."
@@ -131496,8 +131573,8 @@ var CURATED = {
   "flexipage:filterListCard": {
     label: "List view",
     properties: [
-      str22("entityName", "Object"),
-      str22("filterName", "List view"),
+      str23("entityName", "Object"),
+      str23("filterName", "List view"),
       int3("pageSize", "Records per page", 1, 9999),
       bool2("enableInlineEdit", "Inline edit"),
       bool2("hideActionBar", "Hide action bar"),
@@ -131507,14 +131584,14 @@ var CURATED = {
   // OCE/Classes/UI/Tableau/TableauViewCoordinator.swift:17-18, 32-33 (vizUrl, height; height defaults to 500)
   "tableau:tableauViz": {
     label: "Tableau",
-    properties: [str22("vizUrl", "Viz URL"), int3("height", "Height", 1, 9999)]
+    properties: [str23("vizUrl", "Viz URL"), int3("height", "Height", 1, 9999)]
   },
   // OCEDemo/DynamicUI/Tableau Components/SFComponentEmbeddedMetric.swift:22-27, 52-57
   "analytics_embedding:metric": {
     label: "CRM Analytics metric",
     properties: [
-      str22("metricId", "Metric"),
-      str22("semanticModelId", "Semantic model"),
+      str23("metricId", "Metric"),
+      str23("semanticModelId", "Semantic model"),
       bool2("showAppliedFilters", "Show applied filters"),
       bool2("showChart", "Show chart"),
       bool2("showInsightSummary", "Show insight summary"),
@@ -131525,8 +131602,8 @@ var CURATED = {
   "analytics_embedding:dashboard": {
     label: "CRM Analytics dashboard",
     properties: [
-      str22("dashboardId", "Dashboard"),
-      str22("filterString", "Filters"),
+      str23("dashboardId", "Dashboard"),
+      str23("filterString", "Filters"),
       int3("height", "Height", 1, 9999)
     ]
   },
@@ -131534,8 +131611,8 @@ var CURATED = {
   "analytics_embedding:visualization": {
     label: "CRM Analytics visualization",
     properties: [
-      str22("visualizationApiName", "Visualization"),
-      str22("filterString", "Filters"),
+      str23("visualizationApiName", "Visualization"),
+      str23("filterString", "Filters"),
       int3("height", "Height", 1, 9999)
     ]
   },
@@ -131578,9 +131655,9 @@ var CURATED = {
   "flowruntime:interview": {
     label: "Flow",
     properties: [
-      str22("flowName", "Flow", "Required: the iPad shows nothing without it."),
-      str22("flowLayout", "Layout"),
-      str22("flowArguments", "Arguments", "JSON list of arguments.")
+      str23("flowName", "Flow", "Required: the iPad shows nothing without it."),
+      str23("flowLayout", "Layout"),
+      str23("flowArguments", "Arguments", "JSON list of arguments.")
     ]
   },
   // DynamicUI/DynamicUI/Compliance Statements/ComplianceStatementsComponentVC.swift:99-100
@@ -131592,8 +131669,8 @@ var CURATED = {
   profilingQuestions: {
     label: "Profiling questions",
     properties: [
-      str22("formTemplate", "Form template"),
-      str22("profilingMode", "Mode", "view or edit")
+      str23("formTemplate", "Form template"),
+      str23("profilingMode", "Mode", "view or edit")
     ],
     unlisted: "unknown",
     note: UNTRACED_NOTE
@@ -131615,14 +131692,14 @@ var CURATED = {
   CustomerInfoDashboard: {
     label: "Customer info",
     properties: [
-      str22("accountFieldSet", "Account field set"),
-      str22("addressFieldSet", "Address field set")
+      str23("accountFieldSet", "Account field set"),
+      str23("addressFieldSet", "Address field set")
     ]
   },
   // module/KAM/KAM/BusinessObjective/AccountPlan/SFComponentSituationalAnalysis.swift:88
   accountPlanAnalysis: {
     label: "Account plan analysis",
-    properties: [str22("relatedListApiName", "Related list")]
+    properties: [str23("relatedListApiName", "Related list")]
   },
   // module/Meetings/module/MeetingsModule.swift:294; DynamicUI/GenericRelatedList/Models/GenericRelatedList.Configuration.swift:57-67 (objectName and fieldSetName are required)
   LSCVideoCallRecordingList: { label: "Video call recordings", properties: GRL_KEYS },
@@ -131675,13 +131752,13 @@ var SUFFIX_CURATED = [
     }
   ],
   // OCE/Classes/AccountTeamComponent/SFComponentAccountTeam.swift:87 (case-insensitive)
-  ["accountTeamView", { label: "Account team", properties: [str22("fieldSetName", "Field set")] }],
+  ["accountTeamView", { label: "Account team", properties: [str23("fieldSetName", "Field set")] }],
   // OCEDemo/Tabs/NextBestCustomer/NextBestCustomersViewModel.swift:166-175
   [
     "NbcTopCards",
     {
       label: "Next Best Customers",
-      properties: [int3("totalCards", "Cards to show", 1, 9999), str22("graphName", "Graph")]
+      properties: [int3("totalCards", "Cards to show", 1, 9999), str23("graphName", "Graph")]
     }
   ],
   // OCEDemo/DynamicUI/SFComponentCustomerRatingsVC.swift:72-78
@@ -131690,7 +131767,7 @@ var SUFFIX_CURATED = [
     {
       label: "Customer ratings",
       properties: [
-        str22("layoutName", "Layout", "Required: the iPad shows nothing without it."),
+        str23("layoutName", "Layout", "Required: the iPad shows nothing without it."),
         bool2("isAbleToCreateATP", "Can create ATP"),
         bool2("showProductRatingsInGroups", "Show product ratings in groups")
       ]
@@ -131702,11 +131779,11 @@ var SUFFIX_CURATED = [
     {
       label: "Sales chart",
       properties: [
-        str22("title", "Title"),
-        str22("salesDataType", "Sales data type"),
-        str22("rangeOfUnits", "Range of units"),
-        str22("dataSet", "Data set"),
-        str22("type", "Chart type"),
+        str23("title", "Title"),
+        str23("salesDataType", "Sales data type"),
+        str23("rangeOfUnits", "Range of units"),
+        str23("dataSet", "Data set"),
+        str23("type", "Chart type"),
         ...range("measure", "Measure", 8),
         ...range("filter", "Filter", 8)
       ]
@@ -131727,8 +131804,8 @@ var SUFFIX_CURATED = [
     {
       label: "Gantt chart",
       properties: [
-        str22("ganttCustomMetadataRecordName", "Configuration record"),
-        str22("metadataConfigName", "Configuration name")
+        str23("ganttCustomMetadataRecordName", "Configuration record"),
+        str23("metadataConfigName", "Configuration name")
       ]
     }
   ],
@@ -131767,11 +131844,11 @@ var SUFFIX_CURATED = [
   // module/Orders/Orders/ViewOrder/View/SFComponentTransactionSummary.swift:120; CreateOrder/Utils/OrderLineColumnBuilder.swift:159
   [
     "transactionSummary",
-    { label: "Transaction summary", properties: [str22("footerFields", "Footer fields")] }
+    { label: "Transaction summary", properties: [str23("footerFields", "Footer fields")] }
   ],
   [
     "salesTxnLineTable",
-    { label: "Sales transactions", properties: [str22("displayFields", "Display fields")] }
+    { label: "Sales transactions", properties: [str23("displayFields", "Display fields")] }
   ]
 ];
 function curatedFor(component2) {
@@ -131980,7 +132057,7 @@ function buildCatalog(input) {
   ];
 }
 var ACTIVITY_CHILDREN = /* @__PURE__ */ new Set(["Event", "EventRelation", "Task", "TaskRelation"]);
-var str23 = (v) => typeof v === "string" ? v : "";
+var str24 = (v) => typeof v === "string" ? v : "";
 async function inlineLwcs(org, pageType) {
   const rows4 = await query(
     "SELECT DeveloperName, NamespacePrefix, MasterLabel FROM LightningComponentBundle WHERE DeveloperName LIKE 'lscMobileInline%'",
@@ -131995,23 +132072,23 @@ async function inlineLwcs(org, pageType) {
   ).catch(() => []);
   for (const m of metas) {
     const b = m.LightningComponentBundle ?? {};
-    const source = str23(m.Source);
+    const source = str24(m.Source);
     if (!source.trim()) continue;
-    const ns3 = str23(b.NamespacePrefix);
+    const ns3 = str24(b.NamespacePrefix);
     declares.set(
-      `${ns3}:${str23(b.DeveloperName)}`,
+      `${ns3}:${str24(b.DeveloperName)}`,
       parseJsMeta(source, pageType === "HomePage" ? "HomePage" : "RecordPage").some(
         (d) => d.name === "mobileHeight"
       )
     );
   }
-  return rows4.filter((r) => /^lscMobileInline_\w+$/i.test(str23(r.DeveloperName))).map((r) => {
-    const name = str23(r.DeveloperName);
-    const ns3 = str23(r.NamespacePrefix);
+  return rows4.filter((r) => /^lscMobileInline_\w+$/i.test(str24(r.DeveloperName))).map((r) => {
+    const name = str24(r.DeveloperName);
+    const ns3 = str24(r.NamespacePrefix);
     const height = declares.get(`${ns3}:${name}`);
     return {
       component: ns3 ? `${ns3}:${name}` : name,
-      label: str23(r.MasterLabel) || `LWC \xB7 ${name.slice(16)}`,
+      label: str24(r.MasterLabel) || `LWC \xB7 ${name.slice(16)}`,
       ...height === false ? { height } : {}
     };
   });
@@ -132023,7 +132100,7 @@ async function syncedObjects2(org) {
     org,
     true
   );
-  return new Set(rows4.map((r) => str23(r.ObjectValue) || str23(r.TextValue)).filter(Boolean));
+  return new Set(rows4.map((r) => str24(r.ObjectValue) || str24(r.TextValue)).filter(Boolean));
 }
 async function collectCatalog(pageType, sobject2, org) {
   if (sobject2 !== null && !/^\w+$/.test(sobject2))
@@ -134795,7 +134872,7 @@ var day3 = (iso2) => {
   const d = new Date(String(iso2 ?? ""));
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { day: "numeric", month: "short" });
 };
-var str24 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
+var str25 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
 function isMissingObject2(e) {
   return /INVALID_TYPE|sObject type .* is not supported|doesn't exist|does not exist|No such column|NOT_FOUND/i.test(
     String(e?.message ?? e)
@@ -134814,9 +134891,9 @@ async function readBundles(org, names5) {
       out.set(String(r.DeveloperName).toLowerCase(), {
         id: String(r.Id),
         developerName: String(r.DeveloperName),
-        namespace: str24(r.NamespacePrefix),
-        manageableState: str24(r.ManageableState),
-        lastModifiedDate: str24(r.LastModifiedDate)
+        namespace: str25(r.NamespacePrefix),
+        manageableState: str25(r.ManageableState),
+        lastModifiedDate: str25(r.LastModifiedDate)
       });
     }
   }
@@ -134839,7 +134916,7 @@ async function readSharing(org) {
       org,
       true
     );
-    const internalAccess = str24(row?.InternalSharingModel);
+    const internalAccess = str25(row?.InternalSharingModel);
     if (internalAccess === "Private") {
       return {
         internalAccess,
@@ -134902,8 +134979,8 @@ function summaryFrom(r, bundle, s11) {
   const type = r.Type;
   const diags = analyzeScript(code, {
     type,
-    objectName: str24(r.ObjectName),
-    operationEventType: str24(r.OperationEventType)
+    objectName: str25(r.ObjectName),
+    operationEventType: str25(r.OperationEventType)
   });
   const findingCount = {
     error: diags.filter((d) => d.severity === "error").length,
@@ -134914,11 +134991,11 @@ function summaryFrom(r, bundle, s11) {
     name: String(r.Name ?? ""),
     componentName: String(r.ComponentName ?? ""),
     type,
-    objectName: str24(r.ObjectName),
-    operationEventType: str24(r.OperationEventType),
+    objectName: str25(r.ObjectName),
+    operationEventType: str25(r.OperationEventType),
     createdDate: String(r.CreatedDate ?? ""),
     lastModifiedDate: String(r.LastModifiedDate ?? ""),
-    lastModifiedBy: str24(r.LastModifiedBy?.Name),
+    lastModifiedBy: str25(r.LastModifiedBy?.Name),
     codeSize: code.length,
     lwc: {
       exists: !!bundle,
@@ -134964,8 +135041,8 @@ async function readStageObjects(org) {
       name: String(r.Name ?? ""),
       objectName: String(r.ObjectName ?? ""),
       controlledByStagePath: r.IsControlledByStagePath === true,
-      validationScriptId: str24(r.ValidationCustomScriptId),
-      checklistScriptId: str24(r.ChecklistCustomScriptId)
+      validationScriptId: str25(r.ValidationCustomScriptId),
+      checklistScriptId: str25(r.ChecklistCustomScriptId)
     })),
     pathObjects,
     note
@@ -136947,7 +137024,7 @@ function lookup2(stack, name) {
   }
   return void 0;
 }
-var str25 = (v) => v === void 0 || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+var str26 = (v) => v === void 0 || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
 var falsy = (v) => !v || Array.isArray(v) && v.length === 0;
 var TAG = /\{\{(\{|&|#|\^|\/|!|>|=)?\s*([^}]*?)\s*\}?\}\}/g;
 function findClose(tpl, name, from) {
@@ -136993,7 +137070,7 @@ function render(tpl, stack) {
       re.lastIndex = close.end;
       continue;
     }
-    const v = str25(lookup2(stack, name));
+    const v = str26(lookup2(stack, name));
     out += kind === "{" || kind === "&" ? v : escape2(v);
   }
   return out + tpl.slice(at2);
@@ -139575,7 +139652,7 @@ var sameValue2 = (a, b) => String(a ?? "") === String(b ?? "");
 function isScalar(v) {
   return v === null || ["string", "number", "boolean"].includes(typeof v);
 }
-var str26 = (v) => typeof v === "string" && v.trim() ? v.trim() : void 0;
+var str27 = (v) => typeof v === "string" && v.trim() ? v.trim() : void 0;
 var strings = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string" && !!x.trim()).map((x) => x.trim()) : [];
 async function fixesForToolCall(name, input, org) {
   try {
@@ -139687,7 +139764,7 @@ async function withAffects(target3, fixes, org) {
   return fixes.map((fix) => affects ? { fix, affects } : { fix });
 }
 async function updateAdminSetting(input, org) {
-  const recordId = str26(input.recordId);
+  const recordId = str27(input.recordId);
   if (!recordId) return unsupported("No recordId.");
   assertId(recordId);
   const target3 = await configRecordBy(`Id = '${recordId}'`, org);
@@ -139721,7 +139798,7 @@ async function updateAdminSetting(input, org) {
   return result(await withAffects(target3, fixes, org), `${target3.label} already has these values.`);
 }
 async function dbSchemaTarget(name, org) {
-  const given = str26(name);
+  const given = str27(name);
   if (!given) return unsupported("No DB Schema record name.");
   const fullName = normalizeDbSchemaName(given);
   assertNames(fullName);
@@ -139818,7 +139895,7 @@ async function toggleDbSchema(input, org) {
   );
 }
 async function toggleTriggerHandler(input, org) {
-  const developerName = str26(input.handlerName);
+  const developerName = str27(input.handlerName);
   if (!developerName) return unsupported("No handlerName.");
   assertNames(developerName);
   if (typeof input.active !== "boolean") return unsupported("active isn't true or false.");
@@ -139850,7 +139927,7 @@ function result(changes, nothingToDo) {
   return changes.length ? { changes } : { changes: [], note: nothingToDo };
 }
 async function permissionSetAccess(assigning, input, org) {
-  const wanted = str26(input.permissionSetName);
+  const wanted = str27(input.permissionSetName);
   if (!wanted) return unsupported("No permissionSetName.");
   const esc4 = (s11) => s11.replace(/[\\']/g, (c) => `\\${c}`);
   const sets = await query(
@@ -141103,7 +141180,7 @@ init_private_tmp();
 var BUILD_VERSION = 5;
 var MAX_CACHED = 30;
 var cache2 = /* @__PURE__ */ new Map();
-function str27(v) {
+function str28(v) {
   return typeof v === "string" ? v : "";
 }
 function lightningNames(sources2) {
@@ -141144,9 +141221,9 @@ async function loadBundles(org, bundles) {
     true
   );
   return rows4.map((r) => ({
-    bundle: str27(r.LightningComponentBundle?.DeveloperName),
-    path: str27(r.FilePath),
-    source: str27(r.Source)
+    bundle: str28(r.LightningComponentBundle?.DeveloperName),
+    path: str28(r.FilePath),
+    source: str28(r.Source)
   }));
 }
 async function loadLabels(org, files) {
@@ -141159,7 +141236,7 @@ async function loadLabels(org, files) {
     org,
     true
   ).catch(() => []);
-  return Object.fromEntries(rows4.map((r) => [str27(r.Name), str27(r.Value)]));
+  return Object.fromEntries(rows4.map((r) => [str28(r.Name), str28(r.Value)]));
 }
 function orgFilePath(f) {
   const rel5 = f.path.replace(/^lwc\//, "");
@@ -142260,7 +142337,7 @@ init_private_tmp();
 function obj9(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str28(v) {
+function str29(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function splitList3(v) {
@@ -142279,7 +142356,7 @@ function tablesFromArchive(files, user, access) {
   const winners = /* @__PURE__ */ new Map();
   const consider2 = (key5, raw, matchedBy) => {
     const e = obj9(raw);
-    const sobject2 = str28(e.SObject) ?? (matchedBy === "profile" ? key5 : key5.replace(/__c$/, ""));
+    const sobject2 = str29(e.SObject) ?? (matchedBy === "profile" ? key5 : key5.replace(/__c$/, ""));
     const lower2 = sobject2.toLowerCase();
     if (excluded.has(lower2) || e.IsActive === false) return;
     if (access && access.governed.has(lower2) && !access.readable.has(lower2)) return;
@@ -142288,10 +142365,10 @@ function tablesFromArchive(files, user, access) {
       if (!sets.some((n2) => assigned.has(n2.toLowerCase()))) return;
     }
     const entry = {
-      developerName: str28(e.DeveloperName) ?? key5,
+      developerName: str29(e.DeveloperName) ?? key5,
       sobject: sobject2,
-      type: str28(e.Type) ?? "",
-      whereSoql: str28(e.WhereSoql) ?? null,
+      type: str29(e.Type) ?? "",
+      whereSoql: str29(e.WhereSoql) ?? null,
       profileIds: /* @__PURE__ */ new Set(),
       profileNames: /* @__PURE__ */ new Set(),
       permissionSets: /* @__PURE__ */ new Set()
@@ -142331,14 +142408,14 @@ async function findProfileArchive(org, profileId) {
   );
   if (!rec.success) throw new Error(`LifeSciMobileMetadataRecord query failed: ${rec.error}`);
   const row = rec.data?.records?.[0];
-  const docId = str28(row?.MetadataDocumentId);
+  const docId = str29(row?.MetadataDocumentId);
   if (!row || !docId) return null;
   const ver = await org.soql(
     `SELECT Id, Checksum, ContentSize FROM ContentVersion WHERE ContentDocumentId = '${soqlString10(docId)}' AND IsLatest = true LIMIT 1`
   );
   if (!ver.success) throw new Error(`ContentVersion query failed: ${ver.error}`);
   const v = ver.data?.records?.[0];
-  const checksum = str28(v?.Checksum);
+  const checksum = str29(v?.Checksum);
   if (!v || !checksum) return null;
   return {
     recordId: row.Id,
@@ -143101,7 +143178,7 @@ init_session();
 function obj10(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str29(v) {
+function str30(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function isEmptyRecord(v) {
@@ -143181,12 +143258,12 @@ function sobjectFields(sobjects, table) {
   const entry = obj10(sobjects[table]);
   return (Array.isArray(entry.fields) ? entry.fields : []).flatMap((raw) => {
     const f = obj10(raw);
-    const fullName = str29(f.fullName);
+    const fullName = str30(f.fullName);
     if (!fullName) return [];
     return [
       {
         fullName,
-        type: str29(f.type),
+        type: str30(f.type),
         length: typeof f.length === "number" ? f.length : Number(f.length) || void 0,
         dataTranslationEnabled: f.dataTranslationEnabled === true
       }
@@ -143210,12 +143287,12 @@ function buildUserAccessEntities(permissions, assignedPermissionSets) {
     if (name && !entities.includes(name)) entities.push(name);
   };
   const profile = obj10(permissions.profile);
-  add(str29(profile.fullName));
+  add(str30(profile.fullName));
   customPermissionNames(profile).forEach(add);
   const assigned = assignedPermissionSets?.length ? new Set(assignedPermissionSets.map((n2) => n2.toLowerCase())) : void 0;
   for (const raw of Array.isArray(permissions.permissionSets) ? permissions.permissionSets : []) {
     const ps = obj10(raw);
-    const name = str29(ps.fullName);
+    const name = str30(ps.fullName);
     if (assigned && (!name || !assigned.has(name.toLowerCase()))) continue;
     add(name);
     customPermissionNames(ps).forEach(add);
@@ -143245,13 +143322,13 @@ function buildSchema(input) {
   const candidates = [];
   for (const [key5, raw] of Object.entries(files.db)) {
     const e = obj10(raw);
-    const sobject2 = str29(e.SObject) ?? key5;
+    const sobject2 = str30(e.SObject) ?? key5;
     const availKey = lowerAvailable.get(sobject2.toLowerCase());
     if (!availKey || excluded.has(sobject2.toLowerCase())) continue;
     if (e.IsActive === false) continue;
     candidates.push({
       sobject: sobject2,
-      developerName: str29(e.DeveloperName) ?? key5,
+      developerName: str30(e.DeveloperName) ?? key5,
       raw: e,
       fromPermissionSet: false,
       fields: available[availKey] ?? []
@@ -143261,7 +143338,7 @@ function buildSchema(input) {
   const psAvailable = /* @__PURE__ */ new Map();
   for (const raw of Array.isArray(files.permissions.permissionSets) ? files.permissions.permissionSets : []) {
     const ps = obj10(raw);
-    const name = str29(ps.fullName);
+    const name = str30(ps.fullName);
     const af = obj10(ps.availableFields);
     if (!name || Object.keys(af).length === 0) continue;
     const m = {};
@@ -143273,7 +143350,7 @@ function buildSchema(input) {
   let psSkipped = 0;
   for (const [key5, raw] of Object.entries(files.dbPs)) {
     const e = obj10(raw);
-    const sobject2 = str29(e.SObject) ?? key5.replace(/__c$/, "");
+    const sobject2 = str30(e.SObject) ?? key5.replace(/__c$/, "");
     const sets = splitList4(e.PermissionSets).filter(
       (n2) => assigned.size === 0 || assigned.has(n2.toLowerCase())
     );
@@ -143284,7 +143361,7 @@ function buildSchema(input) {
     }
     candidates.push({
       sobject: sobject2,
-      developerName: str29(e.DeveloperName) ?? key5,
+      developerName: str30(e.DeveloperName) ?? key5,
       raw: e,
       fromPermissionSet: true,
       fields: fieldsFromPs
@@ -143319,13 +143396,13 @@ function buildSchema(input) {
       weights.push(fieldWeight(f.type, f.length));
     }
     if (fields.length === 0) continue;
-    const whereSoql = str29(c.raw.WhereSoql);
+    const whereSoql = str30(c.raw.WhereSoql);
     tables.push({
       sobject: c.sobject,
       developerName: c.developerName,
       fields,
       whereSoql,
-      deltaDateField: str29(c.raw.DeltaDateField),
+      deltaDateField: str30(c.raw.DeltaDateField),
       attachmentsSupport: normalizeAttachments(c.raw.AttachmentsSupport),
       userAccessEntities,
       weight: recordWeight(weights, whereSoql),
@@ -143392,18 +143469,18 @@ var ACCESS_CHECKS = [
 function obj11(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str30(v) {
+function str31(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function parseTerritory(raw) {
   const o = obj11(raw);
-  const name = str30(o.name);
+  const name = str31(o.name);
   if (!name) return void 0;
   const children2 = Array.isArray(o.children) ? o.children.map(parseTerritory).filter((t) => t !== void 0) : [];
   return {
-    id: str30(o.id),
+    id: str31(o.id),
     name,
-    developerName: str30(o.developerName),
+    developerName: str31(o.developerName),
     level: typeof o.level === "number" ? o.level : void 0,
     children: children2
   };
@@ -143415,27 +143492,27 @@ function parseUserInfo(json2) {
   const metadataEntities = (Array.isArray(o.metadataEntities) ? o.metadataEntities : []).flatMap(
     (raw) => {
       const e = obj11(raw);
-      const id2 = str30(e.id);
-      const name = str30(e.name);
+      const id2 = str31(e.id);
+      const name = str31(e.name);
       if (!id2 || !name) return [];
       return [
         {
           id: id2,
           name,
-          appVersionName: str30(e.appVersionName),
-          appVersionNumber: str30(e.appVersionNumber),
-          status: str30(e.status),
-          updateDueDate: str30(e.updateDueDate)
+          appVersionName: str31(e.appVersionName),
+          appVersionNumber: str31(e.appVersionNumber),
+          status: str31(e.status),
+          updateDueDate: str31(e.updateDueDate)
         }
       ];
     }
   );
-  const permissionSets = (Array.isArray(o.permissionSets) ? o.permissionSets : []).map((p) => typeof p === "string" ? p : str30(obj11(p).name)).filter((n2) => !!n2);
+  const permissionSets = (Array.isArray(o.permissionSets) ? o.permissionSets : []).map((p) => typeof p === "string" ? p : str31(obj11(p).name)).filter((n2) => !!n2);
   const territories = (Array.isArray(o.territoryHierarchy) ? o.territoryHierarchy : []).map(parseTerritory).filter((t) => t !== void 0);
   const user = obj11(o.user);
   const profile = obj11(user.profile);
   return {
-    apiVersion: str30(o.apiVersion),
+    apiVersion: str31(o.apiVersion),
     isOrgInMaintenance: o.isOrgInMaintenance === true,
     syncSettings: obj11(o.syncSettings),
     accessChecks,
@@ -143443,10 +143520,10 @@ function parseUserInfo(json2) {
     permissionSets,
     territories,
     user: {
-      id: str30(user.id) ?? "",
-      name: str30(user.name),
-      profileId: str30(user.profileId) ?? str30(profile.id),
-      profileName: str30(profile.name),
+      id: str31(user.id) ?? "",
+      name: str31(user.name),
+      profileId: str31(user.profileId) ?? str31(profile.id),
+      profileName: str31(profile.name),
       isForcedFullSync: user.isForcedFullSync === true
     },
     mobileAppVersion: o.mobileAppVersion
@@ -143837,7 +143914,7 @@ var lower = (r) => {
   for (const [k, v] of Object.entries(r)) out[k.toLowerCase()] = v;
   return out;
 };
-var str31 = (v) => typeof v === "string" && v ? v : void 0;
+var str32 = (v) => typeof v === "string" && v ? v : void 0;
 var num4 = (v) => typeof v === "number" && Number.isFinite(v) ? v : typeof v === "string" ? Number(v) || 0 : 0;
 var ContentCollector = class {
   constructor(want, tables, maxRows = DEFAULT_MAX_COLLECTED_ROWS) {
@@ -143867,7 +143944,7 @@ var ContentCollector = class {
     const { attachments, clm } = this.want;
     if (attachments && table.attachmentsSupport === "background" && name !== "presentationpage") {
       for (const r of records) {
-        const id2 = str31(r.Id) ?? str31(lower(r).id);
+        const id2 = str32(r.Id) ?? str32(lower(r).id);
         if (id2 && id2.length >= 3) this.prefixes.add(id2.slice(0, 3));
       }
     }
@@ -143876,16 +143953,16 @@ var ContentCollector = class {
         if (!attachments) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str31(r.id);
-          const parentId = str31(r.parentid);
+          const id2 = str32(r.id);
+          const parentId = str32(r.parentid);
           if (!id2 || !parentId || !this.room("Attachment", this.attachmentRows.length)) continue;
-          const body = str31(r.body);
+          const body = str32(r.body);
           this.attachmentRows.push({
             id: id2,
             parentId,
             body: body && body.length <= MAX_BODY_URL ? body : void 0,
             size: num4(r.bodylength),
-            name: str31(r.name) ?? id2
+            name: str32(r.name) ?? id2
           });
         }
         return;
@@ -143893,8 +143970,8 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const docId = str31(r.contentdocumentid);
-          const linkedId = str31(r.linkedentityid);
+          const docId = str32(r.contentdocumentid);
+          const linkedId = str32(r.linkedentityid);
           if (docId && linkedId && this.room("ContentDocumentLink", this.cdls.length))
             this.cdls.push({ docId, linkedId });
         }
@@ -143903,12 +143980,12 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str31(r.id);
+          const id2 = str32(r.id);
           if (id2 && (this.docs.has(id2) || this.room("ContentDocument", this.docs.size)))
             this.docs.set(id2, {
               id: id2,
-              latestVersionId: str31(r.latestpublishedversionid),
-              fileType: str31(r.filetype)
+              latestVersionId: str32(r.latestpublishedversionid),
+              fileType: str32(r.filetype)
             });
         }
         return;
@@ -143916,17 +143993,17 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str31(r.id);
+          const id2 = str32(r.id);
           if (!id2 || !(this.versions.has(id2) || this.room("ContentVersion", this.versions.size)))
             continue;
-          const url = str31(r.versiondataurl) ?? (typeof r.versiondata === "string" && r.versiondata.startsWith("/") ? r.versiondata : void 0);
+          const url = str32(r.versiondataurl) ?? (typeof r.versiondata === "string" && r.versiondata.startsWith("/") ? r.versiondata : void 0);
           this.versions.set(id2, {
             id: id2,
-            docId: str31(r.contentdocumentid),
+            docId: str32(r.contentdocumentid),
             url,
             size: num4(r.contentsize),
-            checksum: str31(r.checksum)?.toLowerCase(),
-            title: str31(r.title),
+            checksum: str32(r.checksum)?.toLowerCase(),
+            title: str32(r.title),
             isLatest: r.islatest !== false
           });
         }
@@ -143935,15 +144012,15 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str31(r.id);
+          const id2 = str32(r.id);
           if (id2 && this.room("Presentation", this.presentations.length)) {
             this.presentations.push({
               id: id2,
-              name: str31(r.name) ?? id2,
-              type: (str31(r.type) ?? "").toUpperCase(),
-              status: str31(r.status),
-              activation: str31(r.activationdate),
-              deactivation: str31(r.deactivationdate),
+              name: str32(r.name) ?? id2,
+              type: (str32(r.type) ?? "").toUpperCase(),
+              status: str32(r.status),
+              activation: str32(r.activationdate),
+              deactivation: str32(r.deactivationdate),
               isCustom: r.iscustom === true
             });
           }
@@ -143953,8 +144030,8 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const presentationId = str31(r.presentationid);
-          const pageId = str31(r.presentationpageid);
+          const presentationId = str32(r.presentationid);
+          const pageId = str32(r.presentationpageid);
           if (presentationId && pageId && this.room("PresentationLinkedPage", this.links.length))
             this.links.push({ presentationId, pageId, order: num4(r.displayorder) });
         }
@@ -143963,13 +144040,13 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str31(r.id);
+          const id2 = str32(r.id);
           if (id2 && (this.pages.has(id2) || this.room("PresentationPage", this.pages.size)))
             this.pages.set(id2, {
               id: id2,
-              name: str31(r.name) ?? id2,
-              type: str31(r.type) ?? "",
-              status: str31(r.status)
+              name: str32(r.name) ?? id2,
+              type: str32(r.type) ?? "",
+              status: str32(r.status)
             });
         }
         return;
@@ -149299,7 +149376,7 @@ async function sampleRecords(soql6, org, as) {
 // src/studio/apps/org-apps.ts
 init_inline_lwc();
 init_helpers2();
-var str32 = (v) => typeof v === "string" ? v : "";
+var str33 = (v) => typeof v === "string" ? v : "";
 function targetOf(targets, name = APP_PREFIX) {
   const prefixed = name.startsWith(APP_PREFIX);
   if (targets.includes("lightning__HomePage")) return "home";
@@ -149317,8 +149394,8 @@ async function quickActionObjects(org) {
   ).catch(() => []);
   const out = /* @__PURE__ */ new Map();
   for (const r of rows4) {
-    const object3 = str32(r.EntityDefinition?.QualifiedApiName);
-    const action = str32(r.DeveloperName);
+    const object3 = str33(r.EntityDefinition?.QualifiedApiName);
+    const action = str33(r.DeveloperName);
     if (object3 && action) out.set(action, [...out.get(action) ?? [], object3]);
   }
   return out;
@@ -149339,23 +149416,23 @@ async function listOrgApps(org) {
   ]);
   const targets = /* @__PURE__ */ new Map();
   for (const m of metas) {
-    const name = str32(m.LightningComponentBundle?.DeveloperName);
-    const meta = parseMeta(str32(m.Source));
+    const name = str33(m.LightningComponentBundle?.DeveloperName);
+    const meta = parseMeta(str33(m.Source));
     if (name && meta.ok) targets.set(name, meta.targets);
   }
-  return bundles.filter((b) => !str32(b.NamespacePrefix) && NAME_RE.test(str32(b.DeveloperName))).map((b) => {
-    const name = str32(b.DeveloperName);
+  return bundles.filter((b) => !str33(b.NamespacePrefix) && NAME_RE.test(str33(b.DeveloperName))).map((b) => {
+    const name = str33(b.DeveloperName);
     const target3 = targetOf(targets.get(name) ?? [], name);
     const objects = actions.get(name);
-    const modifiedBy2 = str32(b.LastModifiedBy?.Name);
+    const modifiedBy2 = str33(b.LastModifiedBy?.Name);
     return {
       name,
-      label: str32(b.MasterLabel) || name.replace(/^lscMobile[A-Za-z]+_/, ""),
+      label: str33(b.MasterLabel) || name.replace(/^lscMobile[A-Za-z]+_/, ""),
       target: target3,
       ...objects?.length ? { objectApiNames: objects } : {},
-      ...str32(b.LastModifiedDate) ? { lastModifiedDate: str32(b.LastModifiedDate) } : {},
+      ...str33(b.LastModifiedDate) ? { lastModifiedDate: str33(b.LastModifiedDate) } : {},
       ...modifiedBy2 ? { lastModifiedBy: modifiedBy2 } : {},
-      ...str32(b.Description) ? { description: str32(b.Description) } : {}
+      ...str33(b.Description) ? { description: str33(b.Description) } : {}
     };
   }).sort((a, b) => (b.lastModifiedDate ?? "").localeCompare(a.lastModifiedDate ?? ""));
 }
@@ -151229,7 +151306,7 @@ function createOrgReader(org) {
 
 // src/studio/scripts/runner/records.ts
 var LIMIT = 25;
-var str33 = (v) => typeof v === "string" && v ? v : null;
+var str34 = (v) => typeof v === "string" && v ? v : null;
 async function names4(reader, object3, ids) {
   const out = /* @__PURE__ */ new Map();
   if (!ids.length) return out;
@@ -151324,7 +151401,7 @@ async function listScriptTestRecords(req, reader) {
   const accounts = has("AccountId") ? await names4(
     reader,
     "Account",
-    rows4.map((r) => str33(r.AccountId)).filter((x) => !!x)
+    rows4.map((r) => str34(r.AccountId)).filter((x) => !!x)
   ) : /* @__PURE__ */ new Map();
   const counts2 = objectName === "ProviderVisit" && rows4.length ? await visitCounts(
     reader,
@@ -151336,10 +151413,10 @@ async function listScriptTestRecords(req, reader) {
     return {
       id: id2,
       objectName,
-      name: str33(r.Name) ?? id2,
-      accountName: str33(r.AccountId) ? accounts.get(String(r.AccountId)) ?? null : null,
-      date: str33(r.PlannedStartTime),
-      status: str33(r.Status),
+      name: str34(r.Name) ?? id2,
+      accountName: str34(r.AccountId) ? accounts.get(String(r.AccountId)) ?? null : null,
+      date: str34(r.PlannedStartTime),
+      status: str34(r.Status),
       children: c ? [...c.entries()].map(([k, count3]) => {
         const [object3, label2] = k.split("|");
         return { object: object3, label: label2, count: count3 };
