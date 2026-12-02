@@ -123,6 +123,68 @@ export function groupBySection(result: CompareResult, items: CompareItem[]): Sec
     .map((section) => ({ section, items: by.get(section.id)! }));
 }
 
+export interface ObjectGroup {
+  /** Stable key for open / closed state. */
+  key: string;
+  object: string;
+  items: CompareItem[];
+  counts: { differs: number; onlyA: number; onlyB: number };
+}
+
+export type SectionEntry = { kind: "item"; item: CompareItem } | ({ kind: "object" } & ObjectGroup);
+
+/**
+ * A metadata section's rows with the items of one object folded into one entry
+ * (Fields, Validation rules, Layouts…). An object with a single difference stays a
+ * plain row; entries keep the order of each object's first item.
+ */
+export function entriesFor(section: CompareSection, items: CompareItem[]): SectionEntry[] {
+  if (section.group !== "metadata") return items.map((item) => ({ kind: "item", item }));
+  const byObject = new Map<string, CompareItem[]>();
+  for (const i of items)
+    if (i.object) {
+      const k = i.object.toLowerCase();
+      byObject.set(k, [...(byObject.get(k) ?? []), i]);
+    }
+  const out: SectionEntry[] = [];
+  const done = new Set<string>();
+  for (const item of items) {
+    const k = item.object?.toLowerCase();
+    const list = k ? byObject.get(k) : undefined;
+    if (!k || !list || list.length < 2) {
+      out.push({ kind: "item", item });
+      continue;
+    }
+    if (done.has(k)) continue;
+    done.add(k);
+    const counts = { differs: 0, onlyA: 0, onlyB: 0 };
+    for (const i of list) if (i.status in counts) counts[i.status as keyof typeof counts]++;
+    out.push({
+      kind: "object",
+      key: `object:${section.id}:${k}`,
+      object: item.object!,
+      items: list,
+      counts,
+    });
+  }
+  return out;
+}
+
+/** "12 different · 20 only in A · 8 only in B", zero parts left out. */
+export function groupSummary(counts: ObjectGroup["counts"], a = "A", b = "B"): string {
+  return [
+    counts.differs && `${counts.differs.toLocaleString("en-US")} different`,
+    counts.onlyA && `${counts.onlyA.toLocaleString("en-US")} only in ${a}`,
+    counts.onlyB && `${counts.onlyB.toLocaleString("en-US")} only in ${b}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** "Visit · 40 differences". */
+export const groupTitle = (g: Pick<ObjectGroup, "object" | "items">) =>
+  `${g.object} · ${plural(g.items.length, "difference")}`;
+
 export const differences = (c: CompareCounts) => c.onlyA + c.onlyB + c.differs;
 
 const plural = (n: number, one: string, many = `${one}s`) =>

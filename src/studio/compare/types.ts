@@ -31,6 +31,8 @@ export interface CompareItem {
   label?: string;
   featureId: string | null;
   featureTitle: string | null;
+  /** The object it belongs to (fields, rules, layouts…), for grouping. */
+  object?: string;
   status: CompareStatus;
   /** Reaches LSC Mobile (DB Schema, actions, UI Settings, layouts, Lightning pages, apps…). */
   ipad?: boolean;

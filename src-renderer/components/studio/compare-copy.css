@@ -1,0 +1,104 @@
+/* Copy A → B on the compare page: row picks, the selection bar and the confirm. */
+
+.cmp-item {
+  position: relative;
+}
+
+.cmp-pick {
+  position: absolute;
+  left: var(--space-2);
+  top: 7px;
+  z-index: 1;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.cmp-item.pickable .cmp-row {
+  padding-left: calc(var(--space-2) + 22px);
+}
+
+.cmp-item.pickable .cmp-detail {
+  padding-left: calc(var(--space-2) + 22px + 14px + var(--space-2));
+}
+
+.cmp-item.picked .cmp-row {
+  background: var(--accent-glow);
+}
+
+.cmp-copy-hint {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.cmp-selbar {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--font-sm);
+}
+
+.cmp-selbar-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+
+.cmp-copy {
+  width: 640px;
+}
+
+.cmp-copy-intro {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-base);
+}
+
+.cmp-copy-prod {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  font-size: var(--font-sm);
+}
+
+.cmp-copy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmp-copy-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--font-sm);
+}
+
+.cmp-copy-what {
+  color: var(--text-primary);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.cmp-copy-detail {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}

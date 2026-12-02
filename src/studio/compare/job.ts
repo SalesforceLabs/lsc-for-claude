@@ -42,6 +42,7 @@ import {
   typesFor,
 } from "./metadata-types.js";
 import { listingKey, normalizeFiles, sectionId } from "./normalize.js";
+import { dropMissingReferences, leftOutNote, sideKnowledge } from "./references.js";
 import type {
   CompareJobStatus,
   CompareResult,
@@ -394,6 +395,9 @@ async function runCompare(job: Job, deps: CompareDeps): Promise<CompareResult> {
     readBase(job, "b", job.otherOrg, deps),
   ]);
   const notes: string[] = [];
+  const leftOut = new Map<string, number>();
+  let listA: FileProperties[] = [];
+  let listB: FileProperties[] = [];
 
   if (scope !== "config") {
     const version = lowerVersion(a.version, b.version);
@@ -417,7 +421,7 @@ async function runCompare(job: Job, deps: CompareDeps): Promise<CompareResult> {
         return [];
       }
     };
-    const [listA, listB] = await Promise.all([list(a), list(b)]);
+    [listA, listB] = await Promise.all([list(a), list(b)]);
     const refs = mergeReferences(configReferences(a.config), configReferences(b.config));
     const members = selectMembers(scope, [listA, listB], refs);
     if (members.cut)
@@ -438,8 +442,43 @@ async function runCompare(job: Job, deps: CompareDeps): Promise<CompareResult> {
     b.read.items = b.read.items.filter(keep);
   }
 
+  const defs = sectionDefs(scope);
+  if (scope !== "config") {
+    const known = (side: SideBase, listing: FileProperties[]) =>
+      sideKnowledge(
+        listing,
+        typesFor(scope)
+          .map((t) => t.type)
+          .filter((t) => !side.read.errors[sectionId(t)]),
+        side.read.items
+          .filter(
+            (i) => i.type === "CustomObject" || i.type === "CustomField" || i.type === "RecordType"
+          )
+          .map((i) => i.key)
+      );
+    const dropped = dropMissingReferences(
+      a.read.items,
+      b.read.items,
+      known(a, listA),
+      known(b, listB)
+    );
+    a.read.items = dropped.a;
+    b.read.items = dropped.b;
+    for (const [type, count] of Object.entries(dropped.left)) {
+      const def = defs.find((d) => d.id === sectionId(type));
+      if (def) def.note = [def.note, leftOutNote(count)].filter(Boolean).join(" ");
+      leftOut.set(sectionId(type), count);
+    }
+  }
+
   return step(job, "both:compare", async () => {
-    const { sections, items, counts } = compareSides(sectionDefs(scope), a.read, b.read);
+    const { sections, items, counts } = compareSides(defs, a.read, b.read);
+    // A section whose every difference was left out isn't drawn, so its note goes with the result's.
+    for (const s of sections) {
+      const n = leftOut.get(s.id);
+      if (n && !s.counts.onlyA && !s.counts.onlyB && !s.counts.differs)
+        notes.push(`${s.title}: ${leftOutNote(n)}`);
+    }
     return {
       a: a.info,
       b: b.info,

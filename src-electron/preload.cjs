@@ -30,7 +30,8 @@ contextBridge.exposeInMainWorld("lscApi", {
   },
 
   // Chat — nonce is passed to tag stream events, convId for server-side persistence
-  sendMessage: (message, nonce, convId, model) => ipcRenderer.invoke("chat:send", message, nonce, convId, model),
+  sendMessage: (message, nonce, convId, model) =>
+    ipcRenderer.invoke("chat:send", message, nonce, convId, model),
   abortChat: (convId) => ipcRenderer.invoke("chat:abort", convId),
   clearChat: () => ipcRenderer.invoke("chat:clear"),
 
@@ -77,7 +78,8 @@ contextBridge.exposeInMainWorld("lscApi", {
     ipcRenderer.on("chat:approval-settled", handler);
     return () => ipcRenderer.removeListener("chat:approval-settled", handler);
   },
-  respondApproval: (requestId, allow) => ipcRenderer.invoke("chat:approval-respond", requestId, allow),
+  respondApproval: (requestId, allow) =>
+    ipcRenderer.invoke("chat:approval-respond", requestId, allow),
   listApprovals: () => ipcRenderer.invoke("chat:approval-list"),
   onComplete: (callback) => {
     const handler = (_event, data) => callback(data.nonce, data.convId);
@@ -119,10 +121,12 @@ contextBridge.exposeInMainWorld("lscApi", {
     return () => ipcRenderer.removeListener("sfOrg:loginDone", handler);
   },
   openSfOrg: (org, path) => ipcRenderer.invoke("sfOrg:open", org, path),
-  studioBrowserOpen: (guestId, url, auth) => ipcRenderer.invoke("studioBrowser:open", guestId, url, auth),
+  studioBrowserOpen: (guestId, url, auth) =>
+    ipcRenderer.invoke("studioBrowser:open", guestId, url, auth),
 
   // --- custom scripts: assist ---
-  studioScriptAssist: (requestId, request) => ipcRenderer.invoke("studio:scriptAssist", requestId, request),
+  studioScriptAssist: (requestId, request) =>
+    ipcRenderer.invoke("studio:scriptAssist", requestId, request),
   studioScriptAssistAbort: (requestId) => ipcRenderer.invoke("studio:scriptAssistAbort", requestId),
   onScriptAssistEvent: (callback) => {
     const channels = ["delta", "tool", "done", "error"];
@@ -131,7 +135,10 @@ contextBridge.exposeInMainWorld("lscApi", {
       ipcRenderer.on(`studio:scriptAssist-${kind}`, handler);
       return [kind, handler];
     });
-    return () => handlers.forEach(([kind, handler]) => ipcRenderer.removeListener(`studio:scriptAssist-${kind}`, handler));
+    return () =>
+      handlers.forEach(([kind, handler]) =>
+        ipcRenderer.removeListener(`studio:scriptAssist-${kind}`, handler)
+      );
   },
 
   // Studio — read-only feature maps served by the studio_* MCP tools
@@ -140,104 +147,200 @@ contextBridge.exposeInMainWorld("lscApi", {
   studioFeatureMap: (featureId, refresh = false) =>
     ipcRenderer.invoke("studio:call", "studio_feature_map", { featureId }, refresh),
   studioReadiness: (featureId, refresh = false, profile) =>
-    ipcRenderer.invoke("studio:call", "studio_readiness", profile ? { featureId, profile } : { featureId }, refresh),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_readiness",
+      profile ? { featureId, profile } : { featureId },
+      refresh
+    ),
   studioSetupOverview: (refresh = false, profile) =>
     ipcRenderer.invoke("studio:call", "studio_setup_overview", profile ? { profile } : {}, refresh),
   studioScope: () => ipcRenderer.invoke("studio:call", "studio_scope"),
   studioUserTrace: (userId, featureId) =>
-    ipcRenderer.invoke("studio:call", "studio_user_trace", featureId ? { userId, featureId } : { userId }),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_user_trace",
+      featureId ? { userId, featureId } : { userId }
+    ),
   studioDrift: (input) => ipcRenderer.invoke("studio:call", "studio_drift", input),
-  studioDiagnose: (text, checkOrg = true) => ipcRenderer.invoke("studio:call", "studio_diagnose", { text, checkOrg }),
+  studioDiagnose: (text, checkOrg = true) =>
+    ipcRenderer.invoke("studio:call", "studio_diagnose", { text, checkOrg }),
   studioItemDetail: (kind, id) =>
     ipcRenderer.invoke("studio:call", "studio_item_detail", { kind, id }),
-  studioMetadataDoc: (type, fullName) => ipcRenderer.invoke("studio:call", "studio_metadata_doc", { type, fullName }),
-  studioAppNav: (profile, tabs) => ipcRenderer.invoke("studio:call", "studio_app_nav", { profile, tabs }),
-  studioPageReach: (fullName) => ipcRenderer.invoke("studio:call", "studio_page_reach", { fullName }),
-  studioComponentCatalog: (pageType, sobject) => ipcRenderer.invoke("studio:call", "studio_component_catalog", { pageType, sobject }),
-  studioComponentProps: (component, pageType) => ipcRenderer.invoke("studio:call", "studio_component_props", { component, pageType }),
+  studioMetadataDoc: (type, fullName) =>
+    ipcRenderer.invoke("studio:call", "studio_metadata_doc", { type, fullName }),
+  studioAppNav: (profile, tabs) =>
+    ipcRenderer.invoke("studio:call", "studio_app_nav", { profile, tabs }),
+  studioPageReach: (fullName) =>
+    ipcRenderer.invoke("studio:call", "studio_page_reach", { fullName }),
+  studioComponentCatalog: (pageType, sobject) =>
+    ipcRenderer.invoke("studio:call", "studio_component_catalog", { pageType, sobject }),
+  studioComponentProps: (component, pageType) =>
+    ipcRenderer.invoke("studio:call", "studio_component_props", { component, pageType }),
   studioSetupLinks: (refs) => ipcRenderer.invoke("studio:call", "studio_setup_links", { refs }),
   studioListProfiles: () => ipcRenderer.invoke("studio:call", "studio_list_profiles"),
   studioAppTabOptions: () => ipcRenderer.invoke("studio:call", "studio_app_tab_options"),
   studioUserAccess: (userId) => ipcRenderer.invoke("studio:call", "studio_user_access", { userId }),
-  studioAccessOptions: (search) => ipcRenderer.invoke("studio:call", "studio_access_options", search ? { search } : {}),
+  studioAccessOptions: (search) =>
+    ipcRenderer.invoke("studio:call", "studio_access_options", search ? { search } : {}),
   studioLwcBundle: (name) => ipcRenderer.invoke("studio:call", "studio_lwc_bundle", { name }),
-  studioLwcRequest: (method, path, body) => ipcRenderer.invoke("studio:call", "studio_lwc_request", body === undefined ? { method, path } : { method, path, body }),
+  studioLwcRequest: (method, path, body) =>
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_lwc_request",
+      body === undefined ? { method, path } : { method, path, body }
+    ),
   studioLwcRequestAs: (loginId, method, path, body) =>
-    ipcRenderer.invoke("studio:lwcRequestAs", loginId, body === undefined ? { method, path } : { method, path, body }),
+    ipcRenderer.invoke(
+      "studio:lwcRequestAs",
+      loginId,
+      body === undefined ? { method, path } : { method, path, body }
+    ),
   studioIpadPublished: (profile, refresh = false, userId, language) =>
-    ipcRenderer.invoke("studio:call", "studio_ipad_published", { profile, ...(userId ? { userId } : {}), ...(language ? { language } : {}) }, refresh),
-  studioIpadPublishedUsers: (profile, search) => ipcRenderer.invoke("studio:call", "studio_ipad_published_users", { profile, search }),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_ipad_published",
+      { profile, ...(userId ? { userId } : {}), ...(language ? { language } : {}) },
+      refresh
+    ),
+  studioIpadPublishedUsers: (profile, search) =>
+    ipcRenderer.invoke("studio:call", "studio_ipad_published_users", { profile, search }),
   studioUnpublished: (profile, known, refresh = false) =>
-    ipcRenderer.invoke("studio:call", "studio_unpublished", known ? { profile, known } : { profile }, refresh),
-  studioIpadReports: (userId) => ipcRenderer.invoke("studio:call", "studio_ipad_reports", { userId }),
-  studioKamPlan: (object, planId, sync) => ipcRenderer.invoke("studio:call", "studio_kam_plan", { object, planId, sync }),
-  studioReportData: (reportId, userId) => ipcRenderer.invoke("studio:call", "studio_report_data", userId ? { reportId, userId } : { reportId }),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_unpublished",
+      known ? { profile, known } : { profile },
+      refresh
+    ),
+  studioIpadReports: (userId) =>
+    ipcRenderer.invoke("studio:call", "studio_ipad_reports", { userId }),
+  studioKamPlan: (object, planId, sync) =>
+    ipcRenderer.invoke("studio:call", "studio_kam_plan", { object, planId, sync }),
+  studioReportData: (reportId, userId) =>
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_report_data",
+      userId ? { reportId, userId } : { reportId }
+    ),
   studioManagerData: (args) => ipcRenderer.invoke("studio:call", "studio_manager_data", args),
-  studioConsentData: (accountId) => ipcRenderer.invoke("studio:call", "studio_consent_data", { accountId }),
+  studioConsentData: (accountId) =>
+    ipcRenderer.invoke("studio:call", "studio_consent_data", { accountId }),
   studioSurveyData: (args) => ipcRenderer.invoke("studio:call", "studio_survey_data", args),
   studioSurveyData: (args) => ipcRenderer.invoke("studio:call", "studio_survey_data", args),
-  studioIpadPublishedProgress: (profile) => ipcRenderer.invoke("studio:call", "studio_ipad_published_progress", { profile }),
+  studioIpadPublishedProgress: (profile) =>
+    ipcRenderer.invoke("studio:call", "studio_ipad_published_progress", { profile }),
   // --- custom scripts: editor ---
   // The library is cached in the main process; `refresh` bypasses the cache. A single script is never cached.
-  studioCustomScripts: (refresh = false) => ipcRenderer.invoke("studio:call", "studio_custom_scripts", {}, refresh),
+  studioCustomScripts: (refresh = false) =>
+    ipcRenderer.invoke("studio:call", "studio_custom_scripts", {}, refresh),
   studioCustomScript: (id) => ipcRenderer.invoke("studio:call", "studio_custom_script", { id }),
   // --- intelligent content: builder ---
   // The library is cached in the main process; `refresh` bypasses the cache. One presentation is never cached.
-  studioContentLibrary: (refresh = false) => ipcRenderer.invoke("studio:call", "studio_content_library", {}, refresh),
-  studioContentPresentation: (id) => ipcRenderer.invoke("studio:call", "studio_content_presentation", { id }, true),
+  studioContentLibrary: (refresh = false) =>
+    ipcRenderer.invoke("studio:call", "studio_content_library", {}, refresh),
+  studioContentPresentation: (id) =>
+    ipcRenderer.invoke("studio:call", "studio_content_presentation", { id }, true),
   studioContentNew: () => ipcRenderer.invoke("studio:call", "studio_content_new", {}, true),
-  studioContentPageImages: (pageIds) => ipcRenderer.invoke("studio:call", "studio_content_page_images", { pageIds }),
+  studioContentPageImages: (pageIds) =>
+    ipcRenderer.invoke("studio:call", "studio_content_page_images", { pageIds }),
   // --- custom scripts: runner ---
   // Read-only: records to test against, and a simulated run of the editor's code against one of them. Never cached.
-  studioScriptTestRecords: (args) => ipcRenderer.invoke("studio:call", "studio_script_test_records", args, false),
+  studioScriptTestRecords: (args) =>
+    ipcRenderer.invoke("studio:call", "studio_script_test_records", args, false),
   studioScriptTest: (args) => ipcRenderer.invoke("studio:call", "studio_script_test", args, false),
   // Studio fixes — previewed, then applied only after the user confirms in the UI
-  studioPreviewFix: (fix, progress) => ipcRenderer.invoke("studio:call", "studio_preview_fix", { fix, ...(progress ? { progress } : {}) }),
+  studioPreviewFix: (fix, progress) =>
+    ipcRenderer.invoke("studio:call", "studio_preview_fix", {
+      fix,
+      ...(progress ? { progress } : {}),
+    }),
   studioApplyFix: (fix, expectedOrg, progress) =>
-    ipcRenderer.invoke("studio:call", "studio_apply_fix", { fix, expectedOrg, ...(progress ? { progress } : {}) }),
+    ipcRenderer.invoke("studio:call", "studio_apply_fix", {
+      fix,
+      expectedOrg,
+      ...(progress ? { progress } : {}),
+    }),
   // Which step each change of a running preview or apply is on (no org calls, never cached)
-  studioFeatureMapProgress: (featureId, readiness = false) => ipcRenderer.invoke("studio:call", "studio_feature_map_progress", { featureId, readiness }),
+  studioFeatureMapProgress: (featureId, readiness = false) =>
+    ipcRenderer.invoke("studio:call", "studio_feature_map_progress", { featureId, readiness }),
   studioFixProgress: (id) => ipcRenderer.invoke("studio:call", "studio_fix_progress", { id }),
   studioPublishMobile: (profiles, expectedOrg) =>
     ipcRenderer.invoke("studio:call", "studio_publish_mobile", { profiles, expectedOrg }),
-  studioPublishStatus: (parentId) => ipcRenderer.invoke("studio:call", "studio_publish_status", { parentId }),
+  studioPublishStatus: (parentId) =>
+    ipcRenderer.invoke("studio:call", "studio_publish_status", { parentId }),
   // Metadata cache page (read-only; ZIPs are downloaded by the engine and saved through a dialog)
   studioMetadataCache: () => ipcRenderer.invoke("studio:call", "studio_metadata_cache", {}),
-  studioMetadataCacheLog: (recordId) => ipcRenderer.invoke("studio:call", "studio_metadata_cache_log", { recordId }),
-  studioMetadataCacheContents: (recordId) => ipcRenderer.invoke("studio:call", "studio_metadata_cache_contents", { recordId }),
-  studioMetadataCacheFile: (recordId, path) => ipcRenderer.invoke("studio:call", "studio_metadata_cache_file", { recordId, path }),
+  studioMetadataCacheLog: (recordId) =>
+    ipcRenderer.invoke("studio:call", "studio_metadata_cache_log", { recordId }),
+  studioMetadataCacheContents: (recordId) =>
+    ipcRenderer.invoke("studio:call", "studio_metadata_cache_contents", { recordId }),
+  studioMetadataCacheFile: (recordId, path) =>
+    ipcRenderer.invoke("studio:call", "studio_metadata_cache_file", { recordId, path }),
   studioSaveMetadataCache: (recordId) => ipcRenderer.invoke("studio:saveMetadataCache", recordId),
   // Object sync page (read-only; its changes go through the tray)
   studioObjectSync: () => ipcRenderer.invoke("studio:call", "studio_object_sync", {}),
-  studioObjectSyncCheck: (developerNames) => ipcRenderer.invoke("studio:call", "studio_object_sync_check", { developerNames }),
+  studioObjectSyncCheck: (developerNames) =>
+    ipcRenderer.invoke("studio:call", "studio_object_sync_check", { developerNames }),
   // Studio performance testing — runs are read-only background jobs polled for progress
-  studioPerfUsers: (search, profile, days) => ipcRenderer.invoke("studio:call", "studio_perf_users", { search, profile, days }),
-  studioPerfParsePlan: (yaml) => ipcRenderer.invoke("studio:call", "studio_perf_parse_plan", { yaml }),
+  studioPerfUsers: (search, profile, days) =>
+    ipcRenderer.invoke("studio:call", "studio_perf_users", { search, profile, days }),
+  studioPerfParsePlan: (yaml) =>
+    ipcRenderer.invoke("studio:call", "studio_perf_parse_plan", { yaml }),
   studioPerfStart: (plan) => ipcRenderer.invoke("studio:call", "studio_perf_start", { plan }),
   studioPerfStatus: (jobId) => ipcRenderer.invoke("studio:call", "studio_perf_status", { jobId }),
   studioPerfCancel: (jobId) => ipcRenderer.invoke("studio:call", "studio_perf_cancel", { jobId }),
   studioPerfActive: () => ipcRenderer.invoke("studio:call", "studio_perf_active", {}),
-  studioCompareStart: (otherOrg, scope) => ipcRenderer.invoke("studio:call", "studio_compare_start", { otherOrg, scope }),
-  studioCompareStatus: (jobId) => ipcRenderer.invoke("studio:call", "studio_compare_status", { jobId }),
-  studioCompareCancel: (jobId) => ipcRenderer.invoke("studio:call", "studio_compare_cancel", { jobId }),
+  studioCompareStart: (otherOrg, scope) =>
+    ipcRenderer.invoke("studio:call", "studio_compare_start", { otherOrg, scope }),
+  studioCompareStatus: (jobId) =>
+    ipcRenderer.invoke("studio:call", "studio_compare_status", { jobId }),
+  studioCompareCancel: (jobId) =>
+    ipcRenderer.invoke("studio:call", "studio_compare_cancel", { jobId }),
   studioCompareActive: () => ipcRenderer.invoke("studio:call", "studio_compare_active", {}),
+  studioCompareFixes: (otherOrg, keys, labels = {}) =>
+    ipcRenderer.invoke("studio:call", "studio_compare_fixes", {
+      otherOrg,
+      keys,
+      ...(labels.a ? { aLabel: labels.a } : {}),
+      ...(labels.b ? { bLabel: labels.b } : {}),
+    }),
   compareResultGet: (org) => ipcRenderer.invoke("compareResult:get", org),
   compareResultSave: (org, job) => ipcRenderer.invoke("compareResult:save", org, job),
   studioPerfCheck: (plan) => ipcRenderer.invoke("studio:call", "studio_perf_check", { plan }),
   studioPerfReport: (result, days) =>
-    ipcRenderer.invoke("studio:call", "studio_perf_report", days === undefined ? { result } : { result, days }),
-  studioPerfTerritories: (input) => ipcRenderer.invoke("studio:call", "studio_perf_territories", input),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_perf_report",
+      days === undefined ? { result } : { result, days }
+    ),
+  studioPerfTerritories: (input) =>
+    ipcRenderer.invoke("studio:call", "studio_perf_territories", input),
   // Sync health — org-wide overview, one user's drill-down, what-if impact, sign-off report
   studioConnectedOrg: () => ipcRenderer.invoke("studio:call", "studio_connected_org", {}),
   // Cached for an hour in the main process; `refresh` bypasses the cache.
   studioSyncOverview: (days, refresh = false) =>
-    ipcRenderer.invoke("studio:call", "studio_sync_overview", days === undefined ? {} : { days }, refresh),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_sync_overview",
+      days === undefined ? {} : { days },
+      refresh
+    ),
   studioSyncUser: (userId, days, refresh = false) =>
-    ipcRenderer.invoke("studio:call", "studio_sync_user", days === undefined ? { userId } : { userId, days }, refresh),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_sync_user",
+      days === undefined ? { userId } : { userId, days },
+      refresh
+    ),
   // How far a running studioSyncUser has got (no org calls, never cached)
-  studioSyncUserProgress: (userId) => ipcRenderer.invoke("studio:call", "studio_sync_user_progress", { userId }),
+  studioSyncUserProgress: (userId) =>
+    ipcRenderer.invoke("studio:call", "studio_sync_user_progress", { userId }),
   studioSyncImpact: (changes, profiles) =>
-    ipcRenderer.invoke("studio:call", "studio_sync_impact", profiles === undefined ? { changes } : { changes, profiles }),
+    ipcRenderer.invoke(
+      "studio:call",
+      "studio_sync_impact",
+      profiles === undefined ? { changes } : { changes, profiles }
+    ),
   studioSignoffReport: (input) => ipcRenderer.invoke("studio:call", "studio_signoff_report", input),
   perfListPlans: () => ipcRenderer.invoke("perf:listPlans"),
   perfSavePlan: (input) => ipcRenderer.invoke("perf:savePlan", input),
@@ -247,9 +350,11 @@ contextBridge.exposeInMainWorld("lscApi", {
   perfSaveRun: (input) => ipcRenderer.invoke("perf:saveRun", input),
   perfDeleteRun: (id) => ipcRenderer.invoke("perf:deleteRun", id),
   // First-sync simulation — runs as a chosen sf CLI connection; finished results are kept locally
-  studioSimStart: (connection, options) => ipcRenderer.invoke("studio:call", "studio_sim_start", { connection, options }),
+  studioSimStart: (connection, options) =>
+    ipcRenderer.invoke("studio:call", "studio_sim_start", { connection, options }),
   studioPerfStartMobile: (plan) => ipcRenderer.invoke("studio:perfStartMobile", plan),
-  studioSimStartMobile: (loginId, options) => ipcRenderer.invoke("studio:simStartMobile", loginId, options),
+  studioSimStartMobile: (loginId, options) =>
+    ipcRenderer.invoke("studio:simStartMobile", loginId, options),
   mobileLoginStart: (loginUrl) => ipcRenderer.invoke("mobileLogin:start", loginUrl),
   mobileLoginList: () => ipcRenderer.invoke("mobileLogin:list"),
   mobileLoginHasKey: () => ipcRenderer.invoke("mobileLogin:hasKey"),
@@ -275,8 +380,10 @@ contextBridge.exposeInMainWorld("lscApi", {
   sourceControlChooseFolder: () => ipcRenderer.invoke("sourceControl:chooseFolder"),
   apiVersionGet: () => ipcRenderer.invoke("apiVersion:get"),
   apiVersionSet: (version) => ipcRenderer.invoke("apiVersion:set", version),
-  studioExportSource: (changes, items, opts) => ipcRenderer.invoke("studio:exportSource", changes, items, opts),
-  perfSaveFile: (defaultName, text, kind) => ipcRenderer.invoke("perf:saveFile", defaultName, text, kind),
+  studioExportSource: (changes, items, opts) =>
+    ipcRenderer.invoke("studio:exportSource", changes, items, opts),
+  perfSaveFile: (defaultName, text, kind) =>
+    ipcRenderer.invoke("perf:saveFile", defaultName, text, kind),
 
   // LSC App Builder — projects per org, turns run in the main process and stream events
   appList: () => ipcRenderer.invoke("appBuilder:list"),
@@ -299,7 +406,8 @@ contextBridge.exposeInMainWorld("lscApi", {
   appOrgApps: () => ipcRenderer.invoke("appBuilder:orgApps"),
   appStarters: () => ipcRenderer.invoke("appBuilder:starters"),
   appFromStarter: (id, runAs) => ipcRenderer.invoke("appBuilder:fromStarter", id, runAs),
-  appDescribe: (objects, projectId) => ipcRenderer.invoke("appBuilder:describe", objects, projectId),
+  appDescribe: (objects, projectId) =>
+    ipcRenderer.invoke("appBuilder:describe", objects, projectId),
   onAppEvent: (cb) => {
     const handler = (_event, payload) => cb(payload);
     ipcRenderer.on("appBuilder:event", handler);
@@ -318,13 +426,10 @@ contextBridge.exposeInMainWorld("lscApi", {
   getConversation: (id) => ipcRenderer.invoke("history:get", id),
   moveConversationsToOrg: (ids) => ipcRenderer.invoke("history:move-to-org", ids),
   deleteConversations: (ids) => ipcRenderer.invoke("history:delete-many", ids),
-  createConversation: (firstMessage) =>
-    ipcRenderer.invoke("history:create", firstMessage),
+  createConversation: (firstMessage) => ipcRenderer.invoke("history:create", firstMessage),
   deleteConversation: (id) => ipcRenderer.invoke("history:delete", id),
-  renameConversation: (id, title) =>
-    ipcRenderer.invoke("history:rename", id, title),
-  togglePinConversation: (id) =>
-    ipcRenderer.invoke("history:toggle-pin", id),
+  renameConversation: (id, title) => ipcRenderer.invoke("history:rename", id, title),
+  togglePinConversation: (id) => ipcRenderer.invoke("history:toggle-pin", id),
   getConversationMessages: (conversationId) =>
     ipcRenderer.invoke("history:messages", conversationId),
   addConversationMessage: (conversationId, role, text, toolCalls) =>
@@ -338,7 +443,8 @@ contextBridge.exposeInMainWorld("lscApi", {
   registerFrame: (html) => ipcRenderer.invoke("frame:register", html),
   releaseFrame: (url) => ipcRenderer.invoke("frame:release", url),
   // The iPad preview's live CLM player: unpacks a presentation and serves it under lsc-frame://clm/<token>/
-  studioContentPlayer: (presentationId, userId) => ipcRenderer.invoke("studio:contentPlayer", presentationId, userId),
+  studioContentPlayer: (presentationId, userId) =>
+    ipcRenderer.invoke("studio:contentPlayer", presentationId, userId),
   studioContentPlayerRelease: (base) => ipcRenderer.invoke("studio:contentPlayerRelease", base),
   contentDraftList: () => ipcRenderer.invoke("contentDraft:list"),
   contentDraftGet: (id) => ipcRenderer.invoke("contentDraft:get", id),

@@ -39,6 +39,17 @@ import {
   summaryText,
   toMarkdown,
 } from "../../../src-renderer/components/studio/compare-logic.js";
+import {
+  dropMissingReferences,
+  existsOn,
+  leftOutNote,
+  sideKnowledge,
+} from "../../../src/studio/compare/references.js";
+import {
+  entriesFor,
+  groupSummary,
+  groupTitle,
+} from "../../../src-renderer/components/studio/compare-logic.js";
 
 const ROOT = path.resolve(__dirname, "../../..");
 const xml = (body: string, root = "CustomObject") =>
@@ -549,5 +560,147 @@ describe("compare page logic", () => {
     const ask = askPrompt(result.items[0], result);
     expect(ask).toContain("Don't change anything yet.");
     expect(ask).toContain("make UAT match Dev");
+  });
+});
+
+describe("entries about things only one org has", () => {
+  const profile = (values: Record<string, string>) =>
+    item({
+      key: "md:Profile:admin",
+      type: "Profile",
+      group: "metadata",
+      section: "md:Profile",
+      values,
+    });
+  const fp = (type: string, ...names: string[]) => names.map((fullName) => ({ type, fullName }));
+  const know = (
+    listed: { type: string; fullName: string }[],
+    types: string[],
+    read: string[] = []
+  ) => sideKnowledge(listed, types, read);
+
+  it("drops an app entry when the other org lists apps and lacks it", () => {
+    const a = profile({
+      "applicationVisibilities Foo__c": "visible: true",
+      "applicationVisibilities Both": "visible: true",
+    });
+    const b = profile({ "applicationVisibilities Both": "visible: true" });
+    const ka = know(fp("CustomApplication", "Foo__c", "Both"), ["CustomApplication"]);
+    const kb = know(fp("CustomApplication", "Both"), ["CustomApplication"]);
+    const r = dropMissingReferences([a], [b], ka, kb);
+    expect(r.a[0].values).toEqual({ "applicationVisibilities Both": "visible: true" });
+    expect(r.left).toEqual({ Profile: 1 });
+  });
+
+  it("keeps the entry when that type wasn't listed on the other side", () => {
+    const a = profile({ "applicationVisibilities Foo__c": "visible: true" });
+    const b = profile({});
+    const ka = know(fp("CustomApplication", "Foo__c"), ["CustomApplication"]);
+    const kb = know([], []);
+    const r = dropMissingReferences([a], [b], ka, kb);
+    expect(r.a[0].values).toEqual(a.values);
+    expect(r.left).toEqual({});
+  });
+
+  it("keeps entries that differ in value for a thing both orgs have", () => {
+    const a = profile({ "classAccesses Foo": "enabled: true" });
+    const b = profile({ "classAccesses Foo": "enabled: false" });
+    const k = know(fp("ApexClass", "Foo"), ["ApexClass"]);
+    expect(dropMissingReferences([a], [b], k, k).left).toEqual({});
+  });
+
+  it("knows custom fields and record types from the objects that were read", () => {
+    const read = ["md:CustomObject:account", "md:CustomField:account.have__c"];
+    const k = know([], [], read);
+    expect(existsOn(k, "fieldPermissions", "Account.have__c")).toBe(true);
+    expect(existsOn(k, "fieldPermissions", "Account.gone__c")).toBe(false);
+    expect(existsOn(k, "fieldPermissions", "Account.Name")).toBeUndefined();
+    expect(existsOn(k, "fieldPermissions", "Contact.x__c")).toBeUndefined();
+    expect(existsOn(k, "recordTypeVisibilities", "Account.Nope")).toBe(false);
+  });
+
+  it("treats fields of a custom object missing from the list as missing", () => {
+    const k = know(fp("CustomObject", "Other__c"), ["CustomObject"]);
+    expect(existsOn(k, "fieldPermissions", "Gone__c.F__c")).toBe(false);
+    expect(existsOn(k, "objectPermissions", "Gone__c")).toBe(false);
+    expect(existsOn(k, "objectPermissions", "Account")).toBeUndefined();
+    expect(existsOn(k, "tabVisibilities", "standard-Account")).toBeUndefined();
+  });
+
+  it("matches layouts by their decoded name", () => {
+    const k = know(fp("Layout", "Account-Account (Marketing) Layout"), ["Layout"]);
+    expect(existsOn(k, "layoutAssignments", "Account-Account %28Marketing%29 Layout")).toBe(true);
+  });
+
+  it("says how many were left out", () => {
+    expect(leftOutNote(14)).toBe(
+      "Left out 14 entries about apps, tabs, objects, fields and other things that exist in only one org."
+    );
+    expect(leftOutNote(1)).toContain("1 entry");
+  });
+});
+
+describe("grouping a section by object", () => {
+  const section = {
+    id: "md:CustomField",
+    title: "Fields",
+    group: "metadata" as const,
+    total: 0,
+    counts: { onlyA: 0, onlyB: 0, differs: 0, same: 0 },
+  };
+  const mk = (
+    name: string,
+    object: string | undefined,
+    status: CompareItem["status"]
+  ): CompareItem => ({
+    key: name,
+    group: "metadata",
+    section: section.id,
+    type: "CustomField",
+    name,
+    featureId: null,
+    featureTitle: null,
+    status,
+    ...(object ? { object } : {}),
+  });
+  const items = [
+    mk("Visit.A", "Visit", "differs"),
+    mk("Visit.B", "Visit", "onlyA"),
+    mk("Account.X", "Account", "onlyB"),
+    mk("Visit.C", "Visit", "onlyA"),
+    mk("Loose", undefined, "differs"),
+  ];
+
+  it("folds an object's items into one entry and leaves singles plain", () => {
+    const entries = entriesFor(section, items);
+    expect(entries.map((e) => e.kind)).toEqual(["object", "item", "item"]);
+    const g = entries[0];
+    if (g.kind !== "object") throw new Error("expected a group");
+    expect(g.items.map((i) => i.name)).toEqual(["Visit.A", "Visit.B", "Visit.C"]);
+    expect(g.counts).toEqual({ differs: 1, onlyA: 2, onlyB: 0 });
+    expect(groupTitle(g)).toBe("Visit · 3 differences");
+    expect(groupSummary(g.counts, "Dev", "UAT")).toBe("1 different · 2 only in Dev");
+  });
+
+  it("never groups configuration sections", () => {
+    const entries = entriesFor({ ...section, group: "config" }, items);
+    expect(entries.every((e) => e.kind === "item")).toBe(true);
+  });
+
+  it("carries the object from the compared item", () => {
+    const side = (o: Comparable): SideRead => ({ items: [o], errors: {} });
+    const c = item({
+      key: "k",
+      group: "metadata",
+      section: "md:CustomField",
+      object: "Visit",
+      text: "x",
+    });
+    const r = compareSides(
+      [{ id: "md:CustomField", title: "Fields", group: "metadata" }],
+      side(c),
+      { items: [], errors: {} }
+    );
+    expect(r.items[0].object).toBe("Visit");
   });
 });

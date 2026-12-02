@@ -212,6 +212,15 @@ export default function StudioView({
       key: tray.org,
       opened: mode === "undo" ? (tray.lastApply ?? []) : tray.pending,
     });
+  // "Switch to B and review" (Compare orgs): open the review once B's tray is the selected one.
+  const [reviewIn, setReviewIn] = useState<string | null>(null);
+  useEffect(() => {
+    if (reviewIn && tray.org === reviewIn) {
+      setReviewIn(null);
+      openReview("tray");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reviewIn, tray.org]);
   useTrayKeys(!!reviewing);
   const { pending, setPending, lastApply, awaiting, appliedFixes, publishJob } = tray;
   // Profiles to preselect in "Publish to iPad"; undefined = closed, null = none preselected.
@@ -1213,7 +1222,10 @@ export default function StudioView({
 
       {section === "compare" && (
         <section className="studio-main ui-enter">
-          <CompareView onAskClaude={onAskClaude} />
+          <CompareView
+            onAskClaude={onAskClaude}
+            onReviewOrg={(u) => setReviewIn(u.toLowerCase())}
+          />
         </section>
       )}
 

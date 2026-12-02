@@ -591,3 +591,14 @@
     display: none;
   }
 }
+
+/* An object's differences inside a section: the rows sit inside the group, no second frame. */
+.cmp-object-rows {
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: var(--bg-primary);
+}
+
+.cmp-object-rows .cmp-row {
+  padding-left: calc(var(--space-2) + 14px + var(--space-2));
+}

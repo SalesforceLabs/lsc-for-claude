@@ -459,9 +459,9 @@ var require_codegen = __commonJS({
       }
     };
     var Label = class extends Node3 {
-      constructor(label2) {
+      constructor(label3) {
         super();
-        this.label = label2;
+        this.label = label3;
         this.names = {};
       }
       render({ _n }) {
@@ -469,14 +469,14 @@ var require_codegen = __commonJS({
       }
     };
     var Break = class extends Node3 {
-      constructor(label2) {
+      constructor(label3) {
         super();
-        this.label = label2;
+        this.label = label3;
         this.names = {};
       }
       render({ _n }) {
-        const label2 = this.label ? ` ${this.label}` : "";
-        return `break${label2};` + _n;
+        const label3 = this.label ? ` ${this.label}` : "";
+        return `break${label3};` + _n;
       }
     };
     var Throw = class extends Node3 {
@@ -888,12 +888,12 @@ var require_codegen = __commonJS({
         return this._endBlockNode(For);
       }
       // `label` statement
-      label(label2) {
-        return this._leafNode(new Label(label2));
+      label(label3) {
+        return this._leafNode(new Label(label3));
       }
       // `break` statement
-      break(label2) {
-        return this._leafNode(new Break(label2));
+      break(label3) {
+        return this._leafNode(new Break(label3));
       }
       // `return` statement
       return(value4) {
@@ -10830,10 +10830,10 @@ function normalise(context) {
   return { lists: [context], regex: null };
 }
 function matchList(value4, list2) {
-  const label2 = list2.label ?? "CUSTOM";
+  const label3 = list2.label ?? "CUSTOM";
   for (const rule of list2) {
     if (rule.pattern.test(value4)) {
-      return { context: label2, id: rule.id, description: rule.description, pattern: rule.pattern };
+      return { context: label3, id: rule.id, description: rule.description, pattern: rule.pattern };
     }
   }
   return null;
@@ -10981,25 +10981,25 @@ function buildAttributesMap(attrStr, jPath, tagName, force = false) {
     for (let i = 0; i < len; i++) {
       const attrName = this.resolveNameSpace(matches[i][1]);
       if (this.ignoreAttributesFn(attrName, jPathStr)) continue;
-      let aName = options2.attributeNamePrefix + attrName;
+      let aName2 = options2.attributeNamePrefix + attrName;
       if (attrName.length) {
         if (options2.transformAttributeName) {
-          aName = options2.transformAttributeName(aName);
+          aName2 = options2.transformAttributeName(aName2);
         }
-        aName = sanitizeName(aName, options2);
+        aName2 = sanitizeName(aName2, options2);
         if (matches[i][4] !== void 0) {
           const oldVal = processedVals[i];
           const newVal = options2.attributeValueProcessor(attrName, oldVal, jPathStr);
           if (newVal === null || newVal === void 0) {
-            attrs[aName] = oldVal;
+            attrs[aName2] = oldVal;
           } else if (typeof newVal !== typeof oldVal || newVal !== oldVal) {
-            attrs[aName] = newVal;
+            attrs[aName2] = newVal;
           } else {
-            attrs[aName] = parseValue(oldVal, options2.parseAttributeValue, options2.numberParseOptions);
+            attrs[aName2] = parseValue(oldVal, options2.parseAttributeValue, options2.numberParseOptions);
           }
           hasAttrs = true;
         } else if (options2.allowBooleanAttributes) {
-          attrs[aName] = true;
+          attrs[aName2] = true;
           hasAttrs = true;
         }
       }
@@ -14327,7 +14327,7 @@ var require_identity = __commonJS({
     var isDocument = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === DOC;
     var isMap = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === MAP;
     var isPair = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === PAIR;
-    var isScalar2 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === SCALAR;
+    var isScalar3 = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === SCALAR;
     var isSeq = (node) => !!node && typeof node === "object" && node[NODE_TYPE] === SEQ;
     function isCollection(node) {
       if (node && typeof node === "object")
@@ -14349,7 +14349,7 @@ var require_identity = __commonJS({
         }
       return false;
     }
-    var hasAnchor = (node) => (isScalar2(node) || isCollection(node)) && !!node.anchor;
+    var hasAnchor = (node) => (isScalar3(node) || isCollection(node)) && !!node.anchor;
     exports2.ALIAS = ALIAS;
     exports2.DOC = DOC;
     exports2.MAP = MAP;
@@ -14364,7 +14364,7 @@ var require_identity = __commonJS({
     exports2.isMap = isMap;
     exports2.isNode = isNode;
     exports2.isPair = isPair;
-    exports2.isScalar = isScalar2;
+    exports2.isScalar = isScalar3;
     exports2.isSeq = isSeq;
   }
 });
@@ -19880,7 +19880,7 @@ var require_cst = __commonJS({
     var FLOW_END = "";
     var SCALAR = "";
     var isCollection = (token) => !!token && "items" in token;
-    var isScalar2 = (token) => !!token && (token.type === "scalar" || token.type === "single-quoted-scalar" || token.type === "double-quoted-scalar" || token.type === "block-scalar");
+    var isScalar3 = (token) => !!token && (token.type === "scalar" || token.type === "single-quoted-scalar" || token.type === "double-quoted-scalar" || token.type === "block-scalar");
     function prettyToken(token) {
       switch (token) {
         case BOM:
@@ -19964,7 +19964,7 @@ var require_cst = __commonJS({
     exports2.FLOW_END = FLOW_END;
     exports2.SCALAR = SCALAR;
     exports2.isCollection = isCollection;
-    exports2.isScalar = isScalar2;
+    exports2.isScalar = isScalar3;
     exports2.prettyToken = prettyToken;
     exports2.tokenType = tokenType;
   }
@@ -19975,7 +19975,7 @@ var require_lexer = __commonJS({
   "node_modules/yaml/dist/parse/lexer.js"(exports2) {
     "use strict";
     var cst = require_cst();
-    function isEmpty2(ch) {
+    function isEmpty3(ch) {
       switch (ch) {
         case void 0:
         case " ":
@@ -20053,7 +20053,7 @@ var require_lexer = __commonJS({
         }
         if (ch === "-" || ch === ".") {
           const dt = this.buffer.substr(offset2, 3);
-          if ((dt === "---" || dt === "...") && isEmpty2(this.buffer[offset2 + 3]))
+          if ((dt === "---" || dt === "...") && isEmpty3(this.buffer[offset2 + 3]))
             return -1;
         }
         return offset2;
@@ -20152,7 +20152,7 @@ var require_lexer = __commonJS({
           if (!this.atEnd && !this.hasChars(4))
             return this.setNext("line-start");
           const s11 = this.peek(3);
-          if ((s11 === "---" || s11 === "...") && isEmpty2(this.charAt(3))) {
+          if ((s11 === "---" || s11 === "...") && isEmpty3(this.charAt(3))) {
             yield* this.pushCount(3);
             this.indentValue = 0;
             this.indentNext = 0;
@@ -20160,7 +20160,7 @@ var require_lexer = __commonJS({
           }
         }
         this.indentValue = yield* this.pushSpaces(false);
-        if (this.indentNext > this.indentValue && !isEmpty2(this.charAt(1)))
+        if (this.indentNext > this.indentValue && !isEmpty3(this.charAt(1)))
           this.indentNext = this.indentValue;
         return yield* this.parseBlockStart();
       }
@@ -20168,7 +20168,7 @@ var require_lexer = __commonJS({
         const [ch0, ch1] = this.peek(2);
         if (!ch1 && !this.atEnd)
           return this.setNext("block-start");
-        if ((ch0 === "-" || ch0 === "?" || ch0 === ":") && isEmpty2(ch1)) {
+        if ((ch0 === "-" || ch0 === "?" || ch0 === ":") && isEmpty3(ch1)) {
           const n2 = (yield* this.pushCount(1)) + (yield* this.pushSpaces(true));
           this.indentNext = this.indentValue + 1;
           this.indentValue += n2;
@@ -20231,7 +20231,7 @@ var require_lexer = __commonJS({
         const line = this.getLine();
         if (line === null)
           return this.setNext("flow");
-        if (indent !== -1 && indent < this.indentNext && line[0] !== "#" || indent === 0 && (line.startsWith("---") || line.startsWith("...")) && isEmpty2(line[3])) {
+        if (indent !== -1 && indent < this.indentNext && line[0] !== "#" || indent === 0 && (line.startsWith("---") || line.startsWith("...")) && isEmpty3(line[3])) {
           const atFlowEndMarker = indent === this.indentNext - 1 && this.flowLevel === 1 && (line[0] === "]" || line[0] === "}");
           if (!atFlowEndMarker) {
             this.flowLevel = 0;
@@ -20273,7 +20273,7 @@ var require_lexer = __commonJS({
             return yield* this.parseQuotedScalar();
           case ":": {
             const next = this.charAt(1);
-            if (this.flowKey || isEmpty2(next) || next === ",") {
+            if (this.flowKey || isEmpty3(next) || next === ",") {
               this.flowKey = false;
               yield* this.pushCount(1);
               yield* this.pushSpaces(true);
@@ -20335,7 +20335,7 @@ var require_lexer = __commonJS({
           else if (ch !== "-")
             break;
         }
-        return yield* this.pushUntil((ch) => isEmpty2(ch) || ch === "#");
+        return yield* this.pushUntil((ch) => isEmpty3(ch) || ch === "#");
       }
       *parseBlockScalar() {
         let nl = this.pos - 1;
@@ -20416,10 +20416,10 @@ var require_lexer = __commonJS({
         while (ch = this.buffer[++i]) {
           if (ch === ":") {
             const next = this.buffer[i + 1];
-            if (isEmpty2(next) || inFlow && flowIndicatorChars.has(next))
+            if (isEmpty3(next) || inFlow && flowIndicatorChars.has(next))
               break;
             end = i;
-          } else if (isEmpty2(ch)) {
+          } else if (isEmpty3(ch)) {
             let next = this.buffer[i + 1];
             if (ch === "\r") {
               if (next === "\n") {
@@ -20478,7 +20478,7 @@ var require_lexer = __commonJS({
           case ":": {
             const inFlow = this.flowLevel > 0;
             const ch1 = this.charAt(1);
-            if (isEmpty2(ch1) || inFlow && flowIndicatorChars.has(ch1)) {
+            if (isEmpty3(ch1) || inFlow && flowIndicatorChars.has(ch1)) {
               if (!inFlow)
                 this.indentNext = this.indentValue + 1;
               else if (this.flowKey)
@@ -20493,7 +20493,7 @@ var require_lexer = __commonJS({
         if (this.charAt(1) === "<") {
           let i = this.pos + 2;
           let ch = this.buffer[i];
-          while (!isEmpty2(ch) && ch !== ">")
+          while (!isEmpty3(ch) && ch !== ">")
             ch = this.buffer[++i];
           return yield* this.pushToIndex(ch === ">" ? i + 1 : i, false);
         } else {
@@ -21854,8 +21854,8 @@ var init_map_progress = __esm({
             this.progress.steps.push({ key: s11.key, label: s11.label, state: "waiting" });
       }
       /** A step began (planned or not). */
-      start(key5, label2) {
-        this.plan([{ key: key5, label: label2 }]);
+      start(key5, label3) {
+        this.plan([{ key: key5, label: label3 }]);
         const step3 = this.find(key5);
         if (step3.state === "waiting") {
           step3.state = "running";
@@ -21986,15 +21986,15 @@ function plural(n2, noun) {
   return `${n2} ${/[^aeiou]y$/i.test(noun) ? `${noun.slice(0, -1)}ies` : `${noun}s`}`;
 }
 function matchesAny(text12, keywords2) {
-  const lower2 = text12.toLowerCase();
-  return keywords2.some((k) => lower2.includes(k.toLowerCase()));
+  const lower3 = text12.toLowerCase();
+  return keywords2.some((k) => lower3.includes(k.toLowerCase()));
 }
 function splitList(v) {
   if (typeof v !== "string") return [];
   return v.split(/[;,]/).map((s11) => s11.trim()).filter(Boolean);
 }
-function item(id2, label2, extra = {}) {
-  return { id: id2, label: label2, properties: {}, findings: [], ...extra };
+function item(id2, label3, extra = {}) {
+  return { id: id2, label: label3, properties: {}, findings: [], ...extra };
 }
 async function buildSurface(meta, collect) {
   const tracker = currentMapTracker();
@@ -22009,12 +22009,12 @@ async function buildSurface(meta, collect) {
     return { ...meta, items: [], findings: [], error: error2 };
   }
 }
-function configItem(rec, label2, sublabel) {
+function configItem(rec, label3, sublabel) {
   const properties = {};
   for (const [k, v] of Object.entries(rec.fields)) properties[k] = scalar2(v);
   const assigned = assignedTo(rec);
   if (assigned) properties["Assigned to"] = assigned;
-  return item(`${rec.category}:${rec.developerName}`, label2 || rec.developerName, {
+  return item(`${rec.category}:${rec.developerName}`, label3 || rec.developerName, {
     sublabel,
     active: rec.isActive,
     properties,
@@ -22271,14 +22271,14 @@ function newDbSchema(object3, dbSchema, profiles) {
     active: true
   };
 }
-function addProfileFix(rec, profile, label2) {
+function addProfileFix(rec, profile, label3) {
   const profiles = configEdit(rec)?.profiles;
   if (!profiles) return null;
   const recordLabel = rec.label || rec.developerName;
   if (profiles.source === "assignments") {
     return {
       kind: "setProfileAssignments",
-      label: label2,
+      label: label3,
       category: rec.category,
       developerName: rec.developerName,
       recordLabel,
@@ -22291,7 +22291,7 @@ function addProfileFix(rec, profile, label2) {
   const sep7 = raw.includes(",") && !raw.includes(";") ? "," : ";";
   return {
     kind: "setConfigField",
-    label: label2,
+    label: label3,
     category: rec.category,
     developerName: rec.developerName,
     recordLabel,
@@ -22786,7 +22786,7 @@ async function profileTerritory(org, user, territory, tables, options2 = DEFAULT
             };
           }
           const records2 = await countWithIdTag(org, t.entry.sobject, cond, tag, ids, options2);
-          const lower2 = hasAccount ? accountLower : ot2aLower;
+          const lower3 = hasAccount ? accountLower : ot2aLower;
           return {
             ...base2(t),
             status: "counted",
@@ -22797,7 +22797,7 @@ async function profileTerritory(org, user, territory, tables, options2 = DEFAULT
             ),
             idTag: tag,
             scope: viaIds(t, hasAccount ? accountScope : ot2aScope),
-            ...lower2 ? {
+            ...lower3 ? {
               lowerBound: true,
               note: `Counted from the first ${ids.length.toLocaleString("en-US")} ${tag} ids only \u2014 a minimum`
             } : {}
@@ -24850,13 +24850,13 @@ function paceAxis(start, end, now, f) {
   const last = at2(days - 1);
   const totalMonths = (last.getUTCFullYear() - first2.getUTCFullYear()) * 12 + last.getUTCMonth() - first2.getUTCMonth() + 1;
   const step3 = Math.max(1, Math.ceil(totalMonths / Math.max(2, Math.min(4, totalMonths))));
-  const label2 = (d) => new Intl.DateTimeFormat(f.locale, { timeZone: "UTC", month: "short" }).format(d);
-  const ticks = /* @__PURE__ */ new Map([[0, label2(first2)]]);
+  const label3 = (d) => new Intl.DateTimeFormat(f.locale, { timeZone: "UTC", month: "short" }).format(d);
+  const ticks = /* @__PURE__ */ new Map([[0, label3(first2)]]);
   for (let i = 0; i < days; i++) {
     const d = at2(i);
     if (d.getUTCDate() !== 1) continue;
     const m = (d.getUTCFullYear() - first2.getUTCFullYear()) * 12 + d.getUTCMonth() - first2.getUTCMonth();
-    if (m % step3 === 0) ticks.set(i, label2(d));
+    if (m % step3 === 0) ticks.set(i, label3(d));
   }
   ticks.set(days - 1, "");
   return {
@@ -26277,9 +26277,9 @@ async function collectVisitStructure(ctx) {
       active: key2(d, "IsActive") !== false
     })).filter(
       (d) => d.label && d.active && (d.type === "" || /agreement|note/.test(d.type)) && (d.module === "" || /call|visit/.test(d.module))
-    ).sort((a, b) => a.sort - b.sort).map(({ id: id2, label: label2, required: required2, sort, type }) => ({
+    ).sort((a, b) => a.sort - b.sort).map(({ id: id2, label: label3, required: required2, sort, type }) => ({
       id: id2,
-      label: label2,
+      label: label3,
       required: required2 && !/note/.test(type),
       sort,
       note: /note/.test(type)
@@ -26328,8 +26328,8 @@ function myTeamWeek(date3, firstDay) {
   const startMs = base2 - (wd - start + 7) % 7 * 864e5;
   const s11 = new Date(startMs);
   const e = new Date(startMs + 6 * 864e5);
-  const label2 = `${MONTHS2[s11.getUTCMonth()]} ${s11.getUTCDate()} - ${MONTHS2[e.getUTCMonth()]} ${e.getUTCDate()}, ${e.getUTCFullYear()}`;
-  return { date: date3, label: label2, start: isoOf(startMs) };
+  const label3 = `${MONTHS2[s11.getUTCMonth()]} ${s11.getUTCDate()} - ${MONTHS2[e.getUTCMonth()]} ${e.getUTCDate()}, ${e.getUTCFullYear()}`;
+  return { date: date3, label: label3, start: isoOf(startMs) };
 }
 function todayIn2(timeZone, nowMs = Date.now()) {
   const p = zonedParts(nowMs, timeZone);
@@ -28475,7 +28475,7 @@ async function relatedLists(ctx, object3, ids, d) {
       const layoutRl = layoutList(key5);
       const condition2 = ctx.scope(child);
       const fx = fixed2.get(key5);
-      const label2 = fx?.label ?? (layoutRl?.label || child);
+      const label3 = fx?.label ?? (layoutRl?.label || child);
       const specs = fx?.specs ?? (layoutRl?.columns ?? []).filter((s11) => s11.name && s11.name.split(".").length <= 2);
       const columns = await Promise.all(
         (specs.length ? specs : [{ name: cd.nameField, label: "", type: "string" }]).map(
@@ -28502,7 +28502,7 @@ async function relatedLists(ctx, object3, ids, d) {
         canCreate: cd.createable,
         key: key5,
         api: keys.get(key5) ?? "",
-        label: label2,
+        label: label3,
         object: child,
         columns
       };
@@ -28983,10 +28983,10 @@ var init_record = __esm({
 });
 
 // src/studio/screens/record-fields.ts
-function recordFieldSpec(item2, label2, picklistLabel2) {
+function recordFieldSpec(item2, label3, picklistLabel2) {
   const spec = {
     name: str16(item2.fullName) || str16(item2.field),
-    label: label2,
+    label: label3,
     type: str16(item2.type).toLowerCase()
   };
   const behavior2 = str16(item2.behavior).toLowerCase();
@@ -29172,11 +29172,11 @@ function labelRef(tr, steps, key5, change2) {
   if (!found) o.change = `Create the custom label ${key5}, or fix the reference. ${change2}`;
   return o;
 }
-function tabTextOrigin(tr, fullName, label2) {
+function tabTextOrigin(tr, fullName, label3) {
   return origin(
     [
       { source: `Translation: tab ${fullName}`, value: tr.tabs[fullName]?.label ?? null },
-      { source: "Tab label in the metadata cache", value: label2 || null }
+      { source: "Tab label in the metadata cache", value: label3 || null }
     ],
     fullName,
     `${WORKBENCH} \u203A Custom Tab (standard object tabs: Setup \u203A Rename Tabs and Labels). ${PUBLISH}`
@@ -29219,9 +29219,9 @@ function separatedWithSpaces(s11) {
 function sectionTextOrigin(tr, layout, section) {
   const raw = str17(section.label);
   const translated = tr.layouts[layout]?.sections[raw] || null;
-  const label2 = translated || raw;
-  const spaced = label2 === raw && str17(section.customLabel) !== "true" && section.customLabel !== true && !raw.includes(" ");
-  const shown2 = spaced ? separatedWithSpaces(raw) : label2;
+  const label3 = translated || raw;
+  const spaced = label3 === raw && str17(section.customLabel) !== "true" && section.customLabel !== true && !raw.includes(" ");
+  const shown2 = spaced ? separatedWithSpaces(raw) : label3;
   return {
     shown: shown2,
     steps: [
@@ -29292,13 +29292,13 @@ function recordTabTextOrigin(tr, page, raw, translatedItem) {
   const used2 = steps.findIndex((s11) => s11.value === value4);
   return { shown: value4, steps, used: used2, change: pageChange };
 }
-function picklistLabel(tr, sobject2, field3, valueSet, label2) {
+function picklistLabel(tr, sobject2, field3, valueSet, label3) {
   const own = tr.fields[sobject2]?.picklists?.[field3];
   const values = own ?? (valueSet ? tr.valueSets[valueSet] : void 0);
-  return values?.[label2] || label2;
+  return values?.[label3] || label3;
 }
-function recordTypeLabel(tr, sobject2, name, label2) {
-  return tr.objects[sobject2]?.recordTypes[name] || label2;
+function recordTypeLabel(tr, sobject2, name, label3) {
+  return tr.objects[sobject2]?.recordTypes[name] || label3;
 }
 function translatedRegion(tr, page, region) {
   const items = arr3(tr.flexiPages[page]?.items);
@@ -29460,8 +29460,8 @@ function buildTabs(files, availableTables) {
   const hidden = [];
   for (let t of Object.values(files.nav)) {
     const fullName = str18(t.fullName);
-    const label2 = tabTextOrigin(tr, fullName, str18(t.label)).shown;
-    const hide = (reason2) => hidden.push({ fullName, label: label2, reason: reason2 });
+    const label3 = tabTextOrigin(tr, fullName, str18(t.label)).shown;
+    const hide = (reason2) => hidden.push({ fullName, label: label3, reason: reason2 });
     if (t.sobjectName != null && !isAvailable(str18(t.sobjectName))) {
       hide(availableTables ? TAB_FILTER_REASONS.notAvailable : TAB_FILTER_REASONS.noTable);
       continue;
@@ -29488,7 +29488,7 @@ function buildTabs(files, availableTables) {
     }
     tabs.push({
       fullName,
-      label: kind === "home" ? "Home" : label2,
+      label: kind === "home" ? "Home" : label3,
       kind,
       sobject: t.sobjectName ? str18(t.sobjectName) : void 0,
       flexiPage: t.flexiPage ? str18(t.flexiPage) : void 0,
@@ -29522,9 +29522,9 @@ function componentInfo(name) {
     return { label: "Video call recordings", supported: true };
   if (MEETING_COMPONENTS.some((m) => trimmed === m || trimmed.endsWith(m)))
     return { label: "Meeting component", supported: true };
-  for (const [suffix, label2, ignoreCase] of SUFFIX_COMPONENTS) {
+  for (const [suffix, label3, ignoreCase] of SUFFIX_COMPONENTS) {
     if (ignoreCase ? trimmed.toLowerCase().endsWith(suffix.toLowerCase()) : trimmed.endsWith(suffix))
-      return { label: label2, supported: true };
+      return { label: label3, supported: true };
   }
   return { label: rawLabel(name), supported: false };
 }
@@ -29571,10 +29571,10 @@ function toComponent(item2, at2, text12) {
   const keepAll = trimNamespace(name) === "lsAgentforceWelcome" || trimNamespace(name) === "Ratings";
   for (const [k, v] of Object.entries(all))
     if (keepAll || PROP_KEEP.has(k)) properties[k] = k === "richTextValue" ? v.slice(0, 4e3) : v;
-  const { label: label2, supported } = componentInfo(name);
+  const { label: label3, supported } = componentInfo(name);
   const c = {
     name,
-    label: label2,
+    label: label3,
     supported,
     halfWidth: isHalfWidth(trimNamespace(name), all),
     ...visibilityOf(ci2.visibilityRule),
@@ -29671,7 +29671,7 @@ function fieldOrigin(tr, files, sobject2, item2) {
 }
 function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f) => str18(f.label) || str18(f.fullName), note = (_key, make) => make(translation).shown) {
   const object3 = layoutObject2(name);
-  const spec = (item2, label2) => recordFieldSpec(item2, label2, picklistLabelsFor(translation, object3, item2));
+  const spec = (item2, label3) => recordFieldSpec(item2, label3, picklistLabelsFor(translation, object3, item2));
   const seen = /* @__PURE__ */ new Map();
   const sections2 = arr4(layout.layoutSections).flatMap((s11) => {
     const nth = seen.get(str18(s11.label)) ?? 0;
@@ -29683,9 +29683,9 @@ function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f)
     const columns = specs.map((c) => c.items.map((x) => x.label));
     const fields = specs.map((c) => c.items.map((x) => spec(x.item, x.label)));
     if (!columns.length) return [];
-    const label2 = sectionTextOrigin(translation, name, s11).shown;
+    const label3 = sectionTextOrigin(translation, name, s11).shown;
     const detailHeading = s11.detailHeading === true || str18(s11.detailHeading) === "true";
-    const heading = detailHeading && label2.trim() ? label2 : null;
+    const heading = detailHeading && label3.trim() ? label3 : null;
     if (heading)
       note(
         (shown2) => `section:${name}:${shown2}`,
@@ -29879,10 +29879,10 @@ function multiEntityFor(name, rt, files, profile, available) {
       error: `MultiEntityRecordView configuration error. No access to the following entities: ${!rt.layout ? name : cfg.with}`
     };
   }
-  const label2 = str18(pick2?.label) || str18(pick2?.fullName);
+  const label3 = str18(pick2?.label) || str18(pick2?.fullName);
   return {
     layouts: cfg.withFirst ? [layout, rt.layout] : [rt.layout, layout],
-    note: match ? void 0 : `${str18(other.label) || cfg.with} sections use its ${label2} record type; the app uses the linked record's own record type.`
+    note: match ? void 0 : `${str18(other.label) || cfg.with} sections use its ${label3} record type; the app uses the linked record's own record type.`
   };
 }
 function previewObjects(tabs, files) {
@@ -30113,8 +30113,8 @@ function dashboardData(result2) {
   const total = str18(fact("T", 0).label) || void 0;
   const nested4 = outer.some((g) => arr4(g.groupings).length > 0);
   if (!nested4) {
-    const series = measures.map((label2, i) => ({
-      label: label2,
+    const series = measures.map((label3, i) => ({
+      label: label3,
       values: outer.map(
         (g) => typeof fact(str18(g.key), i).value === "number" ? fact(str18(g.key), i).value : null
       ),
@@ -30125,15 +30125,15 @@ function dashboardData(result2) {
   const byLabel = /* @__PURE__ */ new Map();
   outer.forEach((g, i) => {
     for (const inner of arr4(g.groupings)) {
-      const label2 = str18(inner.label);
-      if (!byLabel.has(label2))
-        byLabel.set(label2, {
-          label: label2,
+      const label3 = str18(inner.label);
+      if (!byLabel.has(label3))
+        byLabel.set(label3, {
+          label: label3,
           values: categories.map(() => null),
           labels: categories.map(() => "")
         });
       const f = fact(str18(inner.key), 0);
-      const s11 = byLabel.get(label2);
+      const s11 = byLabel.get(label3);
       s11.values[i] = typeof f.value === "number" ? f.value : null;
       s11.labels[i] = str18(f.label);
     }
@@ -31373,10 +31373,10 @@ var init_published = __esm({
       defaultAppHomeTemplate: ["header", "main"],
       desktopTemplate: ["top"]
     };
-    picklistLabelsFor = (tr, sobject2, item2) => (label2) => {
+    picklistLabelsFor = (tr, sobject2, item2) => (label3) => {
       const name = str18(item2.fullName) || str18(item2.field);
       const valueSet = str18(obj5(item2.valueSet).valueSetName) || (/__c$/i.test(name) ? null : name);
-      return picklistLabel(tr, sobject2, name, valueSet, label2);
+      return picklistLabel(tr, sobject2, name, valueSet, label3);
     };
     layoutObject2 = (layoutName2) => {
       const o = layoutName2.slice(0, Math.max(0, layoutName2.indexOf("-")));
@@ -31585,11 +31585,11 @@ function lintPage(input) {
       !prop(ci2, "fieldSetName") && "Field set"
     ].filter(Boolean);
     if (missing.length === 0) continue;
-    const label2 = prop(ci2, "label");
+    const label3 = prop(ci2, "label");
     problems.push({
       code: "related-list-config",
       severity: "error",
-      message: `The ${label2 ? `"${label2}" ` : ""}generic related list has no ${missing.join(" or ").toLowerCase()}, so the iPad shows "Invalid or blank config. Please check page properties in Lightning App Builder". Fill in its ${missing.join(" and ")} properties.`
+      message: `The ${label3 ? `"${label3}" ` : ""}generic related list has no ${missing.join(" or ").toLowerCase()}, so the iPad shows "Invalid or blank config. Please check page properties in Lightning App Builder". Fill in its ${missing.join(" and ")} properties.`
     });
   }
   return problems;
@@ -31799,14 +31799,14 @@ async function ownersWithout(org, grantQuery, what, lack) {
     lacking.map((o) => str21(o.Name || o.Id))
   ) : pass(`All ${owners.length} quote owners get it through a permission set.`);
 }
-function settingFlag(settings, flag2, label2) {
+function settingFlag(settings, flag2, label3) {
   return guarded(async (org) => {
     const files = await retrieveFiles(org, [`Settings:${settings}`]);
     const text12 = files.get(`${settings}.settings-meta.xml`);
     if (!text12)
       throw new ReadError(`Couldn't read the ${settings} settings: the retrieve returned no file.`);
     const root2 = Object.values(xml.parse(text12)).find((v) => v && typeof v === "object");
-    return str21(root2?.[flag2]) === "true" ? pass(`${label2} is on.`) : fail(`${label2} is off.`, [`${label2} (${settings} settings, ${flag2})`]);
+    return str21(root2?.[flag2]) === "true" ? pass(`${label3} is on.`) : fail(`${label3} is off.`, [`${label3} (${settings} settings, ${flag2})`]);
   });
 }
 async function activeProcedureSteps(org) {
@@ -86440,13 +86440,13 @@ function _array(Class2, element, params) {
   });
 }
 function _custom(Class2, fn, _params) {
-  const norm3 = normalizeParams(_params);
-  norm3.abort ?? (norm3.abort = true);
+  const norm4 = normalizeParams(_params);
+  norm4.abort ?? (norm4.abort = true);
   const schema = new Class2({
     type: "custom",
     check: "custom",
     fn,
-    ...norm3
+    ...norm4
   });
   return schema;
 }
@@ -93925,28 +93925,28 @@ function wordsNeeded(n2) {
 }
 var NEAR_WIDTH = 800;
 function matchText(content, query2, title = "") {
-  const lower2 = content.toLowerCase();
+  const lower3 = content.toLowerCase();
   const phrase = query2.trim().toLowerCase();
   const terms = queryTerms(query2);
   const titleLower = title.toLowerCase();
   const titleHits = terms.filter((t) => titleLower.includes(t)).length;
-  const phraseAt = phrase ? lower2.indexOf(phrase) : -1;
+  const phraseAt = phrase ? lower3.indexOf(phrase) : -1;
   if (phraseAt !== -1)
     return { score: 1e4 + titleHits * 50, index: phraseAt, length: phrase.length };
   if (terms.length === 0) return null;
-  const found = terms.filter((t) => lower2.includes(t));
+  const found = terms.filter((t) => lower3.includes(t));
   if (found.length < wordsNeeded(terms.length)) return null;
   let occurrences = 0;
-  for (const t of found) occurrences += lower2.split(t).length - 1;
-  const density = Math.min(50, occurrences * 1e4 / Math.max(lower2.length, 1));
+  for (const t of found) occurrences += lower3.split(t).length - 1;
+  const density = Math.min(50, occurrences * 1e4 / Math.max(lower3.length, 1));
   const starts = [
     0,
-    ...[...lower2.matchAll(/^#{1,6} /gm)].map((m) => m.index).filter((x) => x > 0)
+    ...[...lower3.matchAll(/^#{1,6} /gm)].map((m) => m.index).filter((x) => x > 0)
   ];
-  let bestSection = { distinct: -1, occ: -1, from: 0, to: lower2.length };
+  let bestSection = { distinct: -1, occ: -1, from: 0, to: lower3.length };
   starts.forEach((from, k) => {
-    const to = starts[k + 1] ?? lower2.length;
-    const text12 = lower2.slice(from, to);
+    const to = starts[k + 1] ?? lower3.length;
+    const text12 = lower3.slice(from, to);
     const hit = found.filter((t) => text12.includes(t));
     const occ = hit.reduce((n2, t) => n2 + text12.split(t).length - 1, 0);
     if (hit.length > bestSection.distinct || hit.length === bestSection.distinct && occ > bestSection.occ)
@@ -93954,12 +93954,12 @@ function matchText(content, query2, title = "") {
   });
   let best2 = { hits: -1, index: bestSection.from };
   let offset2 = bestSection.from;
-  for (const line of lower2.slice(bestSection.from, bestSection.to).split("\n")) {
+  for (const line of lower3.slice(bestSection.from, bestSection.to).split("\n")) {
     const hits = found.filter((t) => line.includes(t)).length;
     if (hits > best2.hits) best2 = { hits, index: offset2 };
     offset2 += line.length + 1;
   }
-  const near = mostWordsWithin(lower2, found, NEAR_WIDTH);
+  const near = mostWordsWithin(lower3, found, NEAR_WIDTH);
   return {
     score: near * 100 + found.length * 50 + titleHits * 50 + density,
     index: best2.index,
@@ -93988,10 +93988,10 @@ function sectionAround(content, index, limit) {
   const body = content.slice(from, to).trim();
   return `${from > start ? "..." : ""}${body}${to < end ? "\n..." : ""}`;
 }
-function mostWordsWithin(lower2, terms, width) {
+function mostWordsWithin(lower3, terms, width) {
   const hits = [];
   terms.forEach((t, term) => {
-    for (let at2 = lower2.indexOf(t); at2 !== -1; at2 = lower2.indexOf(t, at2 + 1))
+    for (let at2 = lower3.indexOf(t); at2 !== -1; at2 = lower3.indexOf(t, at2 + 1))
       hits.push({ at: at2, term });
   });
   hits.sort((a, b) => a.at - b.at);
@@ -94306,9 +94306,9 @@ function formatCitation(sourceFile2, moduleName) {
   const filePath = resolveFilePath(sourceFile2, moduleName);
   const fileLink = `[${basename(filePath)}](lsc-file://${filePath})`;
   if (!info) {
-    const label2 = slugToTitle(sourceFile2);
+    const label3 = slugToTitle(sourceFile2);
     const category = moduleName ? "PM Enablement" : "Documentation";
-    const prefix = moduleName ? `${category} \u2014 ${slugToTitle(moduleName)} > ${label2}` : `${category} \u2014 ${label2}`;
+    const prefix = moduleName ? `${category} \u2014 ${slugToTitle(moduleName)} > ${label3}` : `${category} \u2014 ${label3}`;
     return `
 
 > **Source:** ${prefix}
@@ -94838,9 +94838,9 @@ function buildReportData(run5) {
     entries: []
   };
   const cellOf = (c, raw) => {
-    const label2 = text(raw.label);
+    const label3 = text(raw.label);
     return {
-      label: label2,
+      label: label3,
       ...c.dataType === "boolean" ? { bool: raw.value === true || raw.value === "true" } : {},
       ...c.lookup && raw.value != null && text(raw.value) !== "" ? { link: true } : {}
     };
@@ -96375,7 +96375,7 @@ Use \`list_lsc_actions\` to see available actions and their IDs.`
           };
         }
         const record2 = verifyQuery.data.records[0];
-        const label2 = record2.MasterLabel;
+        const label3 = record2.MasterLabel;
         const fieldValuesQuery = await runToolingQuery(
           `SELECT Id FROM LifeSciConfigFieldValue WHERE LifeSciConfigRecordId = '${resolvedId}'`,
           effectiveOrg
@@ -96421,7 +96421,7 @@ Use \`list_lsc_actions\` to see available actions and their IDs.`
 
 **Error:** ${deleteResult.error}
 
-**Action:** ${label2} (${resolvedId})
+**Action:** ${label3} (${resolvedId})
 
 Deleted ${deletedFieldValues.length} field value record(s) before failure.`
               }
@@ -96431,7 +96431,7 @@ Deleted ${deletedFieldValues.length} field value record(s) before failure.`
         let message2 = `# Action Deleted Successfully
 
 `;
-        message2 += `**Deleted:** ${label2}
+        message2 += `**Deleted:** ${label3}
 `;
         message2 += `**Record ID:** ${resolvedId}
 `;
@@ -96479,7 +96479,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       ).optional().describe("Field values to update"),
       targetOrg: external_exports.string().optional().describe("Optional: specific org")
     },
-    async ({ actionId, label: label2, isActive, fieldValues, targetOrg }) => {
+    async ({ actionId, label: label3, isActive, fieldValues, targetOrg }) => {
       const validation = await validateOrgConnection();
       const effectiveOrg = targetOrg || validation.targetOrg;
       if (!effectiveOrg) {
@@ -96513,7 +96513,7 @@ Use \`list_lsc_actions\` to see available actions.`
         }
         const changes = [];
         const topLevelUpdates = {};
-        if (label2 !== void 0) topLevelUpdates.MasterLabel = label2;
+        if (label3 !== void 0) topLevelUpdates.MasterLabel = label3;
         if (isActive !== void 0) topLevelUpdates.IsActive = isActive;
         if (Object.keys(topLevelUpdates).length > 0) {
           const updateResult = await updateToolingRecord(
@@ -96523,7 +96523,7 @@ Use \`list_lsc_actions\` to see available actions.`
             effectiveOrg
           );
           if (updateResult.success) {
-            if (label2 !== void 0) changes.push(`Label \u2192 ${label2}`);
+            if (label3 !== void 0) changes.push(`Label \u2192 ${label3}`);
             if (isActive !== void 0) changes.push(`Active \u2192 ${isActive}`);
           } else {
             changes.push(`Top-level update FAILED: ${updateResult.error}`);
@@ -96676,7 +96676,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       targetOrg: external_exports.string().optional().describe("Optional: specific org to create in")
     },
     async ({
-      label: label2,
+      label: label3,
       developerName: rawDevName,
       location,
       actionName,
@@ -96799,7 +96799,7 @@ ${recordResult.error}`
         let message2 = `# Quick Action Created Successfully
 
 `;
-        message2 += `**Label:** ${label2}
+        message2 += `**Label:** ${label3}
 `;
         message2 += `**Developer Name:** ${developerName}
 `;
@@ -96883,7 +96883,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       targetOrg: external_exports.string().optional().describe("Optional: specific org to create in")
     },
     async ({
-      label: label2,
+      label: label3,
       developerName: rawDevName,
       entityType,
       actionType,
@@ -97033,7 +97033,7 @@ ${recordResult.error}`
         let message2 = `# Custom Action Created Successfully
 
 `;
-        message2 += `**Label:** ${label2}
+        message2 += `**Label:** ${label3}
 `;
         message2 += `**Developer Name:** ${developerName}
 `;
@@ -97422,7 +97422,7 @@ ${available || "No handlers found in org."}`
         }
         const handler = records[0];
         const handlerId = handler.Id;
-        const label2 = handler.MasterLabel;
+        const label3 = handler.MasterLabel;
         const wasActive = handler.IsActive;
         if (wasActive === active2) {
           return {
@@ -97431,7 +97431,7 @@ ${available || "No handlers found in org."}`
                 type: "text",
                 text: `# No Change Needed
 
-**${label2}** (${handlerName}) is already ${active2 ? "active" : "inactive"}.`
+**${label3}** (${handlerName}) is already ${active2 ? "active" : "inactive"}.`
               }
             ]
           };
@@ -97457,7 +97457,7 @@ ${updateResult.error}` }
               type: "text",
               text: `# Trigger Handler Updated
 
-**${label2}** (${handlerName}): ${wasActive ? "active" : "inactive"} \u2192 **${active2 ? "active" : "inactive"}**
+**${label3}** (${handlerName}): ${wasActive ? "active" : "inactive"} \u2192 **${active2 ? "active" : "inactive"}**
 
 The change takes effect immediately.`
             }
@@ -97817,7 +97817,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       ).optional().describe("Optional: field values to create on the setting"),
       targetOrg: external_exports.string().optional().describe("Optional: specific org to create in")
     },
-    async ({ category, developerName, label: label2, isActive, isOrgLevel, fields, targetOrg }) => {
+    async ({ category, developerName, label: label3, isActive, isOrgLevel, fields, targetOrg }) => {
       const validation = await validateOrgConnection();
       const effectiveOrg = targetOrg || validation.targetOrg;
       if (!effectiveOrg) {
@@ -97851,7 +97851,7 @@ No Admin Console category "${category}".
           "LifeSciConfigRecord",
           {
             DeveloperName: developerName,
-            MasterLabel: label2,
+            MasterLabel: label3,
             LifeSciConfigCategoryId: categoryId,
             IsActive: false,
             IsOrgLevel: isOrgLevel ?? false
@@ -97906,7 +97906,7 @@ ${recordResult.error}` }
         let message2 = `# Admin Setting Created
 
 `;
-        message2 += `**Label:** ${label2}
+        message2 += `**Label:** ${label3}
 `;
         message2 += `**Developer Name:** ${developerName}
 `;
@@ -102728,8 +102728,8 @@ async function findConfigRecord(category, developerName, org) {
   return rec.data?.records?.[0] ?? null;
 }
 async function audienceWarnings(from, to, org) {
-  const lower2 = (l) => new Set(l.map((n3) => n3.toLowerCase()));
-  const [before, after] = [lower2(from), lower2(to)];
+  const lower3 = (l) => new Set(l.map((n3) => n3.toLowerCase()));
+  const [before, after] = [lower3(from), lower3(to)];
   const added = to.filter((n3) => !before.has(n3.toLowerCase()));
   const removed = from.filter((n3) => !after.has(n3.toLowerCase()));
   const users = new Map(
@@ -103331,8 +103331,8 @@ function tabTitle2(raw) {
       feed: "Chatter",
       news: "News"
     }[std[1]] ?? std[1];
-  const label2 = /^\{!\$Label\.(?:\w+__)?(\w+)\}$/.exec(raw);
-  if (label2) return label2[1].replace(/_/g, " ");
+  const label3 = /^\{!\$Label\.(?:\w+__)?(\w+)\}$/.exec(raw);
+  if (label3) return label3[1].replace(/_/g, " ");
   return raw;
 }
 var isTab = (item2) => componentOf2(item2) === "flexipage:tab";
@@ -103730,11 +103730,11 @@ async function readLiveLayout(fullName, org) {
     withDoc("Layout", fullName, org, async ({ root: root2 }) => {
       const seen = /* @__PURE__ */ new Map();
       const sections2 = childrenNamed(root2, "layoutSections").map((s11) => {
-        const label2 = childText(s11, "label") ?? "";
-        const nth = seen.get(label2) ?? 0;
-        seen.set(label2, nth + 1);
+        const label3 = childText(s11, "label") ?? "";
+        const nth = seen.get(label3) ?? 0;
+        seen.set(label3, nth + 1);
         return {
-          label: label2,
+          label: label3,
           nth,
           heading: childText(s11, "detailHeading") === "true",
           columns: childrenNamed(s11, "layoutColumns").map(
@@ -104423,10 +104423,10 @@ var collectMobileSync = async (org) => {
       async () => ({
         items: (await unwrap(settings)).map((r) => {
           const profiles2 = profilesOf(r);
-          const label2 = r.isOrgLevel ? "Org defaults" : profiles2.length ? profiles2.join(", ") : r.label;
+          const label3 = r.isOrgLevel ? "Org defaults" : profiles2.length ? profiles2.join(", ") : r.label;
           const it = configItem(
             r,
-            label2,
+            label3,
             r.category === "ApplicationSettings" ? "Application settings" : "Profile app settings"
           );
           if (r.category === "ProfileBasedAppSettings") it.audience = audienceOf(r);
@@ -105830,14 +105830,14 @@ function describeFlow(meta) {
   const labelOf2 = (name) => elements.get(name)?.el.label || name;
   const push = (depth, kind, text12) => steps.push({ depth, kind, text: text12 });
   function describe({ key: key5, el }) {
-    const label2 = el.label || el.name;
+    const label3 = el.label || el.name;
     switch (key5) {
       case "recordLookups":
-        return { kind: "lookup", text: `${label2}: gets ${el.object ?? "records"}${where(el)}` };
+        return { kind: "lookup", text: `${label3}: gets ${el.object ?? "records"}${where(el)}` };
       case "assignments": {
         const items = el.assignmentItems ?? [];
         const onRecord = items.filter((a) => String(a.assignToReference).startsWith("$Record."));
-        const text12 = `${label2}: sets ${items.map((a) => ref(String(a.assignToReference))).join(", ") || "variables"}`;
+        const text12 = `${label3}: sets ${items.map((a) => ref(String(a.assignToReference))).join(", ") || "variables"}`;
         const effect = onRecord.length && !afterSave ? `Sets ${onRecord.map((a) => ref(String(a.assignToReference))).join(", ")} on the record` : void 0;
         return { kind: effect ? "change" : "assign", text: text12, effect };
       }
@@ -105845,18 +105845,18 @@ function describeFlow(meta) {
         const fields = fieldList(el.inputAssignments);
         const sets = fields ? `: sets ${fields}` : "";
         if (updatesTriggeringRecord(el, object3)) {
-          if (afterSave) updatesSelf.push(label2);
+          if (afterSave) updatesSelf.push(label3);
           const effect2 = afterSave ? `Saves the record again${sets}` : `Sets ${fields || "fields"} on the record before it's saved`;
           return {
             kind: "change",
-            text: `${label2}: ${effect2.charAt(0).toLowerCase()}${effect2.slice(1)}`,
+            text: `${label3}: ${effect2.charAt(0).toLowerCase()}${effect2.slice(1)}`,
             effect: effect2
           };
         }
         const effect = el.object ? `Updates ${el.object} records${where(el)}${sets}` : `Updates the records in ${ref(String(el.inputReference))}${sets}`;
         return {
           kind: "change",
-          text: `${label2}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
+          text: `${label3}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
           effect
         };
       }
@@ -105865,7 +105865,7 @@ function describeFlow(meta) {
         const effect = el.object ? `Creates ${article(el.object)}${fields ? ` (sets ${fields})` : ""}` : `Creates the records in ${ref(String(el.inputReference))}`;
         return {
           kind: "change",
-          text: `${label2}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
+          text: `${label3}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
           effect
         };
       }
@@ -105873,14 +105873,14 @@ function describeFlow(meta) {
         const effect = el.object ? `Deletes ${el.object} records${where(el)}` : `Deletes the records in ${ref(String(el.inputReference))}`;
         return {
           kind: "change",
-          text: `${label2}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
+          text: `${label3}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
           effect
         };
       }
       case "recordRollbacks":
         return {
           kind: "change",
-          text: `${label2}: rolls back changes`,
+          text: `${label3}: rolls back changes`,
           effect: "Rolls back the changes made so far"
         };
       case "actionCalls":
@@ -105890,33 +105890,33 @@ function describeFlow(meta) {
         const effect = `${verb}${name ? ` ${name}` : ""}`;
         return {
           kind: "action",
-          text: `${label2}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
+          text: `${label3}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
           effect
         };
       }
       case "subflows":
         return {
           kind: "action",
-          text: `${label2}: runs flow ${el.flowName}`,
+          text: `${label3}: runs flow ${el.flowName}`,
           effect: `Runs flow ${el.flowName}`
         };
       case "customErrors": {
         const message2 = (el.customErrorMessages ?? []).map((m) => m.errorMessage).find(Boolean);
         const effect = `Stops the save with an error${message2 ? `: "${message2}"` : ""}`;
-        errors.push(label2);
+        errors.push(label3);
         return {
           kind: "error",
-          text: `${label2}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
+          text: `${label3}: ${effect.charAt(0).toLowerCase()}${effect.slice(1)}`,
           effect
         };
       }
       case "collectionProcessors":
         return {
           kind: "assign",
-          text: `${label2}: filters or sorts ${ref(String(el.collectionReference ?? "a collection"))}`
+          text: `${label3}: filters or sorts ${ref(String(el.collectionReference ?? "a collection"))}`
         };
       default:
-        return { kind: "assign", text: label2 };
+        return { kind: "assign", text: label3 };
     }
   }
   const tail = (next, loops) => !next ? " \u2014 stops" : loops.has(next) ? " \u2014 next item" : "";
@@ -105931,9 +105931,9 @@ function describeFlow(meta) {
       }
       visited.add(name);
       const { key: key5, el } = node;
-      const label2 = el.label || el.name;
+      const label3 = el.label || el.name;
       if (key5 === "decisions") {
-        push(depth, "decision", label2);
+        push(depth, "decision", label3);
         for (const rule of el.rules ?? []) {
           const conds = (rule.conditions ?? []).map(
             (c) => condition(ref(String(c.leftValueReference)), String(c.operator), c.rightValue)
@@ -105956,7 +105956,7 @@ function describeFlow(meta) {
         return;
       }
       if (key5 === "loops") {
-        push(depth, "loop", `${label2}: for each item in ${ref(String(el.collectionReference))}`);
+        push(depth, "loop", `${label3}: for each item in ${ref(String(el.collectionReference))}`);
         walk5(target(el.nextValueConnector), depth + 1, /* @__PURE__ */ new Set([...loops, name]), deferred);
         name = target(el.noMoreValuesConnector);
         continue;
@@ -105964,13 +105964,13 @@ function describeFlow(meta) {
       const d = describe(node);
       push(depth, d.kind, d.text);
       if (d.effect) effects.push(d.effect);
-      if (loops.size && LIMITED_KEYS.has(key5)) inLoop.push(label2);
+      if (loops.size && LIMITED_KEYS.has(key5)) inLoop.push(label3);
       if (FAULTABLE_KEYS.has(key5)) {
         if (el.faultConnector) {
           push(depth + 1, "outcome", "If it fails");
           walk5(target(el.faultConnector), depth + 2, loops, deferred);
         } else if (!deferred && (afterSave || triggerType === "RecordBeforeDelete")) {
-          unhandled.push(label2);
+          unhandled.push(label3);
         }
       }
       name = target(el.connector);
@@ -106156,9 +106156,9 @@ function isIdentifierChar(code, astral) {
   }
   return isInAstralSet(code, astralIdentifierStartCodes) || isInAstralSet(code, astralIdentifierCodes);
 }
-var TokenType = function TokenType2(label2, conf) {
+var TokenType = function TokenType2(label3, conf) {
   if (conf === void 0) conf = {};
-  this.label = label2;
+  this.label = label3;
   this.keyword = conf.keyword;
   this.beforeExpr = !!conf.beforeExpr;
   this.startsExpr = !!conf.startsExpr;
@@ -107310,8 +107310,8 @@ pp$8.parseEmptyStatement = function(node) {
 };
 pp$8.parseLabeledStatement = function(node, maybeName, expr, context) {
   for (var i$1 = 0, list2 = this.labels; i$1 < list2.length; i$1 += 1) {
-    var label2 = list2[i$1];
-    if (label2.name === maybeName) {
+    var label3 = list2[i$1];
+    if (label3.name === maybeName) {
       this.raise(expr.start, "Label '" + maybeName + "' is already declared");
     }
   }
@@ -112108,8 +112108,8 @@ function addLeadingComment(out, lead, firstStart) {
     }
   });
 }
-function noNsDiagnostic(member, method, name, call, what) {
-  const prop2 = member.property;
+function noNsDiagnostic(member2, method, name, call, what) {
+  const prop2 = member2.property;
   return {
     id: "custom-field-stringvalue",
     severity: "warning",
@@ -114771,11 +114771,11 @@ var readiness4 = {
             `SELECT ActivityPlan.Name, Territory.Name FROM ActivityPlanTerritory WHERE Territory.Territory2Model.State != 'Active' LIMIT 50`,
             org
           );
-          const label2 = (r) => `${r.ActivityPlan?.Name} \u2192 ${r.Territory?.Name}`;
+          const label3 = (r) => `${r.ActivityPlan?.Name} \u2192 ${r.Territory?.Name}`;
           return rows5.length ? {
             pass: false,
             detail: `${plural(rows5.length, "link")} point outside the active model.`,
-            examples: rows5.map(label2)
+            examples: rows5.map(label3)
           } : { pass: true, detail: "All in the active model." };
         }
       ),
@@ -114968,11 +114968,11 @@ var readiness4 = {
             "%AccountGoals%",
             "%ProviderActivity%"
           ]);
-          const label2 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
+          const label3 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
           return rows5.length ? {
             pass: false,
             detail: `${plural(rows5.length, "failed run")} in the last 14 days.`,
-            examples: rows5.map(label2)
+            examples: rows5.map(label3)
           } : { pass: true, detail: "No failed runs in the last 14 days." };
         }
       ),
@@ -116231,11 +116231,11 @@ var readiness9 = {
             `SELECT Id, CommunicationSubscription.Name, EngagementChannelType.Name FROM CommSubscriptionChannelType WHERE EngagementChannelTypeId IN (SELECT Id FROM EngagementChannelType WHERE IsActive = false) LIMIT 20`,
             org
           );
-          const label2 = (r) => `${r.CommunicationSubscription?.Name ?? "?"} \u2192 ${r.EngagementChannelType?.Name ?? "?"}`;
+          const label3 = (r) => `${r.CommunicationSubscription?.Name ?? "?"} \u2192 ${r.EngagementChannelType?.Name ?? "?"}`;
           return rows5.length ? {
             pass: false,
             detail: `${plural(rows5.length, "mapping")} point at an inactive channel type.`,
-            examples: rows5.map(label2)
+            examples: rows5.map(label3)
           } : { pass: true, detail: "Every mapping points at an active channel type." };
         }
       ),
@@ -116571,12 +116571,12 @@ var readiness10 = {
             org,
             "PresentationPage.Status != 'Active'"
           );
-          const label2 = (r) => `${r.Presentation?.Name ?? "?"} \u2192 ${r.PresentationPage?.Name ?? "?"}`;
+          const label3 = (r) => `${r.Presentation?.Name ?? "?"} \u2192 ${r.PresentationPage?.Name ?? "?"}`;
           const scope2 = checkedNote5(s11);
           return rows5.length ? {
             pass: false,
             detail: `${plural(rows5.length, "inactive page")} in active presentations. ${scope2}`,
-            examples: rows5.slice(0, 20).map(label2)
+            examples: rows5.slice(0, 20).map(label3)
           } : { pass: true, detail: `No active presentation includes an inactive page. ${scope2}` };
         }
       ),
@@ -117481,7 +117481,7 @@ init_helpers2();
 
 // src/studio/readiness/features/_field-access.ts
 init_helpers2();
-async function fieldUsersReadResult(org, object3, label2) {
+async function fieldUsersReadResult(org, object3, label3) {
   const profiles = await fieldProfiles(org);
   if (!profiles.length)
     return {
@@ -117515,10 +117515,10 @@ async function fieldUsersReadResult(org, object3, label2) {
   ) : totals;
   const missing = without.reduce((n2, r) => n2 + Number(r.cnt ?? 0), 0);
   if (!missing)
-    return { pass: true, detail: `All ${plural(total, "active field user")} can read ${label2}.` };
+    return { pass: true, detail: `All ${plural(total, "active field user")} can read ${label3}.` };
   return {
     pass: false,
-    detail: grants.length ? `${missing} of ${plural(total, "active field user")} can't read ${label2}.` : `No profile or permission set grants Read on ${label2}.`,
+    detail: grants.length ? `${missing} of ${plural(total, "active field user")} can't read ${label3}.` : `No profile or permission set grants Read on ${label3}.`,
     examples: without.map((r) => `${r.pn}: ${plural(Number(r.cnt ?? 0), "user")}`)
   };
 }
@@ -118706,10 +118706,10 @@ var readiness17 = {
           const problems = REQUIRED_PSLS.flatMap((p) => {
             const r = found.get(p.name);
             if (!r) return [`${p.label}: not in this org`];
-            const label2 = String(r.MasterLabel ?? p.label);
+            const label3 = String(r.MasterLabel ?? p.label);
             const total = Number(r.TotalLicenses ?? 0);
-            if (total === 0) return [`${label2}: none provisioned`];
-            return Number(r.UsedLicenses ?? 0) >= total ? [`${label2}: all ${total} in use`] : [];
+            if (total === 0) return [`${label3}: none provisioned`];
+            return Number(r.UsedLicenses ?? 0) >= total ? [`${label3}: all ${total} in use`] : [];
           });
           return problems.length ? {
             pass: false,
@@ -119080,10 +119080,10 @@ var DSTR = "DeviceSyncTransactionRecord";
 var sobjectOf3 = (r) => String(r.fields.SObject ?? "");
 var isObject2 = (r, names5) => names5.some((n2) => n2.toLowerCase() === sobjectOf3(r).toLowerCase());
 var isTrue = (v) => v === true || String(v).toLowerCase() === "true";
-function fieldFix(r, field3, from, to, label2) {
+function fieldFix(r, field3, from, to, label3) {
   return {
     kind: "setConfigField",
-    label: label2,
+    label: label3,
     category: "DbSchema",
     developerName: r.developerName,
     recordLabel: dbSchemaLabel(r),
@@ -120143,11 +120143,11 @@ var readiness19 = {
             "%BrickToTerritory%",
             "%Affiliation%Align%"
           ]);
-          const label2 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
+          const label3 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
           return rows5.length ? {
             pass: false,
             detail: `${plural(rows5.length, "failed run")} in the last 14 days.`,
-            examples: rows5.map(label2)
+            examples: rows5.map(label3)
           } : { pass: true, detail: "No failed runs in the last 14 days." };
         }
       ),
@@ -120201,7 +120201,7 @@ var readiness20 = {
         org
       );
     });
-    const label2 = (r) => r.label || r.developerName;
+    const label3 = (r) => r.label || r.developerName;
     return Promise.all([
       runCheck(
         {
@@ -120260,7 +120260,7 @@ var readiness20 = {
           return bad.length ? {
             pass: false,
             detail: `${plural(bad.length, "name")} in ${plural(new Set(bad.map((b) => b.r.developerName)).size, "action")} match nothing usable in the org.`,
-            examples: bad.map((b) => `${label2(b.r)}: ${b.f.title}`),
+            examples: bad.map((b) => `${label3(b.r)}: ${b.f.title}`),
             fixes: bad.flatMap((b) => b.f.fixes ?? [])
           } : {
             pass: true,
@@ -120289,7 +120289,7 @@ var readiness20 = {
           return hits.length ? {
             pass: false,
             detail: `${plural(hits.length, "action")} contain an org-specific URL. Check them after a sandbox refresh or migration.`,
-            examples: hits.map(label2)
+            examples: hits.map(label3)
           } : { pass: true, detail: "No active action contains an org-specific URL." };
         }
       ),
@@ -120314,7 +120314,7 @@ var readiness20 = {
           return bad.length ? {
             pass: false,
             detail: `${plural(bad.length, "URL action")} use http://.`,
-            examples: bad.map(label2)
+            examples: bad.map(label3)
           } : {
             pass: true,
             detail: `${plural(urls.length, "URL action")} checked; all use https or a relative path.`
@@ -120344,7 +120344,7 @@ var readiness20 = {
           return bad.length ? {
             pass: false,
             detail: `${plural(bad.length, "action")} target an object with no active DB Schema record.`,
-            examples: bad.map((r) => `${label2(r)} (${String(r.fields.SObject)})`)
+            examples: bad.map((r) => `${label3(r)} (${String(r.fields.SObject)})`)
           } : {
             pass: true,
             detail: `${plural(targets.length, "record action")} checked; each object syncs.`
@@ -121981,7 +121981,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       }
       try {
         const devName = `DbSchema_${objectName}`;
-        const label2 = `DbSchema ${objectName}`;
+        const label3 = `DbSchema ${objectName}`;
         const catQuery = `SELECT Id FROM LifeSciConfigCategory WHERE Category = 'DbSchema' LIMIT 1`;
         const catResult = await cachedToolingQuery(catQuery, effectiveOrg);
         if (!catResult.success || !catResult.data?.records?.length) {
@@ -122016,7 +122016,7 @@ No DbSchema category found. Ensure LSC is installed.`
           "LifeSciConfigRecord",
           {
             DeveloperName: devName,
-            MasterLabel: label2,
+            MasterLabel: label3,
             LifeSciConfigCategoryId: categoryId,
             IsActive: false,
             IsOrgLevel: false
@@ -122720,7 +122720,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       isActive: external_exports.boolean().optional().default(true).describe("Whether the tab is active on creation (default: true)"),
       targetOrg: external_exports.string().optional().describe("Optional: specific org to create in")
     },
-    async ({ label: label2, developerName, tabName, tabOrder, profiles, isActive, targetOrg }) => {
+    async ({ label: label3, developerName, tabName, tabOrder, profiles, isActive, targetOrg }) => {
       const validation = await validateOrgConnection();
       const effectiveOrg = targetOrg || validation.targetOrg;
       if (!effectiveOrg) {
@@ -122769,7 +122769,7 @@ Ensure LSC is installed and the Mobile UI Settings feature is enabled.`
           "LifeSciConfigRecord",
           {
             DeveloperName: developerName,
-            MasterLabel: label2,
+            MasterLabel: label3,
             LifeSciConfigCategoryId: categoryId,
             IsActive: false,
             IsOrgLevel: false,
@@ -122855,7 +122855,7 @@ ${recordResult.error}` }
 `;
         message2 += `- **Developer Name:** \`${developerName}\`
 `;
-        message2 += `- **Label:** ${label2}
+        message2 += `- **Label:** ${label3}
 `;
         message2 += `- **Tab Name:** ${tabName}
 `;
@@ -128151,15 +128151,15 @@ ${instructions.command}
           message2 += "| PSL | Total | Used | Status |\n|-----|-------|------|--------|\n";
           for (const record2 of pslResult.data.records) {
             const r = record2;
-            const label2 = r.MasterLabel;
+            const label3 = r.MasterLabel;
             const total = r.TotalLicenses;
             const used2 = r.UsedLicenses;
             foundNames.add(r.DeveloperName);
             const status = total > 0 ? "\u2705" : "\u274C";
-            message2 += `| ${label2} | ${total} | ${used2} | ${status} |
+            message2 += `| ${label3} | ${total} | ${used2} | ${status} |
 `;
             if (total === 0) {
-              issues.push(`PSL "${label2}" has 0 total licenses \u2014 contact Salesforce account team`);
+              issues.push(`PSL "${label3}" has 0 total licenses \u2014 contact Salesforce account team`);
             }
           }
           message2 += "\n";
@@ -128640,8 +128640,8 @@ ${instructions.command}
             if (userBriefingsResult.success && userBriefingsResult.data?.records?.length) {
               const ps = userBriefingsResult.data.records[0];
               const psData = ps["PermissionSet"];
-              const label2 = psData?.Label || "assigned";
-              message2 += `\u2705 Has Use Briefings permission (via **${label2}**)
+              const label3 = psData?.Label || "assigned";
+              message2 += `\u2705 Has Use Briefings permission (via **${label3}**)
 `;
             } else {
               message2 += "\u274C User does NOT have Use Briefings permission (PermissionsStoriesUser) assigned\n";
@@ -129395,12 +129395,12 @@ function isoTime(v) {
   const at2 = Date.parse(str23(v));
   return Number.isFinite(at2) ? new Date(at2).toISOString() : "";
 }
-function build(kind, name, label2, r, type, live = false) {
+function build(kind, name, label3, r, type, live = false) {
   return {
     id: `${kind}:${name}`,
     kind,
     name,
-    label: label2,
+    label: label3,
     lastModifiedAt: isoTime(r.LastModifiedDate),
     lastModifiedBy: modifiedBy(r),
     target: `metadata:${type}:${name}`,
@@ -129412,10 +129412,10 @@ function layoutItems(rows5, scope2) {
   const out = [];
   for (const r of rows5) {
     const entity = str23(nested(r, "EntityDefinition").QualifiedApiName) || str23(r.TableEnumOrId);
-    const label2 = str23(r.Name);
-    if (!entity || !label2) continue;
-    const name = resolveName(scope2, `${entity}-${label2}`);
-    if (name !== null) out.push(build("layout", name, label2, r, "Layout"));
+    const label3 = str23(r.Name);
+    if (!entity || !label3) continue;
+    const name = resolveName(scope2, `${entity}-${label3}`);
+    if (name !== null) out.push(build("layout", name, label3, r, "Layout"));
   }
   return out;
 }
@@ -130128,9 +130128,9 @@ async function flexiPageRows(since, org) {
       org
     );
     for (const t of trail) {
-      const label2 = text5(t.Display).replace(/^[^:]*:\s*/, "").trim().toLowerCase();
+      const label3 = text5(t.Display).replace(/^[^:]*:\s*/, "").trim().toLowerCase();
       const name = text5(t.CreatedBy?.Name);
-      if (label2 && name && !who.has(label2)) who.set(label2, name);
+      if (label3 && name && !who.has(label3)) who.set(label3, name);
     }
   } catch {
     return rows5;
@@ -131588,9 +131588,9 @@ var unused = (d, ipadNote = "The iPad ignores this.") => ({
   ipad: "unused",
   ipadNote
 });
-var str24 = (name, label2, description) => used({ name, label: label2, type: "String", ...description ? { description } : {} });
-var bool2 = (name, label2, def = "false", description) => used({ name, label: label2, type: "Boolean", default: def, ...description ? { description } : {} });
-var int3 = (name, label2, min = 1, max = 9999, description) => used({ name, label: label2, type: "Integer", min, max, ...description ? { description } : {} });
+var str24 = (name, label3, description) => used({ name, label: label3, type: "String", ...description ? { description } : {} });
+var bool2 = (name, label3, def = "false", description) => used({ name, label: label3, type: "Boolean", default: def, ...description ? { description } : {} });
+var int3 = (name, label3, min = 1, max = 9999, description) => used({ name, label: label3, type: "Integer", min, max, ...description ? { description } : {} });
 var MOBILE_HEIGHT = used({
   name: "mobileHeight",
   label: "Height on iPad (pt)",
@@ -131616,7 +131616,7 @@ var GRL_KEYS = [
   str24("viewAllComponent", "View all component"),
   str24("DisplayAsMobile", "Display as (mobile)")
 ];
-var range = (prefix, label2, n2) => Array.from({ length: n2 }, (_2, i) => bool2(`${prefix}${i + 1}`, `${label2} ${i + 1}`, "false"));
+var range = (prefix, label3, n2) => Array.from({ length: n2 }, (_2, i) => bool2(`${prefix}${i + 1}`, `${label3} ${i + 1}`, "false"));
 var DYNAMIC_LIST_PROPS = [
   str24("relatedListApiName", "Related list"),
   str24("parentFieldApiName", "Parent field"),
@@ -132179,10 +132179,10 @@ var STANDARD = [
     ["flowruntime:interview", "Flow", "a flow", ["HomePage", "RecordPage"]],
     ["flexipage:tabset", "Tabs", "its tabs and what's in them", ["RecordPage"]]
   ].map(
-    ([component2, label2, needs, pages]) => ({
+    ([component2, label3, needs, pages]) => ({
       key: component2,
       component: component2,
-      label: label2,
+      label: label3,
       group: "Standard",
       pages,
       properties: [],
@@ -132429,7 +132429,7 @@ function fixProgress(id2) {
 }
 function planFixSteps(fix, phase) {
   const apply = phase === "apply";
-  const write3 = (label2) => apply ? [{ key: "write", label: label2 }] : [];
+  const write3 = (label3) => apply ? [{ key: "write", label: label3 }] : [];
   const read2 = (what) => ({
     key: "read",
     label: apply ? `Re-checking ${what} hasn't changed` : `Reading ${what}`
@@ -132540,24 +132540,24 @@ function planFixSteps(fix, phase) {
         ...apply ? [{ key: "deploy", label: `Deploying ${fix.layoutLabel}` }] : []
       ];
     case "editMetadata": {
-      const label2 = fix.doc.label;
+      const label3 = fix.doc.label;
       const type = fix.doc.type;
       return [
         {
           key: "retrieve",
-          label: `${apply ? "Re-reading" : "Reading"} ${label2} from the org${apply ? " to check nothing changed" : ""}`
+          label: `${apply ? "Re-reading" : "Reading"} ${label3} from the org${apply ? " to check nothing changed" : ""}`
         },
-        { key: "diff", label: `Building the diff for ${label2}` },
+        { key: "diff", label: `Building the diff for ${label3}` },
         // A Lightning page's reach is only read on request from the review dialog: it means reading every app.
         ...type === "ListView" || type === "FlexiPage" || apply ? [] : [
           {
             key: "reach",
-            label: type === "CompactLayout" ? `Finding the record types ${label2} reaches` : type === "CustomApplication" ? `Finding the profiles that can open ${label2}` : `Finding the profiles ${label2} reaches`
+            label: type === "CompactLayout" ? `Finding the record types ${label3} reaches` : type === "CustomApplication" ? `Finding the profiles that can open ${label3}` : `Finding the profiles ${label3} reaches`
           }
         ],
         ...apply ? [] : [{ key: "production", label: "Checking whether this is a production org" }],
         ...(type === "Layout" || type === "CustomApplication") && !apply ? [{ key: "validate", label: "Validating the change" }] : [],
-        ...apply ? [{ key: "deploy", label: `Deploying ${label2}` }] : []
+        ...apply ? [{ key: "deploy", label: `Deploying ${label3}` }] : []
       ];
     }
     case "editPresentation": {
@@ -132601,14 +132601,14 @@ function planFixSteps(fix, phase) {
         ] : []
       ];
     case "copyForProfile": {
-      const label2 = fix.doc.label;
+      const label3 = fix.doc.label;
       return [
         {
           key: "retrieve",
-          label: `${apply ? "Re-reading" : "Reading"} ${label2}${fix.doc.type === "Layout" ? " and the profile" : ""} from the org`
+          label: `${apply ? "Re-reading" : "Reading"} ${label3}${fix.doc.type === "Layout" ? " and the profile" : ""} from the org`
         },
         ...fix.doc.type === "FlexiPage" ? [{ key: "apps", label: "Reading the apps that use it" }] : [],
-        { key: "diff", label: `Planning the ${fix.revert ? "move back" : "copy"} for ${label2}` },
+        { key: "diff", label: `Planning the ${fix.revert ? "move back" : "copy"} for ${label3}` },
         ...apply ? [
           {
             key: "deploy",
@@ -132883,8 +132883,8 @@ function titleOf(featureId) {
 }
 function featureForObject(objectName) {
   if (!objectName) return null;
-  const lower2 = objectName.toLowerCase();
-  return FEATURES.find((f) => f.objects.some((o) => o.toLowerCase() === lower2))?.id ?? null;
+  const lower3 = objectName.toLowerCase();
+  return FEATURES.find((f) => f.objects.some((o) => o.toLowerCase() === lower3))?.id ?? null;
 }
 function featureForRecord(rec) {
   const text12 = `${rec.developerName} ${rec.label || ""}`;
@@ -132909,8 +132909,8 @@ function featureTitle(featureId) {
   return titleOf(featureId);
 }
 function same2(a, b) {
-  const norm3 = (v) => v === null || v === void 0 ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
-  return norm3(a) === norm3(b);
+  const norm4 = (v) => v === null || v === void 0 ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  return norm4(a) === norm4(b);
 }
 var assignmentName = (a) => `${a.level || "Profile"}: ${a.name}`;
 function change(kind, key5, rec, extra = {}) {
@@ -133070,16 +133070,16 @@ async function recentConfig(since, org, full) {
         latest: r
       });
   }
-  return [...byId.values()].map(({ dev, label: label2, categoryId, latest }) => {
+  return [...byId.values()].map(({ dev, label: label3, categoryId, latest }) => {
     const cat = category.get(categoryId) || "";
     const featureId = featureForRecord({
       kind: "record",
       category: cat,
       developerName: dev,
-      label: label2,
+      label: label3,
       fields: {}
     });
-    return recent("config", label2 || dev, featureId, latest, cat);
+    return recent("config", label3 || dev, featureId, latest, cat);
   });
 }
 async function recentHandlers(since, org, full) {
@@ -133289,12 +133289,12 @@ function countsOf(config2) {
     actions: config2.actions?.length ?? 0
   };
 }
-async function saveSnapshot(org, config2, label2) {
+async function saveSnapshot(org, config2, label3) {
   const createdAt = (/* @__PURE__ */ new Date()).toISOString();
   const id2 = createdAt.replace(/[:.]/g, "-");
   const meta = {
     id: id2,
-    label: label2?.trim() || `Snapshot ${createdAt.slice(0, 16).replace("T", " ")}`,
+    label: label3?.trim() || `Snapshot ${createdAt.slice(0, 16).replace("T", " ")}`,
     org,
     createdAt,
     counts: countsOf(config2)
@@ -133479,8 +133479,8 @@ async function contextWarnings(fix, fields, audience, org) {
   const relevant = fix.category === "UISchema" || fix.category === "DbSchema" || fix.category === "QuickAction" && value4("Location") === "HomePage";
   if (!relevant || !fix.active) return [];
   const records = (await fetchCategories(org, [fix.category])).filter((r) => r.isActive);
-  const lower2 = new Set(fix.profiles.map((p) => p.toLowerCase()));
-  const overlap = (names5) => names5.filter((n2) => lower2.has(n2.toLowerCase()));
+  const lower3 = new Set(fix.profiles.map((p) => p.toLowerCase()));
+  const overlap = (names5) => names5.filter((n2) => lower3.has(n2.toLowerCase()));
   const warnings = [];
   if (fix.category === "UISchema") {
     for (const tab of records.filter(
@@ -133881,12 +133881,12 @@ function assertBehavior(b) {
 }
 var sections = (root2) => childrenNamed(root2, "layoutSections");
 var sectionLabel = (sec2) => childText(sec2, "label") ?? "";
-var sectionName = (label2) => label2 ? `"${label2}"` : "Untitled section";
+var sectionName = (label3) => label3 ? `"${label3}"` : "Untitled section";
 function refOf2(root2, sec2) {
-  const label2 = sectionLabel(sec2);
+  const label3 = sectionLabel(sec2);
   return {
-    label: label2,
-    nth: sections(root2).filter((s11) => sectionLabel(s11) === label2).indexOf(sec2)
+    label: label3,
+    nth: sections(root2).filter((s11) => sectionLabel(s11) === label3).indexOf(sec2)
   };
 }
 function findSection(root2, ref3) {
@@ -135396,14 +135396,14 @@ async function readBundle(org, componentName) {
   return { bundle, jsResourceId, js: js2, others: others.sort() };
 }
 var xmlEscape = (s11) => s11.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-var bundleMetaXml = (label2, apiVersion2) => `<?xml version="1.0" encoding="UTF-8"?>
+var bundleMetaXml = (label3, apiVersion2) => `<?xml version="1.0" encoding="UTF-8"?>
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>${apiVersion2}</apiVersion>
     <isExposed>false</isExposed>
-    <masterLabel>${xmlEscape(label2)}</masterLabel>
+    <masterLabel>${xmlEscape(label3)}</masterLabel>
 </LightningComponentBundle>
 `;
-async function createBundle(org, componentName, label2, code, onStatus) {
+async function createBundle(org, componentName, label3, code, onStatus) {
   const problem = lwcNameProblem(componentName);
   if (problem) return { ok: false, error: problem };
   const dir = fs17.mkdtempSync(path17.join(os5.tmpdir(), "studio-script-bundle-"));
@@ -135413,7 +135413,7 @@ async function createBundle(org, componentName, label2, code, onStatus) {
     fs17.writeFileSync(path17.join(folder, `${componentName}.js`), code, "utf-8");
     fs17.writeFileSync(
       path17.join(folder, `${componentName}.js-meta.xml`),
-      bundleMetaXml(label2, await orgApiVersion(org)),
+      bundleMetaXml(label3, await orgApiVersion(org)),
       "utf-8"
     );
     const res = await (onStatus ? deployMetadata(dir, org, onStatus) : deployMetadata(dir, org));
@@ -136579,13 +136579,13 @@ var COMPACT_OPS = /* @__PURE__ */ new Set(["moveCompactField", "removeCompactFie
 var isCompactFix = (fix) => fix.doc.type === "CompactLayout";
 async function compactReach(fix, org) {
   const types3 = await compactLayoutRecordTypes(fix.doc.fullName, org);
-  const label2 = fix.doc.label;
+  const label3 = fix.doc.label;
   if (!types3)
-    return `Deploys ${label2} to the org \u2014 every record type assigned this compact layout gets the change, for every profile.`;
+    return `Deploys ${label3} to the org \u2014 every record type assigned this compact layout gets the change, for every profile.`;
   if (!types3.length)
-    return `Deploys ${label2} to the org. No record type is assigned this compact layout.`;
+    return `Deploys ${label3} to the org. No record type is assigned this compact layout.`;
   const shown2 = types3.length > 4 ? `${types3.slice(0, 4).join(", ")} and ${types3.length - 4} more` : types3.join(", ");
-  return types3.length === 1 ? `Deploys ${label2} to the org \u2014 it's the compact layout for the ${shown2} record type, for every profile.` : `Deploys ${label2} to the org \u2014 it's the compact layout for ${types3.length} record types (${shown2}), for every profile.`;
+  return types3.length === 1 ? `Deploys ${label3} to the org \u2014 it's the compact layout for the ${shown2} record type, for every profile.` : `Deploys ${label3} to the org \u2014 it's the compact layout for ${types3.length} record types (${shown2}), for every profile.`;
 }
 function applyFixOps(fix, root2) {
   const ops2 = fix.ops;
@@ -136765,12 +136765,12 @@ async function planEditFlexiPage(fix, doc, org, progress, forApply = false) {
   if (production) preview.production = true;
   return { preview, root: result2.root, inverse: result2.inverse };
 }
-function appReachWarning(label2, profiles) {
+function appReachWarning(label3, profiles) {
   if (!profiles)
-    return `Deploys ${label2} to the org \u2014 every profile that can open this app gets the change.`;
-  if (!profiles.length) return `Deploys ${label2} to the org. No profile can open this app.`;
+    return `Deploys ${label3} to the org \u2014 every profile that can open this app gets the change.`;
+  if (!profiles.length) return `Deploys ${label3} to the org. No profile can open this app.`;
   const shown2 = profiles.length > 4 ? `${profiles.slice(0, 4).join(", ")} and ${profiles.length - 4} more` : profiles.join(", ");
-  return profiles.length === 1 ? `Deploys ${label2} to the org \u2014 it's the app for ${shown2}, who get the change.` : `Deploys ${label2} to the org \u2014 ${profiles.length} profiles can open it (${shown2}), and they all get the change.`;
+  return profiles.length === 1 ? `Deploys ${label3} to the org \u2014 it's the app for ${shown2}, who get the change.` : `Deploys ${label3} to the org \u2014 ${profiles.length} profiles can open it (${shown2}), and they all get the change.`;
 }
 async function planEditApp(fix, doc, org, progress, forApply = false) {
   const preview = { org, title: fix.label, changes: [], warnings: [] };
@@ -136831,16 +136831,16 @@ var SHARED_KINDS = {
   territory: "territory",
   territoryAndSubordinates: "territory and subordinates"
 };
-function listViewReach(label2, sharedTo) {
+function listViewReach(label3, sharedTo) {
   if (!sharedTo)
-    return `Deploys ${label2} to the org - it's shared with all users, and they all get the change.`;
+    return `Deploys ${label3} to the org - it's shared with all users, and they all get the change.`;
   if (!sharedTo.length)
-    return `Deploys ${label2} to the org. It isn't shared with anyone but its owner.`;
+    return `Deploys ${label3} to the org. It isn't shared with anyone but its owner.`;
   const shown2 = sharedTo.slice(0, 4).map(
     (s11) => s11.name ? `${SHARED_KINDS[s11.kind] ?? s11.kind} ${s11.name}` : SHARED_KINDS[s11.kind] ?? s11.kind
   );
   const more = sharedTo.length > 4 ? ` and ${sharedTo.length - 4} more` : "";
-  return `Deploys ${label2} to the org - it's shared with ${shown2.join(", ")}${more}, and everyone it's shared with gets the change.`;
+  return `Deploys ${label3} to the org - it's shared with ${shown2.join(", ")}${more}, and everyone it's shared with gets the change.`;
 }
 async function planEditListView(fix, doc, org, progress, forApply = false) {
   const preview = { org, title: fix.label, changes: [], warnings: [] };
@@ -140088,17 +140088,17 @@ async function toggleTriggerHandler(input, org) {
     true
   );
   if (!row) return unsupported(`No trigger handler named ${developerName}.`);
-  const label2 = String(row.MasterLabel ?? developerName);
+  const label3 = String(row.MasterLabel ?? developerName);
   const from = !!row.IsActive;
   if (from === input.active)
-    return { changes: [], note: `${label2} is already ${from ? "active" : "inactive"}.` };
+    return { changes: [], note: `${label3} is already ${from ? "active" : "inactive"}.` };
   return {
     changes: [
       {
         fix: {
           kind: "setActive",
-          label: `${input.active ? "Activate" : "Deactivate"} ${label2}`,
-          record: { type: "triggerHandler", developerName, label: label2 },
+          label: `${input.active ? "Activate" : "Deactivate"} ${label3}`,
+          record: { type: "triggerHandler", developerName, label: label3 },
           from,
           to: input.active
         }
@@ -141896,8 +141896,8 @@ function soqlString8(value4) {
 }
 var TELEMETRY_ROW_LIMIT = 1e4;
 function buildTelemetryQuery(availableFields2, filters2) {
-  const lower2 = new Set([...availableFields2].map((f) => f.toLowerCase()));
-  const fields = TELEMETRY_FIELDS.filter((f) => lower2.has(f.toLowerCase()));
+  const lower3 = new Set([...availableFields2].map((f) => f.toLowerCase()));
+  const fields = TELEMETRY_FIELDS.filter((f) => lower3.has(f.toLowerCase()));
   const where3 = [
     filters2.range ? `CreatedDate >= ${filters2.range.from} AND CreatedDate < ${filters2.range.to}` : `CreatedDate = LAST_N_DAYS:${Math.max(1, Math.floor(filters2.days))}`
   ];
@@ -142540,9 +142540,9 @@ function tablesFromArchive(files, user, access) {
   const consider2 = (key5, raw, matchedBy) => {
     const e = obj9(raw);
     const sobject2 = str30(e.SObject) ?? (matchedBy === "profile" ? key5 : key5.replace(/__c$/, ""));
-    const lower2 = sobject2.toLowerCase();
-    if (excluded.has(lower2) || e.IsActive === false) return;
-    if (access && access.governed.has(lower2) && !access.readable.has(lower2)) return;
+    const lower3 = sobject2.toLowerCase();
+    if (excluded.has(lower3) || e.IsActive === false) return;
+    if (access && access.governed.has(lower3) && !access.readable.has(lower3)) return;
     if (matchedBy === "permissionSet") {
       const sets = splitList3(e.PermissionSets);
       if (!sets.some((n2) => assigned.has(n2.toLowerCase()))) return;
@@ -142556,13 +142556,13 @@ function tablesFromArchive(files, user, access) {
       profileNames: /* @__PURE__ */ new Set(),
       permissionSets: /* @__PURE__ */ new Set()
     };
-    const existing = winners.get(lower2);
+    const existing = winners.get(lower3);
     if (!existing) {
-      winners.set(lower2, { entry, matchedBy });
+      winners.set(lower3, { entry, matchedBy });
     } else if (existing.matchedBy === matchedBy && entry.developerName.localeCompare(existing.entry.developerName) < 0) {
-      winners.set(lower2, { entry, matchedBy });
+      winners.set(lower3, { entry, matchedBy });
     } else if (existing.matchedBy === "permissionSet" && matchedBy === "profile") {
-      winners.set(lower2, { entry, matchedBy });
+      winners.set(lower3, { entry, matchedBy });
     }
   };
   for (const [key5, raw] of Object.entries(files.db)) consider2(key5, raw, "profile");
@@ -142570,7 +142570,7 @@ function tablesFromArchive(files, user, access) {
   return [...winners.values()].sort((a, b) => a.entry.sobject.localeCompare(b.entry.sobject));
 }
 function diffTables(compiled, dbSchema) {
-  const norm3 = (s11) => (s11 ?? "").replace(/\s+/g, " ").trim();
+  const norm4 = (s11) => (s11 ?? "").replace(/\s+/g, " ").trim();
   const left = new Map(compiled.map((t) => [t.entry.sobject.toLowerCase(), t]));
   const right = new Map(dbSchema.map((t) => [t.entry.sobject.toLowerCase(), t]));
   const differing = [];
@@ -142579,7 +142579,7 @@ function diffTables(compiled, dbSchema) {
   for (const [k, t] of left) {
     const other = right.get(k);
     if (!other) onlyCompiled.push(t.entry.sobject);
-    else if (norm3(t.entry.whereSoql) !== norm3(other.entry.whereSoql))
+    else if (norm4(t.entry.whereSoql) !== norm4(other.entry.whereSoql))
       differing.push(t.entry.sobject);
   }
   for (const [k, t] of right) if (!left.has(k)) onlyDbSchema.push(t.entry.sobject);
@@ -143176,8 +143176,8 @@ function renderVolumes(volumes, topTables = 15) {
       for (const t of terr.tables.slice(0, topTables)) {
         const via = t.note ?? (t.idTag ? `via ${t.idTag}` : "");
         const scope2 = mayOvercount(t) ? `org-wide count, ${t.sharingModel ?? "unknown"} sharing \u2014 upper bound` : "";
-        const label2 = t.status === "timed-out" ? "timed out" : t.status;
-        const note = t.status === "counted" ? [via, scope2].filter(Boolean).join("; ") : `**${label2}**: ${t.note ?? ""}`;
+        const label3 = t.status === "timed-out" ? "timed out" : t.status;
+        const note = t.status === "counted" ? [via, scope2].filter(Boolean).join("; ") : `**${label3}**: ${t.note ?? ""}`;
         out += `| ${t.sobject} | ${t.status === "counted" ? `${t.lowerBound ? "\u2265 " : ""}${fmt2(t.records)}` : "\u2014"} | ${fmt2(t.deviceRequests ?? void 0)} | ${t.matchedBy} | ${note.replace(/\|/g, "\\|")} |
 `;
       }
@@ -143228,7 +143228,7 @@ function telemetryCoverageNote(coverage, days) {
   return `\u{1F6A7} **Sampled:** more than ${fmt2(coverage.limit)} syncs matched the last ${days} day(s), so the newest syncs from ${slice} of the window were read${span}. Percentiles describe that sample, not every sync.`;
 }
 function renderTelemetry(summary, days) {
-  const row = (label2, d, unit) => `| ${label2} | ${d.n} | ${fmt2(d.p50)} | ${fmt2(d.p90)} | ${fmt2(d.p95)} | ${fmt2(d.max)} | ${unit} |
+  const row = (label3, d, unit) => `| ${label3} | ${d.n} | ${fmt2(d.p50)} | ${fmt2(d.p90)} | ${fmt2(d.p95)} | ${fmt2(d.max)} | ${unit} |
 `;
   const o = summary.outcomes;
   let out = `**Window:** last ${days} day(s) \xB7 **Syncs:** ${summary.samples} \xB7 **Failure rate:** ${fmt2(summary.failureRatePct)}%
@@ -144403,6 +144403,7 @@ function compareSides(defs, a, b) {
       ...base2.label && base2.label !== base2.name ? { label: base2.label } : {},
       featureId,
       featureTitle: featureTitle(featureId),
+      ...x?.object ?? y?.object ? { object: x?.object ?? y?.object } : {},
       status,
       ...x?.ipad || y?.ipad ? { ipad: true } : {},
       ...x?.managed || y?.managed ? { managed: true } : {},
@@ -144691,8 +144692,8 @@ ${text12.replace(/\r\n/g, "\n")}`);
       continue;
     }
     if (def.type === "CustomLabels") {
-      for (const label3 of root2.children.filter((c) => c.tag === LABEL_CHILD.tag)) {
-        const name2 = childText(label3, "fullName") ?? "";
+      for (const label4 of root2.children.filter((c) => c.tag === LABEL_CHILD.tag)) {
+        const name2 = childText(label4, "fullName") ?? "";
         out.push({
           ...base2,
           ...stampOf(listing.get(listingKey(LABEL_CHILD.type, name2))),
@@ -144701,19 +144702,19 @@ ${text12.replace(/\r\n/g, "\n")}`);
           key: itemKey(LABEL_CHILD.type, name2),
           name: name2,
           featureId: null,
-          text: canonical(label3, "sorted")
+          text: canonical(label4, "sorted")
         });
       }
       continue;
     }
     const object3 = objectOf(def, fullName, root2);
-    const label2 = childText(root2, "label") ?? childText(root2, "masterLabel");
+    const label3 = childText(root2, "label") ?? childText(root2, "masterLabel");
     const name = def.type === "Profile" ? profileDisplayName(fullName) : fullName;
     out.push({
       ...base2,
       key: itemKey(def.type, fullName),
       name,
-      ...label2 && label2 !== name ? { label: label2 } : {},
+      ...label3 && label3 !== name ? { label: label3 } : {},
       featureId: featureForObject(object3),
       object: object3,
       ...def.mode === "entries" ? { values: permissionEntries(root2) } : { text: canonical(root2, def.mode) },
@@ -144777,6 +144778,106 @@ function splitObject(object3, root2, base2, listing) {
     text: canonical({ ...root2, children: rest }, "sorted")
   });
   return out;
+}
+
+// src/studio/compare/references.ts
+function sideKnowledge(listed, listedTypes, readKeys) {
+  const members = /* @__PURE__ */ new Set();
+  for (const p of listed) {
+    members.add(listingKey(p.type, p.fullName));
+    const decoded = safeDecode(p.fullName);
+    if (decoded !== p.fullName) members.add(listingKey(p.type, decoded));
+  }
+  return { listedTypes: new Set(listedTypes), members, readKeys: new Set(readKeys) };
+}
+function safeDecode(s11) {
+  try {
+    return decodeURIComponent(s11);
+  } catch {
+    return s11;
+  }
+}
+var isCustom = (name) => name.includes("__");
+function member(k, type, name) {
+  if (!k.listedTypes.has(type)) return void 0;
+  return k.members.has(listingKey(type, name)) || k.members.has(listingKey(type, safeDecode(name)));
+}
+function existsOn(k, tag, id2) {
+  if (!id2) return void 0;
+  switch (tag) {
+    case "applicationVisibilities":
+      return id2.startsWith("standard__") ? void 0 : member(k, "CustomApplication", id2);
+    case "tabVisibilities":
+      return isCustom(id2) ? member(k, "CustomTab", id2) : void 0;
+    case "classAccesses":
+      return member(k, "ApexClass", id2);
+    case "pageAccesses":
+      return member(k, "ApexPage", id2);
+    case "flowAccesses":
+      return member(k, "Flow", id2);
+    case "customPermissions":
+      return member(k, "CustomPermission", id2);
+    case "objectPermissions":
+    case "customMetadataTypeAccesses":
+    case "customSettingAccesses":
+      return isCustom(id2) ? member(k, "CustomObject", id2) : void 0;
+    case "layoutAssignments":
+      return member(k, "Layout", id2.split(" \xB7 ")[0]);
+    case "fieldPermissions":
+    case "recordTypeVisibilities": {
+      const dot = id2.indexOf(".");
+      if (dot < 0) return void 0;
+      const object3 = id2.slice(0, dot);
+      const field3 = tag === "fieldPermissions";
+      if (isCustom(object3) && member(k, "CustomObject", object3) === false) return false;
+      if (!k.readKeys.has(itemKey("CustomObject", object3))) return void 0;
+      if (field3 && !isCustom(id2.slice(dot + 1))) return void 0;
+      return k.readKeys.has(itemKey(field3 ? "CustomField" : "RecordType", id2));
+    }
+    default:
+      return void 0;
+  }
+}
+function splitEntry(key5) {
+  const space = key5.indexOf(" ");
+  if (space < 0) return { tag: key5, id: "" };
+  let id2 = key5.slice(space + 1);
+  while (id2.endsWith(" \xB7")) id2 = id2.slice(0, -2);
+  return { tag: key5.slice(0, space), id: id2 };
+}
+var ENTRY_TYPES = /* @__PURE__ */ new Set(["Profile", "PermissionSet"]);
+function dropMissingReferences(a, b, ka, kb) {
+  const left = {};
+  const byKeyB = new Map(
+    b.filter((i) => ENTRY_TYPES.has(i.type) && i.values).map((i) => [i.key, i])
+  );
+  const dropA = /* @__PURE__ */ new Map();
+  for (const x of a) {
+    const y = byKeyB.get(x.key);
+    if (!ENTRY_TYPES.has(x.type) || !x.values || !y?.values) continue;
+    const drop = /* @__PURE__ */ new Set();
+    for (const name of /* @__PURE__ */ new Set([...Object.keys(x.values), ...Object.keys(y.values)])) {
+      if ((x.values[name] ?? "") === (y.values[name] ?? "")) continue;
+      const { tag, id: id2 } = splitEntry(name);
+      if (existsOn(ka, tag, id2) === false || existsOn(kb, tag, id2) === false) drop.add(name);
+    }
+    if (!drop.size) continue;
+    dropA.set(x.key, drop);
+    left[x.type] = (left[x.type] ?? 0) + drop.size;
+  }
+  if (!dropA.size) return { a, b, left };
+  const strip = (items) => items.map((i) => {
+    const drop = dropA.get(i.key);
+    if (!drop || !i.values) return i;
+    return {
+      ...i,
+      values: Object.fromEntries(Object.entries(i.values).filter(([n2]) => !drop.has(n2)))
+    };
+  });
+  return { a: strip(a), b: strip(b), left };
+}
+function leftOutNote(count3) {
+  return `Left out ${count3.toLocaleString("en-US")} ${count3 === 1 ? "entry" : "entries"} about apps, tabs, objects, fields and other things that exist in only one org.`;
 }
 
 // src/studio/compare/job.ts
@@ -145040,6 +145141,9 @@ async function runCompare(job, deps) {
     readBase(job, "b", job.otherOrg, deps)
   ]);
   const notes = [];
+  const leftOut = /* @__PURE__ */ new Map();
+  let listA = [];
+  let listB = [];
   if (scope2 !== "config") {
     const version3 = lowerVersion(a.version, b.version);
     if (a.version && b.version && a.version !== b.version)
@@ -145061,7 +145165,7 @@ async function runCompare(job, deps) {
         return [];
       }
     };
-    const [listA, listB] = await Promise.all([list2(a), list2(b)]);
+    [listA, listB] = await Promise.all([list2(a), list2(b)]);
     const refs = mergeReferences(configReferences(a.config), configReferences(b.config));
     const members = selectMembers(scope2, [listA, listB], refs);
     if (members.cut)
@@ -145079,8 +145183,36 @@ async function runCompare(job, deps) {
     a.read.items = a.read.items.filter(keep);
     b.read.items = b.read.items.filter(keep);
   }
+  const defs = sectionDefs(scope2);
+  if (scope2 !== "config") {
+    const known = (side, listing) => sideKnowledge(
+      listing,
+      typesFor(scope2).map((t) => t.type).filter((t) => !side.read.errors[sectionId(t)]),
+      side.read.items.filter(
+        (i) => i.type === "CustomObject" || i.type === "CustomField" || i.type === "RecordType"
+      ).map((i) => i.key)
+    );
+    const dropped = dropMissingReferences(
+      a.read.items,
+      b.read.items,
+      known(a, listA),
+      known(b, listB)
+    );
+    a.read.items = dropped.a;
+    b.read.items = dropped.b;
+    for (const [type, count3] of Object.entries(dropped.left)) {
+      const def = defs.find((d) => d.id === sectionId(type));
+      if (def) def.note = [def.note, leftOutNote(count3)].filter(Boolean).join(" ");
+      leftOut.set(sectionId(type), count3);
+    }
+  }
   return step2(job, "both:compare", async () => {
-    const { sections: sections2, items, counts: counts2 } = compareSides(sectionDefs(scope2), a.read, b.read);
+    const { sections: sections2, items, counts: counts2 } = compareSides(defs, a.read, b.read);
+    for (const s11 of sections2) {
+      const n2 = leftOut.get(s11.id);
+      if (n2 && !s11.counts.onlyA && !s11.counts.onlyB && !s11.counts.differs)
+        notes.push(`${s11.title}: ${leftOutNote(n2)}`);
+    }
     return {
       a: a.info,
       b: b.info,
@@ -145092,6 +145224,315 @@ async function runCompare(job, deps) {
       notes
     };
   });
+}
+
+// src/studio/compare/copy-read.ts
+init_collect();
+init_helpers2();
+
+// src/studio/compare/copy.ts
+init_helpers2();
+var aName = (ctx) => ctx.aLabel?.trim() || "A";
+var bName = (ctx) => ctx.bLabel?.trim() || "B";
+var neverDeletes = (ctx) => `Copying never deletes what only ${bName(ctx)} has.`;
+var SYSTEM_FIELDS2 = {
+  DbSchema: /* @__PURE__ */ new Set(["Status", "Errors"])
+};
+var recordKeyOf = (itemKey2) => itemKey2.startsWith("config:") ? itemKey2.slice("config:".length) : null;
+var norm2 = (v) => v === null || v === void 0 ? "" : String(v);
+var isEmpty2 = (v) => v === null || v === void 0 || v === "";
+var isScalar2 = (v) => v === null || ["string", "number", "boolean"].includes(typeof v);
+var lower = (s11) => s11.toLowerCase();
+function matchNames(names5, available) {
+  const byName = new Map(available.map((n2) => [lower(n2), n2]));
+  const found = [];
+  const missing = [];
+  for (const n2 of names5) {
+    const hit = byName.get(lower(n2));
+    if (hit) {
+      if (!found.includes(hit)) found.push(hit);
+    } else missing.push(n2);
+  }
+  return { found, missing };
+}
+var listOf2 = (rec, level) => rec.assignments.filter((a) => (a.level || "Profile") === level).map((a) => a.name);
+var label2 = (rec) => rec.label || rec.developerName;
+function refOf3(rec) {
+  return rec.kind === "triggerHandler" ? { type: "triggerHandler", developerName: rec.developerName, label: label2(rec) } : {
+    type: "config",
+    category: rec.category,
+    developerName: rec.developerName,
+    label: label2(rec)
+  };
+}
+function createFix(a, ctx) {
+  const notes = [];
+  if (!a.category)
+    return { skip: `Its category isn't known, so Studio can't create it in ${bName(ctx)}.` };
+  const skip = SYSTEM_FIELDS2[a.category];
+  const fields = [];
+  for (const [name, value4] of Object.entries(a.fields)) {
+    if (skip?.has(name) || isEmpty2(value4)) continue;
+    if (!isScalar2(value4))
+      return { skip: `Its ${name} value isn't plain text, a number or true/false.` };
+    const dataType = a.fieldTypes[name];
+    fields.push({ name, value: value4, ...dataType ? { dataType } : {} });
+  }
+  if (a.category === "DbSchema" && ctx.bObjects) {
+    const obj12 = String(a.fields.SObject ?? "");
+    if (obj12 && !ctx.bObjects.has(lower(obj12)))
+      return { skip: `${obj12} isn't an object in ${bName(ctx)}, so it can't sync there.` };
+  }
+  const inField = fields.find((f) => f.name === "Profiles" && typeof f.value === "string");
+  if (inField) {
+    const wanted = splitList(inField.value);
+    const { found, missing } = matchNames(wanted, ctx.bProfiles);
+    if (wanted.length && !found.length)
+      return {
+        skip: `Every profile it names (${missing.join(", ")}) is missing in ${bName(ctx)}, and with none listed it would show to every profile.`
+      };
+    if (missing.length)
+      notes.push(`Not in ${bName(ctx)}, left off Profiles: ${missing.join(", ")}.`);
+    inField.value = found.join(String(inField.value).includes(";") ? ";" : ", ");
+  }
+  const wantedProfiles = listOf2(a, "Profile");
+  const profiles = matchNames(wantedProfiles, ctx.bProfiles);
+  if (profiles.missing.length)
+    notes.push(
+      `Profiles ${bName(ctx)} doesn't have, not assigned: ${profiles.missing.join(", ")}.`
+    );
+  const sets = matchNames(listOf2(a, "PermissionSet"), ctx.bPermissionSets);
+  if (sets.missing.length)
+    notes.push(
+      `Permission sets ${bName(ctx)} doesn't have, not assigned: ${sets.missing.join(", ")}.`
+    );
+  if (a.isOrgLevel)
+    notes.push("It's org level in A; Studio creates it assigned to profiles, not org level.");
+  const lostEveryProfile = wantedProfiles.length > 0 && profiles.found.length === 0;
+  const active2 = a.isActive === true && !lostEveryProfile;
+  if (a.isActive === true && lostEveryProfile)
+    notes.push(`None of its profiles are in ${bName(ctx)}, so it's created switched off.`);
+  const fix = {
+    kind: "createConfigRecord",
+    label: `Create ${label2(a)}`,
+    category: a.category,
+    developerName: a.developerName,
+    recordLabel: label2(a),
+    fields,
+    profiles: profiles.found,
+    permissionSets: sets.found,
+    active: active2
+  };
+  const affects = MOBILE_CATEGORIES.has(a.category) ? [.../* @__PURE__ */ new Set([...profiles.found, ...splitList(inField?.value)])] : [];
+  return { fix, ...affects.length ? { affects } : {}, notes };
+}
+function updateFixes(a, b, ctx) {
+  const changes = [];
+  const skipped = [];
+  const notes = [];
+  const mobile = MOBILE_CATEGORIES.has(b.category);
+  const bProfileNames = listOf2(b, "Profile");
+  const reach = (extra = []) => {
+    const all = [.../* @__PURE__ */ new Set([...bProfileNames, ...extra])];
+    return mobile && all.length ? { affects: all } : {};
+  };
+  if (a.category !== b.category) {
+    return {
+      changes,
+      skipped: [
+        `It's a ${a.category} record in ${aName(ctx)} and a ${b.category} record in ${bName(ctx)}.`
+      ],
+      notes
+    };
+  }
+  if (a.kind === "record") {
+    const system = SYSTEM_FIELDS2[b.category];
+    for (const name of Object.keys(a.fields).sort()) {
+      if (system?.has(name)) continue;
+      const to = a.fields[name];
+      const inB = name in b.fields;
+      const from = b.fields[name];
+      if (inB && norm2(from) === norm2(to)) continue;
+      if (isEmpty2(to)) {
+        skipped.push(
+          `${name} is empty in ${aName(ctx)}; copying doesn't clear a value in ${bName(ctx)}.`
+        );
+        continue;
+      }
+      if (!inB) {
+        skipped.push(
+          `${bName(ctx)} has no ${name} value yet; Studio edits values that exist, it doesn't add them.`
+        );
+        continue;
+      }
+      if (!isScalar2(to) || !isScalar2(from)) {
+        skipped.push(`${name} isn't plain text, a number or true/false.`);
+        continue;
+      }
+      let value4 = to;
+      if (name === "Profiles" && typeof to === "string") {
+        const wanted = splitList(to);
+        const { found, missing } = matchNames(wanted, ctx.bProfiles);
+        if (wanted.length && !found.length) {
+          skipped.push(
+            `Profiles: every profile ${aName(ctx)} names (${missing.join(", ")}) is missing in ${bName(ctx)}, and with none listed it would show to every profile.`
+          );
+          continue;
+        }
+        if (missing.length)
+          notes.push(`Not in ${bName(ctx)}, left off Profiles: ${missing.join(", ")}.`);
+        value4 = found.join(to.includes(";") ? ";" : ", ");
+        if (norm2(value4) === norm2(from)) continue;
+      }
+      changes.push({
+        fix: {
+          kind: "setConfigField",
+          label: `Set ${name} on ${label2(b)}`,
+          category: b.category,
+          developerName: b.developerName,
+          recordLabel: label2(b),
+          field: name,
+          from,
+          to: value4
+        },
+        ...reach(name === "Profiles" ? splitList(value4) : [])
+      });
+    }
+  }
+  if (a.kind === "record") {
+    const heldLower = new Set(bProfileNames.map(lower));
+    const wanted = listOf2(a, "Profile").filter((n2) => !heldLower.has(lower(n2)));
+    const { found, missing } = matchNames(wanted, ctx.bProfiles);
+    if (missing.length)
+      skipped.push(
+        `Profiles ${bName(ctx)} doesn't have, so they can't be assigned: ${missing.join(", ")}.`
+      );
+    if (found.length) {
+      changes.push({
+        fix: {
+          kind: "setProfileAssignments",
+          label: `Profiles on ${label2(b)}: add ${found.join(", ")}`,
+          category: b.category,
+          developerName: b.developerName,
+          recordLabel: label2(b),
+          from: bProfileNames,
+          to: [...bProfileNames, ...found]
+        },
+        ...mobile ? { affects: [.../* @__PURE__ */ new Set([...bProfileNames, ...found])] } : {}
+      });
+    }
+    const setsHeld = new Set(listOf2(b, "PermissionSet").map(lower));
+    const setsMissing = listOf2(a, "PermissionSet").filter((n2) => !setsHeld.has(lower(n2)));
+    if (setsMissing.length)
+      skipped.push(
+        `Permission set assignments aren't copied yet (${setsMissing.join(", ")}). Assign them in the Admin Console.`
+      );
+    if (a.isOrgLevel !== void 0 && b.isOrgLevel !== void 0 && a.isOrgLevel !== b.isOrgLevel)
+      skipped.push(
+        `It's ${a.isOrgLevel ? "org level" : "not org level"} in ${aName(ctx)} and ${b.isOrgLevel ? "org level" : "not"} in ${bName(ctx)}; Studio can't change that.`
+      );
+  }
+  if (a.isActive !== void 0 && b.isActive !== void 0 && a.isActive !== b.isActive) {
+    const to = a.isActive;
+    changes.push({
+      fix: {
+        kind: "setActive",
+        label: `${to ? "Activate" : "Deactivate"} ${label2(b)}`,
+        record: refOf3(b),
+        from: b.isActive,
+        to
+      },
+      ...reach()
+    });
+  }
+  return { changes, skipped, notes };
+}
+function planCopy(a, b, itemKeys, ctx) {
+  const flatA = flattenSnapshot(a);
+  const flatB = flattenSnapshot(b);
+  const plan3 = { changes: [], skipped: [], notes: [] };
+  for (const itemKey2 of [...new Set(itemKeys)]) {
+    const k = recordKeyOf(itemKey2);
+    const x = k ? flatA.get(k) : void 0;
+    const y = k ? flatB.get(k) : void 0;
+    const name = (x ?? y)?.developerName ?? itemKey2.replace(/^config:(record|th):/, "");
+    const skip = (why) => plan3.skipped.push({ key: itemKey2, name, why });
+    const note = (text12) => plan3.notes.push({ key: itemKey2, name, text: text12 });
+    if (!k) {
+      skip("Only Admin Console configuration can be copied. Metadata isn't supported yet.");
+      continue;
+    }
+    if (!x && !y) {
+      skip("It isn't in either org any more. Compare again.");
+      continue;
+    }
+    if (!x) {
+      skip(`Only ${bName(ctx)} has it. ${neverDeletes(ctx)}`);
+      continue;
+    }
+    if (!y) {
+      if (x.kind === "triggerHandler") {
+        skip(
+          `${bName(ctx)} has no trigger handler by this name. Handlers come with the package and can't be created.`
+        );
+        continue;
+      }
+      const created = createFix(x, ctx);
+      if ("skip" in created) {
+        skip(created.skip);
+        continue;
+      }
+      plan3.changes.push({
+        key: itemKey2,
+        fix: created.fix,
+        ...created.affects ? { affects: created.affects } : {}
+      });
+      created.notes.forEach(note);
+      continue;
+    }
+    const done = updateFixes(x, y, ctx);
+    for (const c of done.changes) plan3.changes.push({ key: itemKey2, ...c });
+    done.skipped.forEach(skip);
+    done.notes.forEach(note);
+    if (!done.changes.length && !done.skipped.length)
+      skip(`${bName(ctx)} already matches ${aName(ctx)}. Nothing to copy.`);
+  }
+  return plan3;
+}
+
+// src/studio/compare/copy-read.ts
+var MAX_COPY_ITEMS = 200;
+async function compareFixes(a, b, keys, labels2 = {}) {
+  if (keys.length > MAX_COPY_ITEMS)
+    throw new Error(`Copy at most ${MAX_COPY_ITEMS} items at a time.`);
+  const [snapA, snapB, profiles, permissionSets] = await Promise.all([
+    collectConfig(a, void 0, { strict: true }),
+    collectConfig(b, void 0, { strict: true }),
+    query("SELECT Name FROM Profile", b),
+    query("SELECT Name FROM PermissionSet WHERE IsOwnedByProfile = false", b)
+  ]);
+  let bObjects;
+  const wanted = [...configReferences(snapA).objects];
+  if (wanted.length) {
+    try {
+      const rows5 = await query(
+        `SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN (${inList(wanted)})`,
+        b,
+        true
+      );
+      bObjects = new Set(rows5.map((r) => String(r.QualifiedApiName).toLowerCase()));
+    } catch {
+      bObjects = void 0;
+    }
+  }
+  const plan3 = planCopy(snapA, snapB, keys, {
+    bProfiles: profiles.map((r) => String(r.Name)),
+    bPermissionSets: permissionSets.map((r) => String(r.Name)),
+    bObjects,
+    aLabel: labels2.a,
+    bLabel: labels2.b
+  });
+  return { ...plan3, target: b, generatedAt: (/* @__PURE__ */ new Date()).toISOString() };
 }
 
 // src/perf/device/network.ts
@@ -145214,7 +145655,7 @@ var DEFAULT_MAX_COLLECTED_ROWS = 25e4;
 var MAX_BODY_URL = 512;
 var LARGEST = 5;
 var MAX_ERRORS = 3;
-var lower = (r) => {
+var lower2 = (r) => {
   const out = {};
   for (const [k, v] of Object.entries(r)) out[k.toLowerCase()] = v;
   return out;
@@ -145249,7 +145690,7 @@ var ContentCollector = class {
     const { attachments, clm } = this.want;
     if (attachments && table.attachmentsSupport === "background" && name !== "presentationpage") {
       for (const r of records) {
-        const id2 = str34(r.Id) ?? str34(lower(r).id);
+        const id2 = str34(r.Id) ?? str34(lower2(r).id);
         if (id2 && id2.length >= 3) this.prefixes.add(id2.slice(0, 3));
       }
     }
@@ -145257,7 +145698,7 @@ var ContentCollector = class {
       case "attachment":
         if (!attachments) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const id2 = str34(r.id);
           const parentId = str34(r.parentid);
           if (!id2 || !parentId || !this.room("Attachment", this.attachmentRows.length)) continue;
@@ -145274,7 +145715,7 @@ var ContentCollector = class {
       case "contentdocumentlink":
         if (!attachments && !clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const docId = str34(r.contentdocumentid);
           const linkedId = str34(r.linkedentityid);
           if (docId && linkedId && this.room("ContentDocumentLink", this.cdls.length))
@@ -145284,7 +145725,7 @@ var ContentCollector = class {
       case "contentdocument":
         if (!attachments && !clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const id2 = str34(r.id);
           if (id2 && (this.docs.has(id2) || this.room("ContentDocument", this.docs.size)))
             this.docs.set(id2, {
@@ -145297,7 +145738,7 @@ var ContentCollector = class {
       case "contentversion":
         if (!attachments && !clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const id2 = str34(r.id);
           if (!id2 || !(this.versions.has(id2) || this.room("ContentVersion", this.versions.size)))
             continue;
@@ -145316,7 +145757,7 @@ var ContentCollector = class {
       case "presentation":
         if (!clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const id2 = str34(r.id);
           if (id2 && this.room("Presentation", this.presentations.length)) {
             this.presentations.push({
@@ -145334,7 +145775,7 @@ var ContentCollector = class {
       case "presentationlinkedpage":
         if (!clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const presentationId = str34(r.presentationid);
           const pageId = str34(r.presentationpageid);
           if (presentationId && pageId && this.room("PresentationLinkedPage", this.links.length))
@@ -145344,7 +145785,7 @@ var ContentCollector = class {
       case "presentationpage":
         if (!clm) return;
         for (const raw of records) {
-          const r = lower(raw);
+          const r = lower2(raw);
           const id2 = str34(r.id);
           if (id2 && (this.pages.has(id2) || this.room("PresentationPage", this.pages.size)))
             this.pages.set(id2, {
@@ -145640,11 +146081,11 @@ async function downloadContent(session, plan3, opts) {
     }).run();
   }
   result2.seconds = (now() - start) / 1e3;
-  for (const [label2, k] of [
+  for (const [label3, k] of [
     ["attachments", result2.attachments],
     ["CLM content", result2.clm]
   ]) {
-    if (k?.truncated) result2.notes.push(`${label2}: ${k.truncated}; the numbers are lower bounds.`);
+    if (k?.truncated) result2.notes.push(`${label3}: ${k.truncated}; the numbers are lower bounds.`);
   }
   return result2;
 }
@@ -145754,8 +146195,8 @@ function quoteIds(ids) {
   return ids.map((i) => `'${i.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`).join(",");
 }
 function tagsInWhere(where3) {
-  const lower2 = (where3 ?? "").toLowerCase();
-  return ALL_TAGS.filter((t) => lower2.includes(t.toLowerCase()));
+  const lower3 = (where3 ?? "").toLowerCase();
+  return ALL_TAGS.filter((t) => lower3.includes(t.toLowerCase()));
 }
 function scalarTagValue(tag, table, ctx) {
   switch (tag) {
@@ -146367,7 +146808,7 @@ var CONTENT_VERSION2 = "contentversion";
 var CONTENT_DOCUMENT2 = "contentdocument";
 var DSTR2 = "devicesynctransactionrecord";
 var POSTPONED2 = /* @__PURE__ */ new Set([ATTACHMENT2, CDL2, CONTENT_VERSION2, CONTENT_DOCUMENT2]);
-var norm2 = (s11) => s11.toLowerCase();
+var norm3 = (s11) => s11.toLowerCase();
 function strings2(v) {
   return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
 }
@@ -146438,7 +146879,7 @@ var DeltaRun = class {
     let capNoted = false;
     tables.forEach((table, i) => {
       const row = this.blankRow(table);
-      const key5 = norm2(table.sobject);
+      const key5 = norm3(table.sobject);
       const first2 = initial[i];
       const skip = (why) => {
         row.skipped = why;
@@ -146555,7 +146996,7 @@ var DeltaRun = class {
     item2.row.toDelete = del.length;
   }
   find(objects, item2) {
-    return objects.find((x) => norm2(x.objectName) === item2.key);
+    return objects.find((x) => norm3(x.objectName) === item2.key);
   }
   // ----- one table per request -----
   /** performVisibilityCheck: the table alone, paging by queryLocator; content id lists in slices. */
@@ -147136,7 +147577,7 @@ var sec = (s11) => `${s11.toFixed(1)}`;
 function renderRunsSection(result2) {
   const runs4 = result2.runs;
   if (!runs4 || runs4.count < 2) return "";
-  const row = (label2, s11) => `| ${label2} | ${sec(s11.median)} | ${sec(s11.min)} \u2013 ${sec(s11.max)} |
+  const row = (label3, s11) => `| ${label3} | ${sec(s11.median)} | ${sec(s11.min)} \u2013 ${sec(s11.max)} |
 `;
   let out = `## Runs (${runs4.count}${runs4.requested > runs4.count ? ` of ${runs4.requested} requested` : ""})
 
@@ -147492,26 +147933,26 @@ function renderContentSection(c) {
   out += `| Kind | Files | Size | Seconds | Failures | Skipped | Note |
 |---|---|---|---|---|---|---|
 `;
-  for (const [label2, k] of kinds) {
+  for (const [label3, k] of kinds) {
     if (!k) continue;
     const bound = k.truncated ? "at least " : "";
-    out += `| ${label2} | ${bound}${k.files.toLocaleString("en-US")} of ${k.candidates.toLocaleString("en-US")} | ${bound}${mb(k.bytes)} | ${k.seconds.toFixed(1)} | ${k.failures} | ${k.skipped} | ${cell(k.truncated ?? "")} |
+    out += `| ${label3} | ${bound}${k.files.toLocaleString("en-US")} of ${k.candidates.toLocaleString("en-US")} | ${bound}${mb(k.bytes)} | ${k.seconds.toFixed(1)} | ${k.failures} | ${k.skipped} | ${cell(k.truncated ?? "")} |
 `;
   }
-  for (const [label2, k] of kinds) {
+  for (const [label3, k] of kinds) {
     if (!k || k.largest.length === 0) continue;
     out += `
-Largest ${label2.toLowerCase()}:
+Largest ${label3.toLowerCase()}:
 
 `;
     for (const f of k.largest)
       out += `- ${cell(f.name)}: ${mb(f.bytes)} in ${f.seconds.toFixed(1)} s
 `;
   }
-  for (const [label2, k] of kinds)
+  for (const [label3, k] of kinds)
     if (k?.errors?.length)
       out += `
-${label2} failures, for example: ${k.errors.map(cell).join("; ")}
+${label3} failures, for example: ${k.errors.map(cell).join("; ")}
 `;
   out += `
 Caps per kind: ${c.limits.maxFiles.toLocaleString("en-US")} files, ${mb(c.limits.maxBytes)}. Total ${c.seconds.toFixed(1)} s.
@@ -148821,8 +149262,8 @@ function overLimit(e) {
   const value4 = e.value === void 0 ? "not measured" : plainValue(e.metric, e.value);
   const limit = e.status === "fail" ? e.threshold?.fail : e.threshold?.warn;
   const word = e.status === "fail" ? "limit" : "target";
-  const label2 = metricLabel(e.metric);
-  return limit === void 0 ? `${label2} is ${value4}` : `${label2} is ${value4} against a ${plainValue(e.metric, limit)} ${word}`;
+  const label3 = metricLabel(e.metric);
+  return limit === void 0 ? `${label3} is ${value4}` : `${label3} is ${value4} against a ${plainValue(e.metric, limit)} ${word}`;
 }
 var cell2 = (s11) => s11.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 var STATUS_WORD = {
@@ -149335,7 +149776,7 @@ var layoutObject4 = (layout) => {
   const object3 = layout.split("-")[0];
   return object3 === "PersonAccount" ? "Account" : object3;
 };
-var safeDecode = (s11) => {
+var safeDecode2 = (s11) => {
   try {
     return decodeURIComponent(s11);
   } catch {
@@ -149447,7 +149888,7 @@ async function exportSource(input, org) {
     const planned = [];
     for (const item2 of items) {
       const want = sourcePathFor(item2);
-      const sub = retrieved.has(want) ? want : [...retrieved.keys()].find((k) => safeDecode(k) === safeDecode(want));
+      const sub = retrieved.has(want) ? want : [...retrieved.keys()].find((k) => safeDecode2(k) === safeDecode2(want));
       const from = sub && retrieved.get(sub);
       if (!sub || !from) {
         result2.missing.push(item2);
@@ -150839,18 +151280,18 @@ init_cli();
 import * as fs23 from "fs";
 import * as path23 from "path";
 var esc3 = (s11) => s11.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-function quickActionXml(name, label2) {
+function quickActionXml(name, label3) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionSubtype>ScreenAction</actionSubtype>
-    <label>${esc3(label2)}</label>
+    <label>${esc3(label3)}</label>
     <lightningWebComponent>${esc3(name)}</lightningWebComponent>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <type>LightningWebComponent</type>
 </QuickAction>
 `;
 }
-function appPageXml(name, label2, mobileHeight) {
+function appPageXml(name, label3, mobileHeight) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
@@ -150867,7 +151308,7 @@ function appPageXml(name, label2, mobileHeight) {
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
-    <masterLabel>${esc3(label2)}</masterLabel>
+    <masterLabel>${esc3(label3)}</masterLabel>
     <template>
         <name>flexipage:defaultAppHomeTemplate</name>
     </template>
@@ -150875,11 +151316,11 @@ function appPageXml(name, label2, mobileHeight) {
 </FlexiPage>
 `;
 }
-function customTabXml(flexiPage, label2) {
+function customTabXml(flexiPage, label3) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPage>${esc3(flexiPage)}</flexiPage>
-    <label>${esc3(label2)}</label>
+    <label>${esc3(label3)}</label>
     <motif>Custom10: Moon</motif>
 </CustomTab>
 `;
@@ -150909,8 +151350,8 @@ ${xml2.slice(close)}`;
 }
 function tabOptions(input) {
   const meta = input.files.find((f) => f.path === `lwc/${input.name}/${input.name}.js-meta.xml`);
-  const label2 = input.tab?.label?.trim() || meta && parseMeta(meta.source).masterLabel || input.name.replace(/^lscMobileInline_/, "");
-  return { ...input.tab, label: label2 };
+  const label3 = input.tab?.label?.trim() || meta && parseMeta(meta.source).masterLabel || input.name.replace(/^lscMobileInline_/, "");
+  return { ...input.tab, label: label3 };
 }
 function buildAppTree(input) {
   const files = {};
@@ -150922,20 +151363,20 @@ function buildAppTree(input) {
   const deployed = [...bundles].sort((a, b) => a === input.name ? -1 : b === input.name ? 1 : a.localeCompare(b)).map((b) => `LightningComponentBundle:${b}`);
   if ((input.target === "record" || input.target === "action") && input.objectApiName) {
     const meta = input.files.find((f) => f.path === `lwc/${input.name}/${input.name}.js-meta.xml`);
-    const label2 = meta && parseMeta(meta.source).masterLabel || input.name.replace(/^lscMobileInline_/, "");
-    files[`quickActions/${input.objectApiName}.${input.name}.quickAction-meta.xml`] = quickActionXml(input.name, label2);
+    const label3 = meta && parseMeta(meta.source).masterLabel || input.name.replace(/^lscMobileInline_/, "");
+    files[`quickActions/${input.objectApiName}.${input.name}.quickAction-meta.xml`] = quickActionXml(input.name, label3);
     deployed.push(`QuickAction:${input.objectApiName}.${input.name}`);
   }
   if (input.target === "tab") {
     const meta = input.files.find((f) => f.path === `lwc/${input.name}/${input.name}.js-meta.xml`);
     const height = meta && lintApp(input).mobileHeight || 560;
-    const { label: label2 } = tabOptions(input);
+    const { label: label3 } = tabOptions(input);
     files[`flexipages/${input.name}.flexipage-meta.xml`] = appPageXml(
       input.name,
-      meta && parseMeta(meta.source).masterLabel || label2,
+      meta && parseMeta(meta.source).masterLabel || label3,
       height
     );
-    files[`tabs/${input.name}.tab-meta.xml`] = customTabXml(input.name, label2);
+    files[`tabs/${input.name}.tab-meta.xml`] = customTabXml(input.name, label3);
     deployed.push(`FlexiPage:${input.name}`, `CustomTab:${input.name}`);
     for (const profile of input.tab?.profiles ?? []) {
       files[`profiles/${profile}.profile-meta.xml`] = profileTabXml(input.name);
@@ -151124,7 +151565,7 @@ var STANDARD_PROFILE_NAMES2 = {
   "Solution Manager": "SolutionManager",
   "Standard Platform User": "StandardAul"
 };
-var profileMetadataName = (label2) => STANDARD_PROFILE_NAMES2[label2] ?? label2;
+var profileMetadataName = (label3) => STANDARD_PROFILE_NAMES2[label3] ?? label3;
 var count2 = (r) => Number(r.cnt ?? r.expr0 ?? 0);
 async function tabOptions2(org) {
   const [all, lsc, apps] = await Promise.all([
@@ -152372,8 +152813,8 @@ async function runScript(input) {
         const w = parseJson(json2);
         if (w) writes.push(w);
       },
-      note: (label2) => {
-        if (label2 === "label") usedLabel = true;
+      note: (label3) => {
+        if (label3 === "label") usedLabel = true;
       },
       done: (json2) => {
         if (!done)
@@ -152633,7 +153074,7 @@ async function visitCounts(reader, ids) {
     ["ProviderVisitProdDiscussion", "Discussions"]
   ];
   await Promise.all(
-    sources2.map(async ([object3, label2]) => {
+    sources2.map(async ([object3, label3]) => {
       try {
         const rows5 = await reader.query(
           `SELECT ProviderVisitId, COUNT(Id) c FROM ${object3} WHERE ProviderVisitId IN (${list2}) GROUP BY ProviderVisitId`
@@ -152641,7 +153082,7 @@ async function visitCounts(reader, ids) {
         for (const r of rows5) {
           const id2 = String(r.ProviderVisitId);
           if (!out.has(id2)) out.set(id2, /* @__PURE__ */ new Map());
-          out.get(id2).set(`${object3}|${label2}`, Number(r.c));
+          out.get(id2).set(`${object3}|${label3}`, Number(r.c));
         }
       } catch {
       }
@@ -152723,8 +153164,8 @@ async function listScriptTestRecords(req, reader) {
       date: str36(r.PlannedStartTime),
       status: str36(r.Status),
       children: c ? [...c.entries()].map(([k, count3]) => {
-        const [object3, label2] = k.split("|");
-        return { object: object3, label: label2, count: count3 };
+        const [object3, label3] = k.split("|");
+        return { object: object3, label: label3, count: count3 };
       }) : []
     };
   });
@@ -153414,14 +153855,14 @@ function register24(server2) {
       days: external_exports.number().int().min(1).max(365).optional().describe("For list: how many days of recent changes (default 14)"),
       refresh: external_exports.boolean().optional().describe("Read the org again instead of reusing reads shared in the last minute")
     },
-    async ({ action, id: snapshotId, label: label2, days, refresh }) => {
+    async ({ action, id: snapshotId, label: label3, days, refresh }) => {
       if ((action === "diff" || action === "delete") && !snapshotId)
         return jsonError(`${action} needs a snapshot id`);
       const connection = await validateOrgConnection();
       if (!connection.valid || !connection.targetOrg) {
         return jsonError(connection.error || "No Salesforce org connected.");
       }
-      const input = action === "list" ? { action, days } : action === "save" ? { action, label: label2 } : { action, id: snapshotId };
+      const input = action === "list" ? { action, days } : action === "save" ? { action, label: label3 } : { action, id: snapshotId };
       try {
         const org = connection.targetOrg;
         if (refresh) refreshSharedReads(org);
@@ -154712,6 +155153,29 @@ function registerPerfTools(server2) {
     async ({ jobId }) => {
       try {
         return json(cancelCompare(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server2.tool(
+    "studio_compare_fixes",
+    "LSC Studio (GUI data, read-only): the Studio changes that make org B's Admin Console configuration match the connected org (A) for the given compare items (keys like config:record:<DeveloperName>, from a compare result's items). Reads both orgs now (B's current values become each change's `from`), writes nothing. Differing field values, the Active switch (trigger handlers too) and missing profile assignments become changes; a record only in A becomes a new inactive-then-activated record; what only B has is never deleted, and anything left out is listed in `skipped` with why (profiles B lacks, permission set assignments, fields B has no value for). Returns JSON { changes: [{ key, fix, affects? }], skipped: [{ key, name, why }], notes: [{ key, name, text }], target, generatedAt }; the app queues the changes into B's tray.",
+    {
+      otherOrg: external_exports.string().min(1).max(255).regex(/^[\w.@+-]+$/, "An sf CLI alias or username").describe("Alias or username of org B, logged in with the sf CLI"),
+      keys: external_exports.array(external_exports.string().min(1).max(300)).min(1).max(200).describe("Compare item keys to copy, e.g. config:record:DbSchema_Account"),
+      aLabel: external_exports.string().max(120).optional().describe("Org A's name as the page shows it, for the reasons"),
+      bLabel: external_exports.string().max(120).optional().describe("Org B's name as the page shows it, for the reasons")
+    },
+    async ({ otherOrg, keys, aLabel, bLabel }) => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(
+          await compareFixes(connection.targetOrg, otherOrg, keys, { a: aLabel, b: bLabel })
+        );
       } catch (err) {
         return jsonError(err instanceof Error ? err.message : String(err));
       }

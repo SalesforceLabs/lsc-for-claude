@@ -201,6 +201,7 @@ export function compareSides(
       ...(base.label && base.label !== base.name ? { label: base.label } : {}),
       featureId,
       featureTitle: featureTitle(featureId),
+      ...((x?.object ?? y?.object) ? { object: (x?.object ?? y?.object)! } : {}),
       status,
       ...(x?.ipad || y?.ipad ? { ipad: true } : {}),
       ...(x?.managed || y?.managed ? { managed: true } : {}),
