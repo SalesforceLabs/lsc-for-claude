@@ -43,6 +43,7 @@ import TestingPages, { SYNC_PAGES, type SyncPage } from "./TestingPages";
 import ReadinessView from "./ReadinessView";
 import SetupOverview from "./SetupOverview";
 import DriftView from "./DriftView";
+import CompareView from "./CompareView";
 import TestUsersView from "./TestUsersView";
 import MetadataCacheView from "./MetadataCacheView";
 import ObjectSyncView from "./ObjectSyncView";
@@ -57,6 +58,7 @@ import {
   CloudDownload,
   Database,
   FileCode2,
+  GitCompareArrows,
   History,
   LayoutDashboard,
   PanelLeftClose,
@@ -114,6 +116,7 @@ type Section =
   | "apps"
   | "overview"
   | "drift"
+  | "compare"
   | "setup"
   | SyncPage
   | "test-users"
@@ -885,6 +888,13 @@ export default function StudioView({
           () => setSection("drift"),
           History
         )}
+        {railItem(
+          "compare",
+          "Compare orgs",
+          "What's set up differently between this org and another",
+          () => setSection("compare"),
+          GitCompareArrows
+        )}
         <div className="studio-rail-title studio-rail-section">iPad</div>
         {railItem(
           "preview",
@@ -1198,6 +1208,12 @@ export default function StudioView({
           <div className="studio-scroll">
             <TestUsersView />
           </div>
+        </section>
+      )}
+
+      {section === "compare" && (
+        <section className="studio-main ui-enter">
+          <CompareView onAskClaude={onAskClaude} />
         </section>
       )}
 

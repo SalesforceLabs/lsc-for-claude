@@ -13,6 +13,7 @@
  */
 
 import * as fs from "fs";
+import * as os from "os";
 import * as path from "path";
 import { deflateRawSync } from "zlib";
 import { XMLParser } from "fast-xml-parser";
@@ -506,4 +507,139 @@ export async function directDeploy(
     return { ok: false, error: deployError(res.data), rejected: Boolean(failures?.length) };
   }
   return { ok: true, data: undefined };
+}
+
+// --- Any type: list and retrieve for comparisons -------------------------------------
+
+/** One component as `listMetadata` describes it. */
+export interface FileProperties {
+  type: string;
+  fullName: string;
+  fileName?: string;
+  lastModifiedByName?: string;
+  lastModifiedDate?: string;
+  manageableState?: string;
+  namespacePrefix?: string;
+}
+
+const listParser = new XMLParser({
+  removeNSPrefix: true,
+  ignoreAttributes: true,
+  parseTagValue: false,
+  isArray: (name) => name === "result",
+});
+
+const str = (v: unknown): string | undefined => (typeof v === "string" && v !== "" ? v : undefined);
+
+/** The components of up to 3 types (the Metadata API's limit per call). `null`: use the CLI. */
+export async function directListMetadata(
+  types: string[],
+  org: string,
+  fetcher: CredentialFetcher,
+  apiVersion?: string
+): Promise<DirectOutcome<FileProperties[]> | null> {
+  if (types.length === 0) return { ok: true, data: [] };
+  if (types.length > 3) throw new Error("listMetadata takes at most 3 types per call");
+  if (!directEnabled(org)) return null;
+  const version = apiVersion ?? (await directApiVersion(org, fetcher));
+  const body = `<listMetadata>${types.map((t) => `<queries><type>${escapeXml(t)}</type></queries>`).join("")}<asOfVersion>${version}</asOfVersion></listMetadata>`;
+  const res = await directMetadataSoap(org, body, fetcher);
+  if (!res || !res.ok) return res;
+  try {
+    const parsed = listParser.parse(res.data) as Result;
+    const bodyNode = (parsed.Envelope as Result | undefined)?.Body as Result | undefined;
+    const fault = bodyNode?.Fault as Result | undefined;
+    if (fault) return { ok: false, error: String(fault.faultstring ?? "listMetadata failed") };
+    const results = ((bodyNode?.listMetadataResponse as Result | undefined)?.result ??
+      []) as Result[];
+    return {
+      ok: true,
+      data: results
+        .map((r) => ({
+          type: String(r.type ?? ""),
+          fullName: String(r.fullName ?? ""),
+          fileName: str(r.fileName),
+          lastModifiedByName: str(r.lastModifiedByName),
+          lastModifiedDate: str(r.lastModifiedDate),
+          manageableState: str(r.manageableState),
+          namespacePrefix: str(r.namespacePrefix),
+        }))
+        .filter((r) => r.type && r.fullName),
+    };
+  } catch {
+    return { ok: false, error: "Salesforce returned an unreadable listMetadata response" };
+  }
+}
+
+/** A retrieve's files by path inside the package (`objects/Account.object`, `classes/X.cls-meta.xml`). */
+export type RetrievedFiles = Map<string, Buffer>;
+
+/**
+ * Retrieve any components in Metadata API format and return the files in memory.
+ * `fullName` omitted (or `*`) asks for every component of the type. `apiVersion` lets two orgs
+ * be read at the same version so their files line up. `null`: use the CLI.
+ */
+export async function directRetrievePackage(
+  members: { type: string; fullName?: string }[],
+  org: string,
+  fetcher: CredentialFetcher,
+  options: { apiVersion?: string; timeoutMs?: number; onStatus?: StatusHook } = {}
+): Promise<DirectOutcome<RetrievedFiles> | null> {
+  if (!directEnabled(org)) return null;
+  const version = options.apiVersion ?? (await directApiVersion(org, fetcher));
+  const list = members.map((m) => ({
+    type: m.type,
+    fullName: m.fullName === "*" ? undefined : m.fullName,
+  }));
+  const start = `<retrieve><retrieveRequest><apiVersion>${version}</apiVersion><singlePackage>true</singlePackage><unpackaged>${manifest(list, version)}</unpackaged></retrieveRequest></retrieve>`;
+  const check = (id: string) =>
+    `<checkRetrieveStatus><asyncProcessId>${id}</asyncProcessId><includeZip>true</includeZip></checkRetrieveStatus>`;
+  const res = await runAsync(
+    org,
+    fetcher,
+    start,
+    check,
+    "retrieve",
+    "checkRetrieveStatus",
+    options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+    options.onStatus
+  );
+  if (!res || !res.ok) return res;
+  if (res.data.status !== "Succeeded") {
+    return {
+      ok: false,
+      error: String(res.data.errorMessage ?? `Retrieve ${String(res.data.status ?? "failed")}`),
+    };
+  }
+  const zip = typeof res.data.zipFile === "string" ? Buffer.from(res.data.zipFile, "base64") : null;
+  if (!zip) return { ok: false, error: "Salesforce returned no files" };
+  try {
+    return { ok: true, data: readZip(zip) };
+  } catch (e) {
+    return {
+      ok: false,
+      error: `Couldn't read the retrieved files: ${e instanceof Error ? e.message : String(e)}`,
+    };
+  }
+}
+
+function readZip(zip: Buffer): RetrievedFiles {
+  const tmp = path.join(
+    fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "lsc-retrieve-")),
+    "retrieve.zip"
+  );
+  fs.writeFileSync(tmp, zip);
+  const reader = ZipReader.open(tmp);
+  const out: RetrievedFiles = new Map();
+  try {
+    for (const entry of reader.entries) {
+      const name = entry.name.replace(/^unpackaged\//, "");
+      if (name.endsWith("/") || name === "package.xml") continue;
+      out.set(name, reader.read(entry));
+    }
+  } finally {
+    reader.close();
+    fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
+  }
+  return out;
 }

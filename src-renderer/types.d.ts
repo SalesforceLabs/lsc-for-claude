@@ -329,6 +329,14 @@ interface LscApi {
   studioPerfStatus(jobId: string): Promise<StudioResponse>;
   studioPerfCancel(jobId: string): Promise<StudioResponse>;
   studioPerfActive(): Promise<StudioResponse>;
+  /** Org compare (read-only): the selected org against another sf CLI org, as a background job. */
+  studioCompareStart(otherOrg: string, scope: "config" | "lsc" | "broad"): Promise<StudioResponse>;
+  studioCompareStatus(jobId: string): Promise<StudioResponse>;
+  studioCompareCancel(jobId: string): Promise<StudioResponse>;
+  studioCompareActive(): Promise<StudioResponse>;
+  /** The last finished compare for an org (as org A), saved on disk; null when none. */
+  compareResultGet(org: string): Promise<unknown>;
+  compareResultSave(org: string, job: unknown): Promise<{ ok: boolean; error?: string }>;
   studioPerfCheck(plan: unknown): Promise<StudioResponse>;
   studioPerfReport(result: unknown, days?: number): Promise<StudioResponse>;
   studioPerfTerritories(input: {
