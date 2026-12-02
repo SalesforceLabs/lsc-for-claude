@@ -21,7 +21,16 @@ import {
   type DirectCredentials,
   type DirectOutcome,
 } from "./direct.js";
-import { directDelete, directDeploy, directRetrieve, type StatusHook } from "./direct-metadata.js";
+import {
+  directDelete,
+  directDeploy,
+  directListMetadata,
+  directRetrieve,
+  directRetrievePackage,
+  type FileProperties,
+  type RetrievedFiles,
+  type StatusHook,
+} from "./direct-metadata.js";
 import { toolingWriteMetadata } from "./tooling-metadata.js";
 import { invalidateSharedReads, sharedRead, sharedReadsActive } from "../config/read-cache.js";
 import { isTokenOrg, tokenOrgCredentials, TOKEN_ORG_NO_CLI } from "./token-org.js";
@@ -982,6 +991,123 @@ export async function listMetadata(
     ["list", "metadata", "--metadata-type", metadataType],
     { targetOrg, cwd }
   );
+}
+
+/**
+ * Every component of `types` with who changed it last, over the Metadata API's SOAP
+ * endpoint (3 types a call), else one `sf org list metadata` per type.
+ */
+export async function listMetadataComponents(
+  types: string[],
+  targetOrg: string,
+  apiVersion?: string
+): Promise<CliResult<FileProperties[]>> {
+  const out: FileProperties[] = [];
+  const groups: string[][] = [];
+  for (let i = 0; i < types.length; i += 3) groups.push(types.slice(i, i + 3));
+  const results = await Promise.all(
+    groups.map(async (group): Promise<CliResult<FileProperties[]>> => {
+      const direct = await directListMetadata(group, targetOrg, directCredentials, apiVersion);
+      if (direct)
+        return direct.ok
+          ? { success: true, data: direct.data }
+          : { success: false, error: direct.error };
+      const each = await Promise.all(group.map((t) => listMetadata(t, targetOrg)));
+      const failed = each.find((r) => !r.success);
+      if (failed) return { success: false, error: failed.error };
+      return {
+        success: true,
+        data: each.flatMap((r) => (r.data ?? []) as FileProperties[]),
+      };
+    })
+  );
+  for (const r of results) {
+    if (!r.success) return { success: false, error: r.error };
+    out.push(...(r.data ?? []));
+  }
+  return { success: true, data: out };
+}
+
+/**
+ * Retrieve components in Metadata API format into memory (`objects/Account.object`, …),
+ * over SOAP when it can, else `sf project retrieve start --target-metadata-dir`. Read-only.
+ */
+export async function retrievePackage(
+  members: { type: string; fullName?: string }[],
+  targetOrg: string,
+  options: { apiVersion?: string; timeoutMs?: number; onStatus?: StatusHook } = {}
+): Promise<CliResult<RetrievedFiles>> {
+  const direct = await directRetrievePackage(members, targetOrg, directCredentials, options);
+  if (direct)
+    return direct.ok
+      ? { success: true, data: direct.data }
+      : { success: false, error: direct.error, timedOut: direct.timedOut };
+
+  const projectDir = ensureTmpSfdxProject();
+  const dir = path.join(
+    projectDir,
+    "retrieve-output",
+    `${Date.now()}-${crypto.randomBytes(3).toString("hex")}`
+  );
+  fs.mkdirSync(dir, { recursive: true });
+  const version = options.apiVersion ?? (await orgApiVersion(targetOrg));
+  const byType = new Map<string, string[]>();
+  for (const m of members) byType.set(m.type, [...(byType.get(m.type) ?? []), m.fullName ?? "*"]);
+  const esc = (v: string) =>
+    v.replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!
+    );
+  const pkg = `<?xml version="1.0" encoding="UTF-8"?>\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">${[
+    ...byType,
+  ]
+    .map(
+      ([t, names]) =>
+        `<types>${names.map((n) => `<members>${esc(n)}</members>`).join("")}<name>${t}</name></types>`
+    )
+    .join("")}<version>${version}</version></Package>\n`;
+  const manifestFile = path.join(dir, "package.xml");
+  fs.writeFileSync(manifestFile, pkg);
+  try {
+    const result = await execSfCommand(
+      "project",
+      [
+        "retrieve",
+        "start",
+        "--manifest",
+        manifestFile,
+        "--target-metadata-dir",
+        path.join(dir, "out"),
+        "--single-package",
+        "--unzip",
+        "--api-version",
+        version,
+      ],
+      { targetOrg, timeout: options.timeoutMs ?? 600_000, cwd: projectDir }
+    );
+    if (!result.success) return { success: false, error: result.error, timedOut: result.timedOut };
+    const files: RetrievedFiles = new Map();
+    const root = path.join(dir, "out");
+    const walk = (d: string) => {
+      if (!fs.existsSync(d)) return;
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const full = path.join(d, e.name);
+        if (e.isDirectory()) walk(full);
+        else {
+          const rel = path
+            .relative(root, full)
+            .split(path.sep)
+            .join("/")
+            .replace(/^unpackaged\//, "");
+          if (rel !== "package.xml") files.set(rel, fs.readFileSync(full));
+        }
+      }
+    };
+    walk(root);
+    return { success: true, data: files };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 /**

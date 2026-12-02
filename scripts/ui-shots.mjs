@@ -103,6 +103,13 @@ if (mode === "tour") {
   });
   await step("06-check-a-user", () => nav(".studio-rail-item", "Check a user"));
   await step("07-what-changed", () => nav(".studio-rail-item", "What changed"));
+  await step("07e-compare-orgs", () => nav(".studio-rail-item", "Compare orgs"));
+  // A Configuration compare with the remembered (or first) other org, when there is one.
+  await step("07f-compare-result", async () => {
+    await nav(".cmp-side .ui-segmented button", "Configuration");
+    await nav(".cmp-actions button", "Compare");
+    await page.waitForSelector(".cmp-head, .cmp-main .ui-state.error", { timeout: 120_000 });
+  });
   await step("07b-custom-scripts", () => nav(".studio-rail-item", "Custom scripts"));
   await step("07c-script-details", () => nav(".ui-segmented button", "Details"));
   // The library's button, or the empty state's when the org has no scripts (Details is skipped then).
@@ -127,6 +134,7 @@ if (mode === "tour") {
     await nav(".studio-rail-item", "Overview");
   });
   await step("13b-narrow-scripts", () => nav(".studio-rail-item", "Custom scripts"));
+  await step("13c-narrow-compare", () => nav(".studio-rail-item", "Compare orgs"));
   await size(1440, 900);
   console.log(errors.length ? `renderer errors:\n  ${[...new Set(errors)].join("\n  ")}` : "no renderer errors");
   await app.close();

@@ -71,6 +71,12 @@ import {
   searchPerfUsers,
   startPerfRun,
 } from "../studio/perf.js";
+import {
+  activeCompare,
+  cancelCompare,
+  compareStatus,
+  startCompare,
+} from "../studio/compare/job.js";
 import { nfrProfileSchema, parseNfrProfile } from "../perf/nfr.js";
 import { renderAssessment, type AssessmentResult } from "../perf/assessment.js";
 import {
@@ -2172,6 +2178,70 @@ function registerPerfTools(server: McpServer) {
     async ({ jobId }) => {
       try {
         return json(cancelPerfRun(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  server.tool(
+    "studio_compare_start",
+    "LSC Studio (GUI data): start comparing the connected org (A) with another sf CLI org (B) as a background job — org facts, LSC configuration (Admin Console, DB Schema, actions, trigger handlers) and, unless scope is config, metadata (lsc: the objects, layouts, pages, actions, tabs, apps, profiles, permission sets, triggers and flows LSC uses; broad: also custom objects, Apex, components, custom metadata, labels and more). Read-only against both orgs. Returns JSON status; poll with studio_compare_status.",
+    {
+      otherOrg: z
+        .string()
+        .min(1)
+        .max(255)
+        .regex(/^[\w.@+-]+$/, "An sf CLI alias or username")
+        .describe("Alias or username of org B, logged in with the sf CLI"),
+      scope: z.enum(["config", "lsc", "broad"]).default("lsc"),
+    },
+    async ({ otherOrg, scope }) => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(startCompare(connection.targetOrg, otherOrg, scope));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  server.tool(
+    "studio_compare_status",
+    "LSC Studio (GUI data): progress of a compare started by studio_compare_start (steps per org), with the differences once done. Returns JSON.",
+    { jobId: z.string().max(64) },
+    async ({ jobId }) => {
+      try {
+        return json(compareStatus(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  server.tool(
+    "studio_compare_active",
+    "LSC Studio (GUI data): the compare running for the connected org, if any, so the GUI can reattach to it. Returns JSON { job } (null when nothing is running).",
+    {},
+    async () => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      return json({ job: activeCompare(connection.targetOrg) });
+    }
+  );
+
+  server.tool(
+    "studio_compare_cancel",
+    "LSC Studio (GUI data): stop a running compare; reads in flight finish, no new ones start. Returns JSON status.",
+    { jobId: z.string().max(64) },
+    async ({ jobId }) => {
+      try {
+        return json(cancelCompare(jobId));
       } catch (err) {
         return jsonError(err instanceof Error ? err.message : String(err));
       }

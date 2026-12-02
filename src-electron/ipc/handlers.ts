@@ -70,6 +70,7 @@ import { chatModels, cleanConnection, createProvider, testConnection } from "../
 import { loadSettings, migrateSettings, saveSettings, Settings } from "../settings.js";
 import { applyAppIcon } from "../app-icon.js";
 import { sourceControlFor, withSourceControl } from "../source-control.js";
+import { loadCompare, saveCompare } from "../compare-store.js";
 import { fileHashStore, gitBranch, type SourceHashStore } from "../source-files.js";
 import { folderProblem } from "../engine/app-folder.js";
 import {
@@ -157,7 +158,8 @@ const CACHE_DOWNLOAD_TOOLS = new Set([
 ]);
 let hashStore: SourceHashStore | null = null;
 /** What Studio last wrote into each sfdx project (app bundles and Save as source files…). */
-const sourceHashes = (): SourceHashStore => (hashStore ??= fileHashStore(path.join(app.getPath("userData"), "source-files.json")));
+const sourceHashes = (): SourceHashStore =>
+  (hashStore ??= fileHashStore(path.join(app.getPath("userData"), "source-files.json")));
 
 const STUDIO_CACHED_TOOLS = new Set([
   "studio_feature_map",
@@ -401,7 +403,7 @@ async function getOrCreateEngine(convId: string, ref: OrgRef | null): Promise<Co
 }
 
 /** Studio jobs that live in the server's memory and would be lost by a respawn. */
-const LONG_JOB_TOOLS = ["studio_sim_active", "studio_perf_active"];
+const LONG_JOB_TOOLS = ["studio_sim_active", "studio_perf_active", "studio_compare_active"];
 const RELOAD_RETRY_MS = 15_000;
 
 async function longJobRunning(client: McpClient): Promise<boolean> {
@@ -1155,12 +1157,30 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
     }
   );
 
+  // --- Compare orgs: the last finished compare per org, kept across app opens ---
+
+  const compareDir = () => path.join(app.getPath("userData"), "compare-results");
+  ipcMain.handle("compareResult:get", (_event, org: string) =>
+    typeof org === "string" ? loadCompare(compareDir(), org) : null
+  );
+  ipcMain.handle("compareResult:save", (_event, org: string, job: unknown) => {
+    try {
+      return { ok: typeof org === "string" && saveCompare(compareDir(), org, job) };
+    } catch (err) {
+      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
   // --- Source control: orgs deployed from Git get reminded to save Studio's changes as source files ---
 
   ipcMain.handle("sourceControl:get", async () => {
     const { ref } = await selectedOrg();
     const sc = sourceControlFor(loadSettings(), ref?.username);
-    return { org: ref?.username ?? null, ...sc, ...(sc.folder ? { branch: await gitBranch(sc.folder) } : {}) };
+    return {
+      org: ref?.username ?? null,
+      ...sc,
+      ...(sc.folder ? { branch: await gitBranch(sc.folder) } : {}),
+    };
   });
 
   ipcMain.handle("sourceControl:set", async (_event, deployed: boolean) => {
@@ -1201,11 +1221,15 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
   });
 
   // Pick the org's sfdx project folder (Settings, and the first Save as source files…).
-  const chooseProjectFolder = async (username: string, title: string): Promise<{ folder?: string; canceled?: boolean; error?: string }> => {
+  const chooseProjectFolder = async (
+    username: string,
+    title: string
+  ): Promise<{ folder?: string; canceled?: boolean; error?: string }> => {
     const last = sourceControlFor(loadSettings(), username).folder;
     const res = await dialog.showOpenDialog(mainWindow, {
       title,
-      message: "Choose the org's sfdx project (the folder with sfdx-project.json). Files go in its default package.",
+      message:
+        "Choose the org's sfdx project (the folder with sfdx-project.json). Files go in its default package.",
       buttonLabel: "Use This Project",
       defaultPath: last ?? app.getPath("home"),
       properties: ["openDirectory"],
@@ -1229,7 +1253,12 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
   // `replace` names files edited in the project that the user chose to overwrite.
   ipcMain.handle(
     "studio:exportSource",
-    async (_event, changes: unknown[] = [], items: unknown[] = [], opts: { replace?: string[] } = {}) => {
+    async (
+      _event,
+      changes: unknown[] = [],
+      items: unknown[] = [],
+      opts: { replace?: string[] } = {}
+    ) => {
       const { ref } = await selectedOrg();
       if (!ref?.username) return { error: "No Salesforce org selected." };
       let folder = sourceControlFor(loadSettings(), ref.username).folder;
@@ -1241,7 +1270,9 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
       const client = await readyMcpClient();
       if (!client) return { error: "Engine not started" };
       try {
-        const replace = Array.isArray(opts.replace) ? opts.replace.filter((r) => typeof r === "string") : [];
+        const replace = Array.isArray(opts.replace)
+          ? opts.replace.filter((r) => typeof r === "string")
+          : [];
         const result = await client.callTool(
           "studio_export_source",
           { folder, changes, items, known: sourceHashes().get(folder), replace },
@@ -1249,7 +1280,8 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
         );
         const data = JSON.parse(result.content.find((c) => c.type === "text")?.text ?? "{}");
         if (data?.error) return { error: String(data.error) };
-        if (data?.hashes && typeof data.hashes === "object") sourceHashes().update(folder, data.hashes);
+        if (data?.hashes && typeof data.hashes === "object")
+          sourceHashes().update(folder, data.hashes);
         return { data };
       } catch (error) {
         return { error: error instanceof Error ? error.message : String(error) };
@@ -1298,10 +1330,13 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
 
   // Which connections are LSC admins, checked in the background; the renderer hears as roles arrive.
   // The same check reads each org's Organization record; its kind replaces the sf CLI's guess.
-  const orgRoles = new OrgRoles(path.join(app.getPath("userData"), "org-roles.json"), (roles, kinds) => {
-    setOrgKinds(kinds);
-    if (!mainWindow.isDestroyed()) mainWindow.webContents.send("sfOrg:roles", { roles, kinds });
-  });
+  const orgRoles = new OrgRoles(
+    path.join(app.getPath("userData"), "org-roles.json"),
+    (roles, kinds) => {
+      setOrgKinds(kinds);
+      if (!mainWindow.isDestroyed()) mainWindow.webContents.send("sfOrg:roles", { roles, kinds });
+    }
+  );
   setOrgKinds(orgRoles.kinds());
 
   const withRoles = (list: Awaited<ReturnType<typeof listSfOrgs>>) => ({

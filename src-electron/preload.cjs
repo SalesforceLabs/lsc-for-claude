@@ -217,6 +217,12 @@ contextBridge.exposeInMainWorld("lscApi", {
   studioPerfStatus: (jobId) => ipcRenderer.invoke("studio:call", "studio_perf_status", { jobId }),
   studioPerfCancel: (jobId) => ipcRenderer.invoke("studio:call", "studio_perf_cancel", { jobId }),
   studioPerfActive: () => ipcRenderer.invoke("studio:call", "studio_perf_active", {}),
+  studioCompareStart: (otherOrg, scope) => ipcRenderer.invoke("studio:call", "studio_compare_start", { otherOrg, scope }),
+  studioCompareStatus: (jobId) => ipcRenderer.invoke("studio:call", "studio_compare_status", { jobId }),
+  studioCompareCancel: (jobId) => ipcRenderer.invoke("studio:call", "studio_compare_cancel", { jobId }),
+  studioCompareActive: () => ipcRenderer.invoke("studio:call", "studio_compare_active", {}),
+  compareResultGet: (org) => ipcRenderer.invoke("compareResult:get", org),
+  compareResultSave: (org, job) => ipcRenderer.invoke("compareResult:save", org, job),
   studioPerfCheck: (plan) => ipcRenderer.invoke("studio:call", "studio_perf_check", { plan }),
   studioPerfReport: (result, days) =>
     ipcRenderer.invoke("studio:call", "studio_perf_report", days === undefined ? { result } : { result, days }),

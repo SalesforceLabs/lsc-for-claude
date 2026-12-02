@@ -108,7 +108,7 @@ var require_code = __commonJS({
     }
     exports2._ = _2;
     var plus = new _Code("+");
-    function str35(strs, ...args) {
+    function str37(strs, ...args) {
       const expr = [safeStringify(strs[0])];
       let i = 0;
       while (i < args.length) {
@@ -119,7 +119,7 @@ var require_code = __commonJS({
       optimize(expr);
       return new _Code(expr);
     }
-    exports2.str = str35;
+    exports2.str = str37;
     function addCodeArg(code, arg) {
       if (arg instanceof _Code)
         code.push(...arg._items);
@@ -162,7 +162,7 @@ var require_code = __commonJS({
       return;
     }
     function strConcat(c1, c2) {
-      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str35`${c1}${c2}`;
+      return c2.emptyStr() ? c1 : c1.emptyStr() ? c2 : str37`${c1}${c2}`;
     }
     exports2.strConcat = strConcat;
     function interpolate(x) {
@@ -1124,22 +1124,22 @@ var require_util = __commonJS({
       return (0, codegen_1._)`${topSchemaRef}${schemaPath}${(0, codegen_1.getProperty)(keyword)}`;
     }
     exports2.schemaRefOrVal = schemaRefOrVal;
-    function unescapeFragment(str35) {
-      return unescapeJsonPointer(decodeURIComponent(str35));
+    function unescapeFragment(str37) {
+      return unescapeJsonPointer(decodeURIComponent(str37));
     }
     exports2.unescapeFragment = unescapeFragment;
-    function escapeFragment(str35) {
-      return encodeURIComponent(escapeJsonPointer(str35));
+    function escapeFragment(str37) {
+      return encodeURIComponent(escapeJsonPointer(str37));
     }
     exports2.escapeFragment = escapeFragment;
-    function escapeJsonPointer(str35) {
-      if (typeof str35 == "number")
-        return `${str35}`;
-      return str35.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPointer(str37) {
+      if (typeof str37 == "number")
+        return `${str37}`;
+      return str37.replace(/~/g, "~0").replace(/\//g, "~1");
     }
     exports2.escapeJsonPointer = escapeJsonPointer;
-    function unescapeJsonPointer(str35) {
-      return str35.replace(/~1/g, "/").replace(/~0/g, "~");
+    function unescapeJsonPointer(str37) {
+      return str37.replace(/~1/g, "/").replace(/~0/g, "~");
     }
     exports2.unescapeJsonPointer = unescapeJsonPointer;
     function eachItem(xs, f) {
@@ -1371,12 +1371,12 @@ var require_errors = __commonJS({
       }
       return [E.schemaPath, schPath];
     }
-    function extraErrorProps(cxt, { params, message }, keyValues) {
+    function extraErrorProps(cxt, { params, message: message2 }, keyValues) {
       const { keyword, data: data2, schemaValue, it } = cxt;
       const { opts, propertyName, topSchemaRef, schemaPath } = it;
       keyValues.push([E.keyword, keyword], [E.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
       if (opts.messages) {
-        keyValues.push([E.message, typeof message == "function" ? message(cxt) : message]);
+        keyValues.push([E.message, typeof message2 == "function" ? message2(cxt) : message2]);
       }
       if (opts.verbose) {
         keyValues.push([E.schema, schemaValue], [E.parentSchema, (0, codegen_1._)`${topSchemaRef}${schemaPath}`], [names_1.default.data, data2]);
@@ -2164,8 +2164,8 @@ var require_json_schema_traverse = __commonJS({
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
       }
     }
-    function escapeJsonPtr(str35) {
-      return str35.replace(/~/g, "~0").replace(/\//g, "~1");
+    function escapeJsonPtr(str37) {
+      return str37.replace(/~/g, "~0").replace(/\//g, "~1");
     }
   }
 });
@@ -3226,10 +3226,10 @@ var require_utils = __commonJS({
         return { host, isIPV6: false };
       }
     }
-    function findToken(str35, token) {
+    function findToken(str37, token) {
       let ind = 0;
-      for (let i = 0; i < str35.length; i++) {
-        if (str35[i] === token) ind++;
+      for (let i = 0; i < str37.length; i++) {
+        if (str37[i] === token) ind++;
       }
       return ind;
     }
@@ -3599,49 +3599,49 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base2, relative4, options2, skipNormalization) {
+    function resolveComponent(base2, relative5, options2, skipNormalization) {
       const target3 = {};
       if (!skipNormalization) {
         base2 = parse6(serialize(base2, options2), options2);
-        relative4 = parse6(serialize(relative4, options2), options2);
+        relative5 = parse6(serialize(relative5, options2), options2);
       }
       options2 = options2 || {};
-      if (!options2.tolerant && relative4.scheme) {
-        target3.scheme = relative4.scheme;
-        target3.userinfo = relative4.userinfo;
-        target3.host = relative4.host;
-        target3.port = relative4.port;
-        target3.path = removeDotSegments(relative4.path || "");
-        target3.query = relative4.query;
+      if (!options2.tolerant && relative5.scheme) {
+        target3.scheme = relative5.scheme;
+        target3.userinfo = relative5.userinfo;
+        target3.host = relative5.host;
+        target3.port = relative5.port;
+        target3.path = removeDotSegments(relative5.path || "");
+        target3.query = relative5.query;
       } else {
-        if (relative4.userinfo !== void 0 || relative4.host !== void 0 || relative4.port !== void 0) {
-          target3.userinfo = relative4.userinfo;
-          target3.host = relative4.host;
-          target3.port = relative4.port;
-          target3.path = removeDotSegments(relative4.path || "");
-          target3.query = relative4.query;
+        if (relative5.userinfo !== void 0 || relative5.host !== void 0 || relative5.port !== void 0) {
+          target3.userinfo = relative5.userinfo;
+          target3.host = relative5.host;
+          target3.port = relative5.port;
+          target3.path = removeDotSegments(relative5.path || "");
+          target3.query = relative5.query;
         } else {
-          if (!relative4.path) {
+          if (!relative5.path) {
             target3.path = base2.path;
-            if (relative4.query !== void 0) {
-              target3.query = relative4.query;
+            if (relative5.query !== void 0) {
+              target3.query = relative5.query;
             } else {
               target3.query = base2.query;
             }
           } else {
-            if (relative4.path[0] === "/") {
-              target3.path = removeDotSegments(relative4.path);
+            if (relative5.path[0] === "/") {
+              target3.path = removeDotSegments(relative5.path);
             } else {
               if ((base2.userinfo !== void 0 || base2.host !== void 0 || base2.port !== void 0) && !base2.path) {
-                target3.path = "/" + relative4.path;
+                target3.path = "/" + relative5.path;
               } else if (!base2.path) {
-                target3.path = relative4.path;
+                target3.path = relative5.path;
               } else {
-                target3.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative4.path;
+                target3.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative5.path;
               }
               target3.path = removeDotSegments(target3.path);
             }
-            target3.query = relative4.query;
+            target3.query = relative5.query;
           }
           target3.userinfo = base2.userinfo;
           target3.host = base2.host;
@@ -3649,7 +3649,7 @@ var require_fast_uri = __commonJS({
         }
         target3.scheme = base2.scheme;
       }
-      target3.fragment = relative4.fragment;
+      target3.fragment = relative5.fragment;
       return target3;
     }
     function equal(uriA, uriB, options2) {
@@ -3882,7 +3882,7 @@ var require_core = __commonJS({
     var util_1 = require_util();
     var $dataRefSchema = require_data();
     var uri_1 = require_uri();
-    var defaultRegExp = (str35, flags) => new RegExp(str35, flags);
+    var defaultRegExp = (str37, flags) => new RegExp(str37, flags);
     defaultRegExp.code = "new RegExp";
     var META_IGNORE_OPTIONS = ["removeAdditional", "useDefaults", "coerceTypes"];
     var EXT_SCOPE_NAMES = /* @__PURE__ */ new Set([
@@ -4109,11 +4109,11 @@ var require_core = __commonJS({
         }
         const valid = this.validate($schema, schema);
         if (!valid && throwOrLogError) {
-          const message = "schema is invalid: " + this.errorsText();
+          const message2 = "schema is invalid: " + this.errorsText();
           if (this.opts.validateSchema === "log")
-            this.logger.error(message);
+            this.logger.error(message2);
           else
-            throw new Error(message);
+            throw new Error(message2);
         }
         return valid;
       }
@@ -4677,16 +4677,16 @@ var require_ucs2length = __commonJS({
   "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
-    function ucs2length(str35) {
-      const len = str35.length;
+    function ucs2length(str37) {
+      const len = str37.length;
       let length = 0;
       let pos = 0;
       let value4;
       while (pos < len) {
         length++;
-        value4 = str35.charCodeAt(pos++);
+        value4 = str37.charCodeAt(pos++);
         if (value4 >= 55296 && value4 <= 56319 && pos < len) {
-          value4 = str35.charCodeAt(pos);
+          value4 = str37.charCodeAt(pos);
           if ((value4 & 64512) === 56320)
             pos++;
         }
@@ -6569,8 +6569,8 @@ var require_formats = __commonJS({
     }
     var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
     var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    function date3(str35) {
-      const matches = DATE.exec(str35);
+    function date3(str37) {
+      const matches = DATE.exec(str37);
       if (!matches)
         return false;
       const year = +matches[1];
@@ -6589,8 +6589,8 @@ var require_formats = __commonJS({
     }
     var TIME = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function getTime(strictTimeZone) {
-      return function time3(str35) {
-        const matches = TIME.exec(str35);
+      return function time3(str37) {
+        const matches = TIME.exec(str37);
         if (!matches)
           return false;
         const hr = +matches[1];
@@ -6636,8 +6636,8 @@ var require_formats = __commonJS({
     var DATE_TIME_SEPARATOR = /t|\s/i;
     function getDateTime(strictTimeZone) {
       const time3 = getTime(strictTimeZone);
-      return function date_time(str35) {
-        const dateTime = str35.split(DATE_TIME_SEPARATOR);
+      return function date_time(str37) {
+        const dateTime = str37.split(DATE_TIME_SEPARATOR);
         return dateTime.length === 2 && date3(dateTime[0]) && time3(dateTime[1]);
       };
     }
@@ -6662,13 +6662,13 @@ var require_formats = __commonJS({
     }
     var NOT_URI_FRAGMENT = /\/|:/;
     var URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
-    function uri(str35) {
-      return NOT_URI_FRAGMENT.test(str35) && URI.test(str35);
+    function uri(str37) {
+      return NOT_URI_FRAGMENT.test(str37) && URI.test(str37);
     }
     var BYTE = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/gm;
-    function byte(str35) {
+    function byte(str37) {
       BYTE.lastIndex = 0;
-      return BYTE.test(str35);
+      return BYTE.test(str37);
     }
     var MIN_INT32 = -(2 ** 31);
     var MAX_INT32 = 2 ** 31 - 1;
@@ -6682,11 +6682,11 @@ var require_formats = __commonJS({
       return true;
     }
     var Z_ANCHOR = /[^\\]\\Z/;
-    function regex(str35) {
-      if (Z_ANCHOR.test(str35))
+    function regex(str37) {
+      if (Z_ANCHOR.test(str37))
         return false;
       try {
-        new RegExp(str35);
+        new RegExp(str37);
         return true;
       } catch (e) {
         return false;
@@ -7225,7 +7225,7 @@ async function directMetadataSoap(org, body, fetcher, timeoutMs = DEFAULT_TIMEOU
     const text12 = await res.text();
     if (res.ok) return { ok: true, data: text12 };
     const code = /<faultcode>([^<]*)<\/faultcode>/.exec(text12)?.[1] ?? "";
-    const message = /<faultstring>([^<]*)<\/faultstring>/.exec(text12)?.[1] ?? "";
+    const message2 = /<faultstring>([^<]*)<\/faultstring>/.exec(text12)?.[1] ?? "";
     if (/INVALID_SESSION_ID/.test(code)) {
       if (attempt > 0) return null;
       const next = await getCredentials(org, fetcher, true);
@@ -7236,7 +7236,7 @@ async function directMetadataSoap(org, body, fetcher, timeoutMs = DEFAULT_TIMEOU
     return {
       ok: false,
       status: res.status,
-      error: message ? `${code.replace(/^\w+:/, "")}: ${message}`.replace(/^: /, "") : `HTTP ${res.status}`
+      error: message2 ? `${code.replace(/^\w+:/, "")}: ${message2}`.replace(/^: /, "") : `HTTP ${res.status}`
     };
   }
   return null;
@@ -7750,11 +7750,11 @@ function validateAmpersand(xmlData, i) {
   }
   return i;
 }
-function getErrorObject(code, message, lineNumber) {
+function getErrorObject(code, message2, lineNumber) {
   return {
     err: {
       code,
-      msg: message,
+      msg: message2,
       line: lineNumber.line || lineNumber,
       col: lineNumber.col
     }
@@ -8097,29 +8097,29 @@ var init_EntityDecoder = __esm({
        * @param {string} str
        * @returns {string}
        */
-      decode(str35) {
-        if (typeof str35 !== "string" || str35.length === 0) return str35;
-        if (str35.indexOf("&") === -1) return str35;
-        const original = str35;
+      decode(str37) {
+        if (typeof str37 !== "string" || str37.length === 0) return str37;
+        if (str37.indexOf("&") === -1) return str37;
+        const original = str37;
         const chunks8 = [];
-        const len = str35.length;
+        const len = str37.length;
         let last = 0;
         let i = 0;
         const limitExpansions = this._maxTotalExpansions > 0;
         const limitLength = this._maxExpandedLength > 0;
         const checkLimits = limitExpansions || limitLength;
         while (i < len) {
-          if (str35.charCodeAt(i) !== 38) {
+          if (str37.charCodeAt(i) !== 38) {
             i++;
             continue;
           }
           let j = i + 1;
-          while (j < len && str35.charCodeAt(j) !== 59 && j - i <= 32) j++;
-          if (j >= len || str35.charCodeAt(j) !== 59) {
+          while (j < len && str37.charCodeAt(j) !== 59 && j - i <= 32) j++;
+          if (j >= len || str37.charCodeAt(j) !== 59) {
             i++;
             continue;
           }
-          const token = str35.slice(i + 1, j);
+          const token = str37.slice(i + 1, j);
           if (token.length === 0) {
             i++;
             continue;
@@ -8151,7 +8151,7 @@ var init_EntityDecoder = __esm({
             i++;
             continue;
           }
-          if (i > last) chunks8.push(str35.slice(last, i));
+          if (i > last) chunks8.push(str37.slice(last, i));
           chunks8.push(replacement);
           last = j + 1;
           i = last;
@@ -8177,8 +8177,8 @@ var init_EntityDecoder = __esm({
             }
           }
         }
-        if (last < len) chunks8.push(str35.slice(last));
-        const result2 = chunks8.length === 0 ? str35 : chunks8.join("");
+        if (last < len) chunks8.push(str37.slice(last));
+        const result2 = chunks8.length === 0 ? str37 : chunks8.join("");
         return this._postCheck(result2, original);
       }
       // -------------------------------------------------------------------------
@@ -8520,7 +8520,7 @@ var init_src2 = __esm({
       if (asciiOnly) return regexesAscii;
       return xmlVersion === "1.1" ? regexes11 : regexes10;
     };
-    qName = (str35, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str35);
+    qName = (str37, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str37);
   }
 });
 
@@ -8977,13 +8977,13 @@ var init_digitTable = __esm({
 });
 
 // node_modules/anynum/anynum.js
-function anynum(str35) {
-  if (typeof str35 !== "string") return str35;
-  const len = str35.length;
-  if (len === 0) return str35;
+function anynum(str37) {
+  if (typeof str37 !== "string") return str37;
+  const len = str37.length;
+  if (len === 0) return str37;
   let firstHit = -1;
   for (let i = 0; i < len; i++) {
-    const cc = str35.charCodeAt(i);
+    const cc = str37.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) continue;
     if (cc < TABLE_OFFSET) {
       if (MINUS_SET.has(cc)) {
@@ -8994,7 +8994,7 @@ function anynum(str35) {
     }
     if (cc >= 55296 && cc <= 56319) {
       if (i + 1 < len) {
-        const low = str35.charCodeAt(i + 1);
+        const low = str37.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
           if (HIGH_MAP.has(cp)) {
@@ -9010,22 +9010,22 @@ function anynum(str35) {
       break;
     }
   }
-  if (firstHit === -1) return str35;
+  if (firstHit === -1) return str37;
   const chars = [];
-  if (firstHit > 0) chars.push(str35.slice(0, firstHit));
+  if (firstHit > 0) chars.push(str37.slice(0, firstHit));
   for (let i = firstHit; i < len; i++) {
-    const cc = str35.charCodeAt(i);
+    const cc = str37.charCodeAt(i);
     if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) {
-      chars.push(str35[i]);
+      chars.push(str37[i]);
       continue;
     }
     if (cc < TABLE_OFFSET) {
-      chars.push(MINUS_SET.has(cc) ? "-" : str35[i]);
+      chars.push(MINUS_SET.has(cc) ? "-" : str37[i]);
       continue;
     }
     if (cc >= 55296 && cc <= 56319) {
       if (i + 1 < len) {
-        const low = str35.charCodeAt(i + 1);
+        const low = str37.charCodeAt(i + 1);
         if (low >= 56320 && low <= 57343) {
           const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
           const d2 = HIGH_MAP.get(cp);
@@ -9036,7 +9036,7 @@ function anynum(str35) {
           }
         }
       }
-      chars.push(str35[i]);
+      chars.push(str37[i]);
       continue;
     }
     if (MINUS_SET.has(cc)) {
@@ -9044,7 +9044,7 @@ function anynum(str35) {
       continue;
     }
     const d = TABLE[cc - TABLE_OFFSET];
-    chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str35[i]);
+    chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str37[i]);
   }
   return chars.join("");
 }
@@ -9062,12 +9062,12 @@ var init_anynum = __esm({
 });
 
 // node_modules/strnum/strnum.js
-function toNumber(str35, options2 = {}) {
+function toNumber(str37, options2 = {}) {
   options2 = Object.assign({}, consider, options2);
-  if (!str35 || typeof str35 !== "string") return str35;
-  let trimmedStr = str35.trim();
-  if (trimmedStr.length === 0) return str35;
-  else if (options2.skipLike !== void 0 && options2.skipLike.test(trimmedStr)) return str35;
+  if (!str37 || typeof str37 !== "string") return str37;
+  let trimmedStr = str37.trim();
+  if (trimmedStr.length === 0) return str37;
+  else if (options2.skipLike !== void 0 && options2.skipLike.test(trimmedStr)) return str37;
   else if (trimmedStr === "0") return 0;
   if (options2.unicode) {
     trimmedStr = anynum_default(trimmedStr);
@@ -9081,10 +9081,10 @@ function toNumber(str35, options2 = {}) {
     return parse_int(trimmedStr, 8);
   } else if (!isFinite(trimmedStr)) {
     const num6 = Number(trimmedStr);
-    if (Number.isNaN(num6)) return str35;
-    return handleInfinity(str35, num6, options2);
+    if (Number.isNaN(num6)) return str37;
+    return handleInfinity(str37, num6, options2);
   } else if (trimmedStr.includes("e") || trimmedStr.includes("E")) {
-    return resolveEnotation(str35, trimmedStr, options2);
+    return resolveEnotation(str37, trimmedStr, options2);
   } else {
     const match = numRegex.exec(trimmedStr);
     if (match) {
@@ -9096,34 +9096,34 @@ function toNumber(str35, options2 = {}) {
         trimmedStr[leadingZeros.length + 1] === "."
       ) : trimmedStr[leadingZeros.length] === ".";
       if (!options2.leadingZeros && (leadingZeros.length > 1 || leadingZeros.length === 1 && !decimalAdjacentToLeadingZeros)) {
-        return str35;
+        return str37;
       } else {
         const num6 = Number(trimmedStr);
         const parsedStr = String(num6);
         if (num6 === 0) return num6;
         if (parsedStr.search(/[eE]/) !== -1) {
           if (options2.eNotation) return num6;
-          else return str35;
+          else return str37;
         } else if (trimmedStr.indexOf(".") !== -1) {
           if (parsedStr === "0") return num6;
           else if (parsedStr === numTrimmedByZeros) return num6;
           else if (parsedStr === `${sign}${numTrimmedByZeros}`) return num6;
-          else return str35;
+          else return str37;
         }
         let n2 = leadingZeros ? numTrimmedByZeros : trimmedStr;
         if (leadingZeros) {
-          return n2 === parsedStr || sign + n2 === parsedStr ? num6 : str35;
+          return n2 === parsedStr || sign + n2 === parsedStr ? num6 : str37;
         } else {
-          return n2 === parsedStr || n2 === sign + parsedStr ? num6 : str35;
+          return n2 === parsedStr || n2 === sign + parsedStr ? num6 : str37;
         }
       }
     } else {
-      return str35;
+      return str37;
     }
   }
 }
-function resolveEnotation(str35, trimmedStr, options2) {
-  if (!options2.eNotation) return str35;
+function resolveEnotation(str37, trimmedStr, options2) {
+  if (!options2.eNotation) return str37;
   const notation = trimmedStr.match(eNotationRegx);
   if (notation) {
     let sign = notation[1] || "";
@@ -9133,18 +9133,18 @@ function resolveEnotation(str35, trimmedStr, options2) {
       // 0E.
       trimmedStr[leadingZeros.length + 1] === eChar
     ) : trimmedStr[leadingZeros.length] === eChar;
-    if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str35;
+    if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str37;
     else if (leadingZeros.length === 1 && (notation[3].startsWith(`.${eChar}`) || notation[3][0] === eChar)) {
       return Number(trimmedStr);
     } else if (leadingZeros.length > 0) {
       if (options2.leadingZeros && !eAdjacentToLeadingZeros) {
         return Number(trimmedStr);
-      } else return str35;
+      } else return str37;
     } else {
       return Number(trimmedStr);
     }
   } else {
-    return str35;
+    return str37;
   }
 }
 function trimZeros(numStr) {
@@ -9160,14 +9160,14 @@ function trimZeros(numStr) {
   return numStr;
 }
 function parse_int(numStr, base2) {
-  const str35 = numStr.trim();
-  if (base2 === 2 || base2 === 8) numStr = str35.substring(2);
+  const str37 = numStr.trim();
+  if (base2 === 2 || base2 === 8) numStr = str37.substring(2);
   if (parseInt) return parseInt(numStr, base2);
   else if (Number.parseInt) return Number.parseInt(numStr, base2);
   else if (window && window.parseInt) return window.parseInt(numStr, base2);
   else throw new Error("parseInt, Number.parseInt, window.parseInt are not supported");
 }
-function handleInfinity(str35, num6, options2) {
+function handleInfinity(str37, num6, options2) {
   const isPositive = num6 === Infinity;
   switch (options2.infinity.toLowerCase()) {
     case "null":
@@ -9178,7 +9178,7 @@ function handleInfinity(str35, num6, options2) {
       return isPositive ? "Infinity" : "-Infinity";
     case "original":
     default:
-      return str35;
+      return str37;
   }
 }
 var hexRegex, binRegex, octRegex, numRegex, consider, eNotationRegx;
@@ -9902,21 +9902,21 @@ var init_Matcher = __esm({
        * @returns {string}
        */
       toString(separator, includeNamespace = true) {
-        const sep6 = separator || this.separator;
-        const isDefault = sep6 === this.separator && includeNamespace === true;
+        const sep7 = separator || this.separator;
+        const isDefault = sep7 === this.separator && includeNamespace === true;
         if (isDefault) {
           if (this._pathStringCache !== null) {
             return this._pathStringCache;
           }
           const result2 = this.path.map(
             (n2) => n2.namespace ? `${n2.namespace}:${n2.tag}` : n2.tag
-          ).join(sep6);
+          ).join(sep7);
           this._pathStringCache = result2;
           return result2;
         }
         return this.path.map(
           (n2) => includeNamespace && n2.namespace ? `${n2.namespace}:${n2.tag}` : n2.tag
-        ).join(sep6);
+        ).join(sep7);
       }
       /**
        * Get path as array of tag names.
@@ -10064,11 +10064,11 @@ var init_Matcher = __esm({
        * Restore state from snapshot.
        * @param {Object} snapshot
        */
-      restore(snapshot4) {
+      restore(snapshot5) {
         this._pathStringCache = null;
-        this.path = snapshot4.path.map((node) => ({ ...node }));
-        this.siblingStacks = snapshot4.siblingStacks.map((level) => level ? { counts: new Map(level.counts), total: level.total } : level);
-        this._keptAttrs = (snapshot4.keptAttrs || []).map((entry) => ({ ...entry }));
+        this.path = snapshot5.path.map((node) => ({ ...node }));
+        this.siblingStacks = snapshot5.siblingStacks.map((level) => level ? { counts: new Map(level.counts), total: level.total } : level);
+        this._keptAttrs = (snapshot5.keptAttrs || []).map((entry) => ({ ...entry }));
       }
       /**
        * Return the read-only {@link MatcherView} for this matcher.
@@ -11095,12 +11095,12 @@ function tagExpWithClosingIndex(xmlData, i, closingChar = ">") {
     }
   }
 }
-function findClosingIndex(xmlData, str35, i, errMsg) {
-  const closingIndex = xmlData.indexOf(str35, i);
+function findClosingIndex(xmlData, str37, i, errMsg) {
+  const closingIndex = xmlData.indexOf(str37, i);
   if (closingIndex === -1) {
     throw new Error(errMsg);
   } else {
-    return closingIndex + str35.length - 1;
+    return closingIndex + str37.length - 1;
   }
 }
 function findClosingChar(xmlData, char, i, errMsg) {
@@ -11900,6 +11900,7 @@ var init_xml2 = __esm({
 
 // src/salesforce/direct-metadata.ts
 import * as fs3 from "fs";
+import * as os2 from "os";
 import * as path2 from "path";
 import { deflateRawSync } from "zlib";
 function parseMetadataSpecs(specs) {
@@ -12230,7 +12231,94 @@ async function directDeploy(sourcePath, org, fetcher, timeoutMs = DEFAULT_TIMEOU
   }
   return { ok: true, data: void 0 };
 }
-var FILE_TYPES, CHILD_TYPES, MD_NS, DEFAULT_TIMEOUT_MS2, soap, sleep, POLL_MS, pollDelay, numOf, CRC_TABLE;
+async function directListMetadata(types3, org, fetcher, apiVersion2) {
+  if (types3.length === 0) return { ok: true, data: [] };
+  if (types3.length > 3) throw new Error("listMetadata takes at most 3 types per call");
+  if (!directEnabled(org)) return null;
+  const version3 = apiVersion2 ?? await directApiVersion(org, fetcher);
+  const body = `<listMetadata>${types3.map((t) => `<queries><type>${escapeXml(t)}</type></queries>`).join("")}<asOfVersion>${version3}</asOfVersion></listMetadata>`;
+  const res = await directMetadataSoap(org, body, fetcher);
+  if (!res || !res.ok) return res;
+  try {
+    const parsed = listParser.parse(res.data);
+    const bodyNode = parsed.Envelope?.Body;
+    const fault = bodyNode?.Fault;
+    if (fault) return { ok: false, error: String(fault.faultstring ?? "listMetadata failed") };
+    const results = bodyNode?.listMetadataResponse?.result ?? [];
+    return {
+      ok: true,
+      data: results.map((r) => ({
+        type: String(r.type ?? ""),
+        fullName: String(r.fullName ?? ""),
+        fileName: str(r.fileName),
+        lastModifiedByName: str(r.lastModifiedByName),
+        lastModifiedDate: str(r.lastModifiedDate),
+        manageableState: str(r.manageableState),
+        namespacePrefix: str(r.namespacePrefix)
+      })).filter((r) => r.type && r.fullName)
+    };
+  } catch {
+    return { ok: false, error: "Salesforce returned an unreadable listMetadata response" };
+  }
+}
+async function directRetrievePackage(members, org, fetcher, options2 = {}) {
+  if (!directEnabled(org)) return null;
+  const version3 = options2.apiVersion ?? await directApiVersion(org, fetcher);
+  const list2 = members.map((m) => ({
+    type: m.type,
+    fullName: m.fullName === "*" ? void 0 : m.fullName
+  }));
+  const start = `<retrieve><retrieveRequest><apiVersion>${version3}</apiVersion><singlePackage>true</singlePackage><unpackaged>${manifest(list2, version3)}</unpackaged></retrieveRequest></retrieve>`;
+  const check2 = (id2) => `<checkRetrieveStatus><asyncProcessId>${id2}</asyncProcessId><includeZip>true</includeZip></checkRetrieveStatus>`;
+  const res = await runAsync(
+    org,
+    fetcher,
+    start,
+    check2,
+    "retrieve",
+    "checkRetrieveStatus",
+    options2.timeoutMs ?? DEFAULT_TIMEOUT_MS2,
+    options2.onStatus
+  );
+  if (!res || !res.ok) return res;
+  if (res.data.status !== "Succeeded") {
+    return {
+      ok: false,
+      error: String(res.data.errorMessage ?? `Retrieve ${String(res.data.status ?? "failed")}`)
+    };
+  }
+  const zip = typeof res.data.zipFile === "string" ? Buffer.from(res.data.zipFile, "base64") : null;
+  if (!zip) return { ok: false, error: "Salesforce returned no files" };
+  try {
+    return { ok: true, data: readZip(zip) };
+  } catch (e) {
+    return {
+      ok: false,
+      error: `Couldn't read the retrieved files: ${e instanceof Error ? e.message : String(e)}`
+    };
+  }
+}
+function readZip(zip) {
+  const tmp = path2.join(
+    fs3.mkdtempSync(path2.join(fs3.realpathSync(os2.tmpdir()), "lsc-retrieve-")),
+    "retrieve.zip"
+  );
+  fs3.writeFileSync(tmp, zip);
+  const reader = ZipReader.open(tmp);
+  const out = /* @__PURE__ */ new Map();
+  try {
+    for (const entry of reader.entries) {
+      const name = entry.name.replace(/^unpackaged\//, "");
+      if (name.endsWith("/") || name === "package.xml") continue;
+      out.set(name, reader.read(entry));
+    }
+  } finally {
+    reader.close();
+    fs3.rmSync(path2.dirname(tmp), { recursive: true, force: true });
+  }
+  return out;
+}
+var FILE_TYPES, CHILD_TYPES, MD_NS, DEFAULT_TIMEOUT_MS2, soap, sleep, POLL_MS, pollDelay, numOf, CRC_TABLE, listParser, str;
 var init_direct_metadata = __esm({
   "src/salesforce/direct-metadata.ts"() {
     "use strict";
@@ -12269,6 +12357,13 @@ var init_direct_metadata = __esm({
       }
       return t;
     })();
+    listParser = new XMLParser({
+      removeNSPrefix: true,
+      ignoreAttributes: true,
+      parseTagValue: false,
+      isArray: (name) => name === "result"
+    });
+    str = (v) => typeof v === "string" && v !== "" ? v : void 0;
   }
 });
 
@@ -12724,9 +12819,9 @@ function requestHeaders(token, req, gzipped, body) {
 }
 async function writeBody(out, body, shaper) {
   if (body === void 0) return;
-  const step2 = shaper ? shaper.up.sliceBytes : body.length || 1;
-  for (let off = 0; off < body.length; off += step2) {
-    const slice = body.subarray(off, off + step2);
+  const step3 = shaper ? shaper.up.sliceBytes : body.length || 1;
+  for (let off = 0; off < body.length; off += step3) {
+    const slice = body.subarray(off, off + step3);
     if (shaper) await shaper.up.take(slice.length);
     if (!out.write(slice)) await new Promise((resolve4) => out.once("drain", resolve4));
   }
@@ -12871,8 +12966,8 @@ function errorMessage(body) {
     if (first2 && typeof first2 === "object") {
       const o = first2;
       const code = typeof o.errorCode === "string" ? o.errorCode : "";
-      const message = typeof o.message === "string" ? o.message : "";
-      if (code || message) return [code, message].filter(Boolean).join(": ");
+      const message2 = typeof o.message === "string" ? o.message : "";
+      if (code || message2) return [code, message2].filter(Boolean).join(": ");
     }
   } catch {
   }
@@ -12932,8 +13027,8 @@ var init_session = __esm({
     DEFAULT_API_VERSION = `v${FALLBACK_API_VERSION}`;
     AUTH_HELP = "Authenticate the end user in the sf CLI first, e.g. `sf org login jwt --username <user> --client-id <connected app key> --jwt-key-file <key> --instance-url <url>` or `sf org login web --alias <alias>`, then pass that username or alias.";
     DeviceHttpError = class extends Error {
-      constructor(message, status) {
-        super(message);
+      constructor(message2, status) {
+        super(message2);
         this.status = status;
         this.name = "DeviceHttpError";
       }
@@ -13590,6 +13685,94 @@ async function listMetadata(metadataType, targetOrg) {
     ["list", "metadata", "--metadata-type", metadataType],
     { targetOrg, cwd }
   );
+}
+async function listMetadataComponents(types3, targetOrg, apiVersion2) {
+  const out = [];
+  const groups = [];
+  for (let i = 0; i < types3.length; i += 3) groups.push(types3.slice(i, i + 3));
+  const results = await Promise.all(
+    groups.map(async (group2) => {
+      const direct = await directListMetadata(group2, targetOrg, directCredentials, apiVersion2);
+      if (direct)
+        return direct.ok ? { success: true, data: direct.data } : { success: false, error: direct.error };
+      const each = await Promise.all(group2.map((t) => listMetadata(t, targetOrg)));
+      const failed2 = each.find((r) => !r.success);
+      if (failed2) return { success: false, error: failed2.error };
+      return {
+        success: true,
+        data: each.flatMap((r) => r.data ?? [])
+      };
+    })
+  );
+  for (const r of results) {
+    if (!r.success) return { success: false, error: r.error };
+    out.push(...r.data ?? []);
+  }
+  return { success: true, data: out };
+}
+async function retrievePackage(members, targetOrg, options2 = {}) {
+  const direct = await directRetrievePackage(members, targetOrg, directCredentials, options2);
+  if (direct)
+    return direct.ok ? { success: true, data: direct.data } : { success: false, error: direct.error, timedOut: direct.timedOut };
+  const projectDir = ensureTmpSfdxProject();
+  const dir = path4.join(
+    projectDir,
+    "retrieve-output",
+    `${Date.now()}-${crypto.randomBytes(3).toString("hex")}`
+  );
+  fs5.mkdirSync(dir, { recursive: true });
+  const version3 = options2.apiVersion ?? await orgApiVersion(targetOrg);
+  const byType = /* @__PURE__ */ new Map();
+  for (const m of members) byType.set(m.type, [...byType.get(m.type) ?? [], m.fullName ?? "*"]);
+  const esc4 = (v) => v.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]
+  );
+  const pkg = `<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">${[
+    ...byType
+  ].map(
+    ([t, names5]) => `<types>${names5.map((n2) => `<members>${esc4(n2)}</members>`).join("")}<name>${t}</name></types>`
+  ).join("")}<version>${version3}</version></Package>
+`;
+  const manifestFile = path4.join(dir, "package.xml");
+  fs5.writeFileSync(manifestFile, pkg);
+  try {
+    const result2 = await execSfCommand(
+      "project",
+      [
+        "retrieve",
+        "start",
+        "--manifest",
+        manifestFile,
+        "--target-metadata-dir",
+        path4.join(dir, "out"),
+        "--single-package",
+        "--unzip",
+        "--api-version",
+        version3
+      ],
+      { targetOrg, timeout: options2.timeoutMs ?? 6e5, cwd: projectDir }
+    );
+    if (!result2.success) return { success: false, error: result2.error, timedOut: result2.timedOut };
+    const files = /* @__PURE__ */ new Map();
+    const root2 = path4.join(dir, "out");
+    const walk5 = (d) => {
+      if (!fs5.existsSync(d)) return;
+      for (const e of fs5.readdirSync(d, { withFileTypes: true })) {
+        const full = path4.join(d, e.name);
+        if (e.isDirectory()) walk5(full);
+        else {
+          const rel5 = path4.relative(root2, full).split(path4.sep).join("/").replace(/^unpackaged\//, "");
+          if (rel5 !== "package.xml") files.set(rel5, fs5.readFileSync(full));
+        }
+      }
+    };
+    walk5(root2);
+    return { success: true, data: files };
+  } finally {
+    fs5.rmSync(dir, { recursive: true, force: true });
+  }
 }
 async function runAnonymousApex(code, targetOrg) {
   const tmpFile = path4.join(privateTmp("apex"), `${crypto.randomUUID()}.apex`);
@@ -15072,13 +15255,13 @@ var require_Collection = __commonJS({
 var require_stringifyComment = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
     "use strict";
-    var stringifyComment = (str35) => str35.replace(/^(?!$)(?: $)?/gm, "#");
+    var stringifyComment = (str37) => str37.replace(/^(?!$)(?: $)?/gm, "#");
     function indentComment(comment, indent) {
       if (/^\n+$/.test(comment))
         return comment.substring(1);
       return indent ? comment.replace(/^(?! *$)/gm, indent) : comment;
     }
-    var lineComment = (str35, indent, comment) => str35.endsWith("\n") ? indentComment(comment, indent) : comment.includes("\n") ? "\n" + indentComment(comment, indent) : (str35.endsWith(" ") ? "" : " ") + comment;
+    var lineComment = (str37, indent, comment) => str37.endsWith("\n") ? indentComment(comment, indent) : comment.includes("\n") ? "\n" + indentComment(comment, indent) : (str37.endsWith(" ") ? "" : " ") + comment;
     exports2.indentComment = indentComment;
     exports2.lineComment = lineComment;
     exports2.stringifyComment = stringifyComment;
@@ -15232,16 +15415,16 @@ var require_stringifyString = __commonJS({
       lineWidth: ctx.options.lineWidth,
       minContentWidth: ctx.options.minContentWidth
     });
-    var containsDocumentMarker = (str35) => /^(%|---|\.\.\.)/m.test(str35);
-    function lineLengthOverLimit(str35, lineWidth, indentLength) {
+    var containsDocumentMarker = (str37) => /^(%|---|\.\.\.)/m.test(str37);
+    function lineLengthOverLimit(str37, lineWidth, indentLength) {
       if (!lineWidth || lineWidth < 0)
         return false;
       const limit = lineWidth - indentLength;
-      const strLen = str35.length;
+      const strLen = str37.length;
       if (strLen <= limit)
         return false;
       for (let i = 0, start = 0; i < strLen; ++i) {
-        if (str35[i] === "\n") {
+        if (str37[i] === "\n") {
           if (i - start > limit)
             return true;
           start = i + 1;
@@ -15258,11 +15441,11 @@ var require_stringifyString = __commonJS({
       const { implicitKey } = ctx;
       const minMultiLineLength = ctx.options.doubleQuotedMinMultiLineLength;
       const indent = ctx.indent || (containsDocumentMarker(value4) ? "  " : "");
-      let str35 = "";
+      let str37 = "";
       let start = 0;
       for (let i = 0, ch = json2[i]; ch; ch = json2[++i]) {
         if (ch === " " && json2[i + 1] === "\\" && json2[i + 2] === "n") {
-          str35 += json2.slice(start, i) + "\\ ";
+          str37 += json2.slice(start, i) + "\\ ";
           i += 1;
           start = i;
           ch = "\\";
@@ -15271,38 +15454,38 @@ var require_stringifyString = __commonJS({
           switch (json2[i + 1]) {
             case "u":
               {
-                str35 += json2.slice(start, i);
+                str37 += json2.slice(start, i);
                 const code = json2.substr(i + 2, 4);
                 switch (code) {
                   case "0000":
-                    str35 += "\\0";
+                    str37 += "\\0";
                     break;
                   case "0007":
-                    str35 += "\\a";
+                    str37 += "\\a";
                     break;
                   case "000b":
-                    str35 += "\\v";
+                    str37 += "\\v";
                     break;
                   case "001b":
-                    str35 += "\\e";
+                    str37 += "\\e";
                     break;
                   case "0085":
-                    str35 += "\\N";
+                    str37 += "\\N";
                     break;
                   case "00a0":
-                    str35 += "\\_";
+                    str37 += "\\_";
                     break;
                   case "2028":
-                    str35 += "\\L";
+                    str37 += "\\L";
                     break;
                   case "2029":
-                    str35 += "\\P";
+                    str37 += "\\P";
                     break;
                   default:
                     if (code.substr(0, 2) === "00")
-                      str35 += "\\x" + code.substr(2);
+                      str37 += "\\x" + code.substr(2);
                     else
-                      str35 += json2.substr(i, 6);
+                      str37 += json2.substr(i, 6);
                 }
                 i += 5;
                 start = i + 1;
@@ -15312,14 +15495,14 @@ var require_stringifyString = __commonJS({
               if (implicitKey || json2[i + 2] === '"' || json2.length < minMultiLineLength) {
                 i += 1;
               } else {
-                str35 += json2.slice(start, i) + "\n\n";
+                str37 += json2.slice(start, i) + "\n\n";
                 while (json2[i + 2] === "\\" && json2[i + 3] === "n" && json2[i + 4] !== '"') {
-                  str35 += "\n";
+                  str37 += "\n";
                   i += 2;
                 }
-                str35 += indent;
+                str37 += indent;
                 if (json2[i + 2] === " ")
-                  str35 += "\\";
+                  str37 += "\\";
                 i += 1;
                 start = i + 1;
               }
@@ -15328,8 +15511,8 @@ var require_stringifyString = __commonJS({
               i += 1;
           }
       }
-      str35 = start ? str35 + json2.slice(start) : json2;
-      return implicitKey ? str35 : foldFlowLines.foldFlowLines(str35, indent, foldFlowLines.FOLD_QUOTED, getFoldOptions(ctx, false));
+      str37 = start ? str37 + json2.slice(start) : json2;
+      return implicitKey ? str37 : foldFlowLines.foldFlowLines(str37, indent, foldFlowLines.FOLD_QUOTED, getFoldOptions(ctx, false));
     }
     function singleQuotedString(value4, ctx) {
       if (ctx.options.singleQuote === false || ctx.implicitKey && value4.includes("\n") || /[ \t]\n|\n[ \t]/.test(value4))
@@ -15457,15 +15640,15 @@ ${indent}${start}${value4}${end}`;
           return quotedString(value4, ctx);
         }
       }
-      const str35 = value4.replace(/\n+/g, `$&
+      const str37 = value4.replace(/\n+/g, `$&
 ${indent}`);
       if (actualString) {
-        const test = (tag) => tag.default && tag.tag !== "tag:yaml.org,2002:str" && tag.test?.test(str35);
+        const test = (tag) => tag.default && tag.tag !== "tag:yaml.org,2002:str" && tag.test?.test(str37);
         const { compat, tags } = ctx.doc.schema;
         if (tags.some(test) || compat?.some(test))
           return quotedString(value4, ctx);
       }
-      return implicitKey ? str35 : foldFlowLines.foldFlowLines(str35, indent, foldFlowLines.FOLD_FLOW, getFoldOptions(ctx, false));
+      return implicitKey ? str37 : foldFlowLines.foldFlowLines(str37, indent, foldFlowLines.FOLD_FLOW, getFoldOptions(ctx, false));
     }
     function stringifyString(item2, ctx, onComment, onChompKeep) {
       const { implicitKey, inFlow } = ctx;
@@ -15616,11 +15799,11 @@ var require_stringify = __commonJS({
       const props = stringifyProps(node, tagObj, ctx);
       if (props.length > 0)
         ctx.indentAtStart = (ctx.indentAtStart ?? 0) + props.length + 1;
-      const str35 = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
+      const str37 = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
       if (!props)
-        return str35;
-      return identity.isScalar(node) || str35[0] === "{" || str35[0] === "[" ? `${props} ${str35}` : `${props}
-${ctx.indent}${str35}`;
+        return str37;
+      return identity.isScalar(node) || str37[0] === "{" || str37[0] === "[" ? `${props} ${str37}` : `${props}
+${ctx.indent}${str37}`;
     }
     exports2.createStringifyContext = createStringifyContext;
     exports2.stringify = stringify;
@@ -15655,8 +15838,8 @@ var require_stringifyPair = __commonJS({
       });
       let keyCommentDone = false;
       let chompKeep = false;
-      let str35 = stringify.stringify(key5, ctx, () => keyCommentDone = true, () => chompKeep = true);
-      if (!explicitKey && !ctx.inFlow && str35.length > 1024) {
+      let str37 = stringify.stringify(key5, ctx, () => keyCommentDone = true, () => chompKeep = true);
+      if (!explicitKey && !ctx.inFlow && str37.length > 1024) {
         if (simpleKeys)
           throw new Error("With simple keys, single line scalar must not span more than 1024 characters");
         explicitKey = true;
@@ -15665,27 +15848,27 @@ var require_stringifyPair = __commonJS({
         if (allNullValues || value4 == null) {
           if (keyCommentDone && onComment)
             onComment();
-          return str35 === "" ? "?" : explicitKey ? `? ${str35}` : str35;
+          return str37 === "" ? "?" : explicitKey ? `? ${str37}` : str37;
         }
       } else if (allNullValues && !simpleKeys || value4 == null && explicitKey) {
-        str35 = `? ${str35}`;
+        str37 = `? ${str37}`;
         if (keyComment && !keyCommentDone) {
-          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
+          str37 += stringifyComment.lineComment(str37, ctx.indent, commentString(keyComment));
         } else if (chompKeep && onChompKeep)
           onChompKeep();
-        return str35;
+        return str37;
       }
       if (keyCommentDone)
         keyComment = null;
       if (explicitKey) {
         if (keyComment)
-          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
-        str35 = `? ${str35}
+          str37 += stringifyComment.lineComment(str37, ctx.indent, commentString(keyComment));
+        str37 = `? ${str37}
 ${indent}:`;
       } else {
-        str35 = `${str35}:`;
+        str37 = `${str37}:`;
         if (keyComment)
-          str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(keyComment));
+          str37 += stringifyComment.lineComment(str37, ctx.indent, commentString(keyComment));
       }
       let vsb, vcb, valueComment;
       if (identity.isNode(value4)) {
@@ -15701,7 +15884,7 @@ ${indent}:`;
       }
       ctx.implicitKey = false;
       if (!explicitKey && !keyComment && identity.isScalar(value4))
-        ctx.indentAtStart = str35.length + 1;
+        ctx.indentAtStart = str37.length + 1;
       chompKeep = false;
       if (!indentSeq && indentStep.length >= 2 && !ctx.inFlow && !explicitKey && identity.isSeq(value4) && !value4.flow && !value4.tag && !value4.anchor) {
         ctx.indent = ctx.indent.substring(2);
@@ -15745,16 +15928,16 @@ ${ctx.indent}`;
       } else if (valueStr === "" || valueStr[0] === "\n") {
         ws = "";
       }
-      str35 += ws + valueStr;
+      str37 += ws + valueStr;
       if (ctx.inFlow) {
         if (valueCommentDone && onComment)
           onComment();
       } else if (valueComment && !valueCommentDone) {
-        str35 += stringifyComment.lineComment(str35, ctx.indent, commentString(valueComment));
+        str37 += stringifyComment.lineComment(str37, ctx.indent, commentString(valueComment));
       } else if (chompKeep && onChompKeep) {
         onChompKeep();
       }
-      return str35;
+      return str37;
     }
     exports2.stringifyPair = stringifyPair;
   }
@@ -15978,31 +16161,31 @@ var require_stringifyCollection = __commonJS({
           }
         }
         chompKeep = false;
-        let str36 = stringify.stringify(item2, itemCtx, () => comment2 = null, () => chompKeep = true);
+        let str38 = stringify.stringify(item2, itemCtx, () => comment2 = null, () => chompKeep = true);
         if (comment2)
-          str36 += stringifyComment.lineComment(str36, itemIndent, commentString(comment2));
+          str38 += stringifyComment.lineComment(str38, itemIndent, commentString(comment2));
         if (chompKeep && comment2)
           chompKeep = false;
-        lines2.push(blockItemPrefix + str36);
+        lines2.push(blockItemPrefix + str38);
       }
-      let str35;
+      let str37;
       if (lines2.length === 0) {
-        str35 = flowChars.start + flowChars.end;
+        str37 = flowChars.start + flowChars.end;
       } else {
-        str35 = lines2[0];
+        str37 = lines2[0];
         for (let i = 1; i < lines2.length; ++i) {
           const line = lines2[i];
-          str35 += line ? `
+          str37 += line ? `
 ${indent}${line}` : "\n";
         }
       }
       if (comment) {
-        str35 += "\n" + stringifyComment.indentComment(commentString(comment), indent);
+        str37 += "\n" + stringifyComment.indentComment(commentString(comment), indent);
         if (onComment)
           onComment();
       } else if (chompKeep && onChompKeep)
         onChompKeep();
-      return str35;
+      return str37;
     }
     function stringifyFlowCollection({ items }, ctx, { flowChars, itemIndent }) {
       const { indent, indentStep, flowCollectionPadding: fcPadding, options: { commentString } } = ctx;
@@ -16045,14 +16228,14 @@ ${indent}${line}` : "\n";
         }
         if (comment)
           reqNewline = true;
-        let str35 = stringify.stringify(item2, itemCtx, () => comment = null);
+        let str37 = stringify.stringify(item2, itemCtx, () => comment = null);
         if (i < items.length - 1)
-          str35 += ",";
+          str37 += ",";
         if (comment)
-          str35 += stringifyComment.lineComment(str35, itemIndent, commentString(comment));
-        if (!reqNewline && (lines2.length > linesAtValue || str35.includes("\n")))
+          str37 += stringifyComment.lineComment(str37, itemIndent, commentString(comment));
+        if (!reqNewline && (lines2.length > linesAtValue || str37.includes("\n")))
           reqNewline = true;
-        lines2.push(str35);
+        lines2.push(str37);
         linesAtValue = lines2.length;
       }
       const { start, end } = flowChars;
@@ -16064,11 +16247,11 @@ ${indent}${line}` : "\n";
           reqNewline = ctx.options.lineWidth > 0 && len > ctx.options.lineWidth;
         }
         if (reqNewline) {
-          let str35 = start;
+          let str37 = start;
           for (const line of lines2)
-            str35 += line ? `
+            str37 += line ? `
 ${indentStep}${indent}${line}` : "\n";
-          return `${str35}
+          return `${str37}
 ${indent}${end}`;
         } else {
           return `${start}${fcPadding}${lines2.join(" ")}${fcPadding}${end}`;
@@ -16400,7 +16583,7 @@ var require_string = __commonJS({
       identify: (value4) => typeof value4 === "string",
       default: true,
       tag: "tag:yaml.org,2002:str",
-      resolve: (str35) => str35,
+      resolve: (str37) => str37,
       stringify(item2, ctx, onComment, onChompKeep) {
         ctx = Object.assign({ actualString: true }, ctx);
         return stringifyString.stringifyString(item2, ctx, onComment, onChompKeep);
@@ -16438,7 +16621,7 @@ var require_bool = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:bool",
       test: /^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$/,
-      resolve: (str35) => new Scalar.Scalar(str35[0] === "t" || str35[0] === "T"),
+      resolve: (str37) => new Scalar.Scalar(str37[0] === "t" || str37[0] === "T"),
       stringify({ source, value: value4 }, ctx) {
         if (source && boolTag.test.test(source)) {
           const sv = source[0] === "t" || source[0] === "T";
@@ -16490,7 +16673,7 @@ var require_float = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,
-      resolve: (str35) => str35.slice(-3).toLowerCase() === "nan" ? NaN : str35[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
+      resolve: (str37) => str37.slice(-3).toLowerCase() === "nan" ? NaN : str37[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
       stringify: stringifyNumber.stringifyNumber
     };
     var floatExp = {
@@ -16499,7 +16682,7 @@ var require_float = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "EXP",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)[eE][-+]?[0-9]+$/,
-      resolve: (str35) => parseFloat(str35),
+      resolve: (str37) => parseFloat(str37),
       stringify(node) {
         const num6 = Number(node.value);
         return isFinite(num6) ? num6.toExponential() : stringifyNumber.stringifyNumber(node);
@@ -16510,11 +16693,11 @@ var require_float = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$/,
-      resolve(str35) {
-        const node = new Scalar.Scalar(parseFloat(str35));
-        const dot = str35.indexOf(".");
-        if (dot !== -1 && str35[str35.length - 1] === "0")
-          node.minFractionDigits = str35.length - dot - 1;
+      resolve(str37) {
+        const node = new Scalar.Scalar(parseFloat(str37));
+        const dot = str37.indexOf(".");
+        if (dot !== -1 && str37[str37.length - 1] === "0")
+          node.minFractionDigits = str37.length - dot - 1;
         return node;
       },
       stringify: stringifyNumber.stringifyNumber
@@ -16531,7 +16714,7 @@ var require_int = __commonJS({
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value4) => typeof value4 === "bigint" || Number.isInteger(value4);
-    var intResolve = (str35, offset2, radix, { intAsBigInt }) => intAsBigInt ? BigInt(str35) : parseInt(str35.substring(offset2), radix);
+    var intResolve = (str37, offset2, radix, { intAsBigInt }) => intAsBigInt ? BigInt(str37) : parseInt(str37.substring(offset2), radix);
     function intStringify(node, radix, prefix) {
       const { value: value4 } = node;
       if (intIdentify(value4) && value4 >= 0)
@@ -16544,7 +16727,7 @@ var require_int = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "OCT",
       test: /^0o[0-7]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 2, 8, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 2, 8, opt),
       stringify: (node) => intStringify(node, 8, "0o")
     };
     var int4 = {
@@ -16552,7 +16735,7 @@ var require_int = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:int",
       test: /^[-+]?[0-9]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 0, 10, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 0, 10, opt),
       stringify: stringifyNumber.stringifyNumber
     };
     var intHex = {
@@ -16561,7 +16744,7 @@ var require_int = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "HEX",
       test: /^0x[0-9a-fA-F]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 2, 16, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 2, 16, opt),
       stringify: (node) => intStringify(node, 16, "0x")
     };
     exports2.int = int4;
@@ -16614,7 +16797,7 @@ var require_schema2 = __commonJS({
         identify: (value4) => typeof value4 === "string",
         default: true,
         tag: "tag:yaml.org,2002:str",
-        resolve: (str35) => str35,
+        resolve: (str37) => str37,
         stringify: stringifyJSON
       },
       {
@@ -16631,7 +16814,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:bool",
         test: /^true$|^false$/,
-        resolve: (str35) => str35 === "true",
+        resolve: (str37) => str37 === "true",
         stringify: stringifyJSON
       },
       {
@@ -16639,7 +16822,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:int",
         test: /^-?(?:0|[1-9][0-9]*)$/,
-        resolve: (str35, _onError, { intAsBigInt }) => intAsBigInt ? BigInt(str35) : parseInt(str35, 10),
+        resolve: (str37, _onError, { intAsBigInt }) => intAsBigInt ? BigInt(str37) : parseInt(str37, 10),
         stringify: ({ value: value4 }) => intIdentify(value4) ? value4.toString() : JSON.stringify(value4)
       },
       {
@@ -16647,7 +16830,7 @@ var require_schema2 = __commonJS({
         default: true,
         tag: "tag:yaml.org,2002:float",
         test: /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]*)?(?:[eE][-+]?[0-9]+)?$/,
-        resolve: (str35) => parseFloat(str35),
+        resolve: (str37) => parseFloat(str37),
         stringify: stringifyJSON
       }
     ];
@@ -16655,9 +16838,9 @@ var require_schema2 = __commonJS({
       default: true,
       tag: "",
       test: /^/,
-      resolve(str35, onError) {
-        onError(`Unresolved plain scalar ${JSON.stringify(str35)}`);
-        return str35;
+      resolve(str37, onError) {
+        onError(`Unresolved plain scalar ${JSON.stringify(str37)}`);
+        return str37;
       }
     };
     var schema = [map.map, seq.seq].concat(jsonScalars, jsonError2);
@@ -16689,10 +16872,10 @@ var require_binary = __commonJS({
         if (typeof node_buffer.Buffer === "function") {
           return node_buffer.Buffer.from(src, "base64");
         } else if (typeof atob === "function") {
-          const str35 = atob(src.replace(/[\n\r]/g, ""));
-          const buffer = new Uint8Array(str35.length);
-          for (let i = 0; i < str35.length; ++i)
-            buffer[i] = str35.charCodeAt(i);
+          const str37 = atob(src.replace(/[\n\r]/g, ""));
+          const buffer = new Uint8Array(str37.length);
+          for (let i = 0; i < str37.length; ++i)
+            buffer[i] = str37.charCodeAt(i);
           return buffer;
         } else {
           onError("This environment does not support reading binary tags; either Buffer or atob is required");
@@ -16703,28 +16886,28 @@ var require_binary = __commonJS({
         if (!value4)
           return "";
         const buf = value4;
-        let str35;
+        let str37;
         if (typeof node_buffer.Buffer === "function") {
-          str35 = buf instanceof node_buffer.Buffer ? buf.toString("base64") : node_buffer.Buffer.from(buf.buffer).toString("base64");
+          str37 = buf instanceof node_buffer.Buffer ? buf.toString("base64") : node_buffer.Buffer.from(buf.buffer).toString("base64");
         } else if (typeof btoa === "function") {
           let s11 = "";
           for (let i = 0; i < buf.length; ++i)
             s11 += String.fromCharCode(buf[i]);
-          str35 = btoa(s11);
+          str37 = btoa(s11);
         } else {
           throw new Error("This environment does not support writing binary tags; either Buffer or btoa is required");
         }
         type ?? (type = Scalar.Scalar.BLOCK_LITERAL);
         if (type !== Scalar.Scalar.QUOTE_DOUBLE) {
           const lineWidth = Math.max(ctx.options.lineWidth - ctx.indent.length, ctx.options.minContentWidth);
-          const n2 = Math.ceil(str35.length / lineWidth);
+          const n2 = Math.ceil(str37.length / lineWidth);
           const lines2 = new Array(n2);
           for (let i = 0, o = 0; i < n2; ++i, o += lineWidth) {
-            lines2[i] = str35.substr(o, lineWidth);
+            lines2[i] = str37.substr(o, lineWidth);
           }
-          str35 = lines2.join(type === Scalar.Scalar.BLOCK_LITERAL ? "\n" : " ");
+          str37 = lines2.join(type === Scalar.Scalar.BLOCK_LITERAL ? "\n" : " ");
         }
-        return stringifyString.stringifyString({ comment, type, value: str35 }, ctx, onComment, onChompKeep);
+        return stringifyString.stringifyString({ comment, type, value: str37 }, ctx, onComment, onChompKeep);
       }
     };
     exports2.binary = binary;
@@ -16930,7 +17113,7 @@ var require_float2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,
-      resolve: (str35) => str35.slice(-3).toLowerCase() === "nan" ? NaN : str35[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
+      resolve: (str37) => str37.slice(-3).toLowerCase() === "nan" ? NaN : str37[0] === "-" ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY,
       stringify: stringifyNumber.stringifyNumber
     };
     var floatExp = {
@@ -16939,7 +17122,7 @@ var require_float2 = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "EXP",
       test: /^[-+]?(?:[0-9][0-9_]*)?(?:\.[0-9_]*)?[eE][-+]?[0-9]+$/,
-      resolve: (str35) => parseFloat(str35.replace(/_/g, "")),
+      resolve: (str37) => parseFloat(str37.replace(/_/g, "")),
       stringify(node) {
         const num6 = Number(node.value);
         return isFinite(num6) ? num6.toExponential() : stringifyNumber.stringifyNumber(node);
@@ -16950,11 +17133,11 @@ var require_float2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:float",
       test: /^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$/,
-      resolve(str35) {
-        const node = new Scalar.Scalar(parseFloat(str35.replace(/_/g, "")));
-        const dot = str35.indexOf(".");
+      resolve(str37) {
+        const node = new Scalar.Scalar(parseFloat(str37.replace(/_/g, "")));
+        const dot = str37.indexOf(".");
         if (dot !== -1) {
-          const f = str35.substring(dot + 1).replace(/_/g, "");
+          const f = str37.substring(dot + 1).replace(/_/g, "");
           if (f[f.length - 1] === "0")
             node.minFractionDigits = f.length;
         }
@@ -16974,34 +17157,34 @@ var require_int2 = __commonJS({
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value4) => typeof value4 === "bigint" || Number.isInteger(value4);
-    function intResolve(str35, offset2, radix, { intAsBigInt }) {
-      const sign = str35[0];
+    function intResolve(str37, offset2, radix, { intAsBigInt }) {
+      const sign = str37[0];
       if (sign === "-" || sign === "+")
         offset2 += 1;
-      str35 = str35.substring(offset2).replace(/_/g, "");
+      str37 = str37.substring(offset2).replace(/_/g, "");
       if (intAsBigInt) {
         switch (radix) {
           case 2:
-            str35 = `0b${str35}`;
+            str37 = `0b${str37}`;
             break;
           case 8:
-            str35 = `0o${str35}`;
+            str37 = `0o${str37}`;
             break;
           case 16:
-            str35 = `0x${str35}`;
+            str37 = `0x${str37}`;
             break;
         }
-        const n3 = BigInt(str35);
+        const n3 = BigInt(str37);
         return sign === "-" ? BigInt(-1) * n3 : n3;
       }
-      const n2 = parseInt(str35, radix);
+      const n2 = parseInt(str37, radix);
       return sign === "-" ? -1 * n2 : n2;
     }
     function intStringify(node, radix, prefix) {
       const { value: value4 } = node;
       if (intIdentify(value4)) {
-        const str35 = value4.toString(radix);
-        return value4 < 0 ? "-" + prefix + str35.substr(1) : prefix + str35;
+        const str37 = value4.toString(radix);
+        return value4 < 0 ? "-" + prefix + str37.substr(1) : prefix + str37;
       }
       return stringifyNumber.stringifyNumber(node);
     }
@@ -17011,7 +17194,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "BIN",
       test: /^[-+]?0b[0-1_]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 2, 2, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 2, 2, opt),
       stringify: (node) => intStringify(node, 2, "0b")
     };
     var intOct = {
@@ -17020,7 +17203,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "OCT",
       test: /^[-+]?0[0-7_]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 1, 8, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 1, 8, opt),
       stringify: (node) => intStringify(node, 8, "0")
     };
     var int4 = {
@@ -17028,7 +17211,7 @@ var require_int2 = __commonJS({
       default: true,
       tag: "tag:yaml.org,2002:int",
       test: /^[-+]?[0-9][0-9_]*$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 0, 10, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 0, 10, opt),
       stringify: stringifyNumber.stringifyNumber
     };
     var intHex = {
@@ -17037,7 +17220,7 @@ var require_int2 = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "HEX",
       test: /^[-+]?0x[0-9a-fA-F_]+$/,
-      resolve: (str35, _onError, opt) => intResolve(str35, 2, 16, opt),
+      resolve: (str37, _onError, opt) => intResolve(str37, 2, 16, opt),
       stringify: (node) => intStringify(node, 16, "0x")
     };
     exports2.int = int4;
@@ -17141,9 +17324,9 @@ var require_timestamp = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
-    function parseSexagesimal(str35, asBigInt) {
-      const sign = str35[0];
-      const parts = sign === "-" || sign === "+" ? str35.substring(1) : str35;
+    function parseSexagesimal(str37, asBigInt) {
+      const sign = str37[0];
+      const parts = sign === "-" || sign === "+" ? str37.substring(1) : str37;
       const num6 = (n2) => asBigInt ? BigInt(n2) : Number(n2);
       const res = parts.replace(/_/g, "").split(":").reduce((res2, p) => res2 * num6(60) + num6(p), num6(0));
       return sign === "-" ? num6(-1) * res : res;
@@ -17180,7 +17363,7 @@ var require_timestamp = __commonJS({
       tag: "tag:yaml.org,2002:int",
       format: "TIME",
       test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+$/,
-      resolve: (str35, _onError, { intAsBigInt }) => parseSexagesimal(str35, intAsBigInt),
+      resolve: (str37, _onError, { intAsBigInt }) => parseSexagesimal(str37, intAsBigInt),
       stringify: stringifySexagesimal
     };
     var floatTime = {
@@ -17189,7 +17372,7 @@ var require_timestamp = __commonJS({
       tag: "tag:yaml.org,2002:float",
       format: "TIME",
       test: /^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*$/,
-      resolve: (str35) => parseSexagesimal(str35, false),
+      resolve: (str37) => parseSexagesimal(str37, false),
       stringify: stringifySexagesimal
     };
     var timestamp = {
@@ -17200,8 +17383,8 @@ var require_timestamp = __commonJS({
       // may be omitted altogether, resulting in a date format. In such a case, the time part is
       // assumed to be 00:00:00Z (start of day, UTC).
       test: RegExp("^([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})(?:(?:t|T|[ \\t]+)([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2}(\\.[0-9]+)?)(?:[ \\t]*(Z|[-+][012]?[0-9](?::[0-9]{2})?))?)?$"),
-      resolve(str35) {
-        const match = str35.match(timestamp.test);
+      resolve(str37) {
+        const match = str37.match(timestamp.test);
         if (!match)
           throw new Error("!!timestamp expects a date, starting with yyyy-mm-dd");
         const [, year, month, day4, hour, minute, second] = match.map(Number);
@@ -17788,22 +17971,22 @@ var require_errors2 = __commonJS({
   "node_modules/yaml/dist/errors.js"(exports2) {
     "use strict";
     var YAMLError = class extends Error {
-      constructor(name, pos, code, message) {
+      constructor(name, pos, code, message2) {
         super();
         this.name = name;
         this.code = code;
-        this.message = message;
+        this.message = message2;
         this.pos = pos;
       }
     };
     var YAMLParseError = class extends YAMLError {
-      constructor(pos, code, message) {
-        super("YAMLParseError", pos, code, message);
+      constructor(pos, code, message2) {
+        super("YAMLParseError", pos, code, message2);
       }
     };
     var YAMLWarning = class extends YAMLError {
-      constructor(pos, code, message) {
-        super("YAMLWarning", pos, code, message);
+      constructor(pos, code, message2) {
+        super("YAMLWarning", pos, code, message2);
       }
     };
     var prettifyError2 = (src, lc) => (error2) => {
@@ -18076,10 +18259,10 @@ var require_resolve_block_map = __commonJS({
       let offset2 = bm.offset;
       let commentEnd = null;
       for (const collItem of bm.items) {
-        const { start, key: key5, sep: sep6, value: value4 } = collItem;
+        const { start, key: key5, sep: sep7, value: value4 } = collItem;
         const keyProps = resolveProps.resolveProps(start, {
           indicator: "explicit-key-ind",
-          next: key5 ?? sep6?.[0],
+          next: key5 ?? sep7?.[0],
           offset: offset2,
           onError,
           parentIndent: bm.indent,
@@ -18093,7 +18276,7 @@ var require_resolve_block_map = __commonJS({
             else if ("indent" in key5 && key5.indent !== bm.indent)
               onError(offset2, "BAD_INDENT", startColMsg);
           }
-          if (!keyProps.anchor && !keyProps.tag && !sep6) {
+          if (!keyProps.anchor && !keyProps.tag && !sep7) {
             commentEnd = keyProps.end;
             if (keyProps.comment) {
               if (map.comment)
@@ -18117,7 +18300,7 @@ var require_resolve_block_map = __commonJS({
         ctx.atKey = false;
         if (utilMapIncludes.mapIncludes(ctx, map.items, keyNode))
           onError(keyStart, "DUPLICATE_KEY", "Map keys must be unique");
-        const valueProps = resolveProps.resolveProps(sep6 ?? [], {
+        const valueProps = resolveProps.resolveProps(sep7 ?? [], {
           indicator: "map-value-ind",
           next: value4,
           offset: keyNode.range[2],
@@ -18133,7 +18316,7 @@ var require_resolve_block_map = __commonJS({
             if (ctx.options.strict && keyProps.start < valueProps.found.offset - 1024)
               onError(keyNode.range, "KEY_OVER_1024_CHARS", "The : indicator must be at most 1024 chars after the start of an implicit block mapping key");
           }
-          const valueNode = value4 ? composeNode(ctx, value4, valueProps, onError) : composeEmptyNode(ctx, offset2, sep6, null, valueProps, onError);
+          const valueNode = value4 ? composeNode(ctx, value4, valueProps, onError) : composeEmptyNode(ctx, offset2, sep7, null, valueProps, onError);
           if (ctx.schema.compat)
             utilFlowIndentCheck.flowIndentCheck(bm.indent, value4, onError);
           offset2 = valueNode.range[2];
@@ -18224,7 +18407,7 @@ var require_resolve_end = __commonJS({
       let comment = "";
       if (end) {
         let hasSpace = false;
-        let sep6 = "";
+        let sep7 = "";
         for (const token of end) {
           const { source, type } = token;
           switch (type) {
@@ -18238,13 +18421,13 @@ var require_resolve_end = __commonJS({
               if (!comment)
                 comment = cb;
               else
-                comment += sep6 + cb;
-              sep6 = "";
+                comment += sep7 + cb;
+              sep7 = "";
               break;
             }
             case "newline":
               if (comment)
-                sep6 += source;
+                sep7 += source;
               hasSpace = true;
               break;
             default:
@@ -18287,18 +18470,18 @@ var require_resolve_flow_collection = __commonJS({
       let offset2 = fc.offset + fc.start.source.length;
       for (let i = 0; i < fc.items.length; ++i) {
         const collItem = fc.items[i];
-        const { start, key: key5, sep: sep6, value: value4 } = collItem;
+        const { start, key: key5, sep: sep7, value: value4 } = collItem;
         const props = resolveProps.resolveProps(start, {
           flow: fcName,
           indicator: "explicit-key-ind",
-          next: key5 ?? sep6?.[0],
+          next: key5 ?? sep7?.[0],
           offset: offset2,
           onError,
           parentIndent: fc.indent,
           startOnNewline: false
         });
         if (!props.found) {
-          if (!props.anchor && !props.tag && !sep6 && !value4) {
+          if (!props.anchor && !props.tag && !sep7 && !value4) {
             if (i === 0 && props.comma)
               onError(props.comma, "UNEXPECTED_TOKEN", `Unexpected , in ${fcName}`);
             else if (i < fc.items.length - 1)
@@ -18352,8 +18535,8 @@ var require_resolve_flow_collection = __commonJS({
             }
           }
         }
-        if (!isMap && !sep6 && !props.found) {
-          const valueNode = value4 ? composeNode(ctx, value4, props, onError) : composeEmptyNode(ctx, props.end, sep6, null, props, onError);
+        if (!isMap && !sep7 && !props.found) {
+          const valueNode = value4 ? composeNode(ctx, value4, props, onError) : composeEmptyNode(ctx, props.end, sep7, null, props, onError);
           coll.items.push(valueNode);
           offset2 = valueNode.range[2];
           if (isBlock(value4))
@@ -18365,7 +18548,7 @@ var require_resolve_flow_collection = __commonJS({
           if (isBlock(key5))
             onError(keyNode.range, "BLOCK_IN_FLOW", blockMsg);
           ctx.atKey = false;
-          const valueProps = resolveProps.resolveProps(sep6 ?? [], {
+          const valueProps = resolveProps.resolveProps(sep7 ?? [], {
             flow: fcName,
             indicator: "map-value-ind",
             next: value4,
@@ -18376,8 +18559,8 @@ var require_resolve_flow_collection = __commonJS({
           });
           if (valueProps.found) {
             if (!isMap && !props.found && ctx.options.strict) {
-              if (sep6)
-                for (const st of sep6) {
+              if (sep7)
+                for (const st of sep7) {
                   if (st === valueProps.found)
                     break;
                   if (st.type === "newline") {
@@ -18394,7 +18577,7 @@ var require_resolve_flow_collection = __commonJS({
             else
               onError(valueProps.start, "MISSING_CHAR", `Missing , or : between ${fcName} items`);
           }
-          const valueNode = value4 ? composeNode(ctx, value4, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep6, null, valueProps, onError) : null;
+          const valueNode = value4 ? composeNode(ctx, value4, valueProps, onError) : valueProps.found ? composeEmptyNode(ctx, valueProps.end, sep7, null, valueProps, onError) : null;
           if (valueNode) {
             if (isBlock(value4))
               onError(valueNode.range, "BLOCK_IN_FLOW", blockMsg);
@@ -18482,8 +18665,8 @@ var require_compose_collection = __commonJS({
         const { anchor, newlineAfterProp: nl } = props;
         const lastProp = anchor && tagToken ? anchor.offset > tagToken.offset ? anchor : tagToken : anchor ?? tagToken;
         if (lastProp && (!nl || nl.offset < lastProp.offset)) {
-          const message = "Missing newline after block sequence props";
-          onError(lastProp, "MISSING_CHAR", message);
+          const message2 = "Missing newline after block sequence props";
+          onError(lastProp, "MISSING_CHAR", message2);
         }
       }
       const expType = token.type === "block-map" ? "map" : token.type === "block-seq" ? "seq" : token.start.source === "{" ? "map" : "seq";
@@ -18555,15 +18738,15 @@ var require_resolve_block_scalar = __commonJS({
             trimIndent = indent.length;
         } else {
           if (indent.length < trimIndent) {
-            const message = "Block scalars with more-indented leading empty lines must use an explicit indentation indicator";
-            onError(offset2 + indent.length, "MISSING_CHAR", message);
+            const message2 = "Block scalars with more-indented leading empty lines must use an explicit indentation indicator";
+            onError(offset2 + indent.length, "MISSING_CHAR", message2);
           }
           if (header.indent === 0)
             trimIndent = indent.length;
           contentStart = i;
           if (trimIndent === 0 && !ctx.atRoot) {
-            const message = "Block scalar values in collections must be indented";
-            onError(offset2, "BAD_INDENT", message);
+            const message2 = "Block scalar values in collections must be indented";
+            onError(offset2, "BAD_INDENT", message2);
           }
           break;
         }
@@ -18574,7 +18757,7 @@ var require_resolve_block_scalar = __commonJS({
           chompStart = i + 1;
       }
       let value4 = "";
-      let sep6 = "";
+      let sep7 = "";
       let prevMoreIndented = false;
       for (let i = 0; i < contentStart; ++i)
         value4 += lines2[i][0].slice(trimIndent) + "\n";
@@ -18586,29 +18769,29 @@ var require_resolve_block_scalar = __commonJS({
           content = content.slice(0, -1);
         if (content && indent.length < trimIndent) {
           const src = header.indent ? "explicit indentation indicator" : "first line";
-          const message = `Block scalar lines must not be less indented than their ${src}`;
-          onError(offset2 - content.length - (crlf ? 2 : 1), "BAD_INDENT", message);
+          const message2 = `Block scalar lines must not be less indented than their ${src}`;
+          onError(offset2 - content.length - (crlf ? 2 : 1), "BAD_INDENT", message2);
           indent = "";
         }
         if (type === Scalar.Scalar.BLOCK_LITERAL) {
-          value4 += sep6 + indent.slice(trimIndent) + content;
-          sep6 = "\n";
+          value4 += sep7 + indent.slice(trimIndent) + content;
+          sep7 = "\n";
         } else if (indent.length > trimIndent || content[0] === "	") {
-          if (sep6 === " ")
-            sep6 = "\n";
-          else if (!prevMoreIndented && sep6 === "\n")
-            sep6 = "\n\n";
-          value4 += sep6 + indent.slice(trimIndent) + content;
-          sep6 = "\n";
+          if (sep7 === " ")
+            sep7 = "\n";
+          else if (!prevMoreIndented && sep7 === "\n")
+            sep7 = "\n\n";
+          value4 += sep7 + indent.slice(trimIndent) + content;
+          sep7 = "\n";
           prevMoreIndented = true;
         } else if (content === "") {
-          if (sep6 === "\n")
+          if (sep7 === "\n")
             value4 += "\n";
           else
-            sep6 = "\n";
+            sep7 = "\n";
         } else {
-          value4 += sep6 + content;
-          sep6 = " ";
+          value4 += sep7 + content;
+          sep7 = " ";
           prevMoreIndented = false;
         }
       }
@@ -18664,8 +18847,8 @@ var require_resolve_block_scalar = __commonJS({
             break;
           case "comment":
             if (strict && !hasSpace) {
-              const message = "Comments must be separated from other tokens by white space characters";
-              onError(token, "MISSING_CHAR", message);
+              const message2 = "Comments must be separated from other tokens by white space characters";
+              onError(token, "MISSING_CHAR", message2);
             }
             length += token.source.length;
             comment = token.source.substring(1);
@@ -18675,8 +18858,8 @@ var require_resolve_block_scalar = __commonJS({
             length += token.source.length;
             break;
           default: {
-            const message = `Unexpected token in block scalar header: ${token.type}`;
-            onError(token, "UNEXPECTED_TOKEN", message);
+            const message2 = `Unexpected token in block scalar header: ${token.type}`;
+            onError(token, "UNEXPECTED_TOKEN", message2);
             const ts = token.source;
             if (ts && typeof ts === "string")
               length += ts.length;
@@ -18786,25 +18969,25 @@ var require_resolve_flow_scalar = __commonJS({
       if (!match)
         return source;
       let res = match[1];
-      let sep6 = " ";
+      let sep7 = " ";
       let pos = first2.lastIndex;
       line.lastIndex = pos;
       while (match = line.exec(source)) {
         if (match[1] === "") {
-          if (sep6 === "\n")
-            res += sep6;
+          if (sep7 === "\n")
+            res += sep7;
           else
-            sep6 = "\n";
+            sep7 = "\n";
         } else {
-          res += sep6 + match[1];
-          sep6 = " ";
+          res += sep7 + match[1];
+          sep7 = " ";
         }
         pos = line.lastIndex;
       }
       const last = /[ \t]*(.*)/sy;
       last.lastIndex = pos;
       match = last.exec(source);
-      return res + sep6 + (match?.[1] ?? "");
+      return res + sep7 + (match?.[1] ?? "");
     }
     function doubleQuotedValue(source, onError) {
       let res = "";
@@ -19065,8 +19248,8 @@ var require_compose_node = __commonJS({
             node.anchor = anchor.source.substring(1);
           break;
         default: {
-          const message = token.type === "error" ? token.message : `Unsupported token (type: ${token.type})`;
-          onError(token, "UNEXPECTED_TOKEN", message);
+          const message2 = token.type === "error" ? token.message : `Unsupported token (type: ${token.type})`;
+          onError(token, "UNEXPECTED_TOKEN", message2);
           node = composeEmptyNode(ctx, token.offset, void 0, null, props, onError);
           isSrcToken = false;
         }
@@ -19222,12 +19405,12 @@ var require_composer = __commonJS({
         this.prelude = [];
         this.errors = [];
         this.warnings = [];
-        this.onError = (source, code, message, warning) => {
+        this.onError = (source, code, message2, warning) => {
           const pos = getErrorPos(source);
           if (warning)
-            this.warnings.push(new errors.YAMLWarning(pos, code, message));
+            this.warnings.push(new errors.YAMLWarning(pos, code, message2));
           else
-            this.errors.push(new errors.YAMLParseError(pos, code, message));
+            this.errors.push(new errors.YAMLParseError(pos, code, message2));
         };
         this.directives = new directives.Directives({ version: options2.version || "1.2" });
         this.options = options2;
@@ -19295,10 +19478,10 @@ ${cb}` : comment;
           console.dir(token, { depth: null });
         switch (token.type) {
           case "directive":
-            this.directives.add(token.source, (offset2, message, warning) => {
+            this.directives.add(token.source, (offset2, message2, warning) => {
               const pos = getErrorPos(token);
               pos[0] += offset2;
-              this.onError(pos, "BAD_DIRECTIVE", message, warning);
+              this.onError(pos, "BAD_DIRECTIVE", message2, warning);
             });
             this.prelude.push(token.source);
             this.atDirectives = true;
@@ -19387,12 +19570,12 @@ var require_cst_scalar = __commonJS({
     var stringifyString = require_stringifyString();
     function resolveAsScalar(token, strict = true, onError) {
       if (token) {
-        const _onError = (pos, code, message) => {
+        const _onError = (pos, code, message2) => {
           const offset2 = typeof pos === "number" ? pos : Array.isArray(pos) ? pos[0] : pos.offset;
           if (onError)
-            onError(offset2, code, message);
+            onError(offset2, code, message2);
           else
-            throw new errors.YAMLParseError([offset2, offset2 + 1], code, message);
+            throw new errors.YAMLParseError([offset2, offset2 + 1], code, message2);
         };
         switch (token.type) {
           case "scalar":
@@ -19606,14 +19789,14 @@ var require_cst_stringify = __commonJS({
         }
       }
     }
-    function stringifyItem({ start, key: key5, sep: sep6, value: value4 }) {
+    function stringifyItem({ start, key: key5, sep: sep7, value: value4 }) {
       let res = "";
       for (const st of start)
         res += st.source;
       if (key5)
         res += stringifyToken(key5);
-      if (sep6)
-        for (const st of sep6)
+      if (sep7)
+        for (const st of sep7)
           res += st.source;
       if (value4)
         res += stringifyToken(value4);
@@ -20529,8 +20712,8 @@ var require_parser = __commonJS({
         }
         const type = cst.tokenType(source);
         if (!type) {
-          const message = `Not a YAML token: ${source}`;
-          yield* this.pop({ type: "error", offset: this.offset, message, source });
+          const message2 = `Not a YAML token: ${source}`;
+          yield* this.pop({ type: "error", offset: this.offset, message: message2, source });
           this.offset += source.length;
         } else if (type === "scalar") {
           this.atNewLine = false;
@@ -20620,8 +20803,8 @@ var require_parser = __commonJS({
       *pop(error2) {
         const token = error2 ?? this.stack.pop();
         if (!token) {
-          const message = "Tried to pop an empty stack";
-          yield { type: "error", offset: this.offset, source: "", message };
+          const message2 = "Tried to pop an empty stack";
+          yield { type: "error", offset: this.offset, source: "", message: message2 };
         } else if (this.stack.length === 0) {
           yield token;
         } else {
@@ -20756,18 +20939,18 @@ var require_parser = __commonJS({
         if (this.type === "map-value-ind") {
           const prev = getPrevProps(this.peek(2));
           const start = getFirstKeyStartProps(prev);
-          let sep6;
+          let sep7;
           if (scalar3.end) {
-            sep6 = scalar3.end;
-            sep6.push(this.sourceToken);
+            sep7 = scalar3.end;
+            sep7.push(this.sourceToken);
             delete scalar3.end;
           } else
-            sep6 = [this.sourceToken];
+            sep7 = [this.sourceToken];
           const map = {
             type: "block-map",
             offset: scalar3.offset,
             indent: scalar3.indent,
-            items: [{ start, key: scalar3, sep: sep6 }]
+            items: [{ start, key: scalar3, sep: sep7 }]
           };
           this.onKeyLine = true;
           this.stack[this.stack.length - 1] = map;
@@ -20919,15 +21102,15 @@ var require_parser = __commonJS({
                 } else if (isFlowToken(it.key) && !includesToken(it.sep, "newline")) {
                   const start2 = getFirstKeyStartProps(it.start);
                   const key5 = it.key;
-                  const sep6 = it.sep;
-                  sep6.push(this.sourceToken);
+                  const sep7 = it.sep;
+                  sep7.push(this.sourceToken);
                   delete it.key;
                   delete it.sep;
                   this.stack.push({
                     type: "block-map",
                     offset: this.offset,
                     indent: this.indent,
-                    items: [{ start: start2, key: key5, sep: sep6 }]
+                    items: [{ start: start2, key: key5, sep: sep7 }]
                   });
                 } else if (start.length > 0) {
                   it.sep = it.sep.concat(start, this.sourceToken);
@@ -21121,13 +21304,13 @@ var require_parser = __commonJS({
             const prev = getPrevProps(parent);
             const start = getFirstKeyStartProps(prev);
             fixFlowSeqItems(fc);
-            const sep6 = fc.end.splice(1, fc.end.length);
-            sep6.push(this.sourceToken);
+            const sep7 = fc.end.splice(1, fc.end.length);
+            sep7.push(this.sourceToken);
             const map = {
               type: "block-map",
               offset: fc.offset,
               indent: fc.indent,
-              items: [{ start, key: fc, sep: sep6 }]
+              items: [{ start, key: fc, sep: sep7 }]
             };
             this.onKeyLine = true;
             this.stack[this.stack.length - 1] = map;
@@ -21426,7 +21609,7 @@ function buildFields(fvs) {
 }
 async function collectConfig(org, categories, options2 = {}) {
   const want = categories || ["trigger_handlers", "admin_settings", "db_schema", "actions"];
-  const snapshot4 = {
+  const snapshot5 = {
     exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
     sourceOrg: org,
     version: SNAPSHOT_VERSION
@@ -21446,30 +21629,30 @@ async function collectConfig(org, categories, options2 = {}) {
         });
       }
     }
-    snapshot4.triggerHandlers = handlers;
+    snapshot5.triggerHandlers = handlers;
   }
   if (want.includes("admin_settings")) {
-    snapshot4.adminSettings = await collectCategoryRecords(
+    snapshot5.adminSettings = await collectCategoryRecords(
       org,
       `SELECT Id, DeveloperName, Category, MasterLabel FROM LifeSciConfigCategory WHERE Category NOT IN ('DbSchema', 'QuickAction', 'CustomAction') ORDER BY Category`,
       options2
     );
   }
   if (want.includes("db_schema")) {
-    snapshot4.dbSchema = await collectCategoryRecords(
+    snapshot5.dbSchema = await collectCategoryRecords(
       org,
       `SELECT Id, DeveloperName, Category, MasterLabel FROM LifeSciConfigCategory WHERE Category = 'DbSchema'`,
       options2
     );
   }
   if (want.includes("actions")) {
-    snapshot4.actions = await collectCategoryRecords(
+    snapshot5.actions = await collectCategoryRecords(
       org,
       `SELECT Id, DeveloperName, Category, MasterLabel FROM LifeSciConfigCategory WHERE Category IN ('QuickAction', 'CustomAction') ORDER BY Category`,
       options2
     );
   }
-  return snapshot4;
+  return snapshot5;
 }
 async function collectCategoryRecords(org, catQuery, options2 = {}) {
   if (!options2.cache) return loadCategoryRecords(org, catQuery, options2);
@@ -21533,19 +21716,19 @@ async function readRecordsTogether(org, cats) {
     (cat) => (byCategory3.get(cat.Id) ?? []).map((rec) => ({ catName: categoryName(cat), rec }))
   );
 }
-async function hydrateRows(org, rows4, options2) {
-  if (rows4.length === 0) return [];
-  const recordIds = rows4.map((r) => r.rec.Id);
+async function hydrateRows(org, rows5, options2) {
+  if (rows5.length === 0) return [];
+  const recordIds = rows5.map((r) => r.rec.Id);
   const [{ fieldValuesByRecord, queryError }, assignmentMap] = await Promise.all([
     queryFieldValues(recordIds, org, true),
     queryAssignments(recordIds, org, options2.strict)
   ]);
   if (queryError)
     failer(options2)(
-      [...new Set(rows4.map((r) => r.catName))].join(", ") + " field values",
+      [...new Set(rows5.map((r) => r.catName))].join(", ") + " field values",
       queryError
     );
-  return rows4.map(({ catName, rec }) => {
+  return rows5.map(({ catName, rec }) => {
     const recId = rec.Id;
     const { fields, fieldTypes } = buildFields(fieldValuesByRecord.get(recId) || []);
     const assignments = (assignmentMap.get(recId) || []).map((a) => ({
@@ -21568,7 +21751,7 @@ async function loadCategoryRecords(org, catQuery, options2) {
   return hydrateRows(org, await loadCategoryRows(org, catQuery, options2), options2);
 }
 async function collectCategoryRecordsWhere(org, catQuery, probe2) {
-  const rows4 = await sharedRead(
+  const rows5 = await sharedRead(
     org,
     `config:rows:${catQuery}`,
     () => loadCategoryRows(org, catQuery, { strict: true })
@@ -21576,18 +21759,18 @@ async function collectCategoryRecordsWhere(org, catQuery, probe2) {
   const values = await sharedRead(
     org,
     `config:probe:${catQuery}:${probe2.field}`,
-    () => readFieldOf(org, probe2.field, rows4)
+    () => readFieldOf(org, probe2.field, rows5)
   );
-  const matching = rows4.filter((r) => probe2.keep(values.get(r.rec.Id)));
+  const matching = rows5.filter((r) => probe2.keep(values.get(r.rec.Id)));
   return {
-    developerNames: rows4.map((r) => r.rec.DeveloperName),
+    developerNames: rows5.map((r) => r.rec.DeveloperName),
     records: await hydrateRows(org, matching, { strict: true })
   };
 }
-async function readFieldOf(org, field3, rows4) {
+async function readFieldOf(org, field3, rows5) {
   const out = /* @__PURE__ */ new Map();
   const results = await Promise.all(
-    chunkIds(rows4.map((r) => r.rec.Id)).map(
+    chunkIds(rows5.map((r) => r.rec.Id)).map(
       (chunk2) => runToolingQuery(
         `SELECT Id, FieldName, DataType, ${FV_VALUE_COLUMNS.join(", ")}, LifeSciConfigRecordId FROM LifeSciConfigFieldValue WHERE FieldName = '${field3.replace(/'/g, "\\'")}' AND LifeSciConfigRecordId IN (${chunk2.map((id2) => `'${id2}'`).join(",")}) ORDER BY FieldName`,
         org
@@ -21673,32 +21856,32 @@ var init_map_progress = __esm({
       /** A step began (planned or not). */
       start(key5, label2) {
         this.plan([{ key: key5, label: label2 }]);
-        const step2 = this.find(key5);
-        if (step2.state === "waiting") {
-          step2.state = "running";
-          step2.startedAt = Date.now();
+        const step3 = this.find(key5);
+        if (step3.state === "waiting") {
+          step3.state = "running";
+          step3.startedAt = Date.now();
         }
       }
       /** A step ended: `count` items found, or `error`. */
       end(key5, outcome) {
-        const step2 = this.find(key5);
-        if (!step2) return;
-        step2.endedAt = Date.now();
+        const step3 = this.find(key5);
+        if (!step3) return;
+        step3.endedAt = Date.now();
         if (outcome.error) {
-          step2.state = "failed";
-          step2.detail = outcome.error;
+          step3.state = "failed";
+          step3.detail = outcome.error;
           return;
         }
-        step2.state = "done";
+        step3.state = "done";
         if (outcome.count !== void 0) {
-          step2.count = outcome.count;
-          step2.detail = outcome.detail ?? countText(outcome.count, outcome.noun ?? "item");
-        } else if (outcome.detail) step2.detail = outcome.detail;
+          step3.count = outcome.count;
+          step3.detail = outcome.detail ?? countText(outcome.count, outcome.noun ?? "item");
+        } else if (outcome.detail) step3.detail = outcome.detail;
       }
       /** Say how far a step is ("3 of 8 objects described"). */
       detail(key5, text12) {
-        const step2 = this.find(key5);
-        if (step2 && step2.state === "running") step2.detail = text12;
+        const step3 = this.find(key5);
+        if (step3 && step3.state === "running") step3.detail = text12;
       }
       /** The load returned: steps that never ran drop out. */
       finish() {
@@ -22105,7 +22288,7 @@ function addProfileFix(rec, profile, label2) {
   }
   const raw = profiles.raw;
   if (!raw.trim()) return null;
-  const sep6 = raw.includes(",") && !raw.includes(";") ? "," : ";";
+  const sep7 = raw.includes(",") && !raw.includes(";") ? "," : ";";
   return {
     kind: "setConfigField",
     label: label2,
@@ -22114,7 +22297,7 @@ function addProfileFix(rec, profile, label2) {
     recordLabel,
     field: "Profiles",
     from: raw,
-    to: `${raw}${sep6}${profile}`
+    to: `${raw}${sep7}${profile}`
   };
 }
 function busiestProfile(records, profilesFor, exclude) {
@@ -22762,8 +22945,8 @@ var init_sync_volume = __esm({
     URL_OVERHEAD = 400;
     ENCODED_ID_CHARS = 27;
     QueryFailure = class extends Error {
-      constructor(message, timedOut) {
-        super(message);
+      constructor(message2, timedOut) {
+        super(message2);
         this.timedOut = timedOut;
       }
     };
@@ -22857,7 +23040,7 @@ async function readable(ids, ctx) {
         )
       )
     );
-    for (const r of batch.flat()) out.add(str(r.RecordId));
+    for (const r of batch.flat()) out.add(str2(r.RecordId));
   }
   return out;
 }
@@ -22865,14 +23048,14 @@ async function heldMembers(ctx, from, object3, where3, what) {
   const sub = `SELECT AccountId FROM ${object3} WHERE ${where3}`;
   if (!/\bSELECT\b/i.test(where3)) {
     try {
-      const [n2, rows4] = await Promise.all([
+      const [n2, rows5] = await Promise.all([
         count(`SELECT COUNT() ${from(`Id IN (${sub})`)}`, ctx.org),
         query(
           `SELECT Id ${from(`Id IN (${sub})`)} ORDER BY Name ASC NULLS LAST LIMIT ${MEMBER_IDS}`,
           ctx.org
         )
       ]);
-      return { ids: rows4.map((r) => str(r.Id)), count: n2 };
+      return { ids: rows5.map((r) => str2(r.Id)), count: n2 };
     } catch (err) {
       if (isScaleError(err)) throw err;
     }
@@ -22882,7 +23065,7 @@ async function heldMembers(ctx, from, object3, where3, what) {
     maxRows: CANDIDATE_ROWS
   });
   const candidates = [
-    ...new Set(res.records.map((r) => str(r.AccountId)).filter(Boolean))
+    ...new Set(res.records.map((r) => str2(r.AccountId)).filter(Boolean))
   ];
   const held = [];
   const parts = chunks(candidates, 200);
@@ -22899,10 +23082,10 @@ async function heldMembers(ctx, from, object3, where3, what) {
     );
   }
   const byName = held.sort(
-    (a, b) => str(a.Name).localeCompare(str(b.Name), void 0, { sensitivity: "base" })
+    (a, b) => str2(a.Name).localeCompare(str2(b.Name), void 0, { sensitivity: "base" })
   );
   return {
-    ids: byName.slice(0, MEMBER_IDS).map((r) => str(r.Id)),
+    ids: byName.slice(0, MEMBER_IDS).map((r) => str2(r.Id)),
     count: held.length,
     atLeast: res.truncated || void 0
   };
@@ -22922,9 +23105,9 @@ async function activePlanId(type, ctx) {
   const now = Date.now();
   for (const p of plans) {
     const tp = p.ActivityPlan?.TimePeriod;
-    const start = Date.parse(str(tp?.StartDate));
-    const end = Date.parse(str(tp?.EndDate));
-    if (start <= now && end >= now) return str(p.ActivityPlanId);
+    const start = Date.parse(str2(tp?.StartDate));
+    const end = Date.parse(str2(tp?.EndDate));
+    if (start <= now && end >= now) return str2(p.ActivityPlanId);
   }
   return void 0;
 }
@@ -22999,19 +23182,19 @@ async function sidebarLists(ctx, from) {
     );
   const otherRows = others?.records ?? [];
   const visible = await readable(
-    otherRows.map((l) => str(l.Id)),
+    otherRows.map((l) => str2(l.Id)),
     ctx
   ).catch(softFail(ctx, "Account lists shared with the viewer", /* @__PURE__ */ new Set()));
-  const rows4 = [
+  const rows5 = [
     ...own?.records ?? [],
-    ...otherRows.filter((l) => visible.has(str(l.Id)))
+    ...otherRows.filter((l) => visible.has(str2(l.Id)))
   ];
-  if (rows4.length > LISTS_COUNTED)
+  if (rows5.length > LISTS_COUNTED)
     ctx.note(
-      `Account lists: members counted for the first ${LISTS_COUNTED} of ${rows4.length.toLocaleString("en-US")} lists; the rest show "Not counted".`
+      `Account lists: members counted for the first ${LISTS_COUNTED} of ${rows5.length.toLocaleString("en-US")} lists; the rest show "Not counted".`
     );
   const out = [];
-  const counting = rows4.slice(0, LISTS_COUNTED);
+  const counting = rows5.slice(0, LISTS_COUNTED);
   for (let i = 0; i < counting.length; i += 4) {
     out.push(
       ...await Promise.all(
@@ -23020,13 +23203,13 @@ async function sidebarLists(ctx, from) {
             ctx,
             from,
             "LifeSciAccountListMember",
-            `LifeScienceAccountListId = '${str(l.Id)}' AND AccountId != null`,
-            `Account list "${str(l.Name)}"`
-          ).catch(softFail(ctx, `Account list "${str(l.Name)}"`, null));
+            `LifeScienceAccountListId = '${str2(l.Id)}' AND AccountId != null`,
+            `Account list "${str2(l.Name)}"`
+          ).catch(softFail(ctx, `Account list "${str2(l.Name)}"`, null));
           return {
-            id: str(l.Id),
-            name: str(l.Name),
-            ownerId: str(l.OwnerId),
+            id: str2(l.Id),
+            name: str2(l.Name),
+            ownerId: str2(l.OwnerId),
             detail: membersDetail(m),
             ...m ? { memberIds: m.ids } : {}
           };
@@ -23034,11 +23217,11 @@ async function sidebarLists(ctx, from) {
       )
     );
   }
-  for (const l of rows4.slice(LISTS_COUNTED))
+  for (const l of rows5.slice(LISTS_COUNTED))
     out.push({
-      id: str(l.Id),
-      name: str(l.Name),
-      ownerId: str(l.OwnerId),
+      id: str2(l.Id),
+      name: str2(l.Name),
+      ownerId: str2(l.OwnerId),
       detail: membersDetail(null)
     });
   return out;
@@ -23054,7 +23237,7 @@ async function collectAccounts(ctx) {
     "AccountSearchPreferences"
   ]).catch(() => ({}));
   const flag2 = (category, key5) => cfg[category]?.[key5] === false ? false : true;
-  const nameField = /^\w+$/.test(str(cfg.AccountSearchSettings?.AccountNameField)) ? str(cfg.AccountSearchSettings?.AccountNameField) : "Name";
+  const nameField = /^\w+$/.test(str2(cfg.AccountSearchSettings?.AccountNameField)) ? str2(cfg.AccountSearchSettings?.AccountNameField) : "Name";
   const from = (extra) => `FROM Account${accountWhere(scope2, extra)}`;
   const [total, hco, hcp, accounts] = await Promise.all([
     count(`SELECT COUNT() ${from()}`, org),
@@ -23071,9 +23254,9 @@ async function collectAccounts(ctx) {
       )
     )
   ]);
-  const ids = accounts.map((a) => str(a.Id));
+  const ids = accounts.map((a) => str2(a.Id));
   const territoryIds = ctx.territories.map((t) => t.id);
-  const slnField = /^\w+$/.test(str(cfg.StateLicenseNumberSettings?.SlnValFormulaField)) ? str(cfg.StateLicenseNumberSettings?.SlnValFormulaField) : "";
+  const slnField = /^\w+$/.test(str2(cfg.StateLicenseNumberSettings?.SlnValFormulaField)) ? str2(cfg.StateLicenseNumberSettings?.SlnValFormulaField) : "";
   const licensesOn = cfg.StateLicenseNumberSettings?.IsEnabledOnSearchList === true;
   const none2 = Promise.resolve([]);
   const [atis, providers, addresses, licenses] = await Promise.all([
@@ -23112,39 +23295,39 @@ async function collectAccounts(ctx) {
     ) : none2
   ]);
   const cards = accounts.map((a) => {
-    const id2 = str(a.Id);
-    const mine = (rows4, key5 = "AccountId") => rows4.filter((r) => str(r[key5]) === id2);
+    const id2 = str2(a.Id);
+    const mine = (rows5, key5 = "AccountId") => rows5.filter((r) => str2(r[key5]) === id2);
     const ati = mine(atis);
-    const last = ati.map((r) => str(r.LastProviderVisitDate)).filter(Boolean).sort().pop();
+    const last = ati.map((r) => str2(r.LastProviderVisitDate)).filter(Boolean).sort().pop();
     const addrs = mine(addresses, "ParentId");
-    const preferred = ati.map((r) => str(r.PreferredAddressId)).filter(Boolean);
-    const addr = addrs.find((x) => preferred.includes(str(x.Id))) ?? addrs.find((x) => x.IsPrimary === true) ?? addrs[0];
+    const preferred = ati.map((r) => str2(r.PreferredAddressId)).filter(Boolean);
+    const addr = addrs.find((x) => preferred.includes(str2(x.Id))) ?? addrs.find((x) => x.IsPrimary === true) ?? addrs[0];
     const address = addr ? formatAddress(addr) : "--";
-    const mapAddr = preferred.length ? addrs.find((x) => str(x.Id) === preferred[0]) : addrs.find((x) => x.IsPrimary === true);
+    const mapAddr = preferred.length ? addrs.find((x) => str2(x.Id) === preferred[0]) : addrs.find((x) => x.IsPrimary === true);
     const geo = mapAddr && plottable(mapAddr.Latitude, mapAddr.Longitude) ? [mapAddr.Latitude, mapAddr.Longitude] : void 0;
     let license;
     if (licensesOn && address !== "--") {
-      const l = mine(licenses).find((x) => str(x.JurisdictionState) === str(addr?.StateCode));
+      const l = mine(licenses).find((x) => str2(x.JurisdictionState) === str2(addr?.StateCode));
       license = l && (slnField ? l[slnField] === true : l.IsLicenseValidated === true) ? "valid" : "invalid";
     }
-    const next = ati.map((r) => str(r.NextProviderVisitDate)).filter(Boolean).sort()[0];
-    const specialty = str(mine(providers)[0]?.Specialties);
+    const next = ati.map((r) => str2(r.NextProviderVisitDate)).filter(Boolean).sort()[0];
+    const specialty = str2(mine(providers)[0]?.Specialties);
     return {
       id: id2,
-      name: str(a[nameField]),
+      name: str2(a[nameField]),
       hco: a.RecordType?.IsPersonType === false,
-      recordType: str(a.RecordType?.DeveloperName) || void 0,
+      recordType: str2(a.RecordType?.DeveloperName) || void 0,
       address,
       license,
       geo,
       sort: {
-        name: str(a[nameField]),
-        firstName: str(a.FirstName),
-        lastName: str(a.LastName),
-        addressLine1: str(addr?.Street),
-        city: str(addr?.City),
-        state: str(addr?.State),
-        zip: str(addr?.PostalCode),
+        name: str2(a[nameField]),
+        firstName: str2(a.FirstName),
+        lastName: str2(a.LastName),
+        addressLine1: str2(addr?.Street),
+        city: str2(addr?.City),
+        state: str2(addr?.State),
+        zip: str2(addr?.PostalCode),
         lastVisit: last ?? "",
         nextVisit: next ?? "",
         specialty
@@ -23186,7 +23369,7 @@ async function collectAccounts(ctx) {
       { label: "HCP", count: chipCount(hcp) }
     ],
     lists: { own: grouped.own.map(strip), shared: grouped.shared.map(strip) },
-    advancedFilters: advanced.map((a) => ({ id: str(a.Id), name: str(a.Name) })),
+    advancedFilters: advanced.map((a) => ({ id: str2(a.Id), name: str2(a.Name) })),
     builtInFilters: await collectBuiltInFilters(ctx, from).catch(
       softFail(ctx, "Filters", void 0)
     ),
@@ -23195,7 +23378,7 @@ async function collectAccounts(ctx) {
     cards
   };
 }
-var CARD_CAP, DEFAULT_COLUMNS, str, chunks, MEMBER_IDS, CANDIDATE_ROWS, LIST_ROWS, LISTS_COUNTED;
+var CARD_CAP, DEFAULT_COLUMNS, str2, chunks, MEMBER_IDS, CANDIDATE_ROWS, LIST_ROWS, LISTS_COUNTED;
 var init_accounts = __esm({
   "src/studio/screens/accounts.ts"() {
     "use strict";
@@ -23203,7 +23386,7 @@ var init_accounts = __esm({
     init_context();
     CARD_CAP = 300;
     DEFAULT_COLUMNS = ["Target", "Last Visit", "Specialty"];
-    str = (v) => typeof v === "string" ? v : "";
+    str2 = (v) => typeof v === "string" ? v : "";
     chunks = (a, n2) => Array.from({ length: Math.ceil(a.length / n2) }, (_2, i) => a.slice(i * n2, i * n2 + n2));
     MEMBER_IDS = 2e3;
     CANDIDATE_ROWS = 2e4;
@@ -23376,17 +23559,17 @@ async function collectAccounts2(ctx, showLastVisit) {
       maxRows: CALENDAR_ACCOUNTS
     }
   ).catch(softFail(ctx, "Calendar accounts pane", null));
-  const rows4 = result2?.records ?? [];
+  const rows5 = result2?.records ?? [];
   if (result2?.truncated) {
     ctx.note(
-      `Calendar accounts pane: showing the first ${rows4.length.toLocaleString("en-US")} of ${result2.totalSize.toLocaleString("en-US")} accounts by name.`
+      `Calendar accounts pane: showing the first ${rows5.length.toLocaleString("en-US")} of ${result2.totalSize.toLocaleString("en-US")} accounts by name.`
     );
   }
   const last = /* @__PURE__ */ new Map();
   const terrs = ctx.territories.map((t) => t.id);
   if (showLastVisit && terrs.length) {
     const parts = chunks2(
-      rows4.map((r) => text2(r.Id)),
+      rows5.map((r) => text2(r.Id)),
       200
     );
     const batches = [];
@@ -23411,7 +23594,7 @@ async function collectAccounts2(ctx, showLastVisit) {
     }
   }
   const collator = new Intl.Collator(ctx.format.locale.replace(/_/g, "-"));
-  return rows4.map((r) => ({
+  return rows5.map((r) => ({
     id: text2(r.Id),
     name: text2(r.Name),
     person: r.IsPersonAccount === true,
@@ -23443,44 +23626,44 @@ async function collectSegments(ctx, a) {
   };
   const inBatches2 = async (ids, run5) => {
     const parts = chunks2(ids, 200);
-    const rows4 = [];
+    const rows5 = [];
     for (let i = 0; i < parts.length; i += 4)
-      rows4.push(...(await Promise.all(parts.slice(i, i + 4).map(run5))).flat());
-    return rows4;
+      rows5.push(...(await Promise.all(parts.slice(i, i + 4).map(run5))).flat());
+    return rows5;
   };
   const readable3 = async (ids) => {
-    const rows4 = await inBatches2(
+    const rows5 = await inBatches2(
       ids,
       (part) => query(
         `SELECT RecordId, HasReadAccess FROM UserRecordAccess WHERE UserId = '${userId}' AND RecordId IN (${inList(part)})`,
         org
       ).catch(softFail(ctx, "Calendar", []))
     );
-    return new Set(rows4.filter((r) => r.HasReadAccess === true).map((r) => text2(r.RecordId)));
+    return new Set(rows5.filter((r) => r.HasReadAccess === true).map((r) => text2(r.RecordId)));
   };
   const providerVisits = async (ids) => {
-    const rows4 = await inBatches2(
+    const rows5 = await inBatches2(
       ids,
       (part) => query(
         `SELECT VisitId, Status, VisitSubmitDateTime, Channel, IsConfirmed FROM ProviderVisit WHERE VisitId IN (${inList(part)})`,
         org
       ).catch(softFail(ctx, "Calendar", []))
     );
-    return new Map(rows4.map((r) => [text2(r.VisitId), r]));
+    return new Map(rows5.map((r) => [text2(r.VisitId), r]));
   };
   await Promise.all([
     (async () => {
       const w = scoped2("Visit");
       if (w === null || !a.territories.length) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Name, Status, PlannedVisitStartTime, PlannedVisitEndTime, Account.Name FROM Visit
          WHERE ParentVisitId = null AND PlannedVisitStartTime < ${to} AND PlannedVisitEndTime > ${from}
          AND Id IN (SELECT VisitId FROM ProviderVisit WHERE TerritoryId IN (${inList(a.territories)}))${w} LIMIT 4000`,
         org
       ).catch(softFail(ctx, "Calendar", []));
-      const ids = rows4.map((r) => text2(r.Id));
+      const ids = rows5.map((r) => text2(r.Id));
       const [ok, pvs] = await Promise.all([readable3(ids), providerVisits(ids)]);
-      for (const r of rows4.filter((r2) => ok.has(text2(r2.Id)))) {
+      for (const r of rows5.filter((r2) => ok.has(text2(r2.Id)))) {
         const pv = pvs.get(text2(r.Id));
         const done = Boolean(pv?.VisitSubmitDateTime) || text2(pv?.Status).toLowerCase() === "completed" || text2(r.Status).toLowerCase() === "completed";
         const title = text2(r.Account?.Name) || text2(r.Name);
@@ -23500,13 +23683,13 @@ async function collectSegments(ctx, a) {
     (async () => {
       const w = scoped2("Event");
       if (w === null) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Subject, StartDateTime, EndDateTime, IsAllDayEvent FROM Event
          WHERE OwnerId = '${userId}' AND StartDateTime < ${to} AND EndDateTime > ${from}${w} LIMIT 4000`,
         org
       ).catch(softFail(ctx, "Calendar", []));
-      const ok = await readable3(rows4.map((r) => text2(r.Id)));
-      for (const r of rows4.filter((r2) => ok.has(text2(r2.Id)))) {
+      const ok = await readable3(rows5.map((r) => text2(r.Id)));
+      for (const r of rows5.filter((r2) => ok.has(text2(r2.Id)))) {
         add(
           text2(r.Id),
           "event",
@@ -23522,12 +23705,12 @@ async function collectSegments(ctx, a) {
     (async () => {
       const w = scoped2("TerritoryUserDowntime");
       if (w === null || !a.territories.length) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Name, StartDate, EndDate FROM TerritoryUserDowntime
          WHERE TerritoryId IN (${inList(a.territories)}) AND StartDate < ${to} AND EndDate > ${from}${w} LIMIT 4000`,
         org
       ).catch(softFail(ctx, "Calendar", []));
-      for (const r of rows4)
+      for (const r of rows5)
         add(
           text2(r.Id),
           "tot",
@@ -23542,13 +23725,13 @@ async function collectSegments(ctx, a) {
     (async () => {
       const w = scoped2("AssessmentTask");
       if (w === null) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Name, Status, DueDate FROM AssessmentTask
          WHERE IsVisibleInPlanner = true AND DueDate >= ${a.days[0].date} AND DueDate <= ${a.days[a.days.length - 1].date}${w} LIMIT 2000`,
         org
       ).catch(softFail(ctx, "Calendar", []));
-      const ok = await readable3(rows4.map((r) => text2(r.Id)));
-      for (const r of rows4.filter((r2) => ok.has(text2(r2.Id)))) {
+      const ok = await readable3(rows5.map((r) => text2(r.Id)));
+      for (const r of rows5.filter((r2) => ok.has(text2(r2.Id)))) {
         const [y, m, d] = text2(r.DueDate).slice(0, 10).split("-").map(Number);
         if (!y) continue;
         const start = zonedInstant(y, m, d, format.timeZone);
@@ -23561,11 +23744,11 @@ async function collectSegments(ctx, a) {
     (async () => {
       const w = scoped2("Holiday");
       if (w === null) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Name, ActivityDate FROM Holiday WHERE ActivityDate >= ${a.days[0].date} AND ActivityDate <= ${a.days[a.days.length - 1].date}${w} LIMIT 500`,
         org
       ).catch(softFail(ctx, "Calendar", []));
-      for (const r of rows4) {
+      for (const r of rows5) {
         const [y, m, d] = text2(r.ActivityDate).slice(0, 10).split("-").map(Number);
         const start = zonedInstant(y, m, d, format.timeZone);
         add(text2(r.Id), "holiday", text2(r.Name), start, start + 864e5, true, a.colors.holiday);
@@ -23608,9 +23791,9 @@ function sortPricebooks(books) {
   );
 }
 function pricebookActiveOn(row, today4) {
-  if (row.IsActive === false || str2(row.IsActive).toLowerCase() === "false") return false;
-  const from = str2(row.ValidFrom).slice(0, 10);
-  const to = str2(row.ValidTo).slice(0, 10);
+  if (row.IsActive === false || str3(row.IsActive).toLowerCase() === "false") return false;
+  const from = str3(row.ValidFrom).slice(0, 10);
+  const to = str3(row.ValidTo).slice(0, 10);
   return (!from || from <= today4) && (!to || to >= today4);
 }
 async function collectOrder(ctx) {
@@ -23618,16 +23801,16 @@ async function collectOrder(ctx) {
     return { pricebooks: [], products: {}, cut: [], currency: "USD" };
   }
   const today4 = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-  const rows4 = await query(
+  const rows5 = await query(
     "SELECT Id, Name, Description, IsStandard, IsActive, ValidFrom, ValidTo FROM Pricebook2 WHERE IsActive = true",
     ctx.org
   ).catch(softFail(ctx, "Order price books", []));
   const books = sortPricebooks(
-    rows4.filter((r) => pricebookActiveOn(r, today4)).map((r) => ({
-      id: str2(r.Id),
-      name: str2(r.Name),
-      description: str2(r.Description) || void 0,
-      isStandard: r.IsStandard === true || str2(r.IsStandard) === "true"
+    rows5.filter((r) => pricebookActiveOn(r, today4)).map((r) => ({
+      id: str3(r.Id),
+      name: str3(r.Name),
+      description: str3(r.Description) || void 0,
+      isStandard: r.IsStandard === true || str3(r.IsStandard) === "true"
     }))
   );
   const shown2 = books.slice(0, PRICEBOOK_CAP);
@@ -23645,10 +23828,10 @@ async function collectOrder(ctx) {
       products[b.id] = entries2.slice(0, PRODUCT_CAP).map((e) => {
         const p = e.Product2 ?? {};
         return {
-          id: str2(e.Id),
-          productId: str2(e.Product2Id),
-          name: str2(p.Name),
-          code: str2(p.ProductCode) || void 0,
+          id: str3(e.Id),
+          productId: str3(e.Product2Id),
+          name: str3(p.Name),
+          code: str3(p.ProductCode) || void 0,
           unitPrice: Number(e.UnitPrice ?? 0)
         };
       });
@@ -23662,10 +23845,10 @@ async function collectOrder(ctx) {
     pricebooks: shown2,
     products,
     cut,
-    currency: str2(me[0]?.DefaultCurrencyIsoCode) || "USD"
+    currency: str3(me[0]?.DefaultCurrencyIsoCode) || "USD"
   };
 }
-var PRODUCT_CAP, PRICEBOOK_CAP, str2;
+var PRODUCT_CAP, PRICEBOOK_CAP, str3;
 var init_orders = __esm({
   "src/studio/screens/actions/orders.ts"() {
     "use strict";
@@ -23673,7 +23856,7 @@ var init_orders = __esm({
     init_context();
     PRODUCT_CAP = 100;
     PRICEBOOK_CAP = 6;
-    str2 = (v) => v == null ? "" : String(v);
+    str3 = (v) => v == null ? "" : String(v);
   }
 });
 
@@ -23776,17 +23959,17 @@ async function configRecords(category, org) {
   );
   const sub = (r, rel5) => r[rel5]?.records ?? [];
   return records.map((r) => ({
-    label: str3(r.MasterLabel),
+    label: str4(r.MasterLabel),
     fields: Object.fromEntries(
       sub(r, "LifeSciConfigFieldValues").map((v) => [
-        str3(v.FieldName),
+        str4(v.FieldName),
         v.PicklistValue ?? v.TextValue ?? v.LongTextValue ?? v.UrlValue ?? v.IntegerValue ?? v.HasBooleanValue ?? null
       ])
     )
   }));
 }
 function defaultPlace(addresses, preferredIds) {
-  const recent2 = (a) => [...a].sort((x, y) => str3(y.LastModifiedDate).localeCompare(str3(x.LastModifiedDate)));
+  const recent2 = (a) => [...a].sort((x, y) => str4(y.LastModifiedDate).localeCompare(str4(x.LastModifiedDate)));
   return addresses.find((a) => preferredIds.includes(a.Id)) ?? recent2(addresses.filter((a) => a.IsPrimary === true))[0] ?? recent2(addresses)[0];
 }
 function licenseBadge(enabled, license, field3) {
@@ -23813,7 +23996,7 @@ async function collectVisitCreate(ctx) {
   const scope2 = ctx.scope("Account");
   if (scope2 === void 0 || scope2 === null) return result2;
   const field3 = (row, key5) => {
-    const v = str3(configKey(row, key5));
+    const v = str4(configKey(row, key5));
     return /^\w+$/.test(v) ? v : "";
   };
   const slnOn = configKey(cfg.StateLicenseNumberSettings, "IsEnabledOnLogACall") === true;
@@ -23822,12 +24005,12 @@ async function collectVisitCreate(ctx) {
   const deaField = field3(cfg.DEASettings, "DEAValidationFormulaField");
   const sdlOn = configKey(cfg.StateDistributorLicenseSettings, "IsTDDDLicensingEnabled") === true;
   const sdlField = field3(cfg.StateDistributorLicenseSettings, "TDDFormulaField");
-  const sdlStates = str3(configKey(cfg.StateDistributorLicenseSettings, "TDDDStates")).split(";").filter(Boolean);
+  const sdlStates = str4(configKey(cfg.StateDistributorLicenseSettings, "TDDDStates")).split(";").filter(Boolean);
   const accounts = await query(
     `SELECT Id, RecordType.Name, RecordType.IsPersonType FROM Account${accountWhere(scope2)} ORDER BY Name ASC NULLS LAST LIMIT ${CARD_CAP}`,
     org
   ).catch(softFail(ctx, "Floating buttons", []));
-  const ids = accounts.map((a) => str3(a.Id));
+  const ids = accounts.map((a) => str4(a.Id));
   if (!ids.length) return result2;
   const parts = [];
   for (let i = 0; i < ids.length; i += 150) parts.push(ids.slice(i, i + 150));
@@ -23852,8 +24035,8 @@ async function collectVisitCreate(ctx) {
     ids.map((id2) => [
       id2,
       defaultPlace(
-        addresses.filter((x) => str3(x.ParentId) === id2),
-        atis.filter((x) => str3(x.AccountId) === id2).map((x) => str3(x.PreferredAddressId)).filter(Boolean)
+        addresses.filter((x) => str4(x.ParentId) === id2),
+        atis.filter((x) => str4(x.AccountId) === id2).map((x) => str4(x.PreferredAddressId)).filter(Boolean)
       )
     ])
   );
@@ -23889,33 +24072,33 @@ async function collectVisitCreate(ctx) {
     )).flat() : Promise.resolve([])
   ]);
   for (const a of accounts) {
-    const id2 = str3(a.Id);
+    const id2 = str4(a.Id);
     const rt = a.RecordType ?? {};
     const person = rt.IsPersonType === true;
     const place2 = places.get(id2);
-    const mine = byAccount.filter((l) => str3(l.AccountId) === id2);
+    const mine = byAccount.filter((l) => str4(l.AccountId) === id2);
     let badges;
     if (person && place2) {
-      const state = str3(place2.StateCode);
+      const state = str4(place2.StateCode);
       badges = {
         state: licenseBadge(
           slnOn,
           state ? mine.find(
-            (l) => str3(l.ComplianceScope) === "JurisdictionState" && str3(l.JurisdictionState) === state
+            (l) => str4(l.ComplianceScope) === "JurisdictionState" && str4(l.JurisdictionState) === state
           ) : void 0,
           slnField
         ),
         dea: licenseBadge(
           deaOn,
           byPlace.find(
-            (l) => str3(l.ComplianceScope) === "Address" && str3(l.ContactPointAddressId) === place2.Id
+            (l) => str4(l.ComplianceScope) === "Address" && str4(l.ContactPointAddressId) === place2.Id
           ),
           deaField
         ),
         sdl: licenseBadge(
           sdlOn && sdlStates.includes(state),
           byPlace.find(
-            (l) => str3(l.ComplianceScope) === "StateDistributorLicense" && str3(l.ContactPointAddressId) === place2.Id
+            (l) => str4(l.ComplianceScope) === "StateDistributorLicense" && str4(l.ContactPointAddressId) === place2.Id
           ),
           sdlField
         )
@@ -23923,20 +24106,20 @@ async function collectVisitCreate(ctx) {
     }
     result2.accounts[id2] = {
       person,
-      subLabel: (person ? str3(titles.find((t) => str3(t.AccountId) === id2)?.ProfessionalTitle) : str3(rt.Name)) || void 0,
+      subLabel: (person ? str4(titles.find((t) => str4(t.AccountId) === id2)?.ProfessionalTitle) : str4(rt.Name)) || void 0,
       place: place2 ? { id: place2.Id, text: formatAddress(place2) } : void 0,
       licenses: badges
     };
   }
   return result2;
 }
-function emailTemplateList(rows4, assignedToTerritory) {
+function emailTemplateList(rows5, assignedToTerritory) {
   const assigned = new Set(assignedToTerritory);
-  return rows4.filter((r) => str3(r.Name) !== "" && (assigned.size === 0 || assigned.has(str3(r.Id)))).sort((a, b) => str3(a.Name).toLowerCase().localeCompare(str3(b.Name).toLowerCase())).map((r) => ({
-    id: str3(r.Id),
-    name: str3(r.Name),
-    product: str3(r.Product?.Name) || void 0,
-    description: str3(r.Description) || void 0
+  return rows5.filter((r) => str4(r.Name) !== "" && (assigned.size === 0 || assigned.has(str4(r.Id)))).sort((a, b) => str4(a.Name).toLowerCase().localeCompare(str4(b.Name).toLowerCase())).map((r) => ({
+    id: str4(r.Id),
+    name: str4(r.Name),
+    product: str4(r.Product?.Name) || void 0,
+    description: str4(r.Description) || void 0
   }));
 }
 async function collectEmailTemplates(ctx) {
@@ -23951,7 +24134,7 @@ async function collectEmailTemplates(ctx) {
   ).catch(softFail(ctx, "Floating buttons", [])) : [];
   return emailTemplateList(
     templates,
-    assigned.map((a) => str3(a.TemplateReferenceRecordId))
+    assigned.map((a) => str4(a.TemplateReferenceRecordId))
   );
 }
 async function collectFabs(ctx) {
@@ -23961,30 +24144,30 @@ async function collectFabs(ctx) {
   ]);
   const customActions = custom3.map((r) => ({
     masterLabel: r.label,
-    quickAction: str3(r.fields.QuickAction),
-    developerName: str3(r.fields.DeveloperName),
-    entityName: str3(r.fields.EntityName),
-    entityType: str3(r.fields.EntityType),
-    actionType: str3(r.fields.ActionType),
-    actionTarget: str3(r.fields.ActionTarget),
-    targetType: str3(r.fields.TargetType),
-    hideBrowser: str3(r.fields.HideViewInBrowserAction).toLowerCase() === "true"
+    quickAction: str4(r.fields.QuickAction),
+    developerName: str4(r.fields.DeveloperName),
+    entityName: str4(r.fields.EntityName),
+    entityType: str4(r.fields.EntityType),
+    actionType: str4(r.fields.ActionType),
+    actionTarget: str4(r.fields.ActionTarget),
+    targetType: str4(r.fields.TargetType),
+    hideBrowser: str4(r.fields.HideViewInBrowserAction).toLowerCase() === "true"
   }));
   const home = homeMenu(
     quick.map((r) => ({
-      actionName: str3(r.fields.ActionName),
+      actionName: str4(r.fields.ActionName),
       masterLabel: r.label,
-      location: str3(r.fields.Location),
+      location: str4(r.fields.Location),
       sortOrder: Number(r.fields.SortOrder ?? 0),
-      profiles: str3(r.fields.Profiles)
+      profiles: str4(r.fields.Profiles)
     })),
     custom3.map((r) => ({
       masterLabel: r.label,
-      entityType: str3(r.fields.EntityType),
-      actionType: str3(r.fields.ActionType),
-      actionTarget: str3(r.fields.ActionTarget),
-      targetType: str3(r.fields.TargetType),
-      hideBrowser: str3(r.fields.HideViewInBrowserAction).toLowerCase() === "true"
+      entityType: str4(r.fields.EntityType),
+      actionType: str4(r.fields.ActionType),
+      actionTarget: str4(r.fields.ActionTarget),
+      targetType: str4(r.fields.TargetType),
+      hideBrowser: str4(r.fields.HideViewInBrowserAction).toLowerCase() === "true"
     })),
     ctx.core.profile
   );
@@ -23999,7 +24182,7 @@ async function collectFabs(ctx) {
     order: hasOrder ? await collectOrder(ctx).catch(() => void 0) : void 0
   };
 }
-var str3, SUPPORTED_TITLES, KEEPS_TYPE, supportedAction, actionTitle, walk3, FIELD_COLUMNS, configKey, ORDER_ACTION;
+var str4, SUPPORTED_TITLES, KEEPS_TYPE, supportedAction, actionTitle, walk3, FIELD_COLUMNS, configKey, ORDER_ACTION;
 var init_fabs = __esm({
   "src/studio/screens/fabs.ts"() {
     "use strict";
@@ -24007,7 +24190,7 @@ var init_fabs = __esm({
     init_context();
     init_accounts();
     init_orders();
-    str3 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str4 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     SUPPORTED_TITLES = {
       startremotesession: "Start Remote Session",
       logacall: "Log a Call",
@@ -24089,7 +24272,7 @@ function safeHtml(html) {
 function esc2(s11) {
   return s11.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-function alertBody(additional, message) {
+function alertBody(additional, message2) {
   if (additional) {
     try {
       const m = JSON.parse(additional).message;
@@ -24097,7 +24280,7 @@ function alertBody(additional, message) {
     } catch {
     }
   }
-  return safeHtml(message ?? "");
+  return safeHtml(message2 ?? "");
 }
 function alertWhen(effective, now, fmt4) {
   const { timeZone, locale } = fmt4;
@@ -24130,27 +24313,27 @@ function syncedLabel(iso2, fmt4) {
 }
 function toRow(r) {
   return {
-    id: str4(r.Id),
-    subject: str4(r.Subject),
-    message: r.Message == null ? null : str4(r.Message),
-    additional: r.AdditionalMessage == null ? null : str4(r.AdditionalMessage),
-    type: r.Type == null ? null : str4(r.Type),
+    id: str5(r.Id),
+    subject: str5(r.Subject),
+    message: r.Message == null ? null : str5(r.Message),
+    additional: r.AdditionalMessage == null ? null : str5(r.AdditionalMessage),
+    type: r.Type == null ? null : str5(r.Type),
     silent: r.IsSilent === true,
-    effective: r.EffectiveDate == null ? null : str4(r.EffectiveDate),
-    validUntil: r.ValidUntilDate == null ? null : str4(r.ValidUntilDate),
-    contextType: r.DisplayContextType == null ? null : str4(r.DisplayContextType),
-    contextName: r.DisplayContextName == null ? null : str4(r.DisplayContextName)
+    effective: r.EffectiveDate == null ? null : str5(r.EffectiveDate),
+    validUntil: r.ValidUntilDate == null ? null : str5(r.ValidUntilDate),
+    contextType: r.DisplayContextType == null ? null : str5(r.DisplayContextType),
+    contextName: r.DisplayContextName == null ? null : str5(r.DisplayContextName)
   };
 }
 async function collectAlerts(ctx, now) {
   const iso2 = now.toISOString();
-  const rows4 = (await query(
+  const rows5 = (await query(
     `SELECT Id, Subject, Message, AdditionalMessage, Type, IsSilent, EffectiveDate, ValidUntilDate, DisplayContextType, DisplayContextName FROM AppAlert WHERE EffectiveDate < ${iso2} AND (ValidUntilDate = null OR ValidUntilDate > ${iso2}) ORDER BY EffectiveDate DESC LIMIT 2000`,
     ctx.org
   )).map(toRow).filter((a) => isAlertShown(a, now));
   const readable3 = /* @__PURE__ */ new Set();
   const parts = [];
-  for (let i = 0; i < rows4.length; i += 200) parts.push(rows4.slice(i, i + 200).map((a) => a.id));
+  for (let i = 0; i < rows5.length; i += 200) parts.push(rows5.slice(i, i + 200).map((a) => a.id));
   for (const access of await Promise.all(
     parts.map(
       (ids) => query(
@@ -24159,9 +24342,9 @@ async function collectAlerts(ctx, now) {
       )
     )
   )) {
-    for (const r of access) readable3.add(str4(r.RecordId));
+    for (const r of access) readable3.add(str5(r.RecordId));
   }
-  return rows4.filter((a) => readable3.has(a.id)).map((a) => ({
+  return rows5.filter((a) => readable3.has(a.id)).map((a) => ({
     id: a.id,
     title: a.subject,
     body: alertBody(a.additional, a.message),
@@ -24170,11 +24353,11 @@ async function collectAlerts(ctx, now) {
   }));
 }
 async function lastSync(ctx) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT DownloadStart FROM DeviceSyncSummary WHERE CreatedById = '${ctx.userId}' AND DownloadEnd != null AND DownloadStart != null ORDER BY CreatedDate DESC LIMIT 1`,
     ctx.org
   );
-  const start = rows4[0]?.DownloadStart;
+  const start = rows5[0]?.DownloadStart;
   return typeof start === "string" ? start : null;
 }
 function searchCardActions(all, profile) {
@@ -24187,13 +24370,13 @@ function searchCardActions(all, profile) {
   }));
 }
 async function collectCardActions(ctx) {
-  const rows4 = await configRecords("QuickAction", ctx.adminOrg);
+  const rows5 = await configRecords("QuickAction", ctx.adminOrg);
   return searchCardActions(
-    rows4.map((r) => ({
+    rows5.map((r) => ({
       label: r.label,
-      actionName: str4(r.fields.ActionName),
-      location: str4(r.fields.Location),
-      profiles: str4(r.fields.Profiles),
+      actionName: str5(r.fields.ActionName),
+      location: str5(r.fields.Location),
+      profiles: str5(r.fields.Profiles),
       // An unset multi-picklist comes back as boolean false from the field-value coalescing.
       recordTypes: typeof r.fields.RecordTypes === "string" ? r.fields.RecordTypes : "",
       sortOrder: Number(r.fields.SortOrder ?? 0)
@@ -24215,20 +24398,20 @@ async function collectChrome(ctx) {
     cardActions,
     alerts,
     profile: {
-      username: str4(user[0]?.Username),
+      username: str5(user[0]?.Username),
       territory: ctx.territories[0]?.name ?? null,
       synced: sync ? syncedLabel(sync, ctx.format) : null
     }
   };
 }
-var str4, narrow, dayKey;
+var str5, narrow, dayKey;
 var init_chrome = __esm({
   "src/studio/screens/chrome.ts"() {
     "use strict";
     init_helpers2();
     init_context();
     init_fabs();
-    str4 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str5 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     narrow = (t) => t.replace(/ (AM|PM)$/i, "\u202F$1");
     dayKey = (d, tz) => d.toLocaleDateString("en-CA", { timeZone: tz });
   }
@@ -24237,8 +24420,8 @@ var init_chrome = __esm({
 // src/studio/screens/content.ts
 import { execFile } from "node:child_process";
 import { createHash as createHash2 } from "node:crypto";
-import { mkdtempSync as mkdtempSync2, readFileSync as readFileSync8, rmSync as rmSync4, writeFileSync as writeFileSync4, existsSync as existsSync7 } from "node:fs";
-import { tmpdir as tmpdir2 } from "node:os";
+import { mkdtempSync as mkdtempSync3, readFileSync as readFileSync8, rmSync as rmSync4, writeFileSync as writeFileSync4, existsSync as existsSync7 } from "node:fs";
+import { tmpdir as tmpdir3 } from "node:os";
 import { join as join9 } from "node:path";
 import { promisify as promisify2 } from "node:util";
 function todayIn(timeZone, now = /* @__PURE__ */ new Date()) {
@@ -24359,11 +24542,11 @@ async function topicsByPresentation(ids, org) {
   try {
     const out = /* @__PURE__ */ new Map();
     for (const c of chunks3(ids, 200)) {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT EntityId, Topic.Name FROM TopicAssignment WHERE EntityId IN (${inList(c)})`,
         org
       );
-      for (const r of rows4) {
+      for (const r of rows5) {
         const name = s(r.Topic?.Name);
         if (name) out.set(s(r.EntityId), [...out.get(s(r.EntityId)) ?? [], name]);
       }
@@ -24375,12 +24558,12 @@ async function topicsByPresentation(ids, org) {
 }
 async function canCreatePresentation(userId, org) {
   try {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Id FROM ObjectPermissions WHERE SobjectType = 'Presentation' AND PermissionsCreate = true
        AND ParentId IN (SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId = '${userId}')`,
       org
     );
-    return rows4.length > 0;
+    return rows5.length > 0;
   } catch {
     return false;
   }
@@ -24524,7 +24707,7 @@ function sourceFile(org, version3, type) {
   return fetched;
 }
 async function renderThumbnail(version3, type, page, org) {
-  const dir = mkdtempSync2(join9(tmpdir2(), "lsc-content-"));
+  const dir = mkdtempSync3(join9(tmpdir3(), "lsc-content-"));
   try {
     const src = await sourceFile(org, version3, type);
     const out = join9(dir, "out.jpg");
@@ -24604,7 +24787,7 @@ var init_content = __esm({
 
 // src/studio/screens/home.ts
 function dateOf(iso2) {
-  const d = new Date(str5(iso2));
+  const d = new Date(str6(iso2));
   return Number.isNaN(d.getTime()) ? null : d;
 }
 function lastVisitText(iso2, f) {
@@ -24633,8 +24816,8 @@ function lastRefreshedText(sync, now, f) {
   const days = Math.floor((now.getTime() - sync.getTime()) / 864e5);
   return days <= 1 ? "Last Refreshed: 1 day ago" : `Last Refreshed: ${days} days ago`;
 }
-function sortNbc(rows4) {
-  return [...rows4].sort(
+function sortNbc(rows5) {
+  return [...rows5].sort(
     (a, b) => (b.score ?? -1) - (a.score ?? -1) || a.rank - b.rank || a.name.localeCompare(b.name, void 0, { sensitivity: "base" })
   );
 }
@@ -24666,14 +24849,14 @@ function paceAxis(start, end, now, f) {
   const first2 = at2(0);
   const last = at2(days - 1);
   const totalMonths = (last.getUTCFullYear() - first2.getUTCFullYear()) * 12 + last.getUTCMonth() - first2.getUTCMonth() + 1;
-  const step2 = Math.max(1, Math.ceil(totalMonths / Math.max(2, Math.min(4, totalMonths))));
+  const step3 = Math.max(1, Math.ceil(totalMonths / Math.max(2, Math.min(4, totalMonths))));
   const label2 = (d) => new Intl.DateTimeFormat(f.locale, { timeZone: "UTC", month: "short" }).format(d);
   const ticks = /* @__PURE__ */ new Map([[0, label2(first2)]]);
   for (let i = 0; i < days; i++) {
     const d = at2(i);
     if (d.getUTCDate() !== 1) continue;
     const m = (d.getUTCFullYear() - first2.getUTCFullYear()) * 12 + d.getUTCMonth() - first2.getUTCMonth();
-    if (m % step2 === 0) ticks.set(i, label2(d));
+    if (m % step3 === 0) ticks.set(i, label2(d));
   }
   ticks.set(days - 1, "");
   return {
@@ -24682,25 +24865,25 @@ function paceAxis(start, end, now, f) {
     ticks: [...ticks].sort((a, b) => a[0] - b[0]).map(([index, l]) => ({ index, label: l }))
   };
 }
-function firstActivityType(rows4) {
-  return [...rows4].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label))[0]?.label;
+function firstActivityType(rows5) {
+  return [...rows5].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label))[0]?.label;
 }
 async function inBatches(ids, run5) {
   const parts = chunks4(ids, 200);
-  const rows4 = [];
+  const rows5 = [];
   for (let i = 0; i < parts.length; i += 4)
-    rows4.push(...(await Promise.all(parts.slice(i, i + 4).map(run5))).flat());
-  return rows4;
+    rows5.push(...(await Promise.all(parts.slice(i, i + 4).map(run5))).flat());
+  return rows5;
 }
 async function readable2(ids, ctx) {
-  const rows4 = await inBatches(
+  const rows5 = await inBatches(
     ids,
     (part) => query(
       `SELECT RecordId FROM UserRecordAccess WHERE UserId = '${ctx.userId}' AND HasReadAccess = true AND RecordId IN (${inList(part)})`,
       ctx.org
     ).catch(softFail(ctx, "Home", []))
   );
-  return new Set(rows4.map((r) => str5(r.RecordId)));
+  return new Set(rows5.map((r) => str6(r.RecordId)));
 }
 function nbcProps(ctx) {
   const comp = ctx.core.home?.regions.flatMap((r) => r.components).find((c) => c.supported && /nbctopcards$/i.test(c.name));
@@ -24712,7 +24895,7 @@ async function collectNbc(ctx, now) {
   const w = scoped(ctx, "TerritoryAccountScore");
   if (!props || !terr.length || w === null) return void 0;
   const today4 = new Date(now.getTime()).toISOString().slice(0, 10);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT AccountId, Account.Name, TerritoryId, TotalScore, Rank, LastModifiedDate, LSDO_Score_Summary__c FROM TerritoryAccountScore
      WHERE TerritoryId IN (${inList(terr)}) AND AccountId != null AND (SnoozeUntilDate = null OR SnoozeUntilDate < ${today4}T00:00:00Z)${w} ORDER BY Rank ASC, Account.Name ASC LIMIT 400`,
     ctx.org
@@ -24724,14 +24907,14 @@ async function collectNbc(ctx, now) {
     )
   );
   const picked = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
-    const id2 = str5(r.AccountId);
+  for (const r of rows5) {
+    const id2 = str6(r.AccountId);
     const cur = picked.get(id2);
-    if (!cur || str5(r.TerritoryId) === terr[0] && str5(cur.TerritoryId) !== terr[0])
+    if (!cur || str6(r.TerritoryId) === terr[0] && str6(cur.TerritoryId) !== terr[0])
       picked.set(id2, r);
   }
   let candidates = [...picked.values()];
-  const ids = candidates.map((r) => str5(r.AccountId));
+  const ids = candidates.map((r) => str6(r.AccountId));
   if (!ids.length)
     return {
       cards: [],
@@ -24745,18 +24928,18 @@ async function collectNbc(ctx, now) {
       ctx.org
     ).catch(softFail(ctx, "Home", []))
   );
-  const lastCall = new Map(visits.map((r) => [str5(r.AccountId), dateOf(r.m)]));
+  const lastCall = new Map(visits.map((r) => [str6(r.AccountId), dateOf(r.m)]));
   candidates = candidates.filter((r) => {
-    const c = lastCall.get(str5(r.AccountId));
+    const c = lastCall.get(str6(r.AccountId));
     const mod = dateOf(r.LastModifiedDate);
     return !c || !mod || c.getTime() <= mod.getTime();
   });
   const ok = await readable2(
-    candidates.map((r) => str5(r.AccountId)),
+    candidates.map((r) => str6(r.AccountId)),
     ctx
   );
-  const top = candidates.filter((r) => ok.has(str5(r.AccountId))).slice(0, props.maxCards);
-  const topIds = top.map((r) => str5(r.AccountId));
+  const top = candidates.filter((r) => ok.has(str6(r.AccountId))).slice(0, props.maxCards);
+  const topIds = top.map((r) => str6(r.AccountId));
   const q2 = (soql6) => inBatches(
     topIds,
     (part) => query(soql6(inList(part)), ctx.org).catch(softFail(ctx, "Home", []))
@@ -24779,9 +24962,9 @@ async function collectNbc(ctx, now) {
       ctx.adminOrg
     ).catch(softFail(ctx, "Home", []))
   ]);
-  const first2 = (rows5, key5) => {
+  const first2 = (rows6, key5) => {
     const m = /* @__PURE__ */ new Map();
-    for (const r of rows5) if (!m.has(str5(r[key5]))) m.set(str5(r[key5]), r);
+    for (const r of rows6) if (!m.has(str6(r[key5]))) m.set(str6(r[key5]), r);
     return m;
   };
   const spec = first2(specs, "AccountId");
@@ -24791,24 +24974,24 @@ async function collectNbc(ctx, now) {
   const sorted3 = sortNbc(
     top.map((r) => ({
       r,
-      score: str5(r.TerritoryId) === terr[0] && r.TotalScore != null ? Number(r.TotalScore) : null,
+      score: str6(r.TerritoryId) === terr[0] && r.TotalScore != null ? Number(r.TotalScore) : null,
       rank: Number(r.Rank ?? 0),
-      name: str5(r.Account?.Name)
+      name: str6(r.Account?.Name)
     }))
   );
   const cards = sorted3.map(({ r, score, name }) => {
-    const id2 = str5(r.AccountId);
+    const id2 = str6(r.AccountId);
     const a = addr.get(id2);
     const g = goal.get(id2);
     return {
       accountId: id2,
       name,
-      specialty: str5(spec.get(id2)?.Name),
-      address: a ? str5(a.FullAddress) || formatAddress(a) : "",
+      specialty: str6(spec.get(id2)?.Name),
+      address: a ? str6(a.FullAddress) || formatAddress(a) : "",
       target: pati.get(id2)?.IsTargetedAccount === true,
       lastVisit: lastVisitText(pati.get(id2)?.LastProviderVisitDate, ctx.format),
       score,
-      insight: str5(r.LSDO_Score_Summary__c),
+      insight: str6(r.LSDO_Score_Summary__c),
       planProgress: g && g.ProratedOverallGoal != null ? Number(g.ProratedOverallGoal) : null
     };
   });
@@ -24823,7 +25006,7 @@ async function collectVisits(ctx, now) {
   const w = scoped(ctx, "Visit");
   if (!terr || w === null) return void 0;
   const me = ctx.userId;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, PlannedVisitStartTime, PlannedVisitEndTime, Account.Name, PlaceId, Channel FROM Visit
      WHERE Status != 'Completed' AND TerritoryId = '${terr}' AND PlannedVisitStartTime != null
      AND (PlannedVisitEndTime = null OR PlannedVisitEndTime < ${now.toISOString().replace(/\.\d+Z$/, "Z")})
@@ -24831,11 +25014,11 @@ async function collectVisits(ctx, now) {
     ctx.org
   );
   const ok = await readable2(
-    rows4.map((r) => str5(r.Id)),
+    rows5.map((r) => str6(r.Id)),
     ctx
   );
-  const shown2 = rows4.filter((r) => ok.has(str5(r.Id)));
-  const places = [...new Set(shown2.map((r) => str5(r.PlaceId)).filter((p) => p.startsWith("8lW")))];
+  const shown2 = rows5.filter((r) => ok.has(str6(r.Id)));
+  const places = [...new Set(shown2.map((r) => str6(r.PlaceId)).filter((p) => p.startsWith("8lW")))];
   const addrRows = await inBatches(
     places,
     (part) => query(
@@ -24843,9 +25026,9 @@ async function collectVisits(ctx, now) {
       ctx.org
     ).catch(softFail(ctx, "Home", []))
   );
-  const addr = new Map(addrRows.map((r) => [str5(r.Id), formatAddress(r)]));
+  const addr = new Map(addrRows.map((r) => [str6(r.Id), formatAddress(r)]));
   const kids = /* @__PURE__ */ new Map();
-  const parentIds = shown2.map((r) => str5(r.Id));
+  const parentIds = shown2.map((r) => str6(r.Id));
   for (const r of await inBatches(
     parentIds,
     (part) => query(
@@ -24853,7 +25036,7 @@ async function collectVisits(ctx, now) {
       ctx.org
     ).catch(softFail(ctx, "Home", []))
   ))
-    kids.set(str5(r.ParentVisitId), Number(r.n ?? 0));
+    kids.set(str6(r.ParentVisitId), Number(r.n ?? 0));
   const defaultMinutes = 60;
   const starts = shown2.map((r) => dateOf(r.PlannedVisitStartTime) ?? now);
   const dates = visibleDates(starts.map((d) => dayKey2(d, ctx.format)));
@@ -24861,14 +25044,14 @@ async function collectVisits(ctx, now) {
   const items = shown2.map((r, i) => {
     const start = starts[i];
     const end = dateOf(r.PlannedVisitEndTime) ?? new Date(start.getTime() + defaultMinutes * 6e4);
-    const n2 = kids.get(str5(r.Id)) ?? 0;
+    const n2 = kids.get(str6(r.Id)) ?? 0;
     return {
-      id: str5(r.Id),
+      id: str6(r.Id),
       dateLabel: !dates[i] ? "" : dayKey2(start, ctx.format) === today4 ? "Today" : fmt(start, ctx.format, { month: "long", day: "numeric", year: "numeric" }),
       time: visitTimeText(start, end, ctx.format),
-      account: str5(r.Account?.Name),
-      address: addr.get(str5(r.PlaceId)) ?? "--",
-      channel: str5(r.Channel),
+      account: str6(r.Account?.Name),
+      address: addr.get(str6(r.PlaceId)) ?? "--",
+      channel: str6(r.Channel),
       attendees: n2 > 1 ? `${n2} Attendees` : ""
     };
   });
@@ -24900,7 +25083,7 @@ async function collectPlan(ctx, now) {
     }
   }
   out.activityType = firstActivityType(
-    types3.map((t) => ({ label: str5(t.MasterLabel), order: Number(t.DisplayOrder ?? 0) }))
+    types3.map((t) => ({ label: str6(t.MasterLabel), order: Number(t.DisplayOrder ?? 0) }))
   );
   return out;
 }
@@ -24913,14 +25096,14 @@ async function collectHome(ctx) {
   ]);
   return nbc || visits || plan3 ? { nbc, visits, plan: plan3 } : void 0;
 }
-var str5, NNBSP, chunks4, fmt, dayKey2, LAST_REFRESHED_SOURCE, scoped;
+var str6, NNBSP, chunks4, fmt, dayKey2, LAST_REFRESHED_SOURCE, scoped;
 var init_home = __esm({
   "src/studio/screens/home.ts"() {
     "use strict";
     init_helpers2();
     init_accounts();
     init_context();
-    str5 = (v) => typeof v === "string" ? v : "";
+    str6 = (v) => typeof v === "string" ? v : "";
     NNBSP = "\u202F";
     chunks4 = (a, n2) => Array.from({ length: Math.ceil(a.length / n2) }, (_2, i) => a.slice(i * n2, i * n2 + n2));
     fmt = (d, f, o) => new Intl.DateTimeFormat(f.locale, { timeZone: f.timeZone, ...o }).format(d);
@@ -25025,8 +25208,8 @@ function firstOfThisMonth(now, timeZone) {
   const get2 = (t) => parts.find((p) => p.type === t)?.value ?? "01";
   return `${get2("year")}-${get2("month")}-01`;
 }
-function shiftSeries(rows4, firstOfMonth) {
-  const sorted3 = rows4.filter(([d, v]) => /^\d{4}-\d{2}-\d{2}/.test(d) && Number.isFinite(v)).map(([d, v]) => [d.slice(0, 10), v]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+function shiftSeries(rows5, firstOfMonth) {
+  const sorted3 = rows5.filter(([d, v]) => /^\d{4}-\d{2}-\d{2}/.test(d) && Number.isFinite(v)).map(([d, v]) => [d.slice(0, 10), v]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   if (!sorted3.length || !firstOfMonth) return sorted3;
   const shift = dayDiff(sorted3[sorted3.length - 1][0], firstOfMonth);
   return sorted3.map(([d, v]) => [addDays(d, shift), v]);
@@ -25043,12 +25226,12 @@ function chartTicks(min, max, percent, countLike = false) {
   const candidates = (countLike && pow === 1 ? [1, 2, 5, 7, 10] : [1, 2, 5, 10]).map(
     (m) => m * pow
   );
-  const step2 = candidates.reduce(
+  const step3 = candidates.reduce(
     (best2, c) => Math.abs(Math.log(c / raw)) < Math.abs(Math.log(best2 / raw)) ? c : best2
   );
   const ticks = [];
-  for (let v = Math.ceil(lo / step2) * step2; v <= hi + 1e-9; v += step2) {
-    const value4 = Math.round(v / step2) * step2;
+  for (let v = Math.ceil(lo / step3) * step3; v <= hi + 1e-9; v += step3) {
+    const value4 = Math.round(v / step3) * step3;
     ticks.push({ value: value4, label: formatAxisValue(value4, percent) });
   }
   return { ticks, domain: [lo - (hi - lo) * 0.042, hi] };
@@ -25089,8 +25272,8 @@ function parsePopc(bundle, allTime) {
   if (!diff || !cmp || !target3 || cmp.is_nan === true || target3.is_nan === true)
     return { comparison: empty2 };
   const absolute = diff.absolute?.formatted;
-  const relative4 = diff.relative?.formatted;
-  if (typeof absolute !== "string" || typeof relative4 !== "string") return { comparison: empty2 };
+  const relative5 = diff.relative?.formatted;
+  if (typeof absolute !== "string" || typeof relative5 !== "string") return { comparison: empty2 };
   const direction = String(diff.direction ?? "").toLowerCase();
   const up = direction === "up" || direction === "increase";
   const down = direction === "down" || direction === "decrease";
@@ -25098,7 +25281,7 @@ function parsePopc(bundle, allTime) {
     facts.comparison_period_label ?? facts.comparison_type_label ?? "prior period"
   ).toLowerCase();
   return {
-    relative: up && !relative4.startsWith("+") ? `+${relative4}` : relative4,
+    relative: up && !relative5.startsWith("+") ? `+${relative5}` : relative5,
     tone: up ? "positive" : down ? "negative" : "neutral",
     comparison: `(${absolute}) vs. ${period}`
   };
@@ -25115,8 +25298,8 @@ async function loadFollows(ctx) {
       `/tableau/follow/followers/${ctx.userId}/followed-assets?followedAssetType=SemanticSubMetric`
     )
   );
-  const rows4 = data2?.followedAssets ?? [];
-  return rows4.map((r) => ({
+  const rows5 = data2?.followedAssets ?? [];
+  return rows5.map((r) => ({
     id: String(r.id),
     label: String(r.label ?? ""),
     modelId: String(r.modelId ?? ""),
@@ -25282,10 +25465,10 @@ async function computeDetail(org, sub, model, timeZone) {
     },
     org
   );
-  const rows4 = res.data?.data;
-  if (!res.success || !Array.isArray(rows4)) return void 0;
+  const rows5 = res.data?.data;
+  if (!res.success || !Array.isArray(rows5)) return void 0;
   const percent = calc.dataType === "Percentage";
-  const points = rows4.flatMap((r) => {
+  const points = rows5.flatMap((r) => {
     const n2 = typeof r[1] === "number" ? r[1] : typeof r[1] === "string" && r[1] !== "" ? Number(r[1]) : NaN;
     return typeof r[0] === "string" && Number.isFinite(n2) ? [[r[0], percent ? Number((n2 * 100).toPrecision(12)) : n2]] : [];
   });
@@ -25505,8 +25688,8 @@ async function collectVisitChecks(ctx) {
       "SELECT IsActive FROM LifeScienceTriggerHandler WHERE DeveloperName = 'VisitHolidayValidationHandler' LIMIT 1",
       adminOrg,
       true
-    ).then((rows4) => {
-      result2.holidayRuleOn = rows4[0]?.IsActive === true;
+    ).then((rows5) => {
+      result2.holidayRuleOn = rows5[0]?.IsActive === true;
     }).catch(softFail(ctx, "Visit checks", void 0)),
     // HolidayWeekendValidationPlugin: holidays the device holds (it syncs the Holiday object when DB Schema says so).
     (async () => {
@@ -25514,11 +25697,11 @@ async function collectVisitChecks(ctx) {
       if (w === null) return;
       const from = day(now - 400 * 864e5);
       const to = day(now + 400 * 864e5);
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT ActivityDate FROM Holiday WHERE ActivityDate >= ${from} AND ActivityDate <= ${to}${w} LIMIT 500`,
         org
       ).catch(softFail(ctx, "Visit checks", []));
-      result2.holidays = rows4.map((r) => text3(r.ActivityDate).slice(0, 10)).filter(Boolean);
+      result2.holidays = rows5.map((r) => text3(r.ActivityDate).slice(0, 10)).filter(Boolean);
       result2.holidaysFrom = from;
       result2.holidaysTo = to;
     })(),
@@ -25526,12 +25709,12 @@ async function collectVisitChecks(ctx) {
     (async () => {
       const w = scoped2("ComplianceStatementDef");
       if (w === null) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, StatementText, StatementRequirementLevel FROM ComplianceStatementDef
          WHERE StatementType = 'ComplianceAgreement' AND ModuleType = 'Visit'${w} ORDER BY DisplayOrder LIMIT 200`,
         org
       ).catch(softFail(ctx, "Visit checks", []));
-      result2.requiredStatements = rows4.filter((r) => text3(r.StatementRequirementLevel) === "Required").map((r) => ({ id: text3(r.Id), text: text3(r.StatementText) }));
+      result2.requiredStatements = rows5.filter((r) => text3(r.StatementRequirementLevel) === "Required").map((r) => ({ id: text3(r.Id), text: text3(r.StatementText) }));
     })(),
     // DelayReasonPlugin: the picklist the sheet offers (valuesForPicklistField of ProviderVisit.SubmitDelayReasonType).
     (async () => {
@@ -25555,13 +25738,13 @@ async function collectVisitChecks(ctx) {
       if (w === null) return;
       const from = day(now - 120 * 864e5);
       const to = day(now + 120 * 864e5);
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, AccountId, Account.Name, Owner.Name, PlannedVisitStartTime, PlannedVisitEndTime FROM Visit
          WHERE AccountId != null AND PlannedVisitStartTime >= ${from}T00:00:00Z AND PlannedVisitStartTime <= ${to}T00:00:00Z${w}
          ORDER BY PlannedVisitStartTime LIMIT 2000`,
         org
       ).catch(softFail(ctx, "Visit checks", []));
-      result2.visits = rows4.map((r) => ({
+      result2.visits = rows5.map((r) => ({
         id: text3(r.Id),
         accountId: text3(r.AccountId),
         accountName: text3(r.Account?.Name),
@@ -25581,7 +25764,7 @@ async function collectVisitChecks(ctx) {
         sample.limitsUnavailable = ctx.scope("ProviderSampleLimit") === void 0 ? "The device doesn't sync Sample Limits." : "The Sample Limit sync filter can't be reproduced here.";
         return;
       }
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT AccountId, ProductId, PrvdSampleLmtTemplateName, Rule FROM ProviderSampleLimit
          WHERE AccountId != null${w} ORDER BY LastModifiedDate DESC LIMIT ${LIMIT_ROWS + 1}`,
         org
@@ -25589,30 +25772,30 @@ async function collectVisitChecks(ctx) {
         sample.limitsUnavailable = "Sample limits couldn't be read.";
         return softFail(ctx, "Visit checks", [])(err);
       });
-      sample.limitsTruncated = rows4.length > LIMIT_ROWS;
-      sample.limits = rows4.slice(0, LIMIT_ROWS).map(trimSampleLimit).filter((r) => !!r);
+      sample.limitsTruncated = rows5.length > LIMIT_ROWS;
+      sample.limits = rows5.slice(0, LIMIT_ROWS).map(trimSampleLimit).filter((r) => !!r);
     })(),
     // SampleInventoryValidationPlugin.fetchLatestSampleInventory: the rep's latest completed count.
     (async () => {
       if (!ID.test(ctx.userId)) return;
       const w = scoped2("InventoryCountAssessment");
       if (w === null) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT ActualStartDateTime FROM InventoryCountAssessment
          WHERE LocationPrimaryUserId = '${ctx.userId}' AND Status = 'Complete'${w} ORDER BY LastModifiedDate DESC LIMIT 1`,
         org
       ).catch(softFail(ctx, "Visit checks", void 0));
-      if (!rows4) return;
+      if (!rows5) return;
       sample.inventoryCountRead = true;
-      sample.lastInventoryAt = text3(rows4[0]?.ActualStartDateTime) || void 0;
+      sample.lastInventoryAt = text3(rows5[0]?.ActualStartDateTime) || void 0;
     })(),
     // TimeOffTerritoryValidationPlugin: the trigger handler, the rep's downtime events and the rule set.
     query(
       "SELECT IsActive FROM LifeScienceTriggerHandler WHERE DeveloperName = 'VisitTimeOffValidationHandler' LIMIT 1",
       adminOrg,
       true
-    ).then((rows4) => {
-      tot.on = rows4[0]?.IsActive === true;
+    ).then((rows5) => {
+      tot.on = rows5[0]?.IsActive === true;
     }).catch(softFail(ctx, "Visit checks", void 0)),
     (async () => {
       const w = scoped2("TerritoryUserDowntime");
@@ -25622,7 +25805,7 @@ async function collectVisitChecks(ctx) {
       }
       const from = day(now - 400 * 864e5);
       const to = day(now + 400 * 864e5);
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT StartDate, EndDate, DownTimeType FROM TerritoryUserDowntime
          WHERE UserId = '${ctx.userId}' AND EndDate >= ${from}T00:00:00Z AND StartDate <= ${to}T23:59:59Z${w}
          ORDER BY StartDate LIMIT 500`,
@@ -25631,7 +25814,7 @@ async function collectVisitChecks(ctx) {
         tot.unavailable = "Time Off Territory couldn't be read.";
         return softFail(ctx, "Visit checks", [])(err);
       });
-      tot.events = rows4.map((r) => ({
+      tot.events = rows5.map((r) => ({
         start: text3(r.StartDate),
         end: text3(r.EndDate) || text3(r.StartDate),
         type: text3(r.DownTimeType)
@@ -25663,8 +25846,8 @@ async function collectVisitChecks(ctx) {
     query(
       "SELECT Id, Name FROM LifeScienceCustomScript WHERE Type = 'VisitActionValidation' ORDER BY CreatedDate, Id LIMIT 1",
       adminOrg
-    ).then((rows4) => {
-      if (rows4[0]) result2.script = { id: text3(rows4[0].Id), name: text3(rows4[0].Name) };
+    ).then((rows5) => {
+      if (rows5[0]) result2.script = { id: text3(rows5[0].Id), name: text3(rows5[0].Name) };
     }).catch(softFail(ctx, "Visit checks", void 0))
   ]);
   return result2;
@@ -25695,17 +25878,17 @@ function readSettings(row) {
   return {
     showRecentSidebar: flag2("ShowRecentSidebar"),
     discussOffLabelProducts: flag2("DiscussOffLabelProducts"),
-    hcoTypesForSamplesAndItems: str6(configKey2(row, "HCOTypesForSamplesAndItems")).split(/[;,]/).map((s11) => s11.trim()).filter(Boolean),
+    hcoTypesForSamplesAndItems: str7(configKey2(row, "HCOTypesForSamplesAndItems")).split(/[;,]/).map((s11) => s11.trim()).filter(Boolean),
     requireBatchNumber: flag2("RequireBatchNumber"),
     showExpiredBatches: flag2("ShowExpiredBatches"),
     validateSampleLimits: flag2("ValidateSampleLimits"),
-    nextVisitObjectives: str6(configKey2(row, "NextVisitProductObjectivesFieldsType")) || "None"
+    nextVisitObjectives: str7(configKey2(row, "NextVisitProductObjectivesFieldsType")) || "None"
   };
 }
-function mergePermissions(rows4) {
+function mergePermissions(rows5) {
   const out = {};
-  for (const r of rows4) {
-    const o = str6(r.SobjectType);
+  for (const r of rows5) {
+    const o = str7(r.SobjectType);
     if (!o) continue;
     const cur = out[o] ?? { create: false, edit: false };
     out[o] = {
@@ -25716,13 +25899,13 @@ function mergePermissions(rows4) {
   return out;
 }
 function addressKey(city, postal) {
-  const k = [str6(city), str6(postal)].map((s11) => s11.trim().toLowerCase());
+  const k = [str7(city), str7(postal)].map((s11) => s11.trim().toLowerCase());
   return k[0] || k[1] ? k.join("|") : void 0;
 }
 function seed(r, fields) {
   const values = {};
-  for (const f of fields) if (r[f] !== null && r[f] !== void 0) values[f] = str6(r[f]);
-  return { id: str6(r.Id), values };
+  for (const f of fields) if (r[f] !== null && r[f] !== void 0) values[f] = str7(r[f]);
+  return { id: str7(r.Id), values };
 }
 async function collectVisitSections(ctx) {
   const me = ctx.userId;
@@ -25748,19 +25931,19 @@ async function collectVisitSections(ctx) {
   };
 }
 async function readPermissions(ctx) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT SobjectType, PermissionsCreate, PermissionsEdit FROM ObjectPermissions
      WHERE SobjectType IN (${inList([...SECTION_OBJECTS])})
      AND ParentId IN (SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId = '${ctx.userId}') LIMIT 200`,
     ctx.adminOrg
   ).catch(softFail(ctx, "Visit object permissions", []));
-  return mergePermissions(rows4);
+  return mergePermissions(rows5);
 }
 async function readProducts(ctx) {
   const scope2 = ctx.scope("LifeSciMarketableProduct");
   if (scope2 === void 0) return [];
   const where3 = ["IsActive = true", scope2 || ""].filter(Boolean).join(" AND ");
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, ProductId, Product.Name, Type, ProductSpecificationType, DistributionMethod, SignatureRequirementLevel,
             DefaultDistributionQuantity, ParentBrandProductId, ParentIndicationId, ParentTherapeuticAreaId
      FROM LifeSciMarketableProduct WHERE ${where3} LIMIT ${CAP.products}`,
@@ -25769,7 +25952,7 @@ async function readProducts(ctx) {
   const names5 = /* @__PURE__ */ new Map();
   const parents = [
     ...new Set(
-      rows4.flatMap((r) => [r.ParentIndicationId, r.ParentTherapeuticAreaId]).map(str6).filter(Boolean)
+      rows5.flatMap((r) => [r.ParentIndicationId, r.ParentTherapeuticAreaId]).map(str7).filter(Boolean)
     )
   ];
   if (parents.length)
@@ -25780,35 +25963,35 @@ async function readProducts(ctx) {
       parents,
       ctx.org
     ).catch(softFail(ctx, "Product parents", [])))
-      names5.set(str6(p.Id), str6(p.Product?.Name));
-  return rows4.map((r) => ({
-    id: str6(r.ProductId),
-    name: str6(r.Product?.Name),
-    type: str6(r.Type) || void 0,
-    specification: str6(r.ProductSpecificationType) || void 0,
-    distribution: str6(r.DistributionMethod) || void 0,
-    signatureLevel: str6(r.SignatureRequirementLevel) || void 0,
+      names5.set(str7(p.Id), str7(p.Product?.Name));
+  return rows5.map((r) => ({
+    id: str7(r.ProductId),
+    name: str7(r.Product?.Name),
+    type: str7(r.Type) || void 0,
+    specification: str7(r.ProductSpecificationType) || void 0,
+    distribution: str7(r.DistributionMethod) || void 0,
+    signatureLevel: str7(r.SignatureRequirementLevel) || void 0,
     defaultQuantity: num(r.DefaultDistributionQuantity),
-    parentBrandId: str6(r.ParentBrandProductId) || void 0,
-    parentIndicationId: str6(r.ParentIndicationId) || void 0,
-    parentTherapeuticAreaId: str6(r.ParentTherapeuticAreaId) || void 0,
-    indication: names5.get(str6(r.ParentIndicationId)) || void 0,
-    therapeuticArea: names5.get(str6(r.ParentTherapeuticAreaId)) || void 0
+    parentBrandId: str7(r.ParentBrandProductId) || void 0,
+    parentIndicationId: str7(r.ParentIndicationId) || void 0,
+    parentTherapeuticAreaId: str7(r.ParentTherapeuticAreaId) || void 0,
+    indication: names5.get(str7(r.ParentIndicationId)) || void 0,
+    therapeuticArea: names5.get(str7(r.ParentTherapeuticAreaId)) || void 0
   }));
 }
 async function readMessages(ctx) {
   const scope2 = ctx.scope("ProductGuidance");
   if (scope2 === void 0) return [];
   const where3 = ["IsActive = true", scope2 || ""].filter(Boolean).join(" AND ");
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, ProductReferenceRecordId, ContentText, GroupName FROM ProductGuidance WHERE ${where3} ORDER BY Priority ASC LIMIT ${CAP.messages}`,
     ctx.org
   ).catch(softFail(ctx, "Product messages", []));
-  return rows4.map((r) => ({
-    id: str6(r.Id),
-    productId: str6(r.ProductReferenceRecordId),
-    text: str6(r.ContentText),
-    group: str6(r.GroupName) || void 0
+  return rows5.map((r) => ({
+    id: str7(r.Id),
+    productId: str7(r.ProductReferenceRecordId),
+    text: str7(r.ContentText),
+    group: str7(r.GroupName) || void 0
   }));
 }
 async function readInventory(ctx) {
@@ -25818,7 +26001,7 @@ async function readInventory(ctx) {
     `SELECT Id, Product2Id, LocationId, QuantityOnHand FROM ProductItem${itemScope ? ` WHERE ${itemScope}` : ""} LIMIT ${CAP.inventory}`,
     ctx.org
   ).catch(softFail(ctx, "Sample inventory", []));
-  const ids = items.map((i) => str6(i.Id));
+  const ids = items.map((i) => str7(i.Id));
   const batches = ids.length ? await queryByIds(
     "Id, ProductItemId, ProductionBatchId, Lot, ExpirationDate, RemainingQuantity",
     "ProductBatchItem",
@@ -25829,17 +26012,17 @@ async function readInventory(ctx) {
   ).catch(softFail(ctx, "Sample lots", [])) : [];
   return {
     items: items.map((i) => ({
-      id: str6(i.Id),
-      productId: str6(i.Product2Id),
-      locationId: str6(i.LocationId) || void 0,
+      id: str7(i.Id),
+      productId: str7(i.Product2Id),
+      locationId: str7(i.LocationId) || void 0,
       quantity: num(i.QuantityOnHand)
     })),
     batches: batches.slice(0, CAP.batches).map((b) => ({
-      id: str6(b.Id),
-      productItemId: str6(b.ProductItemId),
-      batchId: str6(b.ProductionBatchId) || void 0,
-      lot: str6(b.Lot) || void 0,
-      expires: str6(b.ExpirationDate) || void 0,
+      id: str7(b.Id),
+      productItemId: str7(b.ProductItemId),
+      batchId: str7(b.ProductionBatchId) || void 0,
+      lot: str7(b.Lot) || void 0,
+      expires: str7(b.ExpirationDate) || void 0,
       remaining: num(b.RemainingQuantity)
     }))
   };
@@ -25851,10 +26034,10 @@ async function readAttendeePool(ctx) {
     `SELECT Id, Name, IsPersonAccount, BillingCity, BillingPostalCode FROM Account${scope2 ? ` WHERE ${scope2}` : ""} ORDER BY Name ASC LIMIT ${CAP.pool}`,
     ctx.org
   ).catch(softFail(ctx, "Attendee accounts", []));
-  const ids = accounts.map((a) => str6(a.Id));
+  const ids = accounts.map((a) => str7(a.Id));
   const aff = /* @__PURE__ */ new Map();
   if (ids.length) {
-    const rows4 = await queryByIds(
+    const rows5 = await queryByIds(
       "AccountId, RelatedAccountId",
       "ProviderAffiliation",
       "AccountId",
@@ -25862,20 +26045,20 @@ async function readAttendeePool(ctx) {
       ctx.org
     ).catch(softFail(ctx, "Attendee affiliations", []));
     const held = new Set(ids);
-    for (const r of rows4) {
-      const a = str6(r.AccountId);
-      const b = str6(r.RelatedAccountId);
+    for (const r of rows5) {
+      const a = str7(r.AccountId);
+      const b = str7(r.RelatedAccountId);
       if (!held.has(b)) continue;
       (aff.get(a) ?? aff.set(a, /* @__PURE__ */ new Set()).get(a)).add(b);
       (aff.get(b) ?? aff.set(b, /* @__PURE__ */ new Set()).get(b)).add(a);
     }
   }
   return accounts.map((a) => ({
-    id: str6(a.Id),
-    name: str6(a.Name),
+    id: str7(a.Id),
+    name: str7(a.Name),
     person: a.IsPersonAccount === true,
     addressKey: addressKey(a.BillingCity, a.BillingPostalCode),
-    affiliated: [...aff.get(str6(a.Id)) ?? []]
+    affiliated: [...aff.get(str7(a.Id)) ?? []]
   }));
 }
 async function readChildren(ctx, me) {
@@ -25883,7 +26066,7 @@ async function readChildren(ctx, me) {
     `SELECT Id FROM Visit WHERE (CreatedById = '${me}' OR OwnerId = '${me}') ORDER BY LastModifiedDate DESC LIMIT ${CAP.visits}`,
     ctx.org
   ).catch(softFail(ctx, "Recent visits", []));
-  const ids = visits.map((v) => str6(v.Id));
+  const ids = visits.map((v) => str7(v.Id));
   const out = {};
   const clickStreams = {};
   if (!ids.length) return { children: out, clickStreams };
@@ -25893,16 +26076,16 @@ async function readChildren(ctx, me) {
   const detailVisit = /* @__PURE__ */ new Map();
   await Promise.all(
     Object.entries(CHILD_FIELDS).map(async ([object3, { fields, key: key5 }]) => {
-      const rows4 = await queryByIds(
+      const rows5 = await queryByIds(
         ["Id", key5, ...fields].join(", "),
         object3,
         key5,
         ids,
         ctx.org
       ).catch(softFail(ctx, `${object3} rows`, []));
-      for (const r of rows4.slice(0, CAP.rows)) {
-        const v = str6(r[key5]);
-        if (object3 === "ProviderVisitProdDetailing") detailVisit.set(str6(r.Id), v);
+      for (const r of rows5.slice(0, CAP.rows)) {
+        const v = str7(r[key5]);
+        if (object3 === "ProviderVisitProdDetailing") detailVisit.set(str7(r.Id), v);
         add(v, object3, seed(r, fields));
       }
     })
@@ -25914,16 +26097,16 @@ async function readChildren(ctx, me) {
         ["ProviderVisitDtlProductMsg", ["MessageRecordId", "ReactionType", "CapturedReaction"]],
         ["ProviderVisitProdDiscussion", ["RecordTypeId"]]
       ].map(async ([object3, fields]) => {
-        const rows4 = await queryByIds(
+        const rows5 = await queryByIds(
           ["Id", "ProviderVisitProductDtlId", ...fields].join(", "),
           object3,
           "ProviderVisitProductDtlId",
           detailIds,
           ctx.org
         ).catch(softFail(ctx, `${object3} rows`, []));
-        for (const r of rows4.slice(0, CAP.rows))
+        for (const r of rows5.slice(0, CAP.rows))
           add(
-            detailVisit.get(str6(r.ProviderVisitProductDtlId)) ?? "",
+            detailVisit.get(str7(r.ProviderVisitProductDtlId)) ?? "",
             object3,
             seed(r, [...fields, "ProviderVisitProductDtlId"])
           );
@@ -25938,9 +26121,9 @@ async function readChildren(ctx, me) {
     ctx.org
   ).catch(softFail(ctx, "Attendee visits", []));
   for (const r of kids.slice(0, CAP.rows))
-    add(str6(r.ParentVisitId), "Visit", {
-      id: str6(r.Id),
-      values: { AccountId: str6(r.AccountId), AccountName: str6(r.Account?.Name) }
+    add(str7(r.ParentVisitId), "Visit", {
+      id: str7(r.Id),
+      values: { AccountId: str7(r.AccountId), AccountName: str7(r.Account?.Name) }
     });
   const forums = await queryByIds(
     "Id, ForumReferenceId, PresentationId, Presentation.Name",
@@ -25951,13 +26134,13 @@ async function readChildren(ctx, me) {
   ).catch(softFail(ctx, "Content shown", []));
   const forumIds = [];
   for (const r of forums.slice(0, CAP.rows)) {
-    forumIds.push(str6(r.Id));
-    add(str6(r.ForumReferenceId), "PresentationForum", {
-      id: str6(r.Id),
+    forumIds.push(str7(r.Id));
+    add(str7(r.ForumReferenceId), "PresentationForum", {
+      id: str7(r.Id),
       values: {
-        ForumReferenceId: str6(r.ForumReferenceId),
-        PresentationId: str6(r.PresentationId),
-        Name: str6(r.Presentation?.Name)
+        ForumReferenceId: str7(r.ForumReferenceId),
+        PresentationId: str7(r.PresentationId),
+        Name: str7(r.Presentation?.Name)
       }
     });
   }
@@ -25970,18 +26153,18 @@ async function readChildren(ctx, me) {
       ctx.org
     ).catch(softFail(ctx, "Slides shown", []));
     for (const r of entries2.slice(0, CAP.rows * 5))
-      (clickStreams[str6(r.PresentationForumId)] ??= []).push({
-        id: str6(r.Id),
-        pageId: str6(r.PresentationPageId),
-        slideId: str6(r.ContentPageIdentifier) || void 0,
-        name: str6(r.ContentName) || void 0,
-        start: str6(r.UsageStartDateTime) || void 0
+      (clickStreams[str7(r.PresentationForumId)] ??= []).push({
+        id: str7(r.Id),
+        pageId: str7(r.PresentationPageId),
+        slideId: str7(r.ContentPageIdentifier) || void 0,
+        name: str7(r.ContentName) || void 0,
+        start: str7(r.UsageStartDateTime) || void 0
       });
   }
   delete out[""];
   return { children: out, clickStreams };
 }
-var SECTION_OBJECTS, CAP, configKey2, str6, num, CHILD_FIELDS;
+var SECTION_OBJECTS, CAP, configKey2, str7, num, CHILD_FIELDS;
 var init_sections = __esm({
   "src/studio/screens/visit/sections.ts"() {
     "use strict";
@@ -26007,7 +26190,7 @@ var init_sections = __esm({
       rows: 400
     };
     configKey2 = (row, key5) => row?.[Object.keys(row).find((k) => k.toLowerCase() === key5.toLowerCase()) ?? key5];
-    str6 = (v) => v === null || v === void 0 ? "" : String(v);
+    str7 = (v) => v === null || v === void 0 ? "" : String(v);
     num = (v) => v === null || v === void 0 || v === "" || Number.isNaN(Number(v)) ? void 0 : Number(v);
     CHILD_FIELDS = {
       ProviderVisitProdDetailing: {
@@ -26060,37 +26243,37 @@ async function collectVisitStructure(ctx) {
       org
     ).catch(softFail(ctx, "Attendee visits", []))
   ]);
-  const rtName = new Map(rtRows.map((r) => [str7(r.Id), str7(r.Name)]));
+  const rtName = new Map(rtRows.map((r) => [str8(r.Id), str8(r.Name)]));
   const settings = cfg.ProviderVisitSettings;
   const duration3 = Number(key2(settings, "DefaultVisitDuration"));
   const show2 = key2(settings, "ShowDocumentId");
   const attendees = {};
   for (const k of kids) {
-    const parent = str7(k.ParentVisitId);
+    const parent = str8(k.ParentVisitId);
     (attendees[parent] ??= []).push({
-      id: str7(k.Id),
-      name: str7(k.Name),
-      account: str7(k.Account?.Name) || void 0,
-      status: str7(k.Status) || void 0
+      id: str8(k.Id),
+      name: str8(k.Name),
+      account: str8(k.Account?.Name) || void 0,
+      status: str8(k.Status) || void 0
     });
   }
   return {
     showDocumentId: show2 === void 0 || show2 === null ? true : String(show2) !== "false",
     durationMinutes: Number.isFinite(duration3) && duration3 > 0 ? duration3 : 30,
     recordTypeMap: mapping.map((m) => ({
-      accountRecordType: rtName.get(str7(m.fields.AccountRecordTypeId)) ?? "",
-      visitRecordType: rtName.get(str7(m.fields.ProviderVisitRecordTypeId)) ?? "",
+      accountRecordType: rtName.get(str8(m.fields.AccountRecordTypeId)) ?? "",
+      visitRecordType: rtName.get(str8(m.fields.ProviderVisitRecordTypeId)) ?? "",
       sort: Number(m.fields.SortOrder ?? 0)
     })).filter((m) => m.accountRecordType && m.visitRecordType).sort((a, b) => a.sort - b.sort),
     compliance: defs.map((d) => ({
-      id: str7(d.Id),
-      label: str7(key2(d, "StatementText") || key2(d, "StatementLabelText") || key2(d, "Name")),
-      type: str7(key2(d, "StatementType") || key2(d, "Type")).toLowerCase(),
+      id: str8(d.Id),
+      label: str8(key2(d, "StatementText") || key2(d, "StatementLabelText") || key2(d, "Name")),
+      type: str8(key2(d, "StatementType") || key2(d, "Type")).toLowerCase(),
       required: /required|mandatory/i.test(
-        str7(key2(d, "StatementRequirementLevel") || key2(d, "ValidationType"))
+        str8(key2(d, "StatementRequirementLevel") || key2(d, "ValidationType"))
       ),
       sort: Number(key2(d, "DisplayOrder") ?? key2(d, "SortOrder") ?? 0),
-      module: str7(key2(d, "Module") || key2(d, "ModuleType")).toLowerCase(),
+      module: str8(key2(d, "Module") || key2(d, "ModuleType")).toLowerCase(),
       active: key2(d, "IsActive") !== false
     })).filter(
       (d) => d.label && d.active && (d.type === "" || /agreement|note/.test(d.type)) && (d.module === "" || /call|visit/.test(d.module))
@@ -26104,14 +26287,14 @@ async function collectVisitStructure(ctx) {
     attendees
   };
 }
-var str7, key2;
+var str8, key2;
 var init_structure = __esm({
   "src/studio/screens/visit/structure.ts"() {
     "use strict";
     init_helpers2();
     init_fabs();
     init_context();
-    str7 = (v) => v == null ? "" : String(v);
+    str8 = (v) => v == null ? "" : String(v);
     key2 = (row, k) => row?.[Object.keys(row).find((x) => x.toLowerCase() === k.toLowerCase()) ?? k];
   }
 });
@@ -26325,14 +26508,14 @@ var init_planReview = __esm({
 });
 
 // src/studio/screens/manager/salesData.ts
-function pivotSales(rows4, measure, productNames2) {
+function pivotSales(rows5, measure, productNames2) {
   const col = `Measure${measure}Total__c`;
   const products = /* @__PURE__ */ new Set();
   const byAccount = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
-    const account = str8(r.AccountFullName__c) || str8(r.Account__c);
+  for (const r of rows5) {
+    const account = str9(r.AccountFullName__c) || str9(r.Account__c);
     if (!account) continue;
-    const product = productNames2.get(str8(r.Product__c)) || str8(r.Product__c);
+    const product = productNames2.get(str9(r.Product__c)) || str9(r.Product__c);
     if (!product) continue;
     products.add(product);
     const m = byAccount.get(account) ?? /* @__PURE__ */ new Map();
@@ -26350,19 +26533,19 @@ async function collectSalesData(ctx) {
   const tables = [];
   const notes = [];
   for (const s11 of synced) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Account__c, AccountFullName__c, Product__c, DataPeriod__c, Measure1Total__c FROM ${s11.object} LIMIT ${ROW_CAP2 + 1}`,
       ctx.org
     ).catch(softFail(ctx, `Sales data (${s11.type})`, null));
-    if (!rows4) {
+    if (!rows5) {
       notes.push(`the ${s11.type} sales table couldn't be read`);
       continue;
     }
-    const cut = rows4.length > ROW_CAP2;
-    const used2 = rows4.slice(0, ROW_CAP2);
+    const cut = rows5.length > ROW_CAP2;
+    const used2 = rows5.slice(0, ROW_CAP2);
     const ids = [
       ...new Set(
-        used2.map((r) => str8(r.Product__c)).filter((id2) => /^[a-zA-Z0-9]{15,18}$/.test(id2))
+        used2.map((r) => str9(r.Product__c)).filter((id2) => /^[a-zA-Z0-9]{15,18}$/.test(id2))
       )
     ];
     const names5 = /* @__PURE__ */ new Map();
@@ -26371,7 +26554,7 @@ async function collectSalesData(ctx) {
         `SELECT Id, Name FROM Product2 WHERE Id IN (${ids.map((i) => `'${i}'`).join(",")}) LIMIT 200`,
         ctx.org
       ).catch(() => []))
-        names5.set(str8(p.Id), str8(p.Name));
+        names5.set(str9(p.Id), str9(p.Name));
     if (cut)
       notes.push(`the ${s11.type} table shows the first ${ROW_CAP2.toLocaleString("en-US")} rows`);
     tables.push({
@@ -26388,7 +26571,7 @@ async function collectSalesData(ctx) {
   notes.push("the sales chart above the table, and measures other than the first");
   return { tables, pageSize: SALES_PAGE_SIZE, note: `Not in the preview: ${notes.join("; ")}.` };
 }
-var SALES_PAGE_SIZE, ROW_CAP2, SOURCES, str8;
+var SALES_PAGE_SIZE, ROW_CAP2, SOURCES, str9;
 var init_salesData = __esm({
   "src/studio/screens/manager/salesData.ts"() {
     "use strict";
@@ -26400,7 +26583,7 @@ var init_salesData = __esm({
       { type: "HCP", object: "LifeSciDrugPrescriptionData__dlm" },
       { type: "HCO", object: "LifeSciDrugDistributionData__dlm" }
     ];
-    str8 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str9 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
   }
 });
 
@@ -26409,21 +26592,21 @@ function buildDashboardTree(folders, dashboards) {
   const byTitle2 = (a, b) => a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
   const dash = (d) => ({
     kind: "dashboard",
-    title: str9(d.Title),
-    id: str9(d.Id) || void 0,
+    title: str10(d.Title),
+    id: str10(d.Id) || void 0,
     children: []
   });
   const build2 = (f, kind) => ({
     kind,
-    title: str9(f.Name),
+    title: str10(f.Name),
     children: [
-      ...dashboards.filter((d) => str9(d.FolderId) === str9(f.Id)).map(dash),
-      ...folders.filter((c) => str9(c.ParentId) && str9(c.ParentId) === str9(f.Id)).map((c) => build2(c, "folder"))
+      ...dashboards.filter((d) => str10(d.FolderId) === str10(f.Id)).map(dash),
+      ...folders.filter((c) => str10(c.ParentId) && str10(c.ParentId) === str10(f.Id)).map((c) => build2(c, "folder"))
     ].sort(byTitle2)
   });
-  const sections2 = folders.filter((f) => !str9(f.ParentId) && str9(f.Name)).map((f) => build2(f, "section"));
+  const sections2 = folders.filter((f) => !str10(f.ParentId) && str10(f.Name)).map((f) => build2(f, "section"));
   const priv = dashboards.filter(
-    (d) => str9(d.FolderName) === PRIVATE && !folders.some((f) => str9(f.Id) === str9(d.FolderId))
+    (d) => str10(d.FolderName) === PRIVATE && !folders.some((f) => str10(f.Id) === str10(d.FolderId))
   );
   if (priv.length)
     sections2.push({ kind: "section", title: PRIVATE, children: priv.map(dash).sort(byTitle2) });
@@ -26458,18 +26641,18 @@ async function collectDashboards(ctx) {
       notes.push(
         `Read the first ${r.records.length.toLocaleString("en-US")} of ${r.totalSize.toLocaleString("en-US")} ${noun} by name.`
       );
-  const ids = folders.map((f) => str9(f.Id)).filter((id2) => ID_PATTERN.test(id2));
+  const ids = folders.map((f) => str10(f.Id)).filter((id2) => ID_PATTERN.test(id2));
   const readable3 = /* @__PURE__ */ new Set();
   for (let i = 0; i < ids.length; i += 200) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT RecordId, HasReadAccess FROM UserRecordAccess WHERE UserId = '${ctx.userId}' AND RecordId IN (${inList(ids.slice(i, i + 200))})`,
       ctx.org
     );
-    for (const r of rows4) if (r.HasReadAccess === true) readable3.add(str9(r.RecordId));
+    for (const r of rows5) if (r.HasReadAccess === true) readable3.add(str10(r.RecordId));
   }
-  const visibleFolders = folders.filter((f) => readable3.has(str9(f.Id)));
+  const visibleFolders = folders.filter((f) => readable3.has(str10(f.Id)));
   const visible = dashboards.filter(
-    (d) => readable3.has(str9(d.FolderId)) || str9(d.FolderName) === PRIVATE && str9(d.CreatedById) === ctx.userId
+    (d) => readable3.has(str10(d.FolderId)) || str10(d.FolderName) === PRIVATE && str10(d.CreatedById) === ctx.userId
   );
   const scope2 = ctx.scope("Dashboard");
   if (scope2) notes.push("the device's sync filter on Dashboard isn't applied");
@@ -26499,7 +26682,7 @@ async function loadDashboardDetail(org, id2) {
     if (res.success && res.data) {
       const data2 = new Map(
         (Array.isArray(res.data.componentData) ? res.data.componentData : []).map(
-          (c) => [str9(c.componentId), c]
+          (c) => [str10(c.componentId), c]
         )
       );
       dashboard = {
@@ -26508,7 +26691,7 @@ async function loadDashboardDetail(org, id2) {
           const cd = data2.get(c.id);
           const status = cd?.status ?? {};
           const result2 = cd?.reportResult ?? {};
-          return cd && str9(status.componentDataStatus) === "DATA" && result2.factMap ? { ...c, data: dashboardData(result2) } : c;
+          return cd && str10(status.componentDataStatus) === "DATA" && result2.factMap ? { ...c, data: dashboardData(result2) } : c;
         })
       };
     } else
@@ -26519,14 +26702,14 @@ async function loadDashboardDetail(org, id2) {
   }
   return { dashboard };
 }
-var str9, ROWS, PRIVATE;
+var str10, ROWS, PRIVATE;
 var init_dashboards = __esm({
   "src/studio/screens/manager/dashboards.ts"() {
     "use strict";
     init_cli();
     init_helpers2();
     init_published();
-    str9 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str10 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     ROWS = 5e3;
     PRIVATE = "Private Dashboards";
   }
@@ -26913,16 +27096,16 @@ async function collectInsights(ctx) {
     }
   });
   if (!res) return void 0;
-  const rows4 = res.records;
-  if (res.totalSize > rows4.length)
-    ctx.note(`Medical Insights shows the newest ${rows4.length} of ${res.totalSize} insights.`);
+  const rows5 = res.records;
+  if (res.totalSize > rows5.length)
+    ctx.note(`Medical Insights shows the newest ${rows5.length} of ${res.totalSize} insights.`);
   const cfg = await ctx.config(["InsightSettings"]).catch(() => ({}));
   const settings = cfg.InsightSettings;
   const draftStatus = s3(field2(settings, "DraftStatus")).trim() || null;
   const finalStatus = s3(field2(settings, "FinalStatus")).trim() || null;
   const inProgressStatuses = splitStatuses(field2(settings, "InProgressStatuses"));
-  const ids = rows4.map((r) => s3(r.Id));
-  const userIds = [...new Set(rows4.map((r) => s3(r.CreatedById)).filter(Boolean))];
+  const ids = rows5.map((r) => s3(r.Id));
+  const userIds = [...new Set(rows5.map((r) => s3(r.CreatedById)).filter(Boolean))];
   const [users, productRows] = await Promise.all([
     queryByIds("Id, Name", "User", "Id", userIds, org).catch(
       softFail(ctx, "Medical Insights people", [])
@@ -26957,7 +27140,7 @@ async function collectInsights(ctx) {
       return d.toISOString();
     }
   };
-  const items = rows4.filter((r) => s3(r.Name)).map((r) => {
+  const items = rows5.filter((r) => s3(r.Name)).map((r) => {
     const full = s3(r.Content);
     const status = hasStatus ? s3(r.Status).trim() || null : null;
     return {
@@ -27041,8 +27224,8 @@ function nomenclatureOf(setting) {
 function dueDay(raw) {
   return typeof raw === "string" && /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : null;
 }
-function newestFirst(rows4) {
-  return [...rows4].sort((a, b) => a.modified < b.modified ? 1 : a.modified > b.modified ? -1 : 0);
+function newestFirst(rows5) {
+  return [...rows5].sort((a, b) => a.modified < b.modified ? 1 : a.modified > b.modified ? -1 : 0);
 }
 var NOMENCLATURE_KEYS;
 var init_logic3 = __esm({
@@ -27095,7 +27278,7 @@ async function collectKam(ctx) {
   const plans = await readPlans(ctx, apIds, tpIds, where3, sync);
   for (const r of tp) {
     const p = plans[String(r.Id)];
-    if (p && str10(r.Name)) p.name = str10(r.Name) ?? void 0;
+    if (p && str11(r.Name)) p.name = str11(r.Name) ?? void 0;
   }
   const scope2 = ctx.scope("AccountPlan");
   const templates = accountPlans ? await query(
@@ -27104,7 +27287,7 @@ async function collectKam(ctx) {
   ).catch(softFail(ctx, "Promo plan templates", [])) : [];
   return {
     plans,
-    promoTemplates: templates.length ? templates.map((r) => ({ id: String(r.Id), name: str10(r.Name) ?? "", status: str10(r.Status) })) : void 0,
+    promoTemplates: templates.length ? templates.map((r) => ({ id: String(r.Id), name: str11(r.Name) ?? "", status: str11(r.Status) })) : void 0,
     mode: progressMode(setting?.ProgressDisplayMode),
     nomenclature: nomenclatureOf(setting),
     configRead: !!setting,
@@ -27167,11 +27350,11 @@ async function readPlans(ctx, apIds, tpIds, where3, sync) {
     const out = [];
     for (const chunk2 of chunks8) {
       if (out.length >= MAX_TASKS) break;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, Name, Status, OwnerId, AssignedToId, DueDate, ReferenceRecordId FROM AssessmentTask WHERE ReferenceRecordId IN (${inList(chunk2)})${w} LIMIT ${MAX_TASKS - out.length}`,
         ctx.org
       ).catch(softFail(ctx, "Tactics", []));
-      out.push(...rows4);
+      out.push(...rows5);
     }
     taskRows = out;
     if (taskRows.length >= MAX_TASKS)
@@ -27217,18 +27400,18 @@ async function readPlans(ctx, apIds, tpIds, where3, sync) {
       "AssignedToId",
       "ParticipantId"
     ]) {
-      const v = str10(r[k]);
+      const v = str11(r[k]);
       if (v?.startsWith("005")) userIds.add(v);
     }
   }
   const accountIds = [
-    ...new Set(shRows.map((r) => str10(r.StakeholderRefnRecordId)).filter((v) => !!v))
+    ...new Set(shRows.map((r) => str11(r.StakeholderRefnRecordId)).filter((v) => !!v))
   ];
   const productIds = [
-    ...new Set(productRows.map((r) => str10(r.ProductId)).filter((v) => !!v))
+    ...new Set(productRows.map((r) => str11(r.ProductId)).filter((v) => !!v))
   ];
   const roleIds = [
-    ...new Set(partRows.map((r) => str10(r.ParticipantRoleId)).filter((v) => !!v))
+    ...new Set(partRows.map((r) => str11(r.ParticipantRoleId)).filter((v) => !!v))
   ];
   const [users, accounts, products, roles] = await Promise.all([
     names("User", [...userIds], ctx),
@@ -27242,23 +27425,23 @@ async function readPlans(ctx, apIds, tpIds, where3, sync) {
   const actionPlansOf = (parentId) => newestFirst(
     (plansBy.get(parentId) ?? []).map((p) => ({ modified: String(p.LastModifiedDate ?? ""), p }))
   ).map(({ p }) => {
-    const raw = str10(p.ActionPlanState);
+    const raw = str11(p.ActionPlanState);
     return {
       id: String(p.Id),
-      title: str10(p.Name) ?? "",
+      title: str11(p.Name) ?? "",
       status: raw,
       kind: statusKind(raw),
       percent: num2(p.CompletedPercentage),
-      owner: users.get(str10(p.OwnerId) ?? "") ?? null,
+      owner: users.get(str11(p.OwnerId) ?? "") ?? null,
       tasks: (tasksBy.get(String(p.Id)) ?? []).map((t) => {
-        const tRaw = str10(t.Status);
+        const tRaw = str11(t.Status);
         return {
           id: String(t.Id),
-          name: str10(t.Name) ?? "",
+          name: str11(t.Name) ?? "",
           status: tRaw,
           kind: statusKind(tRaw),
-          owner: users.get(str10(t.OwnerId) ?? "") ?? null,
-          assignedTo: users.get(str10(t.AssignedToId) ?? "") ?? null,
+          owner: users.get(str11(t.OwnerId) ?? "") ?? null,
+          assignedTo: users.get(str11(t.AssignedToId) ?? "") ?? null,
           dueDate: dueDay(t.DueDate)
         };
       })
@@ -27274,61 +27457,61 @@ async function readPlans(ctx, apIds, tpIds, where3, sync) {
   for (const id2 of tpIds) plans[id2] = { object: "TerritoryBusinessPlan", objectives: [] };
   for (const { r, plan: plan3, assignee } of [
     ...newestFirst(objRows.map((r2) => ({ modified: String(r2.LastModifiedDate ?? ""), r: r2 }))).map(
-      ({ r: r2 }) => ({ r: r2, plan: String(r2.AccountPlanId), assignee: str10(r2.ObjectiveOwnerId) })
+      ({ r: r2 }) => ({ r: r2, plan: String(r2.AccountPlanId), assignee: str11(r2.ObjectiveOwnerId) })
     ),
     ...newestFirst(gaRows.map((r2) => ({ modified: String(r2.LastModifiedDate ?? ""), r: r2 }))).map(
-      ({ r: r2 }) => ({ r: r2, plan: String(r2.ParentRecordId), assignee: str10(r2.GoalAssigneeId) })
+      ({ r: r2 }) => ({ r: r2, plan: String(r2.ParentRecordId), assignee: str11(r2.GoalAssigneeId) })
     )
   ]) {
     const isGoal = "ParentRecordId" in r;
-    const raw = str10(r.Status);
+    const raw = str11(r.Status);
     plans[plan3]?.objectives.push({
       id: String(r.Id),
-      title: str10(r.Name) ?? "",
+      title: str11(r.Name) ?? "",
       status: raw,
       kind: statusKind(raw),
       percent: num2(isGoal ? r.CompletionPercentage : r.ActionPlanCompletedPct),
-      owner: isGoal ? null : users.get(str10(r.OwnerId) ?? "") ?? null,
+      owner: isGoal ? null : users.get(str11(r.OwnerId) ?? "") ?? null,
       assignedTo: assignee ? users.get(assignee) ?? null : null,
       products: [
         ...new Set(
-          (productsBy.get(String(r.Id)) ?? []).map((p) => products.get(str10(p.ProductId) ?? "")).filter((n2) => !!n2)
+          (productsBy.get(String(r.Id)) ?? []).map((p) => products.get(str11(p.ProductId) ?? "")).filter((n2) => !!n2)
         )
       ],
       actionPlans: actionPlansOf(String(r.Id))
     });
   }
   const nameOfParticipant = new Map(
-    partRows.map((p) => [String(p.Id), users.get(str10(p.ParticipantId) ?? "") ?? ""])
+    partRows.map((p) => [String(p.Id), users.get(str11(p.ParticipantId) ?? "") ?? ""])
   );
   const membersBy = /* @__PURE__ */ new Map();
   for (const l of linkRows) {
-    const n2 = nameOfParticipant.get(str10(l.AccountPlanParticipantId) ?? "");
-    const k = str10(l.AccountPlanStakeholderId);
+    const n2 = nameOfParticipant.get(str11(l.AccountPlanParticipantId) ?? "");
+    const k = str11(l.AccountPlanStakeholderId);
     if (n2 && k) membersBy.set(k, [...membersBy.get(k) ?? [], n2]);
   }
   for (const s11 of shRows) {
-    const accountId = str10(s11.StakeholderRefnRecordId);
+    const accountId = str11(s11.StakeholderRefnRecordId);
     const account = accountId ? accounts.get(accountId) : void 0;
     plans[String(s11.AccountPlanId)]?.stakeholders?.push({
       id: String(s11.Id),
       // StakeholdersTabViewModel.stakeholderTitle: the account's name, else the stakeholder's own name.
-      title: account ?? str10(s11.StakeholderName) ?? str10(s11.Name) ?? "",
+      title: account ?? str11(s11.StakeholderName) ?? str11(s11.Name) ?? "",
       nonProfiled: !account,
-      role: str10(s11.RoleType),
-      influence: str10(s11.InfluenceLevel),
-      strength: str10(s11.Strength),
-      comment: str10(s11.Comment),
+      role: str11(s11.RoleType),
+      influence: str11(s11.InfluenceLevel),
+      strength: str11(s11.Strength),
+      comment: str11(s11.Comment),
       members: (membersBy.get(String(s11.Id)) ?? []).filter((n2, i, a) => a.indexOf(n2) === i)
     });
   }
   for (const p of partRows) {
-    const name = users.get(str10(p.ParticipantId) ?? "");
+    const name = users.get(str11(p.ParticipantId) ?? "");
     if (name)
       plans[String(p.AccountPlanId)]?.participants?.push({
         id: String(p.Id),
         name,
-        role: roles.get(str10(p.ParticipantRoleId) ?? "") ?? null
+        role: roles.get(str11(p.ParticipantRoleId) ?? "") ?? null
       });
   }
   return plans;
@@ -27336,22 +27519,22 @@ async function readPlans(ctx, apIds, tpIds, where3, sync) {
 async function readSetting(ctx) {
   const fields = "ProgressDisplayMode, NomenclatureObjective, NomenclatureObjectivePlural, NomenclatureActionPlan, NomenclatureActionPlanPlural, NomenclatureTactic, NomenclatureTacticPlural";
   for (const name of ["KAMConfigurations__c", "KAMConfigurations"]) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT ${fields.split(", ").map((f) => name.endsWith("__c") ? `${f}__c` : f).join(", ")} FROM ${name} LIMIT 1`,
       ctx.org
     ).catch(() => void 0);
-    if (rows4?.[0]) {
+    if (rows5?.[0]) {
       return Object.fromEntries(
-        Object.entries(rows4[0]).map(([k, v]) => [k.replace(/__c$/, ""), v])
+        Object.entries(rows5[0]).map(([k, v]) => [k.replace(/__c$/, ""), v])
       );
     }
   }
   return void 0;
 }
-function group(rows4, key5) {
+function group(rows5, key5) {
   const out = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
-    const k = str10(r[key5]);
+  for (const r of rows5) {
+    const k = str11(r[key5]);
     if (k) out.set(k, [...out.get(k) ?? [], r]);
   }
   return out;
@@ -27359,10 +27542,10 @@ function group(rows4, key5) {
 async function names(object3, ids, ctx) {
   const out = /* @__PURE__ */ new Map();
   if (!ids.length) return out;
-  const rows4 = await queryByIds("Id, Name", object3, "Id", ids.slice(0, MAX_ROWS), ctx.org).catch(
+  const rows5 = await queryByIds("Id, Name", object3, "Id", ids.slice(0, MAX_ROWS), ctx.org).catch(
     softFail(ctx, `${object3} names`, [])
   );
-  for (const r of rows4) out.set(String(r.Id), String(r.Name ?? ""));
+  for (const r of rows5) out.set(String(r.Id), String(r.Name ?? ""));
   return out;
 }
 async function productNames(ids, ctx) {
@@ -27375,13 +27558,13 @@ async function productNames(ids, ctx) {
 async function roleLabels(ids, ctx) {
   const out = /* @__PURE__ */ new Map();
   if (!ids.length) return out;
-  const rows4 = await queryByIds("Id, MasterLabel", "ParticipantRole", "Id", ids, ctx.org).catch(
+  const rows5 = await queryByIds("Id, MasterLabel", "ParticipantRole", "Id", ids, ctx.org).catch(
     softFail(ctx, "Participant roles", [])
   );
-  for (const r of rows4) out.set(String(r.Id), String(r.MasterLabel ?? ""));
+  for (const r of rows5) out.set(String(r.Id), String(r.MasterLabel ?? ""));
   return out;
 }
-var KAM_TABLES, MAX_PLANS, MAX_TASKS, MAX_ROWS, str10, num2;
+var KAM_TABLES, MAX_PLANS, MAX_TASKS, MAX_ROWS, str11, num2;
 var init_kam = __esm({
   "src/studio/screens/kam/kam.ts"() {
     "use strict";
@@ -27403,7 +27586,7 @@ var init_kam = __esm({
     MAX_PLANS = 25;
     MAX_TASKS = 1500;
     MAX_ROWS = 2e3;
-    str10 = (v) => typeof v === "string" && v ? v : null;
+    str11 = (v) => typeof v === "string" && v ? v : null;
     num2 = (v) => typeof v === "number" && Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : 0;
   }
 });
@@ -27570,27 +27753,27 @@ async function readRatingLayout(ctx, layoutName2) {
       ctx.org,
       true
     );
-    const id2 = str11(layouts[0]?.Id);
+    const id2 = str12(layouts[0]?.Id);
     if (!id2) return null;
     const items = await query(
       `SELECT PrvdClsfnAttrDefinitionId, RowNumber, ColumnNumber FROM PrvdClsfnLayoutAttribute WHERE PrvdClassificationLayoutId = '${id2}' AND IsActive = true`,
       ctx.org,
       true
     );
-    const defIds = [...new Set(items.map((i) => str11(i.PrvdClsfnAttrDefinitionId)).filter(Boolean))];
+    const defIds = [...new Set(items.map((i) => str12(i.PrvdClsfnAttrDefinitionId)).filter(Boolean))];
     if (!defIds.length) return [];
     const defs = new Map(
       (await query(
         `SELECT Id, ElementLabel, MasterLabel, ClassificationType, FieldApiName, DisplayType, IsActive FROM PrvdClsfnAttrDefinition WHERE Id IN (${inList(defIds)})`,
         ctx.org,
         true
-      )).map((d) => [str11(d.Id), d])
+      )).map((d) => [str12(d.Id), d])
     );
-    return items.map((i) => ({ item: i, def: obj2(defs.get(str11(i.PrvdClsfnAttrDefinitionId))) })).filter(({ def }) => str11(def.FieldApiName) && def.IsActive !== false).map(({ item: item2, def }) => ({
-      label: str11(def.ElementLabel) || str11(def.MasterLabel),
-      sobject: str11(def.ClassificationType),
-      field: str11(def.FieldApiName),
-      displayType: str11(def.DisplayType),
+    return items.map((i) => ({ item: i, def: obj2(defs.get(str12(i.PrvdClsfnAttrDefinitionId))) })).filter(({ def }) => str12(def.FieldApiName) && def.IsActive !== false).map(({ item: item2, def }) => ({
+      label: str12(def.ElementLabel) || str12(def.MasterLabel),
+      sobject: str12(def.ClassificationType),
+      field: str12(def.FieldApiName),
+      displayType: str12(def.DisplayType),
       row: Number(item2.RowNumber) || 0,
       column: Number(item2.ColumnNumber) || 0
     })).sort((a, b) => a.row - b.row || a.column - b.column);
@@ -27599,12 +27782,12 @@ async function readRatingLayout(ctx, layoutName2) {
     return null;
   }
 }
-var str11, obj2;
+var str12, obj2;
 var init_record_ratings = __esm({
   "src/studio/screens/record-ratings.ts"() {
     "use strict";
     init_helpers2();
-    str11 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str12 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     obj2 = (v) => v && typeof v === "object" ? v : {};
   }
 });
@@ -27617,11 +27800,11 @@ async function describeFields(ctx, object3) {
     void 0,
     ctx.org
   ).catch(() => null);
-  return new Map(arr(r?.data?.fields).map((f) => [str12(f.name).toLowerCase(), f]));
+  return new Map(arr(r?.data?.fields).map((f) => [str13(f.name).toLowerCase(), f]));
 }
 function selectList(items, known) {
   return [...new Set(items.map((i) => i.field).filter((f) => known.has(f.toLowerCase())))].map(
-    (f) => str12(known.get(f.toLowerCase())?.name)
+    (f) => str13(known.get(f.toLowerCase())?.name)
   );
 }
 async function readRatingSources(ctx, items, accountIds) {
@@ -27635,19 +27818,19 @@ async function readRatingSources(ctx, items, accountIds) {
   const prodItems = items.filter(isProductItem);
   if (!accountIds.length || !terrIds.length) return out;
   const order = new Map(terrIds.map((id2, i) => [id2, i]));
-  const byTerritory = (a, b, key5) => (order.get(str12(a[key5])) ?? 99) - (order.get(str12(b[key5])) ?? 99);
+  const byTerritory = (a, b, key5) => (order.get(str13(a[key5])) ?? 99) - (order.get(str13(b[key5])) ?? 99);
   await Promise.all([
     (async () => {
       if (!terrItems.length || ctx.scope("ProviderAcctTerritoryInfo") === void 0) return;
       out.fields.territory = await describeFields(ctx, "ProviderAcctTerritoryInfo");
       const cols = selectList(terrItems, out.fields.territory);
       if (!cols.length) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, AccountId, Territory2Id, LastModifiedDate${cols.map((c) => `, ${c}`).join("")} FROM ProviderAcctTerritoryInfo WHERE AccountId IN (${inList(accountIds)}) AND Territory2Id IN (${inList(terrIds)}) LIMIT 2000`,
         ctx.org
       ).catch(softFail(ctx, "Ratings (Territory)", []));
-      for (const r of [...rows4].sort((a, b) => byTerritory(a, b, "Territory2Id"))) {
-        if (!out.territory.has(str12(r.AccountId))) out.territory.set(str12(r.AccountId), { row: r });
+      for (const r of [...rows5].sort((a, b) => byTerritory(a, b, "Territory2Id"))) {
+        if (!out.territory.has(str13(r.AccountId))) out.territory.set(str13(r.AccountId), { row: r });
       }
     })(),
     (async () => {
@@ -27655,18 +27838,18 @@ async function readRatingSources(ctx, items, accountIds) {
       out.fields.product = await describeFields(ctx, "ProviderAcctProductInfo");
       const cols = selectList(prodItems, out.fields.product);
       if (!cols.length) return;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, AccountId, ProductId, Product.Name, TerritoryId, LastModifiedDate${cols.map((c) => `, ${c}`).join("")} FROM ProviderAcctProductInfo WHERE AccountId IN (${inList(accountIds)}) AND TerritoryId IN (${inList(terrIds)}) AND Product.IsActive = true LIMIT 2000`,
         ctx.org
       ).catch(softFail(ctx, "Ratings (Product)", []));
       const seen = /* @__PURE__ */ new Set();
-      for (const r of [...rows4].sort((a, b) => byTerritory(a, b, "TerritoryId"))) {
-        const k = `${str12(r.AccountId)}:${str12(r.ProductId)}`;
+      for (const r of [...rows5].sort((a, b) => byTerritory(a, b, "TerritoryId"))) {
+        const k = `${str13(r.AccountId)}:${str13(r.ProductId)}`;
         if (seen.has(k)) continue;
         seen.add(k);
-        const list2 = out.product.get(str12(r.AccountId)) ?? [];
-        list2.push({ row: r, product: str12(r.Product?.Name) });
-        out.product.set(str12(r.AccountId), list2);
+        const list2 = out.product.get(str13(r.AccountId)) ?? [];
+        list2.push({ row: r, product: str13(r.Product?.Name) });
+        out.product.set(str13(r.AccountId), list2);
       }
       for (const list2 of out.product.values())
         list2.sort((a, b) => (a.product ?? "").localeCompare(b.product ?? ""));
@@ -27674,14 +27857,14 @@ async function readRatingSources(ctx, items, accountIds) {
   ]);
   return out;
 }
-var str12, arr, isTerritoryItem, isProductItem;
+var str13, arr, isTerritoryItem, isProductItem;
 var init_rating_values = __esm({
   "src/studio/screens/actions/rating-values.ts"() {
     "use strict";
     init_cli();
     init_helpers2();
     init_context();
-    str12 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str13 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     arr = (v) => Array.isArray(v) ? v : [];
     isTerritoryItem = (i) => /ProviderAcctTerritoryInfo/i.test(i.sobject);
     isProductItem = (i) => i.sobject !== "Account" && !isTerritoryItem(i);
@@ -27799,9 +27982,9 @@ function decodeSummary(json2) {
     return empty2;
   }
   const sections2 = (v) => (Array.isArray(v) ? v : []).map((s11) => ({
-    title: str13(s11?.sectionName),
+    title: str14(s11?.sectionName),
     content: (Array.isArray(s11?.sectionData) ? s11.sectionData : []).map(
-      (d) => str13(d?.data)
+      (d) => str14(d?.data)
     )
   }));
   const o = parsed && typeof parsed === "object" ? parsed : {};
@@ -27856,7 +28039,7 @@ async function collectDashboards2(ctx, ids) {
   const week = weekRange(/* @__PURE__ */ new Date(), ctx.format);
   const cfg = await ctx.config(["StateLicenseNumberSettings"]).catch(() => ({}));
   const licensesOn = cfg.StateLicenseNumberSettings?.IsEnabledOnLightningPages === true;
-  const slnField = /^\w+$/.test(str13(cfg.StateLicenseNumberSettings?.SlnValFormulaField)) ? str13(cfg.StateLicenseNumberSettings?.SlnValFormulaField) : "";
+  const slnField = /^\w+$/.test(str14(cfg.StateLicenseNumberSettings?.SlnValFormulaField)) ? str14(cfg.StateLicenseNumberSettings?.SlnValFormulaField) : "";
   const synced = (table) => ctx.scope(table) !== void 0;
   const run5 = (table, soql6) => synced(table) ? query(soql6, ctx.org).catch(() => none) : Promise.resolve(none);
   const [summaries, specialties, atis, addresses, nba, licenses] = await Promise.all([
@@ -27894,34 +28077,34 @@ async function collectDashboards2(ctx, ids) {
       ctx.org
     );
     const f = (Array.isArray(d.data?.fields) ? d.data?.fields : []).find(
-      (x) => str13(x.name) === "SpecialtyType"
+      (x) => str14(x.name) === "SpecialtyType"
     );
     for (const p of Array.isArray(f?.picklistValues) ? f?.picklistValues : [])
-      typeLabels.set(str13(p.value), str13(p.label) || str13(p.value));
+      typeLabels.set(str14(p.value), str14(p.label) || str14(p.value));
   } catch {
   }
   const territoryRank = new Map(territoryIds.map((t, i) => [t, i]));
   for (const id2 of accounts) {
-    const mine = (rows4, key5 = "AccountId") => rows4.filter((r) => str13(r[key5]) === id2);
+    const mine = (rows5, key5 = "AccountId") => rows5.filter((r) => str14(r[key5]) === id2);
     const row = mine(summaries).sort(
-      (a, b) => (territoryRank.get(str13(a.Territory2Id)) ?? 99) - (territoryRank.get(str13(b.Territory2Id)) ?? 99)
+      (a, b) => (territoryRank.get(str14(a.Territory2Id)) ?? 99) - (territoryRank.get(str14(b.Territory2Id)) ?? 99)
     )[0];
-    const content = row ? summaryContent(str13(row.KeyInformationSummary), str13(row.ChangeInformationSummary)) : [];
+    const content = row ? summaryContent(str14(row.KeyInformationSummary), str14(row.ChangeInformationSummary)) : [];
     const ati = mine(atis);
     const addrs = mine(addresses, "ParentId");
-    const preferred = ati.map((r) => str13(r.PreferredAddressId)).filter(Boolean);
-    const newest2 = (rows4) => [...rows4].sort((a, b) => str13(b.LastModifiedDate).localeCompare(str13(a.LastModifiedDate)));
-    const addr = addrs.find((x) => preferred.includes(str13(x.Id))) ?? newest2(addrs).find((x) => x.IsPrimary === true) ?? newest2(addrs)[0];
+    const preferred = ati.map((r) => str14(r.PreferredAddressId)).filter(Boolean);
+    const newest2 = (rows5) => [...rows5].sort((a, b) => str14(b.LastModifiedDate).localeCompare(str14(a.LastModifiedDate)));
+    const addr = addrs.find((x) => preferred.includes(str14(x.Id))) ?? newest2(addrs).find((x) => x.IsPrimary === true) ?? newest2(addrs)[0];
     let license = "disabled";
     if (licensesOn && addr) {
-      const l = mine(licenses).find((x) => str13(x.JurisdictionState) === str13(addr.StateCode));
+      const l = mine(licenses).find((x) => str14(x.JurisdictionState) === str14(addr.StateCode));
       license = l && (slnField ? l[slnField] === true : l.IsLicenseValidated === true) ? "validated" : "notValidated";
     }
     out.set(id2, {
       summary: content.length ? {
         generated: generatedText(
-          str13(row?.KeyInfoSummaryDateTime),
-          str13(row?.ChangeInfoSummaryDateTime),
+          str14(row?.KeyInfoSummaryDateTime),
+          str14(row?.ChangeInfoSummaryDateTime),
           ctx.format
         ),
         sections: content.map((s11) => ({ title: s11.title, items: s11.content }))
@@ -27929,18 +28112,18 @@ async function collectDashboards2(ctx, ids) {
       overview: {
         target: ati.some((r) => r.IsTargetedAccount === true),
         specialties: mine(specialties).slice(0, 3).map((s11) => {
-          const type = str13(s11.Specialty?.SpecialtyType);
+          const type = str14(s11.Specialty?.SpecialtyType);
           return { label: typeLabels.get(type) ?? type, primary: s11.IsPrimarySpecialty === true };
         }).filter((s11) => s11.label)
       },
       nba: {
         week: week.label,
         items: mine(nba).map((r) => ({
-          id: str13(r.Id),
-          title: str13(r.Name),
-          type: str13(r.ActionType),
-          due: str13(r.DueDate),
-          status: str13(r.Status)
+          id: str14(r.Id),
+          title: str14(r.Name),
+          type: str14(r.ActionType),
+          due: str14(r.DueDate),
+          status: str14(r.Status)
         }))
       },
       map: {
@@ -27952,22 +28135,22 @@ async function collectDashboards2(ctx, ids) {
   }
   return out;
 }
-var str13, none;
+var str14, none;
 var init_record_dashboard = __esm({
   "src/studio/screens/record-dashboard.ts"() {
     "use strict";
     init_helpers2();
     init_cli();
     init_accounts();
-    str13 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str14 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     none = [];
   }
 });
 
 // src/studio/screens/record.ts
 function relatedKey(children2, apiName2) {
-  const c = children2.find((x) => str14(x.relationshipName) === apiName2);
-  return c ? `${str14(c.childSObject)}.${str14(c.field)}` : null;
+  const c = children2.find((x) => str15(x.relationshipName) === apiName2);
+  return c ? `${str15(c.childSObject)}.${str15(c.field)}` : null;
 }
 function isEditable(input) {
   if (!input.hasEditAccess || !input.updateable) return false;
@@ -27995,16 +28178,16 @@ function parseInlineCard(html, js2) {
   return object3 && cells.length ? { title, object: object3, cells } : null;
 }
 function picklistText(value4, labels2, describeField) {
-  const lookup3 = (v) => labels2?.[v] ?? str14(arr2(describeField?.picklistValues).find((p) => str14(p.value) === v)?.label) ?? v;
+  const lookup3 = (v) => labels2?.[v] ?? str15(arr2(describeField?.picklistValues).find((p) => str15(p.value) === v)?.label) ?? v;
   return value4.split(";").map((v) => lookup3(v) || v).join("; ");
 }
 function addressText(a) {
   const line = [
-    str14(a.street),
-    [str14(a.city), str14(a.state)].filter(Boolean).join(", "),
-    str14(a.postalCode)
+    str15(a.street),
+    [str15(a.city), str15(a.state)].filter(Boolean).join(", "),
+    str15(a.postalCode)
   ].filter(Boolean).join(" ");
-  return [line, str14(a.country)].filter(Boolean).join(" ");
+  return [line, str15(a.country)].filter(Boolean).join(" ");
 }
 function shortDate2(value4, type, format) {
   const locale = (() => {
@@ -28015,11 +28198,11 @@ function shortDate2(value4, type, format) {
     }
   })();
   if (type === "date") {
-    const d2 = /* @__PURE__ */ new Date(`${str14(value4).slice(0, 10)}T00:00:00Z`);
-    return Number.isNaN(d2.getTime()) ? str14(value4) : new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "UTC" }).format(d2);
+    const d2 = /* @__PURE__ */ new Date(`${str15(value4).slice(0, 10)}T00:00:00Z`);
+    return Number.isNaN(d2.getTime()) ? str15(value4) : new Intl.DateTimeFormat(locale, { dateStyle: "short", timeZone: "UTC" }).format(d2);
   }
-  const d = new Date(str14(value4));
-  return Number.isNaN(d.getTime()) ? str14(value4) : new Intl.DateTimeFormat(locale, {
+  const d = new Date(str15(value4));
+  return Number.isNaN(d.getTime()) ? str15(value4) : new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
     timeStyle: "short",
     timeZone: format.timeZone
@@ -28027,11 +28210,11 @@ function shortDate2(value4, type, format) {
 }
 function formatValue(value4, spec, describeField, format, short = false) {
   if (value4 === null || value4 === void 0 || value4 === "") return "";
-  const type = str14(describeField?.type).toLowerCase() || spec.type;
+  const type = str15(describeField?.type).toLowerCase() || spec.type;
   if (type === "address" || typeof value4 === "object" && !Array.isArray(value4))
     return addressText(obj3(value4));
   if (type === "picklist" || type === "multipicklist")
-    return picklistText(str14(value4), spec.picklist, describeField);
+    return picklistText(str15(value4), spec.picklist, describeField);
   if (type === "boolean") return listCell(value4, "boolean", format);
   if (short && (type === "date" || type === "datetime")) return shortDate2(value4, type, format);
   return listCell(value4, type, format);
@@ -28050,15 +28233,15 @@ function describeOf(ctx, object3) {
     ).catch(() => null);
     if (!r?.success || !r.data) return null;
     const d = r.data;
-    const fields = new Map(arr2(d.fields).map((f) => [str14(f.name).toLowerCase(), f]));
+    const fields = new Map(arr2(d.fields).map((f) => [str15(f.name).toLowerCase(), f]));
     return {
       name: object3,
       fields,
       children: arr2(d.childRelationships),
       recordTypes: new Map(
-        arr2(d.recordTypeInfos).map((t) => [str14(t.recordTypeId), str14(t.developerName)])
+        arr2(d.recordTypeInfos).map((t) => [str15(t.recordTypeId), str15(t.developerName)])
       ),
-      nameField: str14(arr2(d.fields).find((f) => f.nameField === true)?.name) || "Name",
+      nameField: str15(arr2(d.fields).find((f) => f.nameField === true)?.name) || "Name",
       updateable: d.updateable !== false,
       createable: d.createable !== false
     };
@@ -28099,15 +28282,15 @@ async function fetchRows(ctx, object3, where3, extra, inlineFields = []) {
   for (const s11 of specsFor(ctx, object3)) {
     if (s11.name.includes(".")) continue;
     const f = describe.fields.get(s11.name.toLowerCase());
-    if (f) specs.set(str14(f.name), { ...s11, name: str14(f.name) });
+    if (f) specs.set(str15(f.name), { ...s11, name: str15(f.name) });
   }
   for (const name of inlineFields) {
     const f = describe.fields.get(name.toLowerCase());
-    if (f && !specs.has(str14(f.name)))
-      specs.set(str14(f.name), {
-        name: str14(f.name),
-        label: str14(f.label),
-        type: str14(f.type).toLowerCase()
+    if (f && !specs.has(str15(f.name)))
+      specs.set(str15(f.name), {
+        name: str15(f.name),
+        label: str15(f.label),
+        type: str15(f.type).toLowerCase()
       });
   }
   const paths = /* @__PURE__ */ new Set(["Id", describe.nameField, ...extra]);
@@ -28116,8 +28299,8 @@ async function fetchRows(ctx, object3, where3, extra, inlineFields = []) {
   for (const name of specs.keys()) {
     const f = describe.fields.get(name.toLowerCase());
     paths.add(name);
-    if (f && str14(f.type) === "reference" && f.relationshipName)
-      paths.add(`${str14(f.relationshipName)}.${refNameField(f)}`);
+    if (f && str15(f.type) === "reference" && f.relationshipName)
+      paths.add(`${str15(f.relationshipName)}.${refNameField(f)}`);
   }
   const select = (list2) => `SELECT ${list2.join(", ")} FROM ${object3} WHERE ${syncedWhere(ctx, object3, where3)}`;
   try {
@@ -28133,7 +28316,7 @@ async function fetchRows(ctx, object3, where3, extra, inlineFields = []) {
 }
 function isFieldReadable(field3, perms) {
   if (!perms) return true;
-  const row = perms.get(str14(field3.name).toLowerCase());
+  const row = perms.get(str15(field3.name).toLowerCase());
   if (row !== void 0) return row;
   return field3.permissionable === false;
 }
@@ -28146,11 +28329,11 @@ async function fieldReadPermissions(ctx, object3, shared) {
   try {
     const together = shared ? await shared : null;
     const types3 = new Set(permissionTypes(object3).map((t) => t.toLowerCase()));
-    const rows4 = together ? together.filter((r) => types3.has(str14(r.Field).split(".")[0].toLowerCase())) : await query(PERMISSION_SOQL(permissionTypes(object3), ctx.userId), ctx.adminOrg);
+    const rows5 = together ? together.filter((r) => types3.has(str15(r.Field).split(".")[0].toLowerCase())) : await query(PERMISSION_SOQL(permissionTypes(object3), ctx.userId), ctx.adminOrg);
     const out = /* @__PURE__ */ new Map();
     const set = (name, read2) => out.set(name, out.get(name) === true || read2);
-    for (const r of rows4) {
-      const [sobject2, field3 = ""] = str14(r.Field).split(".");
+    for (const r of rows5) {
+      const [sobject2, field3 = ""] = str15(r.Field).split(".");
       const read2 = r.PermissionsRead === true;
       if (!field3) continue;
       if (sobject2 === "Contact") {
@@ -28170,12 +28353,12 @@ function fieldMeta(fetched, perms) {
   for (const [name, spec] of fetched.specs) {
     const f = fetched.describe.fields.get(name.toLowerCase());
     if (!f) continue;
-    const idLabel = str14(f.type) === "reference" && /\sID$/.test(str14(f.label)) && !!spec.label;
-    const meta = { label: (idLabel ? spec.label : str14(f.label)) || spec.label };
-    if (f.compoundFieldName && str14(f.name) !== str14(f.compoundFieldName) && str14(f.name) !== fetched.describe.nameField || str14(f.type) === "address" || str14(f.type) === "location")
+    const idLabel = str15(f.type) === "reference" && /\sID$/.test(str15(f.label)) && !!spec.label;
+    const meta = { label: (idLabel ? spec.label : str15(f.label)) || spec.label };
+    if (f.compoundFieldName && str15(f.name) !== str15(f.compoundFieldName) && str15(f.name) !== fetched.describe.nameField || str15(f.type) === "address" || str15(f.type) === "location")
       meta.hidden = true;
     if (!isFieldReadable(f, perms)) meta.hidden = true;
-    if (str14(f.inlineHelpText)) meta.help = true;
+    if (str15(f.inlineHelpText)) meta.help = true;
     out[name.toLowerCase()] = meta;
   }
   return out;
@@ -28185,9 +28368,9 @@ function toValues(ctx, fetched, row, unsynced, profile = null) {
   for (const [name, spec] of fetched.specs) {
     const f = fetched.describe.fields.get(name.toLowerCase());
     const raw = row[name];
-    if (f && str14(f.type) === "reference") {
-      const rel5 = f.relationshipName ? obj3(row[str14(f.relationshipName)]) : {};
-      const shown2 = unsynced.has(str14(raw)) ? "" : str14(rel5[refNameField(f)]);
+    if (f && str15(f.type) === "reference") {
+      const rel5 = f.relationshipName ? obj3(row[str15(f.relationshipName)]) : {};
+      const shown2 = unsynced.has(str15(raw)) ? "" : str15(rel5[refNameField(f)]);
       out[name.toLowerCase()] = shown2;
       continue;
     }
@@ -28198,10 +28381,10 @@ function toValues(ctx, fetched, row, unsynced, profile = null) {
       ctx.format,
       !/^(Provider)?Visit$/.test(fetched.describe.name)
     );
-    if (profile && f?.calculated === true && usesProfileName(str14(f.calculatedFormula)))
-      text12 = evalProfileFormula(str14(f.calculatedFormula), profile) ?? text12;
-    if (text12 && str14(f?.name) === fetched.describe.nameField && fetched.describe.fields.has("salutation") && str14(row.Salutation))
-      text12 = `${salutationLabel(fetched.describe, str14(row.Salutation))} ${text12}`;
+    if (profile && f?.calculated === true && usesProfileName(str15(f.calculatedFormula)))
+      text12 = evalProfileFormula(str15(f.calculatedFormula), profile) ?? text12;
+    if (text12 && str15(f?.name) === fetched.describe.nameField && fetched.describe.fields.has("salutation") && str15(row.Salutation))
+      text12 = `${salutationLabel(fetched.describe, str15(row.Salutation))} ${text12}`;
     out[name.toLowerCase()] = text12;
   }
   return out;
@@ -28211,10 +28394,10 @@ async function unsyncedIds(ctx, fetched) {
   for (const f of fetched) {
     for (const name of f.specs.keys()) {
       const field3 = f.describe.fields.get(name.toLowerCase());
-      if (str14(field3?.type) !== "reference") continue;
-      const targets = arr2(field3?.referenceTo).length ? (field3?.referenceTo).map(str14) : [];
+      if (str15(field3?.type) !== "reference") continue;
+      const targets = arr2(field3?.referenceTo).length ? (field3?.referenceTo).map(str15) : [];
       for (const r of f.rows) {
-        const id2 = str14(r[name]);
+        const id2 = str15(r[name]);
         if (!ID_PATTERN.test(id2)) continue;
         const set = targetsOf.get(id2) ?? /* @__PURE__ */ new Set();
         targets.forEach((t) => set.add(t));
@@ -28235,7 +28418,7 @@ async function unsyncedIds(ctx, fetched) {
         `SELECT Id FROM ${target3} WHERE Id IN (${inList(ids)}) AND (${condition2})`,
         ctx.org
       ).catch(() => null);
-      held.set(target3, found ? new Set(found.map((r) => str14(r.Id))) : "all");
+      held.set(target3, found ? new Set(found.map((r) => str15(r.Id))) : "all");
     })
   );
   const unsynced = /* @__PURE__ */ new Set();
@@ -28273,7 +28456,7 @@ async function relatedLists(ctx, object3, ids, d) {
     const api = c.properties.relatedListApiName;
     const key5 = api ? relatedKey(d.children, api) : null;
     if (key5) keys.set(key5, api);
-    if (object3 === "Account" && trimNamespace(c.name) === "LSCGenericRelatedList" && c.properties.label === "Inquiries" && d.children.some((x) => str14(x.childSObject) === "Inquiry" && str14(x.field) === "AccountId")) {
+    if (object3 === "Account" && trimNamespace(c.name) === "LSCGenericRelatedList" && c.properties.label === "Inquiries" && d.children.some((x) => str15(x.childSObject) === "Inquiry" && str15(x.field) === "AccountId")) {
       keys.set("Inquiry.AccountId", "LSCGenericRelatedList");
       fixed2.set("Inquiry.AccountId", {
         label: "Inquiries",
@@ -28302,15 +28485,15 @@ async function relatedLists(ctx, object3, ids, d) {
             if (!own && s11.name.includes(".")) {
               const [rel5, leaf2] = s11.name.split(".");
               const via = [...cd.fields.values()].find(
-                (f2) => str14(f2.relationshipName).toLowerCase() === rel5.toLowerCase()
+                (f2) => str15(f2.relationshipName).toLowerCase() === rel5.toLowerCase()
               );
-              const target3 = str14(arr2(via?.referenceTo)[0]);
+              const target3 = str15(arr2(via?.referenceTo)[0]);
               far = target3 ? (await describeOf(ctx, target3))?.fields.get(leaf2.toLowerCase()) : void 0;
             }
             const f = own ?? far;
             return {
-              label: s11.label || str14(f?.label) || s11.name,
-              type: str14(f?.type).toLowerCase() || s11.type
+              label: s11.label || str15(f?.label) || s11.name,
+              type: str15(f?.type).toLowerCase() || s11.type
             };
           }
         )
@@ -28323,10 +28506,10 @@ async function relatedLists(ctx, object3, ids, d) {
         object: child,
         columns
       };
-      const add = (id2, count3, rows4) => out.get(id2)?.push({ ...base2, count: count3, rows: rows4 });
+      const add = (id2, count3, rows5) => out.get(id2)?.push({ ...base2, count: count3, rows: rows5 });
       if (condition2 === void 0) return ids.forEach((id2) => add(id2, 0, []));
       const scoped2 = condition2 ? ` AND (${condition2})` : "";
-      const viaContact = object3 === "Account" && arr2(cd.fields.get(field3.toLowerCase())?.referenceTo).map(str14).join() === "Contact" && d.fields.has("personcontactid");
+      const viaContact = object3 === "Account" && arr2(cd.fields.get(field3.toLowerCase())?.referenceTo).map(str15).join() === "Contact" && d.fields.has("personcontactid");
       const owner = new Map(ids.map((id2) => [id2, id2]));
       if (viaContact) {
         owner.clear();
@@ -28335,7 +28518,7 @@ async function relatedLists(ctx, object3, ids, d) {
           ctx.org
         ).catch(softFail(ctx, "Record page", []));
         for (const c of contacts)
-          if (str14(c.PersonContactId)) owner.set(str14(c.PersonContactId), str14(c.Id));
+          if (str15(c.PersonContactId)) owner.set(str15(c.PersonContactId), str15(c.Id));
       }
       const parents = [...owner.keys()];
       if (!parents.length) return ids.forEach((id2) => add(id2, 0, []));
@@ -28345,7 +28528,7 @@ async function relatedLists(ctx, object3, ids, d) {
           `SELECT ${field3} p, COUNT(Id) c FROM ${child} WHERE ${field3} IN (${inList(parents)})${scoped2} GROUP BY ${field3}`,
           ctx.org
         );
-        for (const g of grouped) counts2.set(owner.get(str14(g.p)) ?? str14(g.p), Number(g.c) || 0);
+        for (const g of grouped) counts2.set(owner.get(str15(g.p)) ?? str15(g.p), Number(g.c) || 0);
       } catch {
         return;
       }
@@ -28354,7 +28537,7 @@ async function relatedLists(ctx, object3, ids, d) {
         const paths = (specs.length ? specs : [{ name: cd.nameField, label: "", type: "string" }]).map((s11) => s11.name);
         const rel5 = (name) => {
           const f = cd.fields.get(name.toLowerCase());
-          return f && str14(f.type) === "reference" && f.relationshipName ? `${str14(f.relationshipName)}.Name` : name;
+          return f && str15(f.type) === "reference" && f.relationshipName ? `${str15(f.relationshipName)}.Name` : name;
         };
         const orderBy = fx ? fx.order.split(" ")[0] : cd.fields.has(cd.nameField.toLowerCase()) ? cd.nameField : rel5(paths[0] ?? "Id");
         const dir = fx ? fx.order.split(" ")[1] : "DESC";
@@ -28365,19 +28548,19 @@ async function relatedLists(ctx, object3, ids, d) {
           )
         );
         for (const r of records) {
-          const parent = owner.get(str14(r[field3])) ?? str14(r[field3]);
+          const parent = owner.get(str15(r[field3])) ?? str15(r[field3]);
           const list2 = rowsBy.get(parent) ?? [];
           if (list2.length >= RELATED_ROWS) continue;
           const cells = (specs.length ? specs : [{ name: cd.nameField, label: "", type: "string" }]).map((s11) => {
             const f = cd.fields.get(s11.name.toLowerCase());
-            if (f && str14(f.type) === "reference") return str14(obj3(r[str14(f.relationshipName)]).Name);
+            if (f && str15(f.type) === "reference") return str15(obj3(r[str15(f.relationshipName)]).Name);
             const raw = s11.name.split(".").reduce(
               (v, k) => v && typeof v === "object" ? v[k] : void 0,
               r
             );
             return formatValue(raw, s11, f, ctx.format);
           });
-          list2.push({ id: str14(r.Id), cells });
+          list2.push({ id: str15(r.Id), cells });
           rowsBy.set(parent, list2);
         }
       }
@@ -28398,7 +28581,7 @@ async function activityHistory(ctx, ids) {
   const out = /* @__PURE__ */ new Map();
   const cond = ctx.scope("Visit");
   if (cond === void 0) return out;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, AccountId, PlannedVisitStartTime FROM Visit WHERE AccountId IN (${inList(ids)}) AND PlannedVisitStartTime != null${cond ? ` AND (${cond})` : ""} ORDER BY PlannedVisitStartTime DESC LIMIT 200`,
     ctx.org
   );
@@ -28408,7 +28591,7 @@ async function activityHistory(ctx, ids) {
     timeZone: ctx.format.timeZone
   });
   for (const id2 of ids) {
-    const mine = rows4.filter((r) => str14(r.AccountId) === id2);
+    const mine = rows5.filter((r) => str15(r.AccountId) === id2);
     out.set(id2, {
       key: "Visit.AccountId.history",
       api: "ActivityHistory",
@@ -28421,10 +28604,10 @@ async function activityHistory(ctx, ids) {
         { label: "Kind", type: "string" }
       ],
       rows: mine.map((r) => ({
-        id: str14(r.Id),
+        id: str15(r.Id),
         cells: [
           formatValue(r.PlannedVisitStartTime, { type: "datetime" }, void 0, ctx.format),
-          month.format(new Date(str14(r.PlannedVisitStartTime))),
+          month.format(new Date(str15(r.PlannedVisitStartTime))),
           "Visit"
         ]
       }))
@@ -28438,12 +28621,12 @@ async function affiliations(ctx, ids) {
   const accountCond = ctx.scope("Account");
   if (cond === void 0 || accountCond === void 0) return out;
   const inIds = inList(ids);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, AccountId, RelatedAccountId, AccountName, AffiliationStrengthType, Role, InfluenceType, Account.Name, RelatedAccount.Name FROM ProviderAffiliation WHERE (AccountId IN (${inIds}) OR RelatedAccountId IN (${inIds}))${cond ? ` AND (${cond})` : ""} ORDER BY Id ASC LIMIT 500`,
     ctx.org
   );
-  const other = (r, id2) => str14(r.AccountId) === id2 ? str14(r.RelatedAccountId) : str14(r.AccountId);
-  const wanted = [...new Set(rows4.flatMap((r) => ids.map((id2) => other(r, id2))))].filter(
+  const other = (r, id2) => str15(r.AccountId) === id2 ? str15(r.RelatedAccountId) : str15(r.AccountId);
+  const wanted = [...new Set(rows5.flatMap((r) => ids.map((id2) => other(r, id2))))].filter(
     (x) => ID_PATTERN.test(x)
   );
   if (!wanted.length) return out;
@@ -28451,7 +28634,7 @@ async function affiliations(ctx, ids) {
     (await query(
       `SELECT Id FROM Account WHERE Id IN (${inList(wanted)})${accountCond ? ` AND (${accountCond})` : ""}`,
       ctx.org
-    ).catch(softFail(ctx, "Record page (affiliations)", []))).map((a) => str14(a.Id))
+    ).catch(softFail(ctx, "Record page (affiliations)", []))).map((a) => str15(a.Id))
   );
   const columns = [
     { label: "Account", type: "reference" },
@@ -28461,15 +28644,15 @@ async function affiliations(ctx, ids) {
     { label: "Influence Type", type: "picklist" }
   ];
   for (const id2 of ids) {
-    const mine = rows4.filter(
-      (r) => (str14(r.AccountId) === id2 || str14(r.RelatedAccountId) === id2) && held.has(other(r, id2))
+    const mine = rows5.filter(
+      (r) => (str15(r.AccountId) === id2 || str15(r.RelatedAccountId) === id2) && held.has(other(r, id2))
     );
     const cells = (r) => [
-      str14(obj3(str14(r.AccountId) === id2 ? r.RelatedAccount : r.Account).Name),
-      str14(r.AccountName),
-      str14(r.AffiliationStrengthType),
-      str14(r.Role),
-      str14(r.InfluenceType)
+      str15(obj3(str15(r.AccountId) === id2 ? r.RelatedAccount : r.Account).Name),
+      str15(r.AccountName),
+      str15(r.AffiliationStrengthType),
+      str15(r.Role),
+      str15(r.InfluenceType)
     ];
     out.set(id2, {
       key: "ProviderAffiliation.AccountId",
@@ -28478,7 +28661,7 @@ async function affiliations(ctx, ids) {
       object: "ProviderAffiliation",
       count: mine.length,
       columns,
-      rows: mine.slice(0, 25).map((r) => ({ id: str14(r.Id), cells: cells(r) })),
+      rows: mine.slice(0, 25).map((r) => ({ id: str15(r.Id), cells: cells(r) })),
       canCreate: true
     });
   }
@@ -28494,7 +28677,7 @@ async function themeOf(ctx, object3) {
     ctx.org
   ).catch(() => null);
   const t = obj3(r?.success ? r.data?.themeInfo : null);
-  return t.color ? { color: `#${str14(t.color).replace(/^#/, "")}`, iconUrl: str14(t.iconUrl) } : null;
+  return t.color ? { color: `#${str15(t.color).replace(/^#/, "")}`, iconUrl: str15(t.iconUrl) } : null;
 }
 async function inlineCards(ctx, objects) {
   const names5 = new Set(
@@ -28505,15 +28688,15 @@ async function inlineCards(ctx, objects) {
   const load = async (bundles) => {
     const valid = bundles.filter((b) => /^\w+$/.test(b));
     if (!valid.length) return [];
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT LightningComponentBundle.DeveloperName, FilePath, Source FROM LightningComponentResource WHERE LightningComponentBundle.DeveloperName IN (${inList(valid)})`,
       ctx.adminOrg,
       true
     ).catch(softFail(ctx, "Record page", []));
-    return rows4.map((r) => ({
-      bundle: str14(obj3(r.LightningComponentBundle).DeveloperName),
-      path: str14(r.FilePath),
-      source: str14(r.Source)
+    return rows5.map((r) => ({
+      bundle: str15(obj3(r.LightningComponentBundle).DeveloperName),
+      path: str15(r.FilePath),
+      source: str15(r.Source)
     }));
   };
   await Promise.all(
@@ -28539,7 +28722,7 @@ async function collectRecords(ctx, lists, extra = {}) {
   const viewerProfile = await query(
     `SELECT Profile.Name FROM User WHERE Id = '${ctx.userId}'`,
     ctx.org
-  ).then((r) => str14(obj3(r[0]?.Profile).Name) || null).catch(() => null);
+  ).then((r) => str15(obj3(r[0]?.Profile).Name) || null).catch(() => null);
   const permissions = fieldPermissionRows(
     ctx,
     objects.flatMap(
@@ -28573,9 +28756,9 @@ async function collectRecords(ctx, lists, extra = {}) {
       let linkField = "";
       if (partner && ctx.core.objects[object3]?.recordTypes.some((r) => r.multiEntity)) {
         const pd = await describeOf(ctx, partner);
-        linkField = str14(
+        linkField = str15(
           arr2([...pd?.fields.values() ?? []]).find(
-            (f) => arr2(f.referenceTo).map(str14).includes(object3) && f.nameField !== true
+            (f) => arr2(f.referenceTo).map(str15).includes(object3) && f.nameField !== true
           )?.name
         );
         if (pd && linkField)
@@ -28596,7 +28779,7 @@ async function collectRecords(ctx, lists, extra = {}) {
         fields[partner] = { ...fields[partner], ...fieldMeta(linkedFetch, partnerPerms) };
       const unsynced = await unsyncedIds(ctx, linkedFetch ? [main2, linkedFetch] : [main2]);
       const rel5 = await relatedLists(ctx, object3, ids, main2.describe);
-      const edit = new Map(access.map((a) => [str14(a.RecordId), a.HasEditAccess === true]));
+      const edit = new Map(access.map((a) => [str15(a.RecordId), a.HasEditAccess === true]));
       const components = pageComponents(ctx, object3);
       const expensesOn = components.some((c) => trimNamespace(c.name) === "ExpensesListView");
       const expenses = expensesOn ? await readExpenses(ctx, ids) : void 0;
@@ -28620,7 +28803,7 @@ async function collectRecords(ctx, lists, extra = {}) {
           `SELECT Id, LastModifiedDate${wanted2.map((f) => `, ${f}`).join("")} FROM Account WHERE Id IN (${inList(ids)})`,
           ctx.org
         ).catch(softFail(ctx, "Record page", []));
-        for (const g of got) ratingRows.set(str14(g.Id), g);
+        for (const g of got) ratingRows.set(str15(g.Id), g);
       }
       const ratingSources = ratingItems?.some((i) => i.sobject !== "Account") ? await readRatingSources(ctx, ratingItems, ids).catch((err) => {
         ctx.note(`Ratings values: ${errorText2(err)}`);
@@ -28638,7 +28821,7 @@ async function collectRecords(ctx, lists, extra = {}) {
               const r = general ? row : source?.row;
               const live = !!f2 && !!r;
               const value4 = live ? formatValue(
-                r?.[str14(f2?.name)],
+                r?.[str15(f2?.name)],
                 { type: "", picklist: void 0 },
                 f2,
                 ctx.format,
@@ -28647,7 +28830,7 @@ async function collectRecords(ctx, lists, extra = {}) {
               const updated = live && r?.LastModifiedDate ? new Intl.DateTimeFormat(ctx.format.locale, {
                 dateStyle: "medium",
                 timeZone: ctx.format.timeZone
-              }).format(new Date(str14(r.LastModifiedDate))) : "";
+              }).format(new Date(str15(r.LastModifiedDate))) : "";
               return {
                 tab,
                 title: i.label,
@@ -28669,38 +28852,38 @@ async function collectRecords(ctx, lists, extra = {}) {
                   false
                 )
               ];
-            const rows4 = ratingSources.product.get(id2) ?? [];
+            const rows5 = ratingSources.product.get(id2) ?? [];
             const f = ratingSources.fields.product.get(i.field.toLowerCase());
-            return rows4.length ? rows4.map((r) => card(r, f, false)) : [card(void 0, f, false)];
+            return rows5.length ? rows5.map((r) => card(r, f, false)) : [card(void 0, f, false)];
           })
         };
       };
       const stagePathOn = object3 === "Inquiry" && components.some((c) => trimNamespace(c.name) === "LifeSciStagePathContainer");
       const statusField = main2.describe.fields.get("status");
-      const statusSteps = stagePathOn ? arr2(statusField?.picklistValues).filter((p) => p.active !== false).map((p) => str14(p.label) || str14(p.value)) : [];
+      const statusSteps = stagePathOn ? arr2(statusField?.picklistValues).filter((p) => p.active !== false).map((p) => str15(p.label) || str15(p.value)) : [];
       for (const row of main2.rows) {
-        const id2 = str14(row.Id);
+        const id2 = str15(row.Id);
         const values = {
           [object3]: toValues(ctx, main2, row, unsynced, viewerProfile)
         };
         const partnerRow = linkedFetch?.rows.find(
-          (r) => str14(r[linkField]).slice(0, 15) === id2.slice(0, 15)
+          (r) => str15(r[linkField]).slice(0, 15) === id2.slice(0, 15)
         );
         if (linkedFetch && partnerRow)
           values[partner] = toValues(ctx, linkedFetch, partnerRow, unsynced, viewerProfile);
-        const rtName = main2.describe.recordTypes.get(str14(row.RecordTypeId)) ?? null;
-        const status = str14(partnerRow?.Status ?? row.Status);
+        const rtName = main2.describe.recordTypes.get(str15(row.RecordTypeId)) ?? null;
+        const status = str15(partnerRow?.Status ?? row.Status);
         byId[id2] = {
           id: id2,
           object: object3,
           recordType: rtName,
-          title: str14(row[main2.describe.nameField]),
+          title: str15(row[main2.describe.nameField]),
           values,
-          ...partnerRow && partner ? { linked: { object: partner, id: str14(partnerRow.Id) } } : {},
+          ...partnerRow && partner ? { linked: { object: partner, id: str15(partnerRow.Id) } } : {},
           editable: isEditable({
             object: object3,
             status,
-            ownerId: str14(row.OwnerId),
+            ownerId: str15(row.OwnerId),
             viewerId: ctx.userId,
             hasEditAccess: edit.get(id2) === true,
             updateable: main2.describe.updateable
@@ -28711,7 +28894,7 @@ async function collectRecords(ctx, lists, extra = {}) {
           ...statusSteps.length ? {
             stagePath: {
               steps: statusSteps,
-              current: picklistText(str14(row.Status), void 0, statusField)
+              current: picklistText(str15(row.Status), void 0, statusField)
             }
           } : {},
           ...expenses ? { expenses: expenses.get(id2) ?? { count: 0, total: `${expenses.currency} 0.00` } } : {}
@@ -28737,18 +28920,18 @@ async function readExpenses(ctx, ids) {
     "SELECT IsoCode FROM CurrencyType WHERE IsCorporate = true",
     ctx.org
   ).catch(softFail(ctx, "Record page", []));
-  const iso2 = str14(corporate[0]?.IsoCode);
+  const iso2 = str15(corporate[0]?.IsoCode);
   out.currency = /^[A-Z]{3}$/.test(iso2) ? iso2 : "USD";
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT ExpenseOriginId, Amount FROM Expense WHERE ExpenseOriginId IN (${inList(ids)})`,
     ctx.org
   ).catch(softFail(ctx, "Record page (Expenses tab)", []));
   const sums = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
-    const s11 = sums.get(str14(r.ExpenseOriginId)) ?? { count: 0, sum: 0 };
+  for (const r of rows5) {
+    const s11 = sums.get(str15(r.ExpenseOriginId)) ?? { count: 0, sum: 0 };
     s11.count++;
     s11.sum += Number(r.Amount) || 0;
-    sums.set(str14(r.ExpenseOriginId), s11);
+    sums.set(str15(r.ExpenseOriginId), s11);
   }
   for (const [id2, s11] of sums)
     out.set(id2, {
@@ -28757,7 +28940,7 @@ async function readExpenses(ctx, ids) {
     });
   return out;
 }
-var str14, arr2, obj3, PER_LIST, PER_OBJECT, RELATED_ROWS, describeCache, layoutObject, salutationLabel, PERMISSION_SOQL, permissionTypes, refNameField, GENERIC_INQUIRY_COLUMNS;
+var str15, arr2, obj3, PER_LIST, PER_OBJECT, RELATED_ROWS, describeCache, layoutObject, salutationLabel, PERMISSION_SOQL, permissionTypes, refNameField, GENERIC_INQUIRY_COLUMNS;
 var init_record = __esm({
   "src/studio/screens/record.ts"() {
     "use strict";
@@ -28770,7 +28953,7 @@ var init_record = __esm({
     init_rating_values();
     init_inline_lwc();
     init_record_dashboard();
-    str14 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str15 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     arr2 = (v) => Array.isArray(v) ? v : [];
     obj3 = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
     PER_LIST = 10;
@@ -28781,13 +28964,13 @@ var init_record = __esm({
       const o = layoutName2.slice(0, Math.max(0, layoutName2.indexOf("-")));
       return o === "PersonAccount" ? "Account" : o;
     };
-    salutationLabel = (d, salutation) => str14(
-      arr2(d.fields.get("salutation")?.picklistValues).find((p) => str14(p.value) === salutation)?.label
+    salutationLabel = (d, salutation) => str15(
+      arr2(d.fields.get("salutation")?.picklistValues).find((p) => str15(p.value) === salutation)?.label
     ) || salutation;
     PERMISSION_SOQL = (types3, userId) => `SELECT Field, PermissionsRead FROM FieldPermissions WHERE SobjectType IN (${types3.map((t) => `'${t}'`).join(", ")})
        AND ParentId IN (SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId = '${userId}')`;
     permissionTypes = (object3) => object3 === "Account" ? ["Account", "Contact"] : [object3];
-    refNameField = (f) => arr2(f.referenceTo).map(str14).includes("Case") ? "CaseNumber" : "Name";
+    refNameField = (f) => arr2(f.referenceTo).map(str15).includes("Case") ? "CaseNumber" : "Name";
     GENERIC_INQUIRY_COLUMNS = [
       { name: "ReferenceRecordId", label: "Reference Record", type: "reference" },
       { name: "Type", label: "Type", type: "picklist" },
@@ -28802,32 +28985,32 @@ var init_record = __esm({
 // src/studio/screens/record-fields.ts
 function recordFieldSpec(item2, label2, picklistLabel2) {
   const spec = {
-    name: str15(item2.fullName) || str15(item2.field),
+    name: str16(item2.fullName) || str16(item2.field),
     label: label2,
-    type: str15(item2.type).toLowerCase()
+    type: str16(item2.type).toLowerCase()
   };
-  const behavior2 = str15(item2.behavior).toLowerCase();
+  const behavior2 = str16(item2.behavior).toLowerCase();
   if (behavior2 === "required") spec.required = true;
   if (behavior2 === "readonly") spec.readOnly = true;
   if (Array.isArray(item2.referenceTo) && item2.referenceTo.length)
-    spec.ref = item2.referenceTo.map(str15);
+    spec.ref = item2.referenceTo.map(str16);
   const labels2 = (Array.isArray(item2.picklistValues) ? item2.picklistValues : []).filter(
     (p) => !!p && typeof p === "object"
   );
   const shown2 = labels2.map(
     (p) => [
-      str15(p.value),
-      picklistLabel2?.(str15(p.label) || str15(p.value)) || str15(p.label) || str15(p.value)
+      str16(p.value),
+      picklistLabel2?.(str16(p.label) || str16(p.value)) || str16(p.label) || str16(p.value)
     ]
   );
   if (shown2.some(([value4, l]) => l !== value4)) spec.picklist = Object.fromEntries(shown2);
   return spec;
 }
-var str15;
+var str16;
 var init_record_fields = __esm({
   "src/studio/screens/record-fields.ts"() {
     "use strict";
-    str15 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str16 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
   }
 });
 
@@ -28866,24 +29049,24 @@ var init_published_progress = __esm({
       /** Run one step, marking it running, then done or failed. */
       async run(key5, fn) {
         this.plan([key5]);
-        const step2 = this.find(key5);
-        step2.state = "running";
-        step2.startedAt = Date.now();
+        const step3 = this.find(key5);
+        step3.state = "running";
+        step3.startedAt = Date.now();
         try {
           const value4 = await fn();
-          step2.state = "done";
+          step3.state = "done";
           return value4;
         } catch (err) {
-          step2.state = "failed";
+          step3.state = "failed";
           throw err;
         } finally {
-          step2.endedAt = Date.now();
+          step3.endedAt = Date.now();
         }
       }
       /** Say how far a step is, so a slow one shows partial progress. */
       detail(key5, text12) {
-        const step2 = this.find(key5);
-        if (step2) step2.detail = text12;
+        const step3 = this.find(key5);
+        if (step3) step3.detail = text12;
       }
       /** The load returned: steps it skipped (cached, or no viewer) drop out. */
       finish() {
@@ -28911,46 +29094,46 @@ function readTranslation(raw, language) {
     valueSets: {}
   };
   for (const [k, t] of Object.entries(obj4(raw.tabs)))
-    if (str16(obj4(t).label)) out.tabs[k] = { label: str16(obj4(t).label) };
+    if (str17(obj4(t).label)) out.tabs[k] = { label: str17(obj4(t).label) };
   for (const [name, o0] of Object.entries(objects)) {
     const o = obj4(o0);
-    const objectName = str16(o.object) || name;
+    const objectName = str17(o.object) || name;
     for (const l of arr3(o.layouts)) {
-      if (!str16(l.layoutName)) continue;
-      out.layouts[str16(l.layoutName)] = {
-        sections: nonEmpty(arr3(l.sections).map((x) => [str16(x.section), str16(x.label)])),
+      if (!str17(l.layoutName)) continue;
+      out.layouts[str17(l.layoutName)] = {
+        sections: nonEmpty(arr3(l.sections).map((x) => [str17(x.section), str17(x.label)])),
         relatedLists: nonEmpty(
-          arr3(l.relatedLists).map((x) => [str16(x.relatedList), str16(x.relatedListLabel)])
+          arr3(l.relatedLists).map((x) => [str17(x.relatedList), str17(x.relatedListLabel)])
         )
       };
     }
     const picklists = {};
     for (const f of arr3(o.fields)) {
       const values = nonEmpty(
-        arr3(f.picklistValues).map((p) => [str16(p.masterLabel), str16(p.translation)])
+        arr3(f.picklistValues).map((p) => [str17(p.masterLabel), str17(p.translation)])
       );
-      if (str16(f.name) && Object.keys(values).length) picklists[str16(f.name)] = values;
+      if (str17(f.name) && Object.keys(values).length) picklists[str17(f.name)] = values;
     }
     out.fields[objectName] = {
-      labels: nonEmpty(arr3(o.fields).map((f) => [str16(f.name), str16(f.label)])),
-      ...str16(o.nameFieldLabel) ? { nameFieldLabel: str16(o.nameFieldLabel) } : {},
+      labels: nonEmpty(arr3(o.fields).map((f) => [str17(f.name), str17(f.label)])),
+      ...str17(o.nameFieldLabel) ? { nameFieldLabel: str17(o.nameFieldLabel) } : {},
       ...Object.keys(picklists).length ? { picklists } : {}
     };
     out.objects[objectName] = {
-      ...str16(o.label) ? { label: str16(o.label) } : {},
-      ...str16(o.labelPlural) ? { labelPlural: str16(o.labelPlural) } : {},
-      recordTypes: nonEmpty(arr3(o.recordTypes).map((r) => [str16(r.name), str16(r.label)]))
+      ...str17(o.label) ? { label: str17(o.label) } : {},
+      ...str17(o.labelPlural) ? { labelPlural: str17(o.labelPlural) } : {},
+      recordTypes: nonEmpty(arr3(o.recordTypes).map((r) => [str17(r.name), str17(r.label)]))
     };
   }
   for (const [k, l] of Object.entries(obj4(raw.labels))) {
-    const value4 = str16(obj4(l).value);
-    if (value4) out.labels[k.toLowerCase()] = { value: value4, language: str16(obj4(l).language) };
+    const value4 = str17(obj4(l).value);
+    if (value4) out.labels[k.toLowerCase()] = { value: value4, language: str17(obj4(l).language) };
   }
   for (const [k, p] of Object.entries(obj4(raw.flexiPages))) out.flexiPages[k] = obj4(p);
   for (const sets of [obj4(raw.standardValueSets), obj4(raw.globalValueSets)])
     for (const [k, s11] of Object.entries(sets)) {
       const values = nonEmpty(
-        arr3(obj4(s11).valueTranslation).map((p) => [str16(p.masterLabel), str16(p.translation)])
+        arr3(obj4(s11).valueTranslation).map((p) => [str17(p.masterLabel), str17(p.translation)])
       );
       if (Object.keys(values).length && !out.valueSets[k]) out.valueSets[k] = values;
     }
@@ -28962,7 +29145,7 @@ function lookupLabel(tr, key5) {
 }
 function origin(steps, fallback, change2) {
   const used2 = steps.findIndex((s11) => s11.value != null && s11.value !== "");
-  if (used2 >= 0) return { shown: str16(steps[used2].value), steps, used: used2, change: change2 };
+  if (used2 >= 0) return { shown: str17(steps[used2].value), steps, used: used2, change: change2 };
   return {
     shown: fallback,
     steps: [...steps, { source: "Nothing found: the name is shown", value: fallback }],
@@ -29034,10 +29217,10 @@ function separatedWithSpaces(s11) {
   return [...s11].map((c, i) => i > 0 && c.toLowerCase() !== c ? ` ${c}` : c).join("");
 }
 function sectionTextOrigin(tr, layout, section) {
-  const raw = str16(section.label);
+  const raw = str17(section.label);
   const translated = tr.layouts[layout]?.sections[raw] || null;
   const label2 = translated || raw;
-  const spaced = label2 === raw && str16(section.customLabel) !== "true" && section.customLabel !== true && !raw.includes(" ");
+  const spaced = label2 === raw && str17(section.customLabel) !== "true" && section.customLabel !== true && !raw.includes(" ");
   const shown2 = spaced ? separatedWithSpaces(raw) : label2;
   return {
     shown: shown2,
@@ -29053,7 +29236,7 @@ function sectionTextOrigin(tr, layout, section) {
   };
 }
 function relatedTextOrigin(tr, layout, related) {
-  const rl = str16(related.relatedList);
+  const rl = str17(related.relatedList);
   return origin(
     [
       {
@@ -29062,7 +29245,7 @@ function relatedTextOrigin(tr, layout, related) {
       },
       {
         source: "Related list label on the layout",
-        value: str16(related.relatedListLabel) || str16(related.label) || null
+        value: str17(related.relatedListLabel) || str17(related.label) || null
       },
       {
         source: "Made from the related list's name",
@@ -29094,12 +29277,12 @@ function recordTabTextOrigin(tr, page, raw, translatedItem) {
   const steps = [];
   let value4;
   if (translatedItem) {
-    const title = translatedItem.title == null ? null : str16(translatedItem.title);
+    const title = translatedItem.title == null ? null : str17(translatedItem.title);
     steps.push({ source: "Translation: this tab's title on the page", value: title });
     steps.push({ source: "Tab title on the page", value: raw });
     value4 = title ?? raw;
   } else {
-    const mapped = str16(obj4(tr.flexiPages[page]?.tabs)[raw]) || null;
+    const mapped = str17(obj4(tr.flexiPages[page]?.tabs)[raw]) || null;
     steps.push({ source: "Translation: the page's tab titles", value: mapped });
     steps.push({ source: "Tab title on the page", value: raw });
     value4 = mapped ?? raw;
@@ -29119,13 +29302,13 @@ function recordTypeLabel(tr, sobject2, name, label2) {
 }
 function translatedRegion(tr, page, region) {
   const items = arr3(tr.flexiPages[page]?.items);
-  return items.find((i) => str16(i.type) === str16(region.type) && str16(i.name) === str16(region.name)) ?? null;
+  return items.find((i) => str17(i.type) === str17(region.type) && str17(i.name) === str17(region.name)) ?? null;
 }
-var str16, arr3, obj4, nonEmpty, NO_TRANSLATION, NAMESPACE, WORKBENCH, PUBLISH, LABEL_REF, STANDARD_TABS, translatedChild, LANGUAGE_NAMES;
+var str17, arr3, obj4, nonEmpty, NO_TRANSLATION, NAMESPACE, WORKBENCH, PUBLISH, LABEL_REF, STANDARD_TABS, translatedChild, LANGUAGE_NAMES;
 var init_published_text = __esm({
   "src/studio/published-text.ts"() {
     "use strict";
-    str16 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str17 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     arr3 = (v) => Array.isArray(v) ? v : [];
     obj4 = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
     nonEmpty = (pairs) => Object.fromEntries(pairs.filter(([k, v]) => k && v));
@@ -29191,23 +29374,23 @@ function trimNamespace(name) {
 function effectiveProfile(permissions, permissionSets) {
   const profile = obj5(permissions.profile);
   const wanted = new Set(permissionSets);
-  const sets = arr4(permissions.permissionSets).filter((ps) => wanted.has(str17(ps.fullName)));
+  const sets = arr4(permissions.permissionSets).filter((ps) => wanted.has(str18(ps.fullName)));
   if (!sets.length) return profile;
-  const tabs = new Map(arr4(profile.tabVisibilities).map((t) => [str17(t.tab), t]));
-  const rts = new Map(arr4(profile.recordTypeVisibilities).map((r) => [str17(r.recordType), r]));
+  const tabs = new Map(arr4(profile.tabVisibilities).map((t) => [str18(t.tab), t]));
+  const rts = new Map(arr4(profile.recordTypeVisibilities).map((r) => [str18(r.recordType), r]));
   for (const ps of sets) {
     for (const t of arr4(ps.tabVisibilities)) {
-      const v = str17(t.visibility);
-      const current2 = tabs.get(str17(t.tab));
-      if (!current2) tabs.set(str17(t.tab), t);
+      const v = str18(t.visibility);
+      const current2 = tabs.get(str18(t.tab));
+      if (!current2) tabs.set(str18(t.tab), t);
       else if (v === "DefaultOn" || v === "Visible")
-        tabs.set(str17(t.tab), { ...current2, visibility: v });
+        tabs.set(str18(t.tab), { ...current2, visibility: v });
     }
     for (const r of arr4(ps.recordTypeVisibilities)) {
-      const current2 = rts.get(str17(r.recordType));
+      const current2 = rts.get(str18(r.recordType));
       const visible = r.visible === true || r.visible === "true";
-      if (!current2) rts.set(str17(r.recordType), r);
-      else if (visible) rts.set(str17(r.recordType), { ...current2, visible: true });
+      if (!current2) rts.set(str18(r.recordType), r);
+      else if (visible) rts.set(str18(r.recordType), { ...current2, visible: true });
     }
   }
   return {
@@ -29217,13 +29400,13 @@ function effectiveProfile(permissions, permissionSets) {
   };
 }
 function tabKind(tab, hasTable, hasSobject = () => true) {
-  const fullName = str17(tab.fullName);
+  const fullName = str18(tab.fullName);
   if (fullName === ns("Planner")) return "calendar";
   if (["Accounts", "Customers"].map(ns).includes(fullName) || fullName === "AccountFilter" || fullName === ns("AccountFilter"))
     return "accounts";
   if (fullName === ns("IntelligentContent") || fullName === "IntelligentContent") return "content";
   if (fullName === ns("MyTeamTab")) return "myTeam";
-  if (str17(tab.auraComponent) === ns("PlanCycleModalWrapper")) return "activityPlanReview";
+  if (str18(tab.auraComponent) === ns("PlanCycleModalWrapper")) return "activityPlanReview";
   if (ieq(fullName, "standard-accountcompliance")) return "compliance";
   if ([ns("Reports"), "standard-report"].some((n2) => ieq(n2, fullName))) return "reports";
   if (ieq(fullName, ns("SalesData"))) return "salesData";
@@ -29231,10 +29414,10 @@ function tabKind(tab, hasTable, hasSobject = () => true) {
   if (fullName === "Tableau" || fullName === "Tableau_Tab") return "tableau";
   if (fullName === "standard-MedicalInsight" || fullName === "standard-MedicalInsightFeed")
     return "insights";
-  switch (str17(tab.type).toLowerCase()) {
+  switch (str18(tab.type).toLowerCase()) {
     case "sobject":
     case "customobject":
-      return tab.sobjectName && hasSobject(str17(tab.sobjectName)) ? "object" : "empty";
+      return tab.sobjectName && hasSobject(str18(tab.sobjectName)) ? "object" : "empty";
     case "flexipage":
       return ieq(fullName, "standard-home") ? "home" : "flexiPage";
     default:
@@ -29242,11 +29425,11 @@ function tabKind(tab, hasTable, hasSobject = () => true) {
   }
 }
 function emptyReason(tab, nav, visible) {
-  const fullName = str17(tab.fullName);
-  const type = str17(tab.type).toLowerCase();
+  const fullName = str18(tab.fullName);
+  const type = str18(tab.type).toLowerCase();
   if (type === "sobject" || type === "customobject") {
     if (!tab.sobjectName) return "This object tab has no object the app can open.";
-    return `${str17(tab.sobjectName)} isn't in this profile's published objects, so the tab shows "Coming soon". Add it to the profile's DB Schema and publish again.`;
+    return `${str18(tab.sobjectName)} isn't in this profile's published objects, so the tab shows "Coming soon". Add it to the profile's DB Schema and publish again.`;
   }
   if (type === "mobile") {
     const key5 = fullName.replace(/^lsc4ce__/i, "").replace(/[\s_]/g, "").toLowerCase();
@@ -29255,12 +29438,12 @@ function emptyReason(tab, nav, visible) {
     if (native && native !== fullName)
       return `The app doesn't recognize ${where3}. Use "${native}" to open the native screen.`;
     const twin = Object.values(nav).find(
-      (t) => str17(t.type).toLowerCase() !== "mobile" && ieq(str17(t.label), fullName) && (t.sobjectName || t.flexiPage)
+      (t) => str18(t.type).toLowerCase() !== "mobile" && ieq(str18(t.label), fullName) && (t.sobjectName || t.flexiPage)
     );
-    if (twin && visible.has(str17(twin.fullName)))
-      return `The app doesn't recognize ${where3}, so this tab is empty. "${str17(twin.label)}" already shows as its own tab (${str17(twin.fullName)}).`;
+    if (twin && visible.has(str18(twin.fullName)))
+      return `The app doesn't recognize ${where3}, so this tab is empty. "${str18(twin.label)}" already shows as its own tab (${str18(twin.fullName)}).`;
     if (twin)
-      return `The app doesn't recognize ${where3}. UI Settings tabs only open the app's native screens \u2014 to show "${str17(twin.label)}", make the ${str17(twin.fullName)} tab visible instead.`;
+      return `The app doesn't recognize ${where3}. UI Settings tabs only open the app's native screens \u2014 to show "${str18(twin.label)}", make the ${str18(twin.fullName)} tab visible instead.`;
     return `The app doesn't recognize ${where3}. UI Settings tabs only open the app's native screens (Accounts, Planner, Intelligent Content, My Team, Reports, Sales Data, Tableau).`;
   }
   return `The app has no screen for ${type ? `"${type}" tabs` : "this tab"} (${fullName}).`;
@@ -29268,7 +29451,7 @@ function emptyReason(tab, nav, visible) {
 function buildTabs(files, availableTables) {
   const profile = obj5(files.permissions.profile);
   const visible = new Set(
-    arr4(profile.tabVisibilities).filter((t) => t.visibility && t.visibility !== "Hidden" && t.visibility !== "DefaultOff").map((t) => str17(t.tab))
+    arr4(profile.tabVisibilities).filter((t) => t.visibility && t.visibility !== "Hidden" && t.visibility !== "DefaultOff").map((t) => str18(t.tab))
   );
   const hasTable = (s11) => Object.keys(files.db).some((k) => ieq(k, s11)) && Object.keys(files.sobjects).some((k) => ieq(k, s11));
   const isAvailable = (s11) => availableTables ? availableTables.has(s11) : hasTable(s11);
@@ -29276,10 +29459,10 @@ function buildTabs(files, availableTables) {
   const tabs = [];
   const hidden = [];
   for (let t of Object.values(files.nav)) {
-    const fullName = str17(t.fullName);
-    const label2 = tabTextOrigin(tr, fullName, str17(t.label)).shown;
+    const fullName = str18(t.fullName);
+    const label2 = tabTextOrigin(tr, fullName, str18(t.label)).shown;
     const hide = (reason2) => hidden.push({ fullName, label: label2, reason: reason2 });
-    if (t.sobjectName != null && !isAvailable(str17(t.sobjectName))) {
+    if (t.sobjectName != null && !isAvailable(str18(t.sobjectName))) {
       hide(availableTables ? TAB_FILTER_REASONS.notAvailable : TAB_FILTER_REASONS.noTable);
       continue;
     }
@@ -29307,8 +29490,8 @@ function buildTabs(files, availableTables) {
       fullName,
       label: kind === "home" ? "Home" : label2,
       kind,
-      sobject: t.sobjectName ? str17(t.sobjectName) : void 0,
-      flexiPage: t.flexiPage ? str17(t.flexiPage) : void 0,
+      sobject: t.sobjectName ? str18(t.sobjectName) : void 0,
+      flexiPage: t.flexiPage ? str18(t.flexiPage) : void 0,
       ...kind === "empty" ? { emptyReason: emptyReason(t, files.nav, visible) } : {},
       order: typeof t.tabOrder === "number" ? t.tabOrder : Number.MAX_SAFE_INTEGER
     });
@@ -29357,7 +29540,7 @@ function visibilityOf(rule) {
   const r = rule;
   const criteria = Array.isArray(r.criteria) ? r.criteria : r.criteria ? [obj5(r.criteria)] : [];
   const results = criteria.map((c) => {
-    const left = str17(c.leftValue).replace(/[{}]/g, "");
+    const left = str18(c.leftValue).replace(/[{}]/g, "");
     if (left.includes("!$Client")) return true;
     if (left.includes("!$Permission") || left.includes("!Record.") || left.includes("!$User."))
       return "conditional";
@@ -29376,12 +29559,12 @@ function visibilityOf(rule) {
 function propsOf(ci2) {
   const out = {};
   for (const p of arr4(ci2.componentInstanceProperties))
-    if (p.name && p.value != null) out[str17(p.name)] = str17(p.value);
+    if (p.name && p.value != null) out[str18(p.name)] = str18(p.value);
   return out;
 }
 function toComponent(item2, at2, text12) {
   const ci2 = obj5(item2.componentInstance);
-  const name = str17(ci2.componentName);
+  const name = str18(ci2.componentName);
   if (!name) return null;
   const all = propsOf(ci2);
   const properties = {};
@@ -29402,14 +29585,14 @@ function toComponent(item2, at2, text12) {
     const prop2 = arr4(ci2.componentInstanceProperties).find((p) => p.name === "actionNames");
     const items = arr4(obj5(prop2?.valueList).valueListItems);
     const names5 = items.map(
-      (i) => typeof i.value === "string" ? i.value : str17(obj5(i.value).actionName || obj5(i.value).fullName)
+      (i) => typeof i.value === "string" ? i.value : str18(obj5(i.value).actionName || obj5(i.value).fullName)
     ).filter(Boolean);
     if (names5.length) c.actions = names5;
   }
   if (trimNamespace(name) === "flexipage:tabset") {
     c.tabs = arr4(item2.itemInstances).flatMap((child, t) => {
       const tab = obj5(child.componentInstance);
-      if (str17(tab.componentName) !== "flexipage:tab") return [];
+      if (str18(tab.componentName) !== "flexipage:tab") return [];
       if (visibilityOf(tab.visibilityRule).visibility === "hidden") return [];
       const tp = propsOf(tab);
       const tabAt = at2 && { region: at2.region, path: [...at2.path, stepOf(child, t)] };
@@ -29441,20 +29624,20 @@ function tabTitle(raw) {
   return recordTabTextOrigin(NO_TRANSLATION, "", raw, null).shown;
 }
 function buildPage(name, page, note) {
-  const regions = arr4(page.flexiPageRegions).filter((r) => str17(r.type) !== "Facet");
+  const regions = arr4(page.flexiPageRegions).filter((r) => str18(r.type) !== "Facet");
   const { template } = resolveTemplate(page);
   const slots = TEMPLATE_REGIONS[template];
   const result2 = {
     name,
-    label: str17(page.masterLabel) || name,
-    type: str17(page.type),
+    label: str18(page.masterLabel) || name,
+    type: str18(page.type),
     template,
     regions: [],
     droppedRegions: [],
     problems: lintPage(page)
   };
   for (const slot of slots) {
-    const region = regions.find((r) => str17(r.name) === slot);
+    const region = regions.find((r) => str18(r.name) === slot);
     if (!region) continue;
     const components = arr4(region.itemInstances).map(
       (item2, i) => toComponent(
@@ -29469,39 +29652,39 @@ function buildPage(name, page, note) {
     });
   }
   for (const r of regions) {
-    if (slots.includes(str17(r.name))) continue;
-    const comps = arr4(r.itemInstances).map((i) => str17(obj5(i.componentInstance).componentName)).filter(Boolean);
+    if (slots.includes(str18(r.name))) continue;
+    const comps = arr4(r.itemInstances).map((i) => str18(obj5(i.componentInstance).componentName)).filter(Boolean);
     if (comps.length)
       result2.droppedRegions.push({
-        name: str17(r.name),
+        name: str18(r.name),
         components: comps.map((c) => componentInfo(c).label)
       });
   }
   return result2;
 }
 function fieldOrigin(tr, files, sobject2, item2) {
-  const name = str17(item2.fullName) || str17(item2.field);
+  const name = str18(item2.fullName) || str18(item2.field);
   const described = arr4(files.sobjects[sobject2]?.fields).find(
-    (f) => str17(f.fullName).toLowerCase() === name.toLowerCase()
+    (f) => str18(f.fullName).toLowerCase() === name.toLowerCase()
   );
-  return fieldTextOrigin(tr, sobject2, name, str17(described?.label), str17(item2.label));
+  return fieldTextOrigin(tr, sobject2, name, str18(described?.label), str18(item2.label));
 }
-function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f) => str17(f.label) || str17(f.fullName), note = (_key, make) => make(translation).shown) {
+function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f) => str18(f.label) || str18(f.fullName), note = (_key, make) => make(translation).shown) {
   const object3 = layoutObject2(name);
   const spec = (item2, label2) => recordFieldSpec(item2, label2, picklistLabelsFor(translation, object3, item2));
   const seen = /* @__PURE__ */ new Map();
   const sections2 = arr4(layout.layoutSections).flatMap((s11) => {
-    const nth = seen.get(str17(s11.label)) ?? 0;
-    seen.set(str17(s11.label), nth + 1);
+    const nth = seen.get(str18(s11.label)) ?? 0;
+    seen.set(str18(s11.label), nth + 1);
     const specs = arr4(s11.layoutColumns).map((col, index) => ({
       index,
-      items: arr4(col.layoutItems).filter((f) => str17(f.fullName) || str17(f.field)).map((f) => ({ label: itemLabel(f), item: f })).filter((x) => x.label)
+      items: arr4(col.layoutItems).filter((f) => str18(f.fullName) || str18(f.field)).map((f) => ({ label: itemLabel(f), item: f })).filter((x) => x.label)
     })).filter((c) => c.items.length);
     const columns = specs.map((c) => c.items.map((x) => x.label));
     const fields = specs.map((c) => c.items.map((x) => spec(x.item, x.label)));
     if (!columns.length) return [];
     const label2 = sectionTextOrigin(translation, name, s11).shown;
-    const detailHeading = s11.detailHeading === true || str17(s11.detailHeading) === "true";
+    const detailHeading = s11.detailHeading === true || str18(s11.detailHeading) === "true";
     const heading = detailHeading && label2.trim() ? label2 : null;
     if (heading)
       note(
@@ -29509,10 +29692,10 @@ function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f)
         (tr) => sectionTextOrigin(tr, name, s11)
       );
     const layoutFields = specs.map(
-      (c) => c.items.map((x) => str17(x.item.compoundFieldName) || str17(x.item.fullName) || str17(x.item.field))
+      (c) => c.items.map((x) => str18(x.item.compoundFieldName) || str18(x.item.fullName) || str18(x.item.field))
     );
     const source = {
-      label: str17(s11.label),
+      label: str18(s11.label),
       nth,
       columns: specs.map((c) => c.index),
       fields: layoutFields,
@@ -29521,8 +29704,8 @@ function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f)
     return [{ label: heading, columns, fields, source }];
   });
   const relatedLists3 = arr4(layout.relatedLists).map((r) => {
-    const rl = str17(r.relatedList);
-    const columns = arr4(r.fields).filter((f) => typeof f === "object" && f && str17(f.fullName)).map((f) => spec(f, str17(f.label)));
+    const rl = str18(r.relatedList);
+    const columns = arr4(r.fields).filter((f) => typeof f === "object" && f && str18(f.fullName)).map((f) => spec(f, str18(f.label)));
     return {
       name: rl,
       label: note(`related:${name}:${rl}`, (tr) => relatedTextOrigin(tr, name, r)),
@@ -29532,41 +29715,41 @@ function buildLayout(name, layout, translation = NO_TRANSLATION, itemLabel = (f)
   const items = arr4(layout.platformActionList).flatMap(
     (pal) => arr4(obj5(pal).platformActionListItems ?? [])
   );
-  const actions = items.map((a) => str17(a.label) || str17(a.actionName) || str17(a.fullName));
+  const actions = items.map((a) => str18(a.label) || str18(a.actionName) || str18(a.fullName));
   const actionItems2 = items.map((a) => ({
-    name: str17(a.actionName) || str17(a.fullName),
-    label: str17(a.label),
-    type: str17(a.type),
-    sortOrder: str17(a.sortOrder),
-    ...str17(a.lightningWebComponent) ? { component: str17(a.lightningWebComponent) } : {}
+    name: str18(a.actionName) || str18(a.fullName),
+    label: str18(a.label),
+    type: str18(a.type),
+    sortOrder: str18(a.sortOrder),
+    ...str18(a.lightningWebComponent) ? { component: str18(a.lightningWebComponent) } : {}
   }));
   return { name, sections: sections2, relatedLists: relatedLists3, actions: actions.filter(Boolean), actionItems: actionItems2 };
 }
 function listViewField(column, fields) {
-  const name = str17(column.fullName);
+  const name = str18(column.fullName);
   const field3 = fields.get(name.toLowerCase()) ?? (column.type ? column : void 0);
   if (!field3) return null;
-  const type = str17(field3.type).toLowerCase();
+  const type = str18(field3.type).toLowerCase();
   if (REFERENCE_TYPES.has(type) && field3.relationshipName) {
-    const to = str17(arr4(field3.referenceTo)[0] ?? "");
-    const display2 = str17(obj5(field3.referenceDisplayFields)[to]) || "Name";
-    const ref3 = arr4(field3.referenceTo).length === 1 ? { ref: { object: to, idPath: str17(field3.fullName) } } : {};
-    return { path: `${str17(field3.relationshipName)}.${display2}`, type, ...ref3 };
+    const to = str18(arr4(field3.referenceTo)[0] ?? "");
+    const display2 = str18(obj5(field3.referenceDisplayFields)[to]) || "Name";
+    const ref3 = arr4(field3.referenceTo).length === 1 ? { ref: { object: to, idPath: str18(field3.fullName) } } : {};
+    return { path: `${str18(field3.relationshipName)}.${display2}`, type, ...ref3 };
   }
   if (type === "picklist" || type === "multiselectpicklist")
-    return { path: `toLabel(${str17(field3.fullName)})`, type };
-  return { path: str17(field3.fullName), type };
+    return { path: `toLabel(${str18(field3.fullName)})`, type };
+  return { path: str18(field3.fullName), type };
 }
 function listViewWhere(filters2, booleanFilter, fields) {
   const clauses = filters2.map((f) => {
-    let name = str17(f.field);
-    const op = str17(f.operation);
-    let values = str17(f.value).split(",").map((v) => v.trim());
+    let name = str18(f.field);
+    const op = str18(f.operation);
+    let values = str18(f.value).split(",").map((v) => v.trim());
     if (name === "RECORDTYPE") {
       name = "RecordType.DeveloperName";
       values = values.map((v) => v.split(".").pop() ?? v);
     }
-    const type = str17(fields.get(name.toLowerCase())?.type).toLowerCase();
+    const type = str18(fields.get(name.toLowerCase())?.type).toLowerCase();
     const literal3 = (v) => {
       if (type === "checkbox" || type === "boolean")
         return v === "1" || v.toLowerCase() === "true" ? "true" : "false";
@@ -29602,29 +29785,29 @@ function listViewWhere(filters2, booleanFilter, fields) {
 function picklistDefaults(rt) {
   const out = {};
   for (const p of arr4(rt.picklistValues)) {
-    const d = arr4(p.values).find((v) => v.isDefault === true || str17(v.isDefault) === "true");
-    if (d && str17(p.picklist) && str17(d.fullName)) out[str17(p.picklist)] = str17(d.fullName);
+    const d = arr4(p.values).find((v) => v.isDefault === true || str18(v.isDefault) === "true");
+    if (d && str18(p.picklist) && str18(d.fullName)) out[str18(p.picklist)] = str18(d.fullName);
   }
   return Object.keys(out).length ? { picklistDefaults: out } : {};
 }
 function buildObject(name, sobject2, ui, profile, tr = NO_TRANSLATION) {
   const visibleRts = new Map(
     arr4(profile.recordTypeVisibilities).map((v) => [
-      str17(v.recordType),
+      str18(v.recordType),
       v.visible === true || v.visible === "true"
     ])
   );
-  const recordTypes = arr4(sobject2.recordTypes).filter((rt) => rt.active !== false && visibleRts.get(`${name}.${str17(rt.fullName)}`) !== false).filter((rt, _i, all) => str17(rt.fullName) !== "Master" || all.length === 1).map((rt) => ({
-    name: str17(rt.fullName),
-    label: recordTypeLabel(tr, name, str17(rt.fullName), str17(rt.label)) || str17(rt.fullName),
-    layout: rt.layout ? str17(rt.layout) : null,
-    flexiPage: rt.flexiPage ? str17(rt.flexiPage) : null,
-    compactLayout: rt.compactLayoutAssignment ? str17(rt.compactLayoutAssignment) : sobject2.compactLayoutAssignment ? str17(sobject2.compactLayoutAssignment) : null,
+  const recordTypes = arr4(sobject2.recordTypes).filter((rt) => rt.active !== false && visibleRts.get(`${name}.${str18(rt.fullName)}`) !== false).filter((rt, _i, all) => str18(rt.fullName) !== "Master" || all.length === 1).map((rt) => ({
+    name: str18(rt.fullName),
+    label: recordTypeLabel(tr, name, str18(rt.fullName), str18(rt.label)) || str18(rt.fullName),
+    layout: rt.layout ? str18(rt.layout) : null,
+    flexiPage: rt.flexiPage ? str18(rt.flexiPage) : null,
+    compactLayout: rt.compactLayoutAssignment ? str18(rt.compactLayoutAssignment) : sobject2.compactLayoutAssignment ? str18(sobject2.compactLayoutAssignment) : null,
     ...picklistDefaults(rt)
   }));
-  const fields = new Map(arr4(sobject2.fields).map((f) => [str17(f.fullName).toLowerCase(), f]));
+  const fields = new Map(arr4(sobject2.fields).map((f) => [str18(f.fullName).toLowerCase(), f]));
   const theme = obj5(sobject2.themeInfo);
-  const listViews = Object.entries(obj5(ui.listViews)).filter(([k]) => k.startsWith(`${name}.`)).filter(([, v]) => str17(obj5(v).filterScope).toLowerCase() !== "mru").map(([key5, v]) => {
+  const listViews = Object.entries(obj5(ui.listViews)).filter(([k]) => k.startsWith(`${name}.`)).filter(([, v]) => str18(obj5(v).filterScope).toLowerCase() !== "mru").map(([key5, v]) => {
     const lv = obj5(v);
     const sharedTo = Object.fromEntries(
       Object.entries(obj5(lv.sharedTo)).map(
@@ -29637,42 +29820,42 @@ function buildObject(name, sobject2, ui, profile, tr = NO_TRANSLATION) {
       ).filter(([, names5]) => names5.length > 0)
     );
     return {
-      name: str17(lv.fullName),
-      label: str17(lv.label) || str17(lv.fullName),
-      columns: arr4(lv.columns).map((c) => str17(c.label) || str17(c.fullName)),
+      name: str18(lv.fullName),
+      label: str18(lv.label) || str18(lv.fullName),
+      columns: arr4(lv.columns).map((c) => str18(c.label) || str18(c.fullName)),
       ...Object.keys(sharedTo).length ? { sharedTo } : {},
       source: {
         fullName: key5,
-        columns: arr4(lv.columns).map((c) => str17(c.fullName)),
-        filterScope: lv.filterScope ? str17(lv.filterScope) : null,
+        columns: arr4(lv.columns).map((c) => str18(c.fullName)),
+        filterScope: lv.filterScope ? str18(lv.filterScope) : null,
         filters: arr4(lv.filters).map((f) => ({
-          field: str17(f.field),
-          operation: str17(f.operation),
-          value: str17(f.value)
+          field: str18(f.field),
+          operation: str18(f.operation),
+          value: str18(f.value)
         })),
-        booleanFilter: lv.booleanFilter ? str17(lv.booleanFilter) : null
+        booleanFilter: lv.booleanFilter ? str18(lv.booleanFilter) : null
       },
       query: {
         fields: arr4(lv.columns).map((c) => listViewField(c, fields)),
         where: listViewWhere(
           arr4(lv.filters),
-          lv.booleanFilter ? str17(lv.booleanFilter) : null,
+          lv.booleanFilter ? str18(lv.booleanFilter) : null,
           fields
         ),
-        mine: str17(lv.filterScope).toLowerCase() === "mine"
+        mine: str18(lv.filterScope).toLowerCase() === "mine"
       }
     };
   }).sort((a, b) => a.label < b.label ? -1 : a.label > b.label ? 1 : 0);
   return {
     name,
     // MetadataSobject.init: localize(label, translatedObject.label).
-    label: tr.objects[name]?.label || str17(sobject2.label) || name,
-    labelPlural: str17(sobject2.labelPlural) || name,
+    label: tr.objects[name]?.label || str18(sobject2.label) || name,
+    labelPlural: str18(sobject2.labelPlural) || name,
     recordTypes,
-    defaultCompactLayout: sobject2.compactLayoutAssignment ? str17(sobject2.compactLayoutAssignment) : null,
+    defaultCompactLayout: sobject2.compactLayoutAssignment ? str18(sobject2.compactLayoutAssignment) : null,
     listViews,
     defaultListView: defaultListView(listViews),
-    ...theme.color && /^https:\/\//.test(str17(theme.iconUrl)) ? { theme: { color: `#${str17(theme.color).replace(/^#/, "")}`, iconUrl: str17(theme.iconUrl) } } : {}
+    ...theme.color && /^https:\/\//.test(str18(theme.iconUrl)) ? { theme: { color: `#${str18(theme.color).replace(/^#/, "")}`, iconUrl: str18(theme.iconUrl) } } : {}
   };
 }
 function defaultListView(views) {
@@ -29685,21 +29868,21 @@ function multiEntityFor(name, rt, files, profile, available) {
   const other = files.sobjects[cfg.with];
   const otherRts = arr4(other?.recordTypes);
   const isDefault = (r) => arr4(profile.recordTypeVisibilities).some(
-    (v) => str17(v.recordType) === `${cfg.with}.${str17(r.fullName)}` && (v.default === true || v.isDefault === true || str17(v.default) === "true")
+    (v) => str18(v.recordType) === `${cfg.with}.${str18(r.fullName)}` && (v.default === true || v.isDefault === true || str18(v.default) === "true")
   );
-  const match = otherRts.find((r) => str17(r.fullName) === rt.name);
-  const pick2 = match ?? otherRts.find(isDefault) ?? otherRts.find((r) => str17(r.fullName) === "Master");
-  const layout = pick2?.layout ? str17(pick2.layout) : "";
+  const match = otherRts.find((r) => str18(r.fullName) === rt.name);
+  const pick2 = match ?? otherRts.find(isDefault) ?? otherRts.find((r) => str18(r.fullName) === "Master");
+  const layout = pick2?.layout ? str18(pick2.layout) : "";
   if (!other || available && !available.has(cfg.with) || !layout || !rt.layout) {
     return {
       layouts: [],
       error: `MultiEntityRecordView configuration error. No access to the following entities: ${!rt.layout ? name : cfg.with}`
     };
   }
-  const label2 = str17(pick2?.label) || str17(pick2?.fullName);
+  const label2 = str18(pick2?.label) || str18(pick2?.fullName);
   return {
     layouts: cfg.withFirst ? [layout, rt.layout] : [rt.layout, layout],
-    note: match ? void 0 : `${str17(other.label) || cfg.with} sections use its ${label2} record type; the app uses the linked record's own record type.`
+    note: match ? void 0 : `${str18(other.label) || cfg.with} sections use its ${label2} record type; the app uses the linked record's own record type.`
   };
 }
 function previewObjects(tabs, files) {
@@ -29729,11 +29912,11 @@ function buildSnapshot(raw, meta) {
     return o.shown;
   };
   for (const t of Object.values(files.nav)) {
-    const fullName = str17(t.fullName);
-    if (fullName) note(`tab:${fullName}`, (x) => tabTextOrigin(x, fullName, str17(t.label)));
+    const fullName = str18(t.fullName);
+    if (fullName) note(`tab:${fullName}`, (x) => tabTextOrigin(x, fullName, str18(t.label)));
   }
   const labelField = (sobject2) => (f) => note(
-    `field:${sobject2}:${(str17(f.fullName) || str17(f.field)).toLowerCase()}`,
+    `field:${sobject2}:${(str18(f.fullName) || str18(f.field)).toLowerCase()}`,
     (x) => fieldOrigin(x, files, sobject2, f)
   );
   const flexiPages = obj5(files.ui.flexiPages);
@@ -29774,14 +29957,14 @@ function buildSnapshot(raw, meta) {
     );
     for (const c of compactNames) {
       const cl = obj5(compact[`${name}.${c}`] ?? compact[c]);
-      const shown2 = arr4(cl.fields).filter((f) => str17(f.fullName).toLowerCase() !== "name");
+      const shown2 = arr4(cl.fields).filter((f) => str18(f.fullName).toLowerCase() !== "name");
       compactLayouts[`${name}.${c}`] = shown2.map(labelField(name));
       compactFields2[`${name}.${c}`] = shown2.map(
         (f) => recordFieldSpec(f, labelField(name)(f), picklistLabelsFor(tr, name, f))
       );
       compactSources[`${name}.${c}`] = {
         fullName: `${name}.${c}`,
-        fields: arr4(cl.fields).map((f) => str17(f.fullName)).filter((f) => f)
+        fields: arr4(cl.fields).map((f) => str18(f.fullName)).filter((f) => f)
       };
     }
     for (const rt of o.recordTypes) {
@@ -29807,7 +29990,7 @@ function buildSnapshot(raw, meta) {
   for (const n2 of dashboardNames({ home, pages }))
     if (describes[n2]) dashboards[n2] = dashboardFromDescribe(obj5(describes[n2]));
   const sync = Object.fromEntries(
-    Object.entries(files.db).map(([table, entry]) => [table, str17(obj5(entry).WhereSoql).trim()])
+    Object.entries(files.db).map(([table, entry]) => [table, str18(obj5(entry).WhereSoql).trim()])
   );
   return {
     profile: meta.profile,
@@ -29840,30 +30023,30 @@ function languageInfo(files, requested) {
 function buildReportTree(folders, reports, salesChart) {
   const byTitle2 = (a, b) => a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
   const report = (r) => {
-    const format = str17(r.Format).toLowerCase();
+    const format = str18(r.Format).toLowerCase();
     return {
       kind: "report",
-      title: str17(r.Name),
-      description: str17(r.Description) || void 0,
+      title: str18(r.Name),
+      description: str18(r.Description) || void 0,
       native: format.includes("summary") || format.includes("tabular"),
-      ...str17(r.Id) ? { id: str17(r.Id), format: str17(r.Format) } : {},
+      ...str18(r.Id) ? { id: str18(r.Id), format: str18(r.Format) } : {},
       children: []
     };
   };
   const build2 = (f, kind) => ({
     kind,
-    title: str17(f.Name),
+    title: str18(f.Name),
     children: [
-      ...reports.filter((r) => str17(r.FolderName) === str17(f.Name)).map(report),
-      ...folders.filter((c) => str17(c.ParentId) && str17(c.ParentId) === str17(f.Id)).map((c) => build2(c, "folder"))
+      ...reports.filter((r) => str18(r.FolderName) === str18(f.Name)).map(report),
+      ...folders.filter((c) => str18(c.ParentId) && str18(c.ParentId) === str18(f.Id)).map((c) => build2(c, "folder"))
     ].sort(byTitle2)
   });
   const sections2 = [
-    ...reports.filter((r) => !str17(r.FolderName)).map(report),
-    ...folders.filter((f) => !str17(f.ParentId) && str17(f.Name)).map((f) => build2(f, "section"))
+    ...reports.filter((r) => !str18(r.FolderName)).map(report),
+    ...folders.filter((f) => !str18(f.ParentId) && str18(f.Name)).map((f) => build2(f, "section"))
   ];
   for (const name of ["Private Reports", "Public Reports"]) {
-    const children2 = reports.filter((r) => str17(r.FolderName) === name).map(report);
+    const children2 = reports.filter((r) => str18(r.FolderName) === name).map(report);
     if (children2.length) sections2.push({ kind: "section", title: name, children: children2 });
   }
   const out = sections2.sort(byTitle2);
@@ -29892,9 +30075,9 @@ function dashboardFromDescribe(describe) {
   const layout = obj5(describe.layout);
   const cells = arr4(layout.components);
   return {
-    id: str17(describe.id),
-    title: str17(describe.name),
-    sharedResults: str17(describe.dashboardType) === "SpecifiedUser",
+    id: str18(describe.id),
+    title: str18(describe.name),
+    sharedResults: str18(describe.dashboardType) === "SpecifiedUser",
     numColumns: Number(layout.numColumns) || 12,
     rowHeight: Number(layout.rowHeight) || 36,
     components: arr4(describe.components).map((c, i) => {
@@ -29902,16 +30085,16 @@ function dashboardFromDescribe(describe) {
       const props = obj5(c.properties);
       const vis = obj5(props.visualizationProperties);
       return {
-        id: str17(c.id),
-        title: str17(c.header),
-        subtitle: str17(c.title),
-        chart: str17(props.visualizationType),
-        groupBy: str17(vis.groupByType),
+        id: str18(c.id),
+        title: str18(c.header),
+        subtitle: str18(c.title),
+        chart: str18(props.visualizationType),
+        groupBy: str18(vis.groupByType),
         column: Number(cell3.column) || 0,
         row: Number(cell3.row) || 0,
         colspan: Number(cell3.colspan) || 1,
         rowspan: Number(cell3.rowspan) || 1,
-        legend: str17(vis.legendPosition),
+        legend: str18(vis.legendPosition),
         showValues: vis.showValues === true,
         showTotal: vis.showTotal === true,
         combineSmall: vis.combineSmallGroups === true
@@ -29922,37 +30105,37 @@ function dashboardFromDescribe(describe) {
 function dashboardData(result2) {
   const meta = obj5(result2.reportMetadata);
   const info = obj5(obj5(result2.reportExtendedMetadata).aggregateColumnInfo);
-  const measures = arr4(meta.aggregates).map((a) => str17(obj5(info[str17(a)]).label) || str17(a));
+  const measures = arr4(meta.aggregates).map((a) => str18(obj5(info[str18(a)]).label) || str18(a));
   const facts = obj5(result2.factMap);
   const fact = (key5, i) => obj5(arr4(obj5(facts[`${key5}!T`]).aggregates)[i]);
   const outer = arr4(obj5(result2.groupingsDown).groupings);
-  const categories = outer.map((g) => str17(g.label));
-  const total = str17(fact("T", 0).label) || void 0;
-  const nested3 = outer.some((g) => arr4(g.groupings).length > 0);
-  if (!nested3) {
+  const categories = outer.map((g) => str18(g.label));
+  const total = str18(fact("T", 0).label) || void 0;
+  const nested4 = outer.some((g) => arr4(g.groupings).length > 0);
+  if (!nested4) {
     const series = measures.map((label2, i) => ({
       label: label2,
       values: outer.map(
-        (g) => typeof fact(str17(g.key), i).value === "number" ? fact(str17(g.key), i).value : null
+        (g) => typeof fact(str18(g.key), i).value === "number" ? fact(str18(g.key), i).value : null
       ),
-      labels: outer.map((g) => str17(fact(str17(g.key), i).label))
+      labels: outer.map((g) => str18(fact(str18(g.key), i).label))
     }));
     return { measures, categories, grouped: false, series, total };
   }
   const byLabel = /* @__PURE__ */ new Map();
   outer.forEach((g, i) => {
     for (const inner of arr4(g.groupings)) {
-      const label2 = str17(inner.label);
+      const label2 = str18(inner.label);
       if (!byLabel.has(label2))
         byLabel.set(label2, {
           label: label2,
           values: categories.map(() => null),
           labels: categories.map(() => "")
         });
-      const f = fact(str17(inner.key), 0);
+      const f = fact(str18(inner.key), 0);
       const s11 = byLabel.get(label2);
       s11.values[i] = typeof f.value === "number" ? f.value : null;
-      s11.labels[i] = str17(f.label);
+      s11.labels[i] = str18(f.label);
     }
   });
   return { measures, categories, grouped: true, series: [...byLabel.values()], total };
@@ -29976,13 +30159,13 @@ async function withDashboardData(dashboards, org, track) {
         "Reading this dashboard"
       );
       if (!res.success || !res.data) throw new Error(res.error || "no data returned");
-      const data2 = new Map(arr4(res.data.componentData).map((c) => [str17(c.componentId), c]));
+      const data2 = new Map(arr4(res.data.componentData).map((c) => [str18(c.componentId), c]));
       let refreshedAt;
       const components = d.components.map((c) => {
         const cd = data2.get(c.id);
         const result2 = obj5(cd?.reportResult);
-        if (!cd || str17(obj5(cd.status).componentDataStatus) !== "DATA" || !result2.factMap) return c;
-        refreshedAt ??= str17(obj5(cd.status).refreshDate) || void 0;
+        if (!cd || str18(obj5(cd.status).componentDataStatus) !== "DATA" || !result2.factMap) return c;
+        refreshedAt ??= str18(obj5(cd.status).refreshDate) || void 0;
         return { ...c, data: dashboardData(result2) };
       });
       out[name] = { ...d, components, refreshedAt };
@@ -30024,7 +30207,7 @@ function applyListViewSharing(core, viewer) {
   return { ...core, objects };
 }
 async function latestCache(profile, org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, Status, Profile.Name, LastModifiedDate, MetadataDocument.LatestPublishedVersionId, MetadataDocument.ContentSize
      FROM LifeSciMobileMetadataRecord
      WHERE ParentMobileMetadataRecId != null AND MetadataDocumentId != null AND Profile.Name = ${soqlString3(profile)}
@@ -30033,15 +30216,15 @@ async function latestCache(profile, org) {
     false,
     { allowTruncated: true }
   );
-  const mine = rows4.filter((r) => ieq(str17(obj5(r.Profile).Name), profile));
+  const mine = rows5.filter((r) => ieq(str18(obj5(r.Profile).Name), profile));
   const pick2 = mine.find((r) => r.Status === "Active") ?? mine[0];
   if (!pick2) return null;
   const doc = obj5(pick2.MetadataDocument);
   return {
-    recordId: str17(pick2.Id),
-    name: str17(pick2.Name),
-    contentVersionId: str17(doc.LatestPublishedVersionId),
-    generatedAt: str17(pick2.LastModifiedDate),
+    recordId: str18(pick2.Id),
+    name: str18(pick2.Name),
+    contentVersionId: str18(doc.LatestPublishedVersionId),
+    generatedAt: str18(pick2.LastModifiedDate),
     sizeBytes: typeof doc.ContentSize === "number" ? doc.ContentSize : null
   };
 }
@@ -30122,29 +30305,29 @@ async function assignedSets(userIds, org) {
   const sets = /* @__PURE__ */ new Map();
   const ids = userIds.filter((id2) => ID_PATTERN.test(id2));
   for (let i = 0; i < ids.length; i += 200) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT AssigneeId, PermissionSet.Name, PermissionSet.NamespacePrefix FROM PermissionSetAssignment
        WHERE PermissionSet.IsOwnedByProfile = false AND AssigneeId IN (${inList(ids.slice(i, i + 200))})`,
       org
     );
-    for (const a of rows4) {
+    for (const a of rows5) {
       const ps = obj5(a.PermissionSet);
-      const ns3 = str17(ps.NamespacePrefix);
-      const list2 = sets.get(str17(a.AssigneeId)) ?? [];
-      list2.push(ns3 ? `${ns3}__${str17(ps.Name)}` : str17(ps.Name));
-      sets.set(str17(a.AssigneeId), list2);
+      const ns3 = str18(ps.NamespacePrefix);
+      const list2 = sets.get(str18(a.AssigneeId)) ?? [];
+      list2.push(ns3 ? `${ns3}__${str18(ps.Name)}` : str18(ps.Name));
+      sets.set(str18(a.AssigneeId), list2);
     }
   }
   return sets;
 }
 function toProfileUser(u, sets) {
   return {
-    id: str17(u.Id),
-    name: str17(u.Name),
-    lastLogin: str17(u.LastLoginDate),
+    id: str18(u.Id),
+    name: str18(u.Name),
+    lastLogin: str18(u.LastLoginDate),
     // Only used to build a file name inside the ZIP.
-    language: LANGUAGE.test(str17(u.LanguageLocaleKey)) ? str17(u.LanguageLocaleKey) : DEFAULT_LANGUAGE,
-    permissionSets: (sets.get(str17(u.Id)) ?? []).sort()
+    language: LANGUAGE.test(str18(u.LanguageLocaleKey)) ? str18(u.LanguageLocaleKey) : DEFAULT_LANGUAGE,
+    permissionSets: (sets.get(str18(u.Id)) ?? []).sort()
   };
 }
 async function profileUsers(profile, org) {
@@ -30154,32 +30337,32 @@ async function profileUsers(profile, org) {
     false,
     { allowTruncated: true }
   );
-  const rows4 = result2.records;
-  const total = Math.max(result2.totalSize ?? rows4.length, rows4.length);
+  const rows5 = result2.records;
+  const total = Math.max(result2.totalSize ?? rows5.length, rows5.length);
   const sets = await assignedSets(
-    rows4.map((u) => str17(u.Id)),
+    rows5.map((u) => str18(u.Id)),
     org
   );
-  return { users: rows4.map((u) => toProfileUser(u, sets)), total, truncated: total > rows4.length };
+  return { users: rows5.map((u) => toProfileUser(u, sets)), total, truncated: total > rows5.length };
 }
 async function profileUserById(profile, id2, org) {
   if (!ID_PATTERN.test(id2)) return void 0;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, LastLoginDate, LanguageLocaleKey FROM User WHERE Id = '${id2}' AND IsActive = true AND Profile.Name = ${soqlString3(profile)}`,
     org
   );
-  return rows4[0] ? toProfileUser(rows4[0], await assignedSets([id2], org)) : void 0;
+  return rows5[0] ? toProfileUser(rows5[0], await assignedSets([id2], org)) : void 0;
 }
 async function searchProfileUsers(profile, text12, org, limit = 50) {
   const term = text12.trim();
   if (!term) return [];
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name FROM User WHERE IsActive = true AND Profile.Name = ${soqlString3(profile)} AND Name LIKE '%${likeEscape(term)}%' ORDER BY Name LIMIT ${Math.max(1, Math.min(limit, 200))}`,
     org,
     false,
     { allowTruncated: true }
   );
-  return rows4.map((u) => ({ id: str17(u.Id), name: str17(u.Name) }));
+  return rows5.map((u) => ({ id: str18(u.Id), name: str18(u.Name) }));
 }
 function defaultUser(users) {
   const counts2 = /* @__PURE__ */ new Map();
@@ -30197,7 +30380,7 @@ async function availableTablesFor(profile, sobjects, org) {
       org,
       true
     );
-    const active2 = new Set(synced.map((r) => str17(r.ObjectValue) || str17(r.TextValue)));
+    const active2 = new Set(synced.map((r) => str18(r.ObjectValue) || str18(r.TextValue)));
     const candidates = sobjects.filter((s11) => active2.has(s11));
     if (!candidates.length) return () => /* @__PURE__ */ new Set();
     const list2 = inList(candidates);
@@ -30215,15 +30398,15 @@ async function availableTablesFor(profile, sobjects, org) {
         org
       )
     ]);
-    const hasPermissions = new Set(permissionable.map((r) => str17(r.SobjectType)));
+    const hasPermissions = new Set(permissionable.map((r) => str18(r.SobjectType)));
     const fromProfile = /* @__PURE__ */ new Set();
     const fromSet = /* @__PURE__ */ new Map();
     for (const r of reads) {
       const ps = obj5(r.Parent);
-      if (ps.IsOwnedByProfile === true) fromProfile.add(str17(r.SobjectType));
+      if (ps.IsOwnedByProfile === true) fromProfile.add(str18(r.SobjectType));
       else {
-        const name = str17(ps.NamespacePrefix) ? `${str17(ps.NamespacePrefix)}__${str17(ps.Name)}` : str17(ps.Name);
-        fromSet.set(name, (fromSet.get(name) ?? /* @__PURE__ */ new Set()).add(str17(r.SobjectType)));
+        const name = str18(ps.NamespacePrefix) ? `${str18(ps.NamespacePrefix)}__${str18(ps.Name)}` : str18(ps.Name);
+        fromSet.set(name, (fromSet.get(name) ?? /* @__PURE__ */ new Set()).add(str18(r.SobjectType)));
       }
     }
     return (permissionSets) => {
@@ -30242,13 +30425,13 @@ async function ancestors(sobject2, parentField, fields, ids, org) {
   const seen = /* @__PURE__ */ new Map();
   let frontier = ids.filter((id2) => ID_PATTERN.test(id2));
   for (let depth = 0; frontier.length && depth < 20; depth++) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Id, ${parentField}, ${fields} FROM ${sobject2} WHERE Id IN (${inList(frontier)})`,
       org
     );
-    for (const r of rows4) seen.set(str17(r.Id), r);
+    for (const r of rows5) seen.set(str18(r.Id), r);
     frontier = [
-      ...new Set(rows4.map((r) => str17(r[parentField])).filter((id2) => id2 && !seen.has(id2)))
+      ...new Set(rows5.map((r) => str18(r[parentField])).filter((id2) => id2 && !seen.has(id2)))
     ];
   }
   return [...seen.values()];
@@ -30282,10 +30465,10 @@ async function viewerReports(userId, salesChart, org, note) {
         );
     }
     const readable3 = /* @__PURE__ */ new Set();
-    const ids = folders.map((f) => str17(f.Id)).filter((id2) => ID_PATTERN.test(id2));
+    const ids = folders.map((f) => str18(f.Id)).filter((id2) => ID_PATTERN.test(id2));
     const chunks8 = [];
     for (let i = 0; i < ids.length; i += 200) chunks8.push(ids.slice(i, i + 200));
-    for (const rows4 of await Promise.all(
+    for (const rows5 of await Promise.all(
       chunks8.map(
         (c) => query(
           `SELECT RecordId, HasReadAccess FROM UserRecordAccess WHERE UserId = '${userId}' AND RecordId IN (${inList(c)})`,
@@ -30293,11 +30476,11 @@ async function viewerReports(userId, salesChart, org, note) {
         )
       )
     )) {
-      for (const r of rows4) if (r.HasReadAccess === true) readable3.add(str17(r.RecordId));
+      for (const r of rows5) if (r.HasReadAccess === true) readable3.add(str18(r.RecordId));
     }
-    const visibleFolders = folders.filter((f) => readable3.has(str17(f.Id)));
+    const visibleFolders = folders.filter((f) => readable3.has(str18(f.Id)));
     const visibleReports = reports.filter((r) => {
-      const owner = str17(r.OwnerId);
+      const owner = str18(r.OwnerId);
       return readable3.has(owner) || owner === userId || owner.startsWith("00D");
     });
     return buildReportTree(visibleFolders, visibleReports, salesChart);
@@ -30313,9 +30496,9 @@ async function viewerSharing(userId, org) {
         org
       )
     ]);
-    const roleId = str17(users[0]?.UserRoleId);
+    const roleId = str18(users[0]?.UserRoleId);
     const roles = roleId ? await ancestors("UserRole", "ParentRoleId", "DeveloperName", [roleId], org) : [];
-    const ownTerritories = assignments.map((a) => str17(a.Territory2Id));
+    const ownTerritories = assignments.map((a) => str18(a.Territory2Id));
     const territories = await ancestors(
       "Territory2",
       "ParentTerritory2Id",
@@ -30323,9 +30506,9 @@ async function viewerSharing(userId, org) {
       ownTerritories,
       org
     );
-    const territoryName = (t) => `${str17(obj5(t.Territory2Model).DeveloperName)}.${str17(t.DeveloperName)}`;
-    const roleIds = roles.map((r) => str17(r.Id));
-    const territoryIds = territories.map((t) => str17(t.Id));
+    const territoryName = (t) => `${str18(obj5(t.Territory2Model).DeveloperName)}.${str18(t.DeveloperName)}`;
+    const roleIds = roles.map((r) => str18(r.Id));
+    const territoryIds = territories.map((t) => str18(t.Id));
     const clauses = [
       roleId && `(Type = 'Role' AND RelatedId = '${roleId}')`,
       roleIds.length && `(Type IN ('RoleAndSubordinates','RoleAndSubordinatesInternal') AND RelatedId IN (${inList(roleIds)}))`,
@@ -30334,29 +30517,29 @@ async function viewerSharing(userId, org) {
     ].filter(Boolean);
     const implicit = clauses.length ? await query(`SELECT Id FROM Group WHERE ${clauses.join(" OR ")}`, org) : [];
     const groups = /* @__PURE__ */ new Set();
-    const seen = /* @__PURE__ */ new Set([userId, ...implicit.map((g) => str17(g.Id))]);
+    const seen = /* @__PURE__ */ new Set([userId, ...implicit.map((g) => str18(g.Id))]);
     let frontier = [...seen];
     for (let depth = 0; frontier.length && depth < 10; depth++) {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT GroupId, Group.DeveloperName, Group.Type FROM GroupMember WHERE UserOrGroupId IN (${inList(frontier)})`,
         org
       );
       frontier = [];
-      for (const m of rows4) {
+      for (const m of rows5) {
         const g = obj5(m.Group);
-        if (g.Type === "Regular" && str17(g.DeveloperName)) groups.add(str17(g.DeveloperName));
-        if (!seen.has(str17(m.GroupId))) {
-          seen.add(str17(m.GroupId));
-          frontier.push(str17(m.GroupId));
+        if (g.Type === "Regular" && str18(g.DeveloperName)) groups.add(str18(g.DeveloperName));
+        if (!seen.has(str18(m.GroupId))) {
+          seen.add(str18(m.GroupId));
+          frontier.push(str18(m.GroupId));
         }
       }
     }
     return {
-      role: str17(obj5(users[0]?.UserRole).DeveloperName) || null,
-      roleAndAbove: new Set(roles.map((r) => str17(r.DeveloperName))),
+      role: str18(obj5(users[0]?.UserRole).DeveloperName) || null,
+      roleAndAbove: new Set(roles.map((r) => str18(r.DeveloperName))),
       groups,
       territories: new Set(
-        territories.filter((t) => ownTerritories.includes(str17(t.Id))).map(territoryName)
+        territories.filter((t) => ownTerritories.includes(str18(t.Id))).map(territoryName)
       ),
       territoryAndAbove: new Set(territories.map(territoryName))
     };
@@ -30377,7 +30560,7 @@ async function viewerConfig(categories, userId, org) {
     query(`SELECT ProfileId FROM User WHERE Id = '${userId}'`, org)
   ]);
   if (!records.length) return out;
-  const ids = inList(records.map((r) => str17(r.Id)));
+  const ids = inList(records.map((r) => str18(r.Id)));
   const [values, assignments] = await Promise.all([
     query(
       `SELECT LifeSciConfigRecordId, FieldName, DataType, ${FV_COLUMNS.join(", ")} FROM LifeSciConfigFieldValue WHERE LifeSciConfigRecordId IN (${ids})`,
@@ -30390,17 +30573,17 @@ async function viewerConfig(categories, userId, org) {
       true
     )
   ]);
-  const owners = [userId, str17(users[0]?.ProfileId)].filter(Boolean);
-  const assignedTo2 = (id2) => assignments.filter((a) => str17(a.LifeSciConfigRecordId) === id2).map((a) => str17(a.AssignedToId));
+  const owners = [userId, str18(users[0]?.ProfileId)].filter(Boolean);
+  const assignedTo2 = (id2) => assignments.filter((a) => str18(a.LifeSciConfigRecordId) === id2).map((a) => str18(a.AssignedToId));
   for (const category of categories) {
-    const mine = records.filter((r) => str17(obj5(r.LifeSciConfigCategory).Category) === category);
+    const mine = records.filter((r) => str18(obj5(r.LifeSciConfigCategory).Category) === category);
     const pick2 = owners.map(
-      (o) => mine.find((r) => assignedTo2(str17(r.Id)).some((a) => a.startsWith(o.slice(0, 15))))
+      (o) => mine.find((r) => assignedTo2(str18(r.Id)).some((a) => a.startsWith(o.slice(0, 15))))
     ).find(Boolean) ?? mine.find((r) => r.IsOrgLevel === true);
     if (!pick2) continue;
     const fields = {};
-    for (const v of values.filter((x) => str17(x.LifeSciConfigRecordId) === str17(pick2.Id))) {
-      fields[str17(v.FieldName)] = str17(v.DataType).toUpperCase() === "BOOLEAN" ? v.HasBooleanValue === true : FV_COLUMNS.filter((c) => c !== "HasBooleanValue").map((c) => v[c]).find((x) => x != null) ?? null;
+    for (const v of values.filter((x) => str18(x.LifeSciConfigRecordId) === str18(pick2.Id))) {
+      fields[str18(v.FieldName)] = str18(v.DataType).toUpperCase() === "BOOLEAN" ? v.HasBooleanValue === true : FV_COLUMNS.filter((c) => c !== "HasBooleanValue").map((c) => v[c]).find((x) => x != null) ?? null;
     }
     out[category] = fields;
   }
@@ -30410,15 +30593,15 @@ async function viewerScreens(core, userId, org, track, repLogin) {
   if (!userId) return {};
   track.plan(["lists", "screens", "records"]);
   const notes = [];
-  const note = (message) => {
-    if (!notes.includes(message)) notes.push(message);
+  const note = (message2) => {
+    if (!notes.includes(message2)) notes.push(message2);
   };
   const rep = repLogin ? await openRepReads(repLogin, userId, note) : void 0;
   const readOrg = rep?.org ?? org;
   const dataSource = rep ? "rep" : "admin";
   const recordNotes = [];
-  const recordNote = (message) => {
-    if (!recordNotes.includes(message)) recordNotes.push(message);
+  const recordNote = (message2) => {
+    if (!recordNotes.includes(message2)) recordNotes.push(message2);
   };
   const listsRun = track.run("lists", () => viewerLists(core, userId, org, track, readOrg));
   const screensRun = track.run(
@@ -30466,7 +30649,7 @@ async function viewerScreens(core, userId, org, track, repLogin) {
     ) : void 0;
   });
   const [listResult, screens, records] = await Promise.all([listsRun, screensRun, recordsRun]);
-  for (const message of recordNotes) note(message);
+  for (const message2 of recordNotes) note(message2);
   if (rep) forgetTokenOrg(rep.org);
   const lists = listResult?.data;
   const listErrors = listResult && Object.keys(listResult.errors).length ? listResult.errors : void 0;
@@ -30498,22 +30681,22 @@ async function openRepReads(login, userId, note) {
   return void 0;
 }
 async function viewerContext(core, userId, org, note, readOrg = org) {
-  const soft = (what) => (err) => {
+  const soft2 = (what) => (err) => {
     if (isScaleError(err)) note(`${what}: ${reason(err)}`);
     return [];
   };
   const [users, assignments] = await Promise.all([
     query(`SELECT TimeZoneSidKey, LocaleSidKey FROM User WHERE Id = '${userId}'`, org).catch(
-      soft("The rep's time zone and locale (UTC and en-US used)")
+      soft2("The rep's time zone and locale (UTC and en-US used)")
     ),
     query(
       `SELECT Territory2Id, Territory2.Name FROM UserTerritory2Association WHERE UserId = '${userId}' AND Territory2.Territory2Model.State = 'Active'`,
       org
-    ).catch(soft("The rep's territories (screens read as if they had none)"))
+    ).catch(soft2("The rep's territories (screens read as if they had none)"))
   ]);
   const territories = assignments.map((a) => ({
-    id: str17(a.Territory2Id),
-    name: str17(obj5(a.Territory2).Name)
+    id: str18(a.Territory2Id),
+    name: str18(obj5(a.Territory2).Name)
   }));
   return {
     core,
@@ -30523,8 +30706,8 @@ async function viewerContext(core, userId, org, note, readOrg = org) {
     source: readOrg === org ? "admin" : "rep",
     territories,
     format: {
-      timeZone: str17(users[0]?.TimeZoneSidKey) || "UTC",
-      locale: (str17(users[0]?.LocaleSidKey) || "en_US").replace(/_/g, "-")
+      timeZone: str18(users[0]?.TimeZoneSidKey) || "UTC",
+      locale: (str18(users[0]?.LocaleSidKey) || "en_US").replace(/_/g, "-")
     },
     scope: syncScope(core, userId, territories),
     config: (categories) => viewerConfig(categories, userId, org),
@@ -30597,12 +30780,12 @@ async function viewerLists(core, userId, org, track, readOrg = org) {
     ).catch(() => [])
   ]);
   const format = {
-    timeZone: str17(users[0]?.TimeZoneSidKey) || "UTC",
-    locale: (str17(users[0]?.LocaleSidKey) || "en_US").replace(/_/g, "-")
+    timeZone: str18(users[0]?.TimeZoneSidKey) || "UTC",
+    locale: (str18(users[0]?.LocaleSidKey) || "en_US").replace(/_/g, "-")
   };
   const territories = assignments.map((a) => ({
-    id: str17(a.Territory2Id),
-    name: str17(obj5(a.Territory2).Name)
+    id: str18(a.Territory2Id),
+    name: str18(obj5(a.Territory2).Name)
   }));
   const scope2 = syncScope(core, userId, territories);
   const out = {};
@@ -30617,8 +30800,8 @@ async function viewerLists(core, userId, org, track, readOrg = org) {
       p = dataPath2(readOrg, `/sobjects/${name}/listviews`).then((path25) => apiRequest(path25, "GET", void 0, readOrg)).then(
         (res) => new Map(
           arr4(res.success ? res.data?.listviews : []).map((l) => [
-            str17(l.developerName),
-            str17(l.describeUrl)
+            str18(l.developerName),
+            str18(l.describeUrl)
           ])
         ),
         () => /* @__PURE__ */ new Map()
@@ -30641,7 +30824,7 @@ async function viewerLists(core, userId, org, track, readOrg = org) {
     const url = (await urlsFor(name)).get(lv.name);
     if (url?.startsWith("/services/data/")) {
       const d = await apiRequest(url, "GET", void 0, readOrg);
-      const soql6 = d.success ? str17(d.data?.query) : "";
+      const soql6 = d.success ? str18(d.data?.query) : "";
       if (soql6) {
         const m = /\sWHERE\s([\s\S]*?)(?:\sORDER BY\s([\s\S]*))?$/i.exec(
           soql6.replace(/\sUSING SCOPE \w+/i, "")
@@ -30649,7 +30832,7 @@ async function viewerLists(core, userId, org, track, readOrg = org) {
         const o = /\sORDER BY\s([\s\S]*)$/i.exec(soql6);
         where3 = m?.[1]?.trim() ?? "";
         orderBy = o?.[1]?.trim() ?? "";
-        mine = str17(d.data?.scope).toLowerCase() === "mine";
+        mine = str18(d.data?.scope).toLowerCase() === "mine";
       }
     }
     if (where3 === null) {
@@ -30676,12 +30859,12 @@ async function viewerLists(core, userId, org, track, readOrg = org) {
     const unsynced = await unsyncedReferences(records, fields, scope2, readOrg);
     const cell3 = (r, f) => {
       if (!f) return "";
-      if (f.ref && unsynced.has(str17(pathValue(r, f.ref.idPath)))) return "";
+      if (f.ref && unsynced.has(str18(pathValue(r, f.ref.idPath)))) return "";
       return listCell(pathValue(r, f.path), f.type, format);
     };
     out[key5] = {
       count: total,
-      rows: records.map((r) => ({ id: str17(r.Id), cells: q2.fields.map((f) => cell3(r, f)) }))
+      rows: records.map((r) => ({ id: str18(r.Id), cells: q2.fields.map((f) => cell3(r, f)) }))
     };
   };
   await runPool(tasks, LIST_CONCURRENCY, async ({ object: object3, view }) => {
@@ -30723,7 +30906,7 @@ async function unsyncedReferences(records, fields, scope2, org) {
     if (!f.ref) continue;
     const ids = byObject.get(f.ref.object) ?? /* @__PURE__ */ new Set();
     for (const r of records) {
-      const id2 = str17(pathValue(r, f.ref.idPath));
+      const id2 = str18(pathValue(r, f.ref.idPath));
       if (ID_PATTERN.test(id2)) ids.add(id2);
     }
     byObject.set(f.ref.object, ids);
@@ -30740,7 +30923,7 @@ async function unsyncedReferences(records, fields, scope2, org) {
         org
       ).catch(() => null);
       if (!found) return;
-      const kept = new Set(found.map((r) => str17(r.Id)));
+      const kept = new Set(found.map((r) => str18(r.Id)));
       for (const id2 of ids) if (!kept.has(id2)) unsynced.add(id2);
     })
   );
@@ -30764,8 +30947,8 @@ function listCell(value4, type, format) {
     case "boolean":
       return value4 === true || value4 === "true" ? "Yes" : "No";
     case "datetime": {
-      const d = new Date(str17(value4));
-      if (Number.isNaN(d.getTime())) return str17(value4);
+      const d = new Date(str18(value4));
+      if (Number.isNaN(d.getTime())) return str18(value4);
       const date3 = new Intl.DateTimeFormat(locale, {
         dateStyle: "medium",
         timeZone: format.timeZone
@@ -30777,19 +30960,19 @@ function listCell(value4, type, format) {
       return locale.startsWith("en") ? `${date3} at ${time3}` : `${date3}, ${time3}`;
     }
     case "date": {
-      const d = /* @__PURE__ */ new Date(`${str17(value4).slice(0, 10)}T00:00:00Z`);
-      return Number.isNaN(d.getTime()) ? str17(value4) : new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(d);
+      const d = /* @__PURE__ */ new Date(`${str18(value4).slice(0, 10)}T00:00:00Z`);
+      return Number.isNaN(d.getTime()) ? str18(value4) : new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(d);
     }
     case "time": {
-      const d = /* @__PURE__ */ new Date(`1970-01-01T${str17(value4).replace(/Z$/, "")}Z`);
-      return Number.isNaN(d.getTime()) ? str17(value4) : new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" }).format(d);
+      const d = /* @__PURE__ */ new Date(`1970-01-01T${str18(value4).replace(/Z$/, "")}Z`);
+      return Number.isNaN(d.getTime()) ? str18(value4) : new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" }).format(d);
     }
     case "percent":
-      return typeof value4 === "number" ? `${value4.toLocaleString(locale)}%` : str17(value4);
+      return typeof value4 === "number" ? `${value4.toLocaleString(locale)}%` : str18(value4);
     case "currency":
-      return typeof value4 === "number" ? value4.toLocaleString(locale, { style: "currency", currency: "USD" }) : str17(value4);
+      return typeof value4 === "number" ? value4.toLocaleString(locale, { style: "currency", currency: "USD" }) : str18(value4);
     default:
-      return typeof value4 === "number" ? value4.toLocaleString(locale) : str17(value4);
+      return typeof value4 === "number" ? value4.toLocaleString(locale) : str18(value4);
   }
 }
 function dirSize(dir) {
@@ -30972,7 +31155,7 @@ async function buildSnapshots(input) {
     );
     const tabObjects = [
       .../* @__PURE__ */ new Set([
-        ...Object.values(files.nav).map((t) => str17(t.sobjectName)).filter(Boolean),
+        ...Object.values(files.nav).map((t) => str18(t.sobjectName)).filter(Boolean),
         ...Object.values(MULTI_ENTITY).map((m) => m.with)
       ])
     ];
@@ -30985,7 +31168,7 @@ async function buildSnapshots(input) {
         const requested = c.sets === permissionSets && c.language === language;
         if (!requested && result2 && Date.now() - started > EXTRA_COMBO_BUDGET_MS) break;
         const translations = tabTranslations.get(c.language) ?? tabTranslations.get(DEFAULT_LANGUAGE);
-        const snapshot4 = buildSnapshot(
+        const snapshot5 = buildSnapshot(
           { ...files, translations, english: tabTranslations.get(DEFAULT_LANGUAGE) },
           {
             profile,
@@ -30995,8 +31178,8 @@ async function buildSnapshots(input) {
             language: c.language
           }
         );
-        await fs7.promises.writeFile(snapshotPath(c.sets, c.language), JSON.stringify(snapshot4));
-        if (requested) result2 = snapshot4;
+        await fs7.promises.writeFile(snapshotPath(c.sets, c.language), JSON.stringify(snapshot5));
+        if (requested) result2 = snapshot5;
         track.detail("build", `${++built} of ${combos.size} combinations`);
         await yieldToEventLoop();
       }
@@ -31011,7 +31194,7 @@ async function buildSnapshots(input) {
       fs7.rmSync(path6.join(dir, f), { force: true });
   }
 }
-var execFileAsync, trOf, NAMESPACE2, ns, str17, arr4, obj5, ieq, NATIVE_TAB_NAMES, TAB_FILTER_REASONS, EXACT_COMPONENTS, SUFFIX_COMPONENTS, MEETING_COMPONENTS, PROP_KEEP, stepOf, walkTranslation, TEMPLATE_REGIONS, picklistLabelsFor, layoutObject2, REFERENCE_TYPES, NUMERIC_TYPES, LIST_OPERATORS, MULTI_ENTITY, languageName, DASHBOARDS_READ, SHARE_MATCH, SHARE_NOUN, FILES, cacheRoot, SNAPSHOT_VERSION2, DEFAULT_LANGUAGE, MAX_COMBOS, yieldToEventLoop, soqlString3, USER_LIMIT, likeEscape, LANGUAGE, comboKey, REPORT_ROWS, FV_COLUMNS, LIST_PAGE, LIST_VIEWS_PER_OBJECT, LIST_VIEW_TIMEOUT_MS, LIST_BUDGET_MS, LIST_CONCURRENCY, RECORDS_TIMEOUT_MS, reason, CACHE_KEEP, CACHE_MAX_BYTES, EXTRA_COMBO_BUDGET_MS, inflight, builds;
+var execFileAsync, trOf, NAMESPACE2, ns, str18, arr4, obj5, ieq, NATIVE_TAB_NAMES, TAB_FILTER_REASONS, EXACT_COMPONENTS, SUFFIX_COMPONENTS, MEETING_COMPONENTS, PROP_KEEP, stepOf, walkTranslation, TEMPLATE_REGIONS, picklistLabelsFor, layoutObject2, REFERENCE_TYPES, NUMERIC_TYPES, LIST_OPERATORS, MULTI_ENTITY, languageName, DASHBOARDS_READ, SHARE_MATCH, SHARE_NOUN, FILES, cacheRoot, SNAPSHOT_VERSION2, DEFAULT_LANGUAGE, MAX_COMBOS, yieldToEventLoop, soqlString3, USER_LIMIT, likeEscape, LANGUAGE, comboKey, REPORT_ROWS, FV_COLUMNS, LIST_PAGE, LIST_VIEWS_PER_OBJECT, LIST_VIEW_TIMEOUT_MS, LIST_BUDGET_MS, LIST_CONCURRENCY, RECORDS_TIMEOUT_MS, reason, CACHE_KEEP, CACHE_MAX_BYTES, EXTRA_COMBO_BUDGET_MS, inflight, builds;
 var init_published = __esm({
   "src/studio/published.ts"() {
     "use strict";
@@ -31031,7 +31214,7 @@ var init_published = __esm({
     trOf = (t) => ({ ...NO_TRANSLATION, ...t });
     NAMESPACE2 = "lsc4ce";
     ns = (name) => `${NAMESPACE2}__${name}`;
-    str17 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+    str18 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
     arr4 = (v) => Array.isArray(v) ? v : [];
     obj5 = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
     ieq = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -31176,7 +31359,7 @@ var init_published = __esm({
     ]);
     stepOf = (item2, index) => {
       const ci2 = obj5(item2.componentInstance);
-      return { component: str17(ci2.componentName), identifier: str17(ci2.identifier) || null, index };
+      return { component: str18(ci2.componentName), identifier: str18(ci2.identifier) || null, index };
     };
     walkTranslation = (tr, at2) => at2.path.reduce(
       (item2, i) => translatedChild(item2, i),
@@ -31191,8 +31374,8 @@ var init_published = __esm({
       desktopTemplate: ["top"]
     };
     picklistLabelsFor = (tr, sobject2, item2) => (label2) => {
-      const name = str17(item2.fullName) || str17(item2.field);
-      const valueSet = str17(obj5(item2.valueSet).valueSetName) || (/__c$/i.test(name) ? null : name);
+      const name = str18(item2.fullName) || str18(item2.field);
+      const valueSet = str18(obj5(item2.valueSet).valueSetName) || (/__c$/i.test(name) ? null : name);
       return picklistLabel(tr, sobject2, name, valueSet, label2);
     };
     layoutObject2 = (layoutName2) => {
@@ -31283,12 +31466,12 @@ var init_published = __esm({
 
 // src/studio/ipad-page-lint.ts
 function resolveTemplate(page) {
-  const regions = arr5(page.flexiPageRegions).filter((r) => str18(r.type) !== "Facet");
-  const name = str18(obj6(page.template).name);
+  const regions = arr5(page.flexiPageRegions).filter((r) => str19(r.type) !== "Facet");
+  const name = str19(obj6(page.template).name);
   const requested = name.includes(":") ? name.split(":")[1] : name;
-  if (regions.length === 1 && str18(regions[0].name) === "main")
+  if (regions.length === 1 && str19(regions[0].name) === "main")
     return { requested, template: "defaultFlexiPage", fallback: "only-main" };
-  if (str18(page.type) === "RecordPage" && regions.length === 2 && regions.some((r) => arr5(r.itemInstances).length === 0))
+  if (str19(page.type) === "RecordPage" && regions.length === 2 && regions.some((r) => arr5(r.itemInstances).length === 0))
     return { requested, template: "defaultFlexiPage", fallback: "empty-region" };
   if (!TEMPLATE_REGIONS[requested])
     return { requested, template: "defaultFlexiPage", fallback: "unsupported" };
@@ -31296,7 +31479,7 @@ function resolveTemplate(page) {
 }
 function nestFacets(page) {
   const facets = new Map(
-    arr5(page.flexiPageRegions).filter((r) => str18(r.type) === "Facet").map((r) => [str18(r.name), arr5(r.itemInstances)])
+    arr5(page.flexiPageRegions).filter((r) => str19(r.type) === "Facet").map((r) => [str19(r.name), arr5(r.itemInstances)])
   );
   if (facets.size === 0) return page;
   const seen = /* @__PURE__ */ new Set();
@@ -31305,7 +31488,7 @@ function nestFacets(page) {
       return { ...item2, itemInstances: nest(arr5(item2.itemInstances)) };
     const ci2 = obj6(item2.componentInstance);
     const children2 = arr5(ci2.componentInstanceProperties).flatMap((p) => {
-      const facet = str18(p.value);
+      const facet = str19(p.value);
       if (!facets.has(facet) || seen.has(facet)) return [];
       seen.add(facet);
       return nest(facets.get(facet));
@@ -31314,13 +31497,13 @@ function nestFacets(page) {
   });
   return {
     ...page,
-    flexiPageRegions: arr5(page.flexiPageRegions).filter((r) => str18(r.type) !== "Facet").map((r) => ({ ...r, itemInstances: nest(arr5(r.itemInstances)) }))
+    flexiPageRegions: arr5(page.flexiPageRegions).filter((r) => str19(r.type) !== "Facet").map((r) => ({ ...r, itemInstances: nest(arr5(r.itemInstances)) }))
   };
 }
 function drawn(items) {
   return items.flatMap((item2) => {
     const ci2 = obj6(item2.componentInstance);
-    const name = str18(ci2.componentName);
+    const name = str19(ci2.componentName);
     if (!name) return [];
     const info = componentInfo(name);
     if (!info.supported || visibilityOf(ci2.visibilityRule).visibility === "hidden") return [];
@@ -31329,17 +31512,17 @@ function drawn(items) {
 }
 function prop(ci2, key5) {
   const p = arr5(ci2.componentInstanceProperties).find(
-    (x) => str18(x.name).toLowerCase() === key5.toLowerCase()
+    (x) => str19(x.name).toLowerCase() === key5.toLowerCase()
   );
-  return str18(p?.value).trim();
+  return str19(p?.value).trim();
 }
 function allItems(items) {
   return items.flatMap((item2) => [item2, ...allItems(arr5(item2.itemInstances))]);
 }
 function lintPage(input) {
   const page = nestFacets(input);
-  const home = str18(page.type) === "HomePage";
-  const regions = arr5(page.flexiPageRegions).filter((r) => str18(r.type) !== "Facet");
+  const home = str19(page.type) === "HomePage";
+  const regions = arr5(page.flexiPageRegions).filter((r) => str19(r.type) !== "Facet");
   const { requested, template, fallback } = resolveTemplate(page);
   const slots = TEMPLATE_REGIONS[template];
   const problems = [];
@@ -31352,7 +31535,7 @@ function lintPage(input) {
     });
   }
   for (const region of regions) {
-    const name = str18(region.name);
+    const name = str19(region.name);
     const shown2 = drawn(arr5(region.itemInstances));
     if (shown2.length === 0) continue;
     if (!slots.includes(name)) {
@@ -31395,7 +31578,7 @@ function lintPage(input) {
   }
   for (const item2 of allItems(regions.flatMap((r) => arr5(r.itemInstances)))) {
     const ci2 = obj6(item2.componentInstance);
-    const name = str18(ci2.componentName);
+    const name = str19(ci2.componentName);
     if (!trimNamespace(name).toLowerCase().includes("lscgenericrelatedlist")) continue;
     const missing = [
       !prop(ci2, "objectName") && "Object",
@@ -31411,14 +31594,14 @@ function lintPage(input) {
   }
   return problems;
 }
-var arr5, obj6, str18, REGION_KIND, regionLabel, list, several;
+var arr5, obj6, str19, REGION_KIND, regionLabel, list, several;
 var init_ipad_page_lint = __esm({
   "src/studio/ipad-page-lint.ts"() {
     "use strict";
     init_published();
     arr5 = (v) => Array.isArray(v) ? v : [];
     obj6 = (v) => v && typeof v === "object" ? v : {};
-    str18 = (v) => typeof v === "string" ? v : "";
+    str19 = (v) => typeof v === "string" ? v : "";
     REGION_KIND = {
       recordHomeTemplateDesktop: { header: "view", main: "scroll", sidebar: "scroll" },
       recordHomeSingleColTemplateDesktop: { header: "scroll", main: "scroll" },
@@ -31451,7 +31634,7 @@ async function stuckCacheJobs(org) {
       passed: true,
       message: "No metadata cache record is stuck in New, Validating or Processing."
     };
-  const profileIds = [...new Set(stuck.map((r) => str19(r.ProfileId)).filter(Boolean))];
+  const profileIds = [...new Set(stuck.map((r) => str20(r.ProfileId)).filter(Boolean))];
   const hasParents = stuck.some((r) => !r.ProfileId);
   const [byProfile, parents] = await Promise.all([
     profileIds.length ? runSoqlQuery(
@@ -31471,11 +31654,11 @@ async function stuckCacheJobs(org) {
     };
   const latest = /* @__PURE__ */ new Map();
   for (const r of byProfile?.data?.records ?? [])
-    latest.set(str19(r.ProfileId), Date.parse(str19(r.latest)));
-  const parentLatest = Date.parse(str19((parents?.data?.records ?? [])[0]?.latest));
+    latest.set(str20(r.ProfileId), Date.parse(str20(r.latest)));
+  const parentLatest = Date.parse(str20((parents?.data?.records ?? [])[0]?.latest));
   const replaced = (r) => {
-    const newest2 = r.ProfileId ? latest.get(str19(r.ProfileId)) : parentLatest;
-    return newest2 !== void 0 && !Number.isNaN(newest2) && newest2 > Date.parse(str19(r.CreatedDate));
+    const newest2 = r.ProfileId ? latest.get(str20(r.ProfileId)) : parentLatest;
+    return newest2 !== void 0 && !Number.isNaN(newest2) && newest2 > Date.parse(str20(r.CreatedDate));
   };
   const live = stuck.filter((r) => !replaced(r));
   const leftovers = stuck.length - live.length;
@@ -31488,19 +31671,19 @@ async function stuckCacheJobs(org) {
     message: `${live.length} metadata cache record${live.length === 1 ? " has" : "s have"} been New, Validating or Processing since before today with no newer active cache for ${live.length === 1 ? "its" : "their"} profile${more}.${leftoverNote}`,
     details: {
       records: live.map((r) => ({
-        Name: `${str19(r.Name)} (${str19(r.Status)}, ${str19(r.Profile?.Name) || "publish job"}, started ${str19(r.CreatedDate).slice(0, 10)})`,
+        Name: `${str20(r.Name)} (${str20(r.Status)}, ${str20(r.Profile?.Name) || "publish job"}, started ${str20(r.CreatedDate).slice(0, 10)})`,
         Id: r.Id
       }))
     }
   };
 }
-var STUCK_LIMIT, str19, quoteList, CACHE_BUILTIN;
+var STUCK_LIMIT, str20, quoteList, CACHE_BUILTIN;
 var init_cache_builtin_checks = __esm({
   "src/validation/cache-builtin-checks.ts"() {
     "use strict";
     init_cli();
     STUCK_LIMIT = 200;
-    str19 = (v) => v == null ? "" : String(v);
+    str20 = (v) => v == null ? "" : String(v);
     quoteList = (ids) => ids.map((i) => `'${i.replace(/'/g, "\\'")}'`).join(",");
     CACHE_BUILTIN = {
       "stuck-cache-jobs": stuckCacheJobs
@@ -31573,7 +31756,7 @@ async function permissionSetsOf(org, userIds) {
     org,
     (list2) => `SELECT AssigneeId, PermissionSetId, PermissionSetGroupId FROM PermissionSetAssignment WHERE AssigneeId IN (${list2})`
   );
-  const groupIds = [...new Set(assigned.map((a) => str20(a.PermissionSetGroupId)).filter(Boolean))];
+  const groupIds = [...new Set(assigned.map((a) => str21(a.PermissionSetGroupId)).filter(Boolean))];
   const inGroup = /* @__PURE__ */ new Map();
   if (groupIds.length) {
     const comps = await inChunks(
@@ -31583,16 +31766,16 @@ async function permissionSetsOf(org, userIds) {
       (list2) => `SELECT PermissionSetGroupId, PermissionSetId FROM PermissionSetGroupComponent WHERE PermissionSetGroupId IN (${list2})`
     );
     for (const c of comps) {
-      const g = str20(c.PermissionSetGroupId);
-      inGroup.set(g, [...inGroup.get(g) ?? [], str20(c.PermissionSetId)]);
+      const g = str21(c.PermissionSetGroupId);
+      inGroup.set(g, [...inGroup.get(g) ?? [], str21(c.PermissionSetId)]);
     }
   }
   const out = /* @__PURE__ */ new Map();
   for (const a of assigned) {
-    const set = out.get(str20(a.AssigneeId)) ?? /* @__PURE__ */ new Set();
-    if (a.PermissionSetId) set.add(str20(a.PermissionSetId));
-    for (const id2 of inGroup.get(str20(a.PermissionSetGroupId)) ?? []) set.add(id2);
-    out.set(str20(a.AssigneeId), set);
+    const set = out.get(str21(a.AssigneeId)) ?? /* @__PURE__ */ new Set();
+    if (a.PermissionSetId) set.add(str21(a.PermissionSetId));
+    for (const id2 of inGroup.get(str21(a.PermissionSetGroupId)) ?? []) set.add(id2);
+    out.set(str21(a.AssigneeId), set);
   }
   return out;
 }
@@ -31602,18 +31785,18 @@ async function ownersWithout(org, grantQuery, what, lack) {
     return pass("No quotes were created in the last year, so there are no owners to check.");
   const held = await permissionSetsOf(
     org,
-    owners.map((o) => str20(o.Id))
+    owners.map((o) => str21(o.Id))
   );
   const all = [...new Set([...held.values()].flatMap((s11) => [...s11]))];
   const granting = new Set(
-    (await inChunks(what, all, org, grantQuery)).map((r) => str20(r.ParentId))
+    (await inChunks(what, all, org, grantQuery)).map((r) => str21(r.ParentId))
   );
   const lacking = owners.filter(
-    (o) => ![...held.get(str20(o.Id)) ?? []].some((id2) => granting.has(id2))
+    (o) => ![...held.get(str21(o.Id)) ?? []].some((id2) => granting.has(id2))
   );
   return lacking.length ? fail(
     `${lacking.length} of ${owners.length} quote owners ${lack}.`,
-    lacking.map((o) => str20(o.Name || o.Id))
+    lacking.map((o) => str21(o.Name || o.Id))
   ) : pass(`All ${owners.length} quote owners get it through a permission set.`);
 }
 function settingFlag(settings, flag2, label2) {
@@ -31623,7 +31806,7 @@ function settingFlag(settings, flag2, label2) {
     if (!text12)
       throw new ReadError(`Couldn't read the ${settings} settings: the retrieve returned no file.`);
     const root2 = Object.values(xml.parse(text12)).find((v) => v && typeof v === "object");
-    return str20(root2?.[flag2]) === "true" ? pass(`${label2} is on.`) : fail(`${label2} is off.`, [`${label2} (${settings} settings, ${flag2})`]);
+    return str21(root2?.[flag2]) === "true" ? pass(`${label2} is on.`) : fail(`${label2} is off.`, [`${label2} (${settings} settings, ${flag2})`]);
   });
 }
 async function activeProcedureSteps(org) {
@@ -31632,7 +31815,7 @@ async function activeProcedureSteps(org) {
     "SELECT ApiName FROM ExpressionSet WHERE UsageSubtype = 'LifeSciencesCommercial' AND Id IN (SELECT ExpressionSetId FROM ExpressionSetVersion WHERE IsActive = true)",
     org
   );
-  const names5 = list2.map((r) => str20(r.ApiName)).filter(Boolean);
+  const names5 = list2.map((r) => str21(r.ApiName)).filter(Boolean);
   const read2 = names5.slice(0, PROCEDURE_LIMIT);
   const note = names5.length > read2.length ? ` Only the first ${read2.length} of ${names5.length} procedures were read.` : "";
   if (!read2.length) return { steps: [], note };
@@ -31647,11 +31830,11 @@ async function activeProcedureSteps(org) {
     const def = xml.parse(text12).ExpressionSetDefinition;
     for (const v of asList(def?.versions))
       if (v.status === "Active")
-        for (const step2 of asList(v.steps)) steps.push({ procedure: name, step: step2 });
+        for (const step3 of asList(v.steps)) steps.push({ procedure: name, step: step3 });
   }
   return { steps, note };
 }
-var ReadError, pass, fail, soql2, tooling, str20, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
+var ReadError, pass, fail, soql2, tooling, str21, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
 var init_om_builtin_checks = __esm({
   "src/validation/om-builtin-checks.ts"() {
     "use strict";
@@ -31659,15 +31842,15 @@ var init_om_builtin_checks = __esm({
     init_cli();
     ReadError = class extends Error {
     };
-    pass = (message) => ({ passed: true, message });
-    fail = (message, names5) => ({
+    pass = (message2) => ({ passed: true, message: message2 });
+    fail = (message2, names5) => ({
       passed: false,
-      message,
+      message: message2,
       details: { records: names5.map((Name) => ({ Name })) }
     });
     soql2 = async (what, query2, org) => rows(what, await runSoqlQuery(query2, org));
     tooling = async (what, query2, org) => rows(what, await runToolingQuery(query2, org));
-    str20 = (v) => v == null ? "" : String(v);
+    str21 = (v) => v == null ? "" : String(v);
     quoteList2 = (ids) => ids.map((i) => `'${i.replace(/'/g, "\\'")}'`).join(",");
     xml = new XMLParser({
       ignoreAttributes: true,
@@ -31695,7 +31878,7 @@ var init_om_builtin_checks = __esm({
     stepName = (s11) => `${s11.procedure}: ${s11.step.label ?? s11.step.name ?? s11.step.actionType}`;
     pricingRoundingStep = guarded(async (org) => {
       const { steps, note } = await activeProcedureSteps(org);
-      const found = steps.filter((s11) => /round/i.test(str20(s11.step.actionType)));
+      const found = steps.filter((s11) => /round/i.test(str21(s11.step.actionType)));
       return found.length ? fail(
         `${found.length} active pricing procedure steps round values.${note}`,
         found.map(stepName)
@@ -31717,13 +31900,13 @@ var init_om_builtin_checks = __esm({
         org
       );
       const flagged = params.filter(
-        (p) => str20(p.DecisionTable?.SourceObject) !== "PriceAdjustmentTier"
+        (p) => str21(p.DecisionTable?.SourceObject) !== "PriceAdjustmentTier"
       );
       return flagged.length ? fail(
         `${flagged.length} Price Adjustment Matrix lookups use effective dates.${note}`,
         flagged.map((p) => {
-          const t = str20(p.DecisionTable?.DeveloperName);
-          return `${t} (${[...tables.get(t) ?? []].join(", ")}): ${str20(p.FieldName)}`;
+          const t = str21(p.DecisionTable?.DeveloperName);
+          return `${t} (${[...tables.get(t) ?? []].join(", ")}): ${str21(p.FieldName)}`;
         })
       ) : pass(`${tables.size} Price Adjustment Matrix lookup tables use no effective dates.${note}`);
     });
@@ -31736,8 +31919,8 @@ var init_om_builtin_checks = __esm({
       );
       for (const v of views)
         named2.push({
-          selector: `Product Views ${str20(v.LifeSciConfigRecord?.DeveloperName)}`,
-          procedure: str20(v.PicklistValue) || null
+          selector: `Product Views ${str21(v.LifeSciConfigRecord?.DeveloperName)}`,
+          procedure: str21(v.PicklistValue) || null
         });
       const stts = await soql2(
         "Sales Transaction Types used by quotes",
@@ -31747,7 +31930,7 @@ var init_om_builtin_checks = __esm({
       const defIds = [
         ...new Set(
           stts.map(
-            (r) => str20(
+            (r) => str21(
               r.SalesTransactionType?.PricingProcedureId ?? r.PricingProcedureId
             )
           ).filter(Boolean)
@@ -31760,12 +31943,12 @@ var init_om_builtin_checks = __esm({
           `SELECT Id, DeveloperName FROM ExpressionSetDefinition WHERE Id IN (${quoteList2(defIds)})`,
           org
         ))
-          defs.set(str20(d.Id), str20(d.DeveloperName));
+          defs.set(str21(d.Id), str21(d.DeveloperName));
       for (const r of stts) {
         const t = r.SalesTransactionType ?? r;
-        const id2 = str20(t.PricingProcedureId);
+        const id2 = str21(t.PricingProcedureId);
         named2.push({
-          selector: `Sales Transaction Type ${str20(t.Name)}`,
+          selector: `Sales Transaction Type ${str21(t.Name)}`,
           procedure: id2 ? defs.get(id2) ?? `(unknown ${id2})` : null
         });
       }
@@ -31779,13 +31962,13 @@ var init_om_builtin_checks = __esm({
           `SELECT ApiName, UsageSubtype FROM ExpressionSet WHERE ApiName IN (${quoteList2(apiNames)})`,
           org
         ))
-          sets.set(str20(s11.ApiName), str20(s11.UsageSubtype));
+          sets.set(str21(s11.ApiName), str21(s11.UsageSubtype));
         for (const v of await soql2(
           "pricing procedure versions",
           `SELECT ExpressionSet.ApiName FROM ExpressionSetVersion WHERE IsActive = true AND ExpressionSet.ApiName IN (${quoteList2(apiNames)})`,
           org
         ))
-          active2.add(str20(v.ExpressionSet?.ApiName));
+          active2.add(str21(v.ExpressionSet?.ApiName));
       }
       const problems = [];
       for (const n2 of named2) {
@@ -31806,7 +31989,7 @@ var init_om_builtin_checks = __esm({
         "SELECT ApiName FROM FlowDefinitionView WHERE ProcessType = 'ApprovalWorkflow' AND IsActive = true AND TriggerObjectOrEventId = 'Quote'",
         org
       );
-      const names5 = flows.map((f) => str20(f.ApiName)).filter(Boolean);
+      const names5 = flows.map((f) => str21(f.ApiName)).filter(Boolean);
       if (!names5.length) return pass("No active approval flow on Quote.");
       const files = await retrieveFiles(
         org,
@@ -31820,9 +32003,9 @@ var init_om_builtin_checks = __esm({
         read2++;
         const flow = xml.parse(text12).Flow;
         for (const stage of asList(flow?.orchestratedStages))
-          for (const step2 of asList(stage.stageSteps))
-            if (step2.stepSubtype === "BackgroundStep" && str20(step2.runAsUser) !== "true")
-              found.push(`${name}: ${str20(step2.label || step2.name)}`);
+          for (const step3 of asList(stage.stageSteps))
+            if (step3.stepSubtype === "BackgroundStep" && str21(step3.runAsUser) !== "true")
+              found.push(`${name}: ${str21(step3.label || step3.name)}`);
       }
       if (!read2)
         throw new ReadError("Couldn't read the Quote approval flow: the retrieve returned no file.");
@@ -31852,7 +32035,7 @@ var init_om_builtin_checks = __esm({
         read2(false, ENTRY_LIMIT.custom),
         read2(true, ENTRY_LIMIT.standard)
       ]);
-      const key5 = (r) => [str20(r.Product2Id), str20(r.CurrencyIsoCode), str20(r.ProductSellingModelId)].join("|");
+      const key5 = (r) => [str21(r.Product2Id), str21(r.CurrencyIsoCode), str21(r.ProductSellingModelId)].join("|");
       const have = new Set(standard.map(key5));
       const missing = custom3.filter((r) => !have.has(key5(r)));
       const cut = [
@@ -31862,7 +32045,7 @@ var init_om_builtin_checks = __esm({
       const note = cut.length ? ` Not every entry was read (${cut.join("; ")}).` : "";
       return missing.length ? fail(
         `${missing.length} of ${custom3.length} custom price book entries have no active standard entry.${note}`,
-        missing.map((r) => str20(r.Name || r.Id))
+        missing.map((r) => str21(r.Name || r.Id))
       ) : pass(
         `All ${custom3.length} custom price book entries read have an active standard entry.${note}`
       );
@@ -31926,8 +32109,8 @@ async function ipadPages(targetOrg) {
       message: `Couldn't read Lightning pages: ${list2.error ?? "no result"}`,
       unavailable: true
     };
-  const objectOf = (p) => String(p.EntityDefinition?.QualifiedApiName ?? "").toLowerCase();
-  const pages = list2.data.records.filter((p) => p.Type === "HomePage" || !synced || synced.has(objectOf(p))).slice(0, IPAD_PAGES_LIMIT);
+  const objectOf2 = (p) => String(p.EntityDefinition?.QualifiedApiName ?? "").toLowerCase();
+  const pages = list2.data.records.filter((p) => p.Type === "HomePage" || !synced || synced.has(objectOf2(p))).slice(0, IPAD_PAGES_LIMIT);
   if (pages.length === 0)
     return {
       passed: true,
@@ -32212,22 +32395,22 @@ function __awaiter(thisArg, _arguments, P, generator) {
   return new (P || (P = Promise))(function(resolve4, reject) {
     function fulfilled(value4) {
       try {
-        step2(generator.next(value4));
+        step3(generator.next(value4));
       } catch (e) {
         reject(e);
       }
     }
     function rejected(value4) {
       try {
-        step2(generator["throw"](value4));
+        step3(generator["throw"](value4));
       } catch (e) {
         reject(e);
       }
     }
-    function step2(result2) {
+    function step3(result2) {
       result2.done ? resolve4(result2.value) : adopt(result2.value).then(fulfilled, rejected);
     }
-    step2((generator = generator.apply(thisArg, _arguments || [])).next());
+    step3((generator = generator.apply(thisArg, _arguments || [])).next());
   });
 }
 function __generator(thisArg, body) {
@@ -32240,10 +32423,10 @@ function __generator(thisArg, body) {
   }), g;
   function verb(n2) {
     return function(v) {
-      return step2([n2, v]);
+      return step3([n2, v]);
     };
   }
-  function step2(op) {
+  function step3(op) {
     if (f) throw new TypeError("Generator is already executing.");
     while (_2) try {
       if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
@@ -32364,12 +32547,12 @@ function __asyncGenerator(thisArg, _arguments, generator) {
   }
   function resume(n2, v) {
     try {
-      step2(g[n2](v));
+      step3(g[n2](v));
     } catch (e) {
       settle2(q2[0][3], e);
     }
   }
-  function step2(r) {
+  function step3(r) {
     r.value instanceof __await ? Promise.resolve(r.value.v).then(fulfill, reject) : settle2(q2[0][2], r);
   }
   function fulfill(value4) {
@@ -32571,10 +32754,10 @@ var require_strings = __commonJS({
       }
       return padding + value4;
     };
-    exports2.copyStringIntoBuffer = function(str35, buffer, offset2) {
-      var length = str35.length;
+    exports2.copyStringIntoBuffer = function(str37, buffer, offset2) {
+      var length = str37.length;
       for (var idx = 0; idx < length; idx++) {
-        buffer[offset2++] = str35.charCodeAt(idx);
+        buffer[offset2++] = str37.charCodeAt(idx);
       }
       return length;
     };
@@ -32584,8 +32767,8 @@ var require_strings = __commonJS({
       }
       return prefix + "-" + Math.floor(Math.random() * Math.pow(10, suffixLength));
     };
-    exports2.escapeRegExp = function(str35) {
-      return str35.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    exports2.escapeRegExp = function(str37) {
+      return str37.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     };
     exports2.cleanText = function(text12) {
       return text12.replace(/\t|\u0085|\u2028|\u2029/g, "    ").replace(/[\b\v]/g, "");
@@ -32753,11 +32936,11 @@ var require_arrays = __commonJS({
       return mergedBuffer;
     };
     exports2.arrayAsString = function(array2) {
-      var str35 = "";
+      var str37 = "";
       for (var idx = 0, len = array2.length; idx < len; idx++) {
-        str35 += strings_1.charFromCode(array2[idx]);
+        str37 += strings_1.charFromCode(array2[idx]);
       }
-      return str35;
+      return str37;
     };
     exports2.byAscendingId = function(a, b) {
       return a.id - b.id;
@@ -34008,7 +34191,7 @@ var require_deflate = __commonJS({
     }
     function fill_window(s11) {
       var _w_size = s11.w_size;
-      var p, n2, m, more, str35;
+      var p, n2, m, more, str37;
       do {
         more = s11.window_size - s11.lookahead - s11.strstart;
         if (s11.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
@@ -34036,14 +34219,14 @@ var require_deflate = __commonJS({
         n2 = read_buf(s11.strm, s11.window, s11.strstart + s11.lookahead, more);
         s11.lookahead += n2;
         if (s11.lookahead + s11.insert >= MIN_MATCH) {
-          str35 = s11.strstart - s11.insert;
-          s11.ins_h = s11.window[str35];
-          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + 1]) & s11.hash_mask;
+          str37 = s11.strstart - s11.insert;
+          s11.ins_h = s11.window[str37];
+          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str37 + 1]) & s11.hash_mask;
           while (s11.insert) {
-            s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + MIN_MATCH - 1]) & s11.hash_mask;
-            s11.prev[str35 & s11.w_mask] = s11.head[s11.ins_h];
-            s11.head[s11.ins_h] = str35;
-            str35++;
+            s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str37 + MIN_MATCH - 1]) & s11.hash_mask;
+            s11.prev[str37 & s11.w_mask] = s11.head[s11.ins_h];
+            s11.head[s11.ins_h] = str37;
+            str37++;
             s11.insert--;
             if (s11.lookahead + s11.insert < MIN_MATCH) {
               break;
@@ -34819,7 +35002,7 @@ var require_deflate = __commonJS({
     function deflateSetDictionary(strm, dictionary) {
       var dictLength = dictionary.length;
       var s11;
-      var str35, n2;
+      var str37, n2;
       var wrap;
       var avail;
       var next;
@@ -34857,15 +35040,15 @@ var require_deflate = __commonJS({
       strm.input = dictionary;
       fill_window(s11);
       while (s11.lookahead >= MIN_MATCH) {
-        str35 = s11.strstart;
+        str37 = s11.strstart;
         n2 = s11.lookahead - (MIN_MATCH - 1);
         do {
-          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str35 + MIN_MATCH - 1]) & s11.hash_mask;
-          s11.prev[str35 & s11.w_mask] = s11.head[s11.ins_h];
-          s11.head[s11.ins_h] = str35;
-          str35++;
+          s11.ins_h = (s11.ins_h << s11.hash_shift ^ s11.window[str37 + MIN_MATCH - 1]) & s11.hash_mask;
+          s11.prev[str37 & s11.w_mask] = s11.head[s11.ins_h];
+          s11.head[s11.ins_h] = str37;
+          str37++;
         } while (--n2);
-        s11.strstart = str35;
+        s11.strstart = str37;
         s11.lookahead = MIN_MATCH - 1;
         fill_window(s11);
       }
@@ -34916,12 +35099,12 @@ var require_strings2 = __commonJS({
     }
     var q2;
     _utf8len[254] = _utf8len[254] = 1;
-    exports2.string2buf = function(str35) {
-      var buf, c, c2, m_pos, i, str_len = str35.length, buf_len = 0;
+    exports2.string2buf = function(str37) {
+      var buf, c, c2, m_pos, i, str_len = str37.length, buf_len = 0;
       for (m_pos = 0; m_pos < str_len; m_pos++) {
-        c = str35.charCodeAt(m_pos);
+        c = str37.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str35.charCodeAt(m_pos + 1);
+          c2 = str37.charCodeAt(m_pos + 1);
           if ((c2 & 64512) === 56320) {
             c = 65536 + (c - 55296 << 10) + (c2 - 56320);
             m_pos++;
@@ -34931,9 +35114,9 @@ var require_strings2 = __commonJS({
       }
       buf = new utils.Buf8(buf_len);
       for (i = 0, m_pos = 0; i < buf_len; m_pos++) {
-        c = str35.charCodeAt(m_pos);
+        c = str37.charCodeAt(m_pos);
         if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-          c2 = str35.charCodeAt(m_pos + 1);
+          c2 = str37.charCodeAt(m_pos + 1);
           if ((c2 & 64512) === 56320) {
             c = 65536 + (c - 55296 << 10) + (c2 - 56320);
             m_pos++;
@@ -34972,10 +35155,10 @@ var require_strings2 = __commonJS({
     exports2.buf2binstring = function(buf) {
       return buf2binstring(buf, buf.length);
     };
-    exports2.binstring2buf = function(str35) {
-      var buf = new utils.Buf8(str35.length);
+    exports2.binstring2buf = function(str37) {
+      var buf = new utils.Buf8(str37.length);
       for (var i = 0, len = buf.length; i < len; i++) {
-        buf[i] = str35.charCodeAt(i);
+        buf[i] = str37.charCodeAt(i);
       }
       return buf;
     };
@@ -37277,11 +37460,11 @@ var require_utils2 = __commonJS({
       return bytes;
     };
     var arrayToString = function(array2) {
-      var str35 = "";
+      var str37 = "";
       for (var i2 = 0; i2 < array2.length; i2++) {
-        str35 += String.fromCharCode(array2[i2]);
+        str37 += String.fromCharCode(array2[i2]);
       }
-      return str35;
+      return str37;
     };
     exports2.decompressJson = function(compressedJson) {
       return arrayToString(pako_1.default.inflate(exports2.decodeFromBase64(compressedJson)));
@@ -37520,9 +37703,9 @@ var require_Encoding = __commonJS({
           this.encodeUnicodeCodePoint = function(codePoint) {
             var mapped = _this.unicodeMappings[codePoint];
             if (!mapped) {
-              var str35 = String.fromCharCode(codePoint);
+              var str37 = String.fromCharCode(codePoint);
               var hexCode = "0x" + utils_1.padStart(codePoint.toString(16), 4, "0");
-              var msg = _this.name + ' cannot encode "' + str35 + '" (' + hexCode + ")";
+              var msg = _this.name + ' cannot encode "' + str37 + '" (' + hexCode + ")";
               throw new Error(msg);
             }
             return { code: mapped[0], name: mapped[1] };
@@ -44458,7 +44641,7 @@ var require_FlateStream = __commonJS({
         FlateStream2.prototype.readBlock = function() {
           var buffer;
           var len;
-          var str35 = this.stream;
+          var str37 = this.stream;
           var hdr = this.getBits(3);
           if (hdr & 1) {
             this.eof = true;
@@ -44466,19 +44649,19 @@ var require_FlateStream = __commonJS({
           hdr >>= 1;
           if (hdr === 0) {
             var b = void 0;
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             var blockLen = b;
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             blockLen |= b << 8;
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             var check2 = b;
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
             check2 |= b << 8;
@@ -44492,12 +44675,12 @@ var require_FlateStream = __commonJS({
             var end = bufferLength + blockLen;
             this.bufferLength = end;
             if (blockLen === 0) {
-              if (str35.peekByte() === -1) {
+              if (str37.peekByte() === -1) {
                 this.eof = true;
               }
             } else {
               for (var n2 = bufferLength; n2 < end; ++n2) {
-                if ((b = str35.getByte()) === -1) {
+                if ((b = str37.getByte()) === -1) {
                   this.eof = true;
                   break;
                 }
@@ -44597,12 +44780,12 @@ var require_FlateStream = __commonJS({
           }
         };
         FlateStream2.prototype.getBits = function(bits) {
-          var str35 = this.stream;
+          var str37 = this.stream;
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
           var b;
           while (codeSize < bits) {
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               throw new Error("Bad encoding in flate stream");
             }
             codeBuf |= b << codeSize;
@@ -44614,14 +44797,14 @@ var require_FlateStream = __commonJS({
           return b;
         };
         FlateStream2.prototype.getCode = function(table) {
-          var str35 = this.stream;
+          var str37 = this.stream;
           var codes = table[0];
           var maxLen = table[1];
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
           var b;
           while (codeSize < maxLen) {
-            if ((b = str35.getByte()) === -1) {
+            if ((b = str37.getByte()) === -1) {
               break;
             }
             codeBuf |= b << codeSize;
@@ -54115,38 +54298,38 @@ var require_balanced_match = __commonJS({
   "node_modules/balanced-match/index.js"(exports2, module) {
     "use strict";
     module.exports = balanced;
-    function balanced(a, b, str35) {
-      if (a instanceof RegExp) a = maybeMatch(a, str35);
-      if (b instanceof RegExp) b = maybeMatch(b, str35);
-      var r = range2(a, b, str35);
+    function balanced(a, b, str37) {
+      if (a instanceof RegExp) a = maybeMatch(a, str37);
+      if (b instanceof RegExp) b = maybeMatch(b, str37);
+      var r = range2(a, b, str37);
       return r && {
         start: r[0],
         end: r[1],
-        pre: str35.slice(0, r[0]),
-        body: str35.slice(r[0] + a.length, r[1]),
-        post: str35.slice(r[1] + b.length)
+        pre: str37.slice(0, r[0]),
+        body: str37.slice(r[0] + a.length, r[1]),
+        post: str37.slice(r[1] + b.length)
       };
     }
-    function maybeMatch(reg, str35) {
-      var m = str35.match(reg);
+    function maybeMatch(reg, str37) {
+      var m = str37.match(reg);
       return m ? m[0] : null;
     }
     balanced.range = range2;
-    function range2(a, b, str35) {
+    function range2(a, b, str37) {
       var begs, beg, left, right, result2;
-      var ai = str35.indexOf(a);
-      var bi = str35.indexOf(b, ai + 1);
+      var ai = str37.indexOf(a);
+      var bi = str37.indexOf(b, ai + 1);
       var i = ai;
       if (ai >= 0 && bi > 0) {
         if (a === b) {
           return [ai, bi];
         }
         begs = [];
-        left = str35.length;
+        left = str37.length;
         while (i >= 0 && !result2) {
           if (i == ai) {
             begs.push(i);
-            ai = str35.indexOf(a, i + 1);
+            ai = str37.indexOf(a, i + 1);
           } else if (begs.length == 1) {
             result2 = [begs.pop(), bi];
           } else {
@@ -54155,7 +54338,7 @@ var require_balanced_match = __commonJS({
               left = beg;
               right = bi;
             }
-            bi = str35.indexOf(b, i + 1);
+            bi = str37.indexOf(b, i + 1);
           }
           i = ai < bi && ai >= 0 ? ai : bi;
         }
@@ -54178,22 +54361,22 @@ var require_brace_expansion = __commonJS({
     var escClose = "\0CLOSE" + Math.random() + "\0";
     var escComma = "\0COMMA" + Math.random() + "\0";
     var escPeriod = "\0PERIOD" + Math.random() + "\0";
-    function numeric(str35) {
-      return parseInt(str35, 10) == str35 ? parseInt(str35, 10) : str35.charCodeAt(0);
+    function numeric(str37) {
+      return parseInt(str37, 10) == str37 ? parseInt(str37, 10) : str37.charCodeAt(0);
     }
-    function escapeBraces(str35) {
-      return str35.split("\\\\").join(escSlash).split("\\{").join(escOpen).split("\\}").join(escClose).split("\\,").join(escComma).split("\\.").join(escPeriod);
+    function escapeBraces(str37) {
+      return str37.split("\\\\").join(escSlash).split("\\{").join(escOpen).split("\\}").join(escClose).split("\\,").join(escComma).split("\\.").join(escPeriod);
     }
-    function unescapeBraces(str35) {
-      return str35.split(escSlash).join("\\").split(escOpen).join("{").split(escClose).join("}").split(escComma).join(",").split(escPeriod).join(".");
+    function unescapeBraces(str37) {
+      return str37.split(escSlash).join("\\").split(escOpen).join("{").split(escClose).join("}").split(escComma).join(",").split(escPeriod).join(".");
     }
-    function parseCommaParts(str35) {
-      if (!str35)
+    function parseCommaParts(str37) {
+      if (!str37)
         return [""];
       var parts = [];
-      var m = balanced("{", "}", str35);
+      var m = balanced("{", "}", str37);
       if (!m)
-        return str35.split(",");
+        return str37.split(",");
       var pre = m.pre;
       var body = m.body;
       var post = m.post;
@@ -54207,16 +54390,16 @@ var require_brace_expansion = __commonJS({
       parts.push.apply(parts, p);
       return parts;
     }
-    function expandTop(str35) {
-      if (!str35)
+    function expandTop(str37) {
+      if (!str37)
         return [];
-      if (str35.substr(0, 2) === "{}") {
-        str35 = "\\{\\}" + str35.substr(2);
+      if (str37.substr(0, 2) === "{}") {
+        str37 = "\\{\\}" + str37.substr(2);
       }
-      return expand(escapeBraces(str35), true).map(unescapeBraces);
+      return expand(escapeBraces(str37), true).map(unescapeBraces);
     }
-    function embrace(str35) {
-      return "{" + str35 + "}";
+    function embrace(str37) {
+      return "{" + str37 + "}";
     }
     function isPadded(el) {
       return /^-?0\d/.test(el);
@@ -54227,10 +54410,10 @@ var require_brace_expansion = __commonJS({
     function gte(i, y) {
       return i >= y;
     }
-    function expand(str35, isTop) {
+    function expand(str37, isTop) {
       var expansions = [];
-      var m = balanced("{", "}", str35);
-      if (!m) return [str35];
+      var m = balanced("{", "}", str37);
+      if (!m) return [str37];
       var pre = m.pre;
       var post = m.post.length ? expand(m.post, false) : [""];
       if (/\$$/.test(m.pre)) {
@@ -54245,10 +54428,10 @@ var require_brace_expansion = __commonJS({
         var isOptions = m.body.indexOf(",") >= 0;
         if (!isSequence && !isOptions) {
           if (m.post.match(/,(?!,).*\}/)) {
-            str35 = m.pre + "{" + m.body + escClose + m.post;
-            return expand(str35);
+            str37 = m.pre + "{" + m.body + escClose + m.post;
+            return expand(str37);
           }
-          return [str35];
+          return [str37];
         }
         var n2;
         if (isSequence) {
@@ -54939,8 +55122,8 @@ var require_readdir_glob = __commonJS({
           useStat = true;
         }
         const filename = dir + "/" + name;
-        const relative4 = filename.slice(1);
-        const absolute = path25 + "/" + relative4;
+        const relative5 = filename.slice(1);
+        const absolute = path25 + "/" + relative5;
         let stats = null;
         if (useStat || followSymlinks) {
           stats = await stat(absolute, followSymlinks);
@@ -54952,12 +55135,12 @@ var require_readdir_glob = __commonJS({
           stats = { isDirectory: () => false };
         }
         if (stats.isDirectory()) {
-          if (!shouldSkip(relative4)) {
-            yield { relative: relative4, absolute, stats };
+          if (!shouldSkip(relative5)) {
+            yield { relative: relative5, absolute, stats };
             yield* exploreWalkAsync(filename, path25, followSymlinks, useStat, shouldSkip, false);
           }
         } else {
-          yield { relative: relative4, absolute, stats };
+          yield { relative: relative5, absolute, stats };
         }
       }
     }
@@ -55027,11 +55210,11 @@ var require_readdir_glob = __commonJS({
         }
         setTimeout(() => this._next(), 0);
       }
-      _shouldSkipDirectory(relative4) {
-        return this.skipMatchers.some((m) => m.match(relative4));
+      _shouldSkipDirectory(relative5) {
+        return this.skipMatchers.some((m) => m.match(relative5));
       }
-      _fileMatches(relative4, isDirectory) {
-        const file = relative4 + (isDirectory ? "/" : "");
+      _fileMatches(relative5, isDirectory) {
+        const file = relative5 + (isDirectory ? "/" : "");
         return (this.matchers.length === 0 || this.matchers.some((m) => m.match(file))) && !this.ignoreMatchers.some((m) => m.match(file)) && (!this.options.nodir || !isDirectory);
       }
       _next() {
@@ -55040,16 +55223,16 @@ var require_readdir_glob = __commonJS({
             if (!obj12.done) {
               const isDirectory = obj12.value.stats.isDirectory();
               if (this._fileMatches(obj12.value.relative, isDirectory)) {
-                let relative4 = obj12.value.relative;
+                let relative5 = obj12.value.relative;
                 let absolute = obj12.value.absolute;
                 if (this.options.mark && isDirectory) {
-                  relative4 += "/";
+                  relative5 += "/";
                   absolute += "/";
                 }
                 if (this.options.stat) {
-                  this.emit("match", { relative: relative4, absolute, stat: obj12.value.stats });
+                  this.emit("match", { relative: relative5, absolute, stat: obj12.value.stats });
                 } else {
-                  this.emit("match", { relative: relative4, absolute });
+                  this.emit("match", { relative: relative5, absolute });
                 }
               }
               this._next(this.iterator);
@@ -59496,19 +59679,19 @@ var require_stream_readable = __commonJS({
       var ret = p.data;
       n2 -= ret.length;
       while (p = p.next) {
-        var str35 = p.data;
-        var nb = n2 > str35.length ? str35.length : n2;
-        if (nb === str35.length) ret += str35;
-        else ret += str35.slice(0, n2);
+        var str37 = p.data;
+        var nb = n2 > str37.length ? str37.length : n2;
+        if (nb === str37.length) ret += str37;
+        else ret += str37.slice(0, n2);
         n2 -= nb;
         if (n2 === 0) {
-          if (nb === str35.length) {
+          if (nb === str37.length) {
             ++c;
             if (p.next) list2.head = p.next;
             else list2.head = list2.tail = null;
           } else {
             list2.head = p;
-            p.data = str35.slice(nb);
+            p.data = str37.slice(nb);
           }
           break;
         }
@@ -60115,8 +60298,8 @@ var require_shortOut = __commonJS({
     function shortOut(func) {
       var count3 = 0, lastCalled = 0;
       return function() {
-        var stamp = nativeNow(), remaining = HOT_SPAN - (stamp - lastCalled);
-        lastCalled = stamp;
+        var stamp2 = nativeNow(), remaining = HOT_SPAN - (stamp2 - lastCalled);
+        lastCalled = stamp2;
         if (remaining > 0) {
           if (++count3 >= HOT_COUNT) {
             return arguments[0];
@@ -60533,12 +60716,12 @@ var require_primordials = __commonJS({
         if (!Array.isArray(errors)) {
           throw new TypeError(`Expected input to be an Array, got ${typeof errors}`);
         }
-        let message = "";
+        let message2 = "";
         for (let i = 0; i < errors.length; i++) {
-          message += `    ${errors[i].stack}
+          message2 += `    ${errors[i].stack}
 `;
         }
-        super(message);
+        super(message2);
         this.name = "AggregateError";
         this.errors = errors;
       }
@@ -60554,8 +60737,8 @@ var require_primordials = __commonJS({
       ArrayPrototypeIndexOf(self2, el) {
         return self2.indexOf(el);
       },
-      ArrayPrototypeJoin(self2, sep6) {
-        return self2.join(sep6);
+      ArrayPrototypeJoin(self2, sep7) {
+        return self2.join(sep7);
       },
       ArrayPrototypeMap(self2, fn) {
         return self2.map(fn);
@@ -60719,9 +60902,9 @@ var require_errors6 = __commonJS({
     var classRegExp = /^([A-Z][a-z0-9]*)+$/;
     var nodeInternalPrefix = "__node_internal_";
     var codes = {};
-    function assert2(value4, message) {
+    function assert2(value4, message2) {
       if (!value4) {
-        throw new codes.ERR_INTERNAL_ASSERTION(message);
+        throw new codes.ERR_INTERNAL_ASSERTION(message2);
       }
     }
     function addNumericalSeparator(val) {
@@ -60752,13 +60935,13 @@ var require_errors6 = __commonJS({
       }
       return format(msg, ...args);
     }
-    function E(code, message, Base) {
+    function E(code, message2, Base) {
       if (!Base) {
         Base = Error;
       }
       class NodeError extends Base {
         constructor(...args) {
-          super(getMessage(code, message, args));
+          super(getMessage(code, message2, args));
         }
         toString() {
           return `${this.name} [${code}]: ${this.message}`;
@@ -60804,11 +60987,11 @@ var require_errors6 = __commonJS({
       return innerError || outerError;
     }
     var AbortError = class extends Error {
-      constructor(message = "The operation was aborted", options2 = void 0) {
+      constructor(message2 = "The operation was aborted", options2 = void 0) {
         if (options2 !== void 0 && typeof options2 !== "object") {
           throw new codes.ERR_INVALID_ARG_TYPE("options", "Object", options2);
         }
-        super(message, options2);
+        super(message2, options2);
         this.code = "ABORT_ERR";
         this.name = "AbortError";
       }
@@ -60975,7 +61158,7 @@ var require_errors6 = __commonJS({
     );
     E(
       "ERR_OUT_OF_RANGE",
-      (str35, range2, input) => {
+      (str37, range2, input) => {
         assert2(range2, 'Missing "range" argument');
         let received;
         if (Number.isInteger(input) && Math.abs(input) > 2 ** 32) {
@@ -60990,7 +61173,7 @@ var require_errors6 = __commonJS({
         } else {
           received = inspect(input);
         }
-        return `The value of "${str35}" is out of range. It must be ${range2}. Received ${received}`;
+        return `The value of "${str37}" is out of range. It must be ${range2}. Received ${received}`;
       },
       RangeError
     );
@@ -61763,7 +61946,7 @@ var require_util3 = __commonJS({
         }
       },
       isBlob,
-      deprecate(fn, message) {
+      deprecate(fn, message2) {
         return fn;
       },
       addAbortListener: __require("events").addAbortListener || function addAbortListener(signal, listener) {
@@ -63037,20 +63220,20 @@ var require_buffer_list = __commonJS({
         let p = this.head;
         let c = 0;
         do {
-          const str35 = p.data;
-          if (n2 > str35.length) {
-            ret += str35;
-            n2 -= str35.length;
+          const str37 = p.data;
+          if (n2 > str37.length) {
+            ret += str37;
+            n2 -= str37.length;
           } else {
-            if (n2 === str35.length) {
-              ret += str35;
+            if (n2 === str37.length) {
+              ret += str37;
               ++c;
               if (p.next) this.head = p.next;
               else this.head = this.tail = null;
             } else {
-              ret += StringPrototypeSlice(str35, 0, n2);
+              ret += StringPrototypeSlice(str37, 0, n2);
               this.head = p;
-              p.data = StringPrototypeSlice(str35, n2);
+              p.data = StringPrototypeSlice(str37, n2);
             }
             break;
           }
@@ -68063,7 +68246,7 @@ var require_ast = __commonJS({
         }
         return c;
       }
-      static #parseAST(str35, ast, pos, opt) {
+      static #parseAST(str37, ast, pos, opt) {
         let escaping = false;
         let inBrace = false;
         let braceStart = -1;
@@ -68071,8 +68254,8 @@ var require_ast = __commonJS({
         if (ast.type === null) {
           let i2 = pos;
           let acc2 = "";
-          while (i2 < str35.length) {
-            const c = str35.charAt(i2++);
+          while (i2 < str37.length) {
+            const c = str37.charAt(i2++);
             if (escaping || c === "\\") {
               escaping = !escaping;
               acc2 += c;
@@ -68095,11 +68278,11 @@ var require_ast = __commonJS({
               acc2 += c;
               continue;
             }
-            if (!opt.noext && isExtglobType(c) && str35.charAt(i2) === "(") {
+            if (!opt.noext && isExtglobType(c) && str37.charAt(i2) === "(") {
               ast.push(acc2);
               acc2 = "";
               const ext = new _AST(c, ast);
-              i2 = _AST.#parseAST(str35, ext, i2, opt);
+              i2 = _AST.#parseAST(str37, ext, i2, opt);
               ast.push(ext);
               continue;
             }
@@ -68112,8 +68295,8 @@ var require_ast = __commonJS({
         let part = new _AST(null, ast);
         const parts = [];
         let acc = "";
-        while (i < str35.length) {
-          const c = str35.charAt(i++);
+        while (i < str37.length) {
+          const c = str37.charAt(i++);
           if (escaping || c === "\\") {
             escaping = !escaping;
             acc += c;
@@ -68136,12 +68319,12 @@ var require_ast = __commonJS({
             acc += c;
             continue;
           }
-          if (isExtglobType(c) && str35.charAt(i) === "(") {
+          if (isExtglobType(c) && str37.charAt(i) === "(") {
             part.push(acc);
             acc = "";
             const ext = new _AST(c, part);
             part.push(ext);
-            i = _AST.#parseAST(str35, ext, i, opt);
+            i = _AST.#parseAST(str37, ext, i, opt);
             continue;
           }
           if (c === "|") {
@@ -68164,7 +68347,7 @@ var require_ast = __commonJS({
         }
         ast.type = null;
         ast.#hasMagic = void 0;
-        ast.#parts = [str35.substring(pos - 1)];
+        ast.#parts = [str37.substring(pos - 1)];
         return i;
       }
       static fromGlob(pattern, options2 = {}) {
@@ -71473,7 +71656,7 @@ var require_commonjs4 = __commonJS({
     var node_url_1 = __require("node:url");
     var fs_1 = __require("fs");
     var actualFS = __importStar2(__require("node:fs"));
-    var realpathSync = fs_1.realpathSync.native;
+    var realpathSync2 = fs_1.realpathSync.native;
     var promises_1 = __require("node:fs/promises");
     var minipass_1 = require_commonjs3();
     var defaultFS = {
@@ -71481,7 +71664,7 @@ var require_commonjs4 = __commonJS({
       readdir: fs_1.readdir,
       readdirSync: fs_1.readdirSync,
       readlinkSync: fs_1.readlinkSync,
-      realpathSync,
+      realpathSync: realpathSync2,
       promises: {
         lstat: promises_1.lstat,
         readdir: promises_1.readdir,
@@ -72596,7 +72779,7 @@ var require_commonjs4 = __commonJS({
        *
        * @internal
        */
-      constructor(cwd = process.cwd(), pathImpl, sep6, { nocase, childrenCacheSize = 16 * 1024, fs: fs25 = defaultFS } = {}) {
+      constructor(cwd = process.cwd(), pathImpl, sep7, { nocase, childrenCacheSize = 16 * 1024, fs: fs25 = defaultFS } = {}) {
         this.#fs = fsFromOption(fs25);
         if (cwd instanceof URL || cwd.startsWith("file://")) {
           cwd = (0, node_url_1.fileURLToPath)(cwd);
@@ -72607,7 +72790,7 @@ var require_commonjs4 = __commonJS({
         this.#resolveCache = new ResolveCache();
         this.#resolvePosixCache = new ResolveCache();
         this.#children = new ChildrenCache(childrenCacheSize);
-        const split = cwdPath.substring(this.rootPath.length).split(sep6);
+        const split = cwdPath.substring(this.rootPath.length).split(sep7);
         if (split.length === 1 && !split[0]) {
           split.pop();
         }
@@ -73450,10 +73633,10 @@ var require_ignore = __commonJS({
       ignored(p) {
         const fullpath = p.fullpath();
         const fullpaths = `${fullpath}/`;
-        const relative4 = p.relative() || ".";
-        const relatives = `${relative4}/`;
+        const relative5 = p.relative() || ".";
+        const relatives = `${relative5}/`;
         for (const m of this.relative) {
-          if (m.match(relative4) || m.match(relatives))
+          if (m.match(relative5) || m.match(relatives))
             return true;
         }
         for (const m of this.absolute) {
@@ -73464,9 +73647,9 @@ var require_ignore = __commonJS({
       }
       childrenIgnored(p) {
         const fullpath = p.fullpath() + "/";
-        const relative4 = (p.relative() || ".") + "/";
+        const relative5 = (p.relative() || ".") + "/";
         for (const m of this.relativeChildren) {
-          if (m.match(relative4))
+          if (m.match(relative5))
             return true;
         }
         for (const m of this.absoluteChildren) {
@@ -74590,8 +74773,8 @@ var require_archiver_utils = __commonJS({
     utils.sanitizePath = function(filepath) {
       return normalizePath(filepath, false).replace(/^\w+:/, "").replace(/^(\.\.\/|\/)+/, "");
     };
-    utils.trailingSlashIt = function(str35) {
-      return str35.slice(-1) !== "/" ? str35 + "/" : str35;
+    utils.trailingSlashIt = function(str37) {
+      return str37.slice(-1) !== "/" ? str37 + "/" : str37;
     };
     utils.unixifyPath = function(filepath) {
       return normalizePath(filepath, false).replace(/^\w+:/, "");
@@ -75851,10 +76034,10 @@ var require_crc322 = __commonJS({
         while (i < L) C = C >>> 8 ^ T0[(C ^ B[i++]) & 255];
         return ~C;
       }
-      function crc32_str(str35, seed2) {
+      function crc32_str(str37, seed2) {
         var C = seed2 ^ -1;
-        for (var i = 0, L = str35.length, c = 0, d = 0; i < L; ) {
-          c = str35.charCodeAt(i++);
+        for (var i = 0, L = str37.length, c = 0, d = 0; i < L; ) {
+          c = str37.charCodeAt(i++);
           if (c < 128) {
             C = C >>> 8 ^ T0[(C ^ c) & 255];
           } else if (c < 2048) {
@@ -75862,7 +76045,7 @@ var require_crc322 = __commonJS({
             C = C >>> 8 ^ T0[(C ^ (128 | c & 63)) & 255];
           } else if (c >= 55296 && c < 57344) {
             c = (c & 1023) + 64;
-            d = str35.charCodeAt(i++) & 1023;
+            d = str37.charCodeAt(i++) & 1023;
             C = C >>> 8 ^ T0[(C ^ (240 | c >> 8 & 7)) & 255];
             C = C >>> 8 ^ T0[(C ^ (128 | c >> 2 & 63)) & 255];
             C = C >>> 8 ^ T0[(C ^ (128 | d >> 6 & 15 | (c & 3) << 4)) & 255];
@@ -78109,11 +78292,11 @@ var require_headers = __commonJS({
     function decodeStr(val, offset2, length, encoding) {
       return b4a.toString(val.subarray(offset2, indexOf(val, 0, offset2, offset2 + length)), encoding);
     }
-    function addLength(str35) {
-      const len = b4a.byteLength(str35);
+    function addLength(str37) {
+      const len = b4a.byteLength(str37);
       let digits = Math.floor(Math.log(len) / Math.log(10)) + 1;
       if (len + digits >= Math.pow(10, digits)) digits++;
-      return len + digits + str35;
+      return len + digits + str37;
     }
   }
 });
@@ -79563,104 +79746,104 @@ ZodError.create = (issues) => {
 
 // node_modules/zod/v3/locales/en.js
 var errorMap = (issue2, _ctx) => {
-  let message;
+  let message2;
   switch (issue2.code) {
     case ZodIssueCode.invalid_type:
       if (issue2.received === ZodParsedType.undefined) {
-        message = "Required";
+        message2 = "Required";
       } else {
-        message = `Expected ${issue2.expected}, received ${issue2.received}`;
+        message2 = `Expected ${issue2.expected}, received ${issue2.received}`;
       }
       break;
     case ZodIssueCode.invalid_literal:
-      message = `Invalid literal value, expected ${JSON.stringify(issue2.expected, util.jsonStringifyReplacer)}`;
+      message2 = `Invalid literal value, expected ${JSON.stringify(issue2.expected, util.jsonStringifyReplacer)}`;
       break;
     case ZodIssueCode.unrecognized_keys:
-      message = `Unrecognized key(s) in object: ${util.joinValues(issue2.keys, ", ")}`;
+      message2 = `Unrecognized key(s) in object: ${util.joinValues(issue2.keys, ", ")}`;
       break;
     case ZodIssueCode.invalid_union:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_union_discriminator:
-      message = `Invalid discriminator value. Expected ${util.joinValues(issue2.options)}`;
+      message2 = `Invalid discriminator value. Expected ${util.joinValues(issue2.options)}`;
       break;
     case ZodIssueCode.invalid_enum_value:
-      message = `Invalid enum value. Expected ${util.joinValues(issue2.options)}, received '${issue2.received}'`;
+      message2 = `Invalid enum value. Expected ${util.joinValues(issue2.options)}, received '${issue2.received}'`;
       break;
     case ZodIssueCode.invalid_arguments:
-      message = `Invalid function arguments`;
+      message2 = `Invalid function arguments`;
       break;
     case ZodIssueCode.invalid_return_type:
-      message = `Invalid function return type`;
+      message2 = `Invalid function return type`;
       break;
     case ZodIssueCode.invalid_date:
-      message = `Invalid date`;
+      message2 = `Invalid date`;
       break;
     case ZodIssueCode.invalid_string:
       if (typeof issue2.validation === "object") {
         if ("includes" in issue2.validation) {
-          message = `Invalid input: must include "${issue2.validation.includes}"`;
+          message2 = `Invalid input: must include "${issue2.validation.includes}"`;
           if (typeof issue2.validation.position === "number") {
-            message = `${message} at one or more positions greater than or equal to ${issue2.validation.position}`;
+            message2 = `${message2} at one or more positions greater than or equal to ${issue2.validation.position}`;
           }
         } else if ("startsWith" in issue2.validation) {
-          message = `Invalid input: must start with "${issue2.validation.startsWith}"`;
+          message2 = `Invalid input: must start with "${issue2.validation.startsWith}"`;
         } else if ("endsWith" in issue2.validation) {
-          message = `Invalid input: must end with "${issue2.validation.endsWith}"`;
+          message2 = `Invalid input: must end with "${issue2.validation.endsWith}"`;
         } else {
           util.assertNever(issue2.validation);
         }
       } else if (issue2.validation !== "regex") {
-        message = `Invalid ${issue2.validation}`;
+        message2 = `Invalid ${issue2.validation}`;
       } else {
-        message = "Invalid";
+        message2 = "Invalid";
       }
       break;
     case ZodIssueCode.too_small:
       if (issue2.type === "array")
-        message = `Array must contain ${issue2.exact ? "exactly" : issue2.inclusive ? `at least` : `more than`} ${issue2.minimum} element(s)`;
+        message2 = `Array must contain ${issue2.exact ? "exactly" : issue2.inclusive ? `at least` : `more than`} ${issue2.minimum} element(s)`;
       else if (issue2.type === "string")
-        message = `String must contain ${issue2.exact ? "exactly" : issue2.inclusive ? `at least` : `over`} ${issue2.minimum} character(s)`;
+        message2 = `String must contain ${issue2.exact ? "exactly" : issue2.inclusive ? `at least` : `over`} ${issue2.minimum} character(s)`;
       else if (issue2.type === "number")
-        message = `Number must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${issue2.minimum}`;
+        message2 = `Number must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${issue2.minimum}`;
       else if (issue2.type === "bigint")
-        message = `Number must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${issue2.minimum}`;
+        message2 = `Number must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${issue2.minimum}`;
       else if (issue2.type === "date")
-        message = `Date must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue2.minimum))}`;
+        message2 = `Date must be ${issue2.exact ? `exactly equal to ` : issue2.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue2.minimum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode.too_big:
       if (issue2.type === "array")
-        message = `Array must contain ${issue2.exact ? `exactly` : issue2.inclusive ? `at most` : `less than`} ${issue2.maximum} element(s)`;
+        message2 = `Array must contain ${issue2.exact ? `exactly` : issue2.inclusive ? `at most` : `less than`} ${issue2.maximum} element(s)`;
       else if (issue2.type === "string")
-        message = `String must contain ${issue2.exact ? `exactly` : issue2.inclusive ? `at most` : `under`} ${issue2.maximum} character(s)`;
+        message2 = `String must contain ${issue2.exact ? `exactly` : issue2.inclusive ? `at most` : `under`} ${issue2.maximum} character(s)`;
       else if (issue2.type === "number")
-        message = `Number must be ${issue2.exact ? `exactly` : issue2.inclusive ? `less than or equal to` : `less than`} ${issue2.maximum}`;
+        message2 = `Number must be ${issue2.exact ? `exactly` : issue2.inclusive ? `less than or equal to` : `less than`} ${issue2.maximum}`;
       else if (issue2.type === "bigint")
-        message = `BigInt must be ${issue2.exact ? `exactly` : issue2.inclusive ? `less than or equal to` : `less than`} ${issue2.maximum}`;
+        message2 = `BigInt must be ${issue2.exact ? `exactly` : issue2.inclusive ? `less than or equal to` : `less than`} ${issue2.maximum}`;
       else if (issue2.type === "date")
-        message = `Date must be ${issue2.exact ? `exactly` : issue2.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue2.maximum))}`;
+        message2 = `Date must be ${issue2.exact ? `exactly` : issue2.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue2.maximum))}`;
       else
-        message = "Invalid input";
+        message2 = "Invalid input";
       break;
     case ZodIssueCode.custom:
-      message = `Invalid input`;
+      message2 = `Invalid input`;
       break;
     case ZodIssueCode.invalid_intersection_types:
-      message = `Intersection results could not be merged`;
+      message2 = `Intersection results could not be merged`;
       break;
     case ZodIssueCode.not_multiple_of:
-      message = `Number must be a multiple of ${issue2.multipleOf}`;
+      message2 = `Number must be a multiple of ${issue2.multipleOf}`;
       break;
     case ZodIssueCode.not_finite:
-      message = "Number must be finite";
+      message2 = "Number must be finite";
       break;
     default:
-      message = _ctx.defaultError;
+      message2 = _ctx.defaultError;
       util.assertNever(issue2);
   }
-  return { message };
+  return { message: message2 };
 };
 var en_default = errorMap;
 
@@ -79786,8 +79969,8 @@ var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 // node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
-  errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
-  errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
+  errorUtil2.errToObj = (message2) => typeof message2 === "string" ? { message: message2 } : message2 || {};
+  errorUtil2.toString = (message2) => typeof message2 === "string" ? message2 : message2?.message;
 })(errorUtil || (errorUtil = {}));
 
 // node_modules/zod/v3/types.js
@@ -79839,16 +80022,16 @@ function processCreateParams(params) {
   if (errorMap2)
     return { errorMap: errorMap2, description };
   const customMap = (iss, ctx) => {
-    const { message } = params;
+    const { message: message2 } = params;
     if (iss.code === "invalid_enum_value") {
-      return { message: message ?? ctx.defaultError };
+      return { message: message2 ?? ctx.defaultError };
     }
     if (typeof ctx.data === "undefined") {
-      return { message: message ?? required_error ?? ctx.defaultError };
+      return { message: message2 ?? required_error ?? ctx.defaultError };
     }
     if (iss.code !== "invalid_type")
       return { message: ctx.defaultError };
-    return { message: message ?? invalid_type_error ?? ctx.defaultError };
+    return { message: message2 ?? invalid_type_error ?? ctx.defaultError };
   };
   return { errorMap: customMap, description };
 }
@@ -79974,14 +80157,14 @@ var ZodType = class {
     const result2 = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
     return handleResult(ctx, result2);
   }
-  refine(check2, message) {
+  refine(check2, message2) {
     const getIssueProperties = (val) => {
-      if (typeof message === "string" || typeof message === "undefined") {
-        return { message };
-      } else if (typeof message === "function") {
-        return message(val);
+      if (typeof message2 === "string" || typeof message2 === "undefined") {
+        return { message: message2 };
+      } else if (typeof message2 === "function") {
+        return message2(val);
       } else {
-        return message;
+        return message2;
       }
     };
     return this._refinement((val, ctx) => {
@@ -80517,11 +80700,11 @@ var ZodString = class _ZodString2 extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  _regex(regex, validation, message) {
+  _regex(regex, validation, message2) {
     return this.refinement((data2) => regex.test(data2), {
       validation,
       code: ZodIssueCode.invalid_string,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   _addCheck(check2) {
@@ -80530,37 +80713,37 @@ var ZodString = class _ZodString2 extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  email(message) {
-    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message) });
+  email(message2) {
+    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message2) });
   }
-  url(message) {
-    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message) });
+  url(message2) {
+    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message2) });
   }
-  emoji(message) {
-    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message) });
+  emoji(message2) {
+    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message2) });
   }
-  uuid(message) {
-    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message) });
+  uuid(message2) {
+    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message2) });
   }
-  nanoid(message) {
-    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message) });
+  nanoid(message2) {
+    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message2) });
   }
-  cuid(message) {
-    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message) });
+  cuid(message2) {
+    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message2) });
   }
-  cuid2(message) {
-    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message) });
+  cuid2(message2) {
+    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message2) });
   }
-  ulid(message) {
-    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message) });
+  ulid(message2) {
+    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message2) });
   }
-  base64(message) {
-    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message) });
+  base64(message2) {
+    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message2) });
   }
-  base64url(message) {
+  base64url(message2) {
     return this._addCheck({
       kind: "base64url",
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   jwt(options2) {
@@ -80590,8 +80773,8 @@ var ZodString = class _ZodString2 extends ZodType {
       ...errorUtil.errToObj(options2?.message)
     });
   }
-  date(message) {
-    return this._addCheck({ kind: "date", message });
+  date(message2) {
+    return this._addCheck({ kind: "date", message: message2 });
   }
   time(options2) {
     if (typeof options2 === "string") {
@@ -80607,14 +80790,14 @@ var ZodString = class _ZodString2 extends ZodType {
       ...errorUtil.errToObj(options2?.message)
     });
   }
-  duration(message) {
-    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message) });
+  duration(message2) {
+    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message2) });
   }
-  regex(regex, message) {
+  regex(regex, message2) {
     return this._addCheck({
       kind: "regex",
       regex,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   includes(value4, options2) {
@@ -80625,46 +80808,46 @@ var ZodString = class _ZodString2 extends ZodType {
       ...errorUtil.errToObj(options2?.message)
     });
   }
-  startsWith(value4, message) {
+  startsWith(value4, message2) {
     return this._addCheck({
       kind: "startsWith",
       value: value4,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  endsWith(value4, message) {
+  endsWith(value4, message2) {
     return this._addCheck({
       kind: "endsWith",
       value: value4,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return this._addCheck({
       kind: "min",
       value: minLength,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return this._addCheck({
       kind: "max",
       value: maxLength,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return this._addCheck({
       kind: "length",
       value: len,
-      ...errorUtil.errToObj(message)
+      ...errorUtil.errToObj(message2)
     });
   }
   /**
    * Equivalent to `.min(1)`
    */
-  nonempty(message) {
-    return this.min(1, errorUtil.errToObj(message));
+  nonempty(message2) {
+    return this.min(1, errorUtil.errToObj(message2));
   }
   trim() {
     return new _ZodString2({
@@ -80761,12 +80944,12 @@ ZodString.create = (params) => {
     ...processCreateParams(params)
   });
 };
-function floatSafeRemainder(val, step2) {
+function floatSafeRemainder(val, step3) {
   const valDecCount = (val.toString().split(".")[1] || "").length;
-  const stepDecCount = (step2.toString().split(".")[1] || "").length;
+  const stepDecCount = (step3.toString().split(".")[1] || "").length;
   const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
   const valInt = Number.parseInt(val.toFixed(decCount).replace(".", ""));
-  const stepInt = Number.parseInt(step2.toFixed(decCount).replace(".", ""));
+  const stepInt = Number.parseInt(step3.toFixed(decCount).replace(".", ""));
   return valInt % stepInt / 10 ** decCount;
 }
 var ZodNumber = class _ZodNumber extends ZodType {
@@ -80857,19 +81040,19 @@ var ZodNumber = class _ZodNumber extends ZodType {
     }
     return { status: status.value, value: input.data };
   }
-  gte(value4, message) {
-    return this.setLimit("min", value4, true, errorUtil.toString(message));
+  gte(value4, message2) {
+    return this.setLimit("min", value4, true, errorUtil.toString(message2));
   }
-  gt(value4, message) {
-    return this.setLimit("min", value4, false, errorUtil.toString(message));
+  gt(value4, message2) {
+    return this.setLimit("min", value4, false, errorUtil.toString(message2));
   }
-  lte(value4, message) {
-    return this.setLimit("max", value4, true, errorUtil.toString(message));
+  lte(value4, message2) {
+    return this.setLimit("max", value4, true, errorUtil.toString(message2));
   }
-  lt(value4, message) {
-    return this.setLimit("max", value4, false, errorUtil.toString(message));
+  lt(value4, message2) {
+    return this.setLimit("max", value4, false, errorUtil.toString(message2));
   }
-  setLimit(kind, value4, inclusive, message) {
+  setLimit(kind, value4, inclusive, message2) {
     return new _ZodNumber({
       ...this._def,
       checks: [
@@ -80878,7 +81061,7 @@ var ZodNumber = class _ZodNumber extends ZodType {
           kind,
           value: value4,
           inclusive,
-          message: errorUtil.toString(message)
+          message: errorUtil.toString(message2)
         }
       ]
     });
@@ -80889,68 +81072,68 @@ var ZodNumber = class _ZodNumber extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  int(message) {
+  int(message2) {
     return this._addCheck({
       kind: "int",
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: 0,
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  multipleOf(value4, message) {
+  multipleOf(value4, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value4,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  finite(message) {
+  finite(message2) {
     return this._addCheck({
       kind: "finite",
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  safe(message) {
+  safe(message2) {
     return this._addCheck({
       kind: "min",
       inclusive: true,
       value: Number.MIN_SAFE_INTEGER,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     })._addCheck({
       kind: "max",
       inclusive: true,
       value: Number.MAX_SAFE_INTEGER,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minValue() {
@@ -81073,19 +81256,19 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
     });
     return INVALID;
   }
-  gte(value4, message) {
-    return this.setLimit("min", value4, true, errorUtil.toString(message));
+  gte(value4, message2) {
+    return this.setLimit("min", value4, true, errorUtil.toString(message2));
   }
-  gt(value4, message) {
-    return this.setLimit("min", value4, false, errorUtil.toString(message));
+  gt(value4, message2) {
+    return this.setLimit("min", value4, false, errorUtil.toString(message2));
   }
-  lte(value4, message) {
-    return this.setLimit("max", value4, true, errorUtil.toString(message));
+  lte(value4, message2) {
+    return this.setLimit("max", value4, true, errorUtil.toString(message2));
   }
-  lt(value4, message) {
-    return this.setLimit("max", value4, false, errorUtil.toString(message));
+  lt(value4, message2) {
+    return this.setLimit("max", value4, false, errorUtil.toString(message2));
   }
-  setLimit(kind, value4, inclusive, message) {
+  setLimit(kind, value4, inclusive, message2) {
     return new _ZodBigInt({
       ...this._def,
       checks: [
@@ -81094,7 +81277,7 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
           kind,
           value: value4,
           inclusive,
-          message: errorUtil.toString(message)
+          message: errorUtil.toString(message2)
         }
       ]
     });
@@ -81105,43 +81288,43 @@ var ZodBigInt = class _ZodBigInt extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  positive(message) {
+  positive(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  negative(message) {
+  negative(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: false,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonpositive(message) {
+  nonpositive(message2) {
     return this._addCheck({
       kind: "max",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  nonnegative(message) {
+  nonnegative(message2) {
     return this._addCheck({
       kind: "min",
       value: BigInt(0),
       inclusive: true,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  multipleOf(value4, message) {
+  multipleOf(value4, message2) {
     return this._addCheck({
       kind: "multipleOf",
       value: value4,
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minValue() {
@@ -81264,18 +81447,18 @@ var ZodDate = class _ZodDate extends ZodType {
       checks: [...this._def.checks, check2]
     });
   }
-  min(minDate, message) {
+  min(minDate, message2) {
     return this._addCheck({
       kind: "min",
       value: minDate.getTime(),
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
-  max(maxDate, message) {
+  max(maxDate, message2) {
     return this._addCheck({
       kind: "max",
       value: maxDate.getTime(),
-      message: errorUtil.toString(message)
+      message: errorUtil.toString(message2)
     });
   }
   get minDate() {
@@ -81507,26 +81690,26 @@ var ZodArray = class _ZodArray extends ZodType {
   get element() {
     return this._def.type;
   }
-  min(minLength, message) {
+  min(minLength, message2) {
     return new _ZodArray({
       ...this._def,
-      minLength: { value: minLength, message: errorUtil.toString(message) }
+      minLength: { value: minLength, message: errorUtil.toString(message2) }
     });
   }
-  max(maxLength, message) {
+  max(maxLength, message2) {
     return new _ZodArray({
       ...this._def,
-      maxLength: { value: maxLength, message: errorUtil.toString(message) }
+      maxLength: { value: maxLength, message: errorUtil.toString(message2) }
     });
   }
-  length(len, message) {
+  length(len, message2) {
     return new _ZodArray({
       ...this._def,
-      exactLength: { value: len, message: errorUtil.toString(message) }
+      exactLength: { value: len, message: errorUtil.toString(message2) }
     });
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodArray.create = (schema, params) => {
@@ -81669,17 +81852,17 @@ var ZodObject = class _ZodObject extends ZodType {
   get shape() {
     return this._def.shape();
   }
-  strict(message) {
+  strict(message2) {
     errorUtil.errToObj;
     return new _ZodObject({
       ...this._def,
       unknownKeys: "strict",
-      ...message !== void 0 ? {
+      ...message2 !== void 0 ? {
         errorMap: (issue2, ctx) => {
           const defaultError = this._def.errorMap?.(issue2, ctx).message ?? ctx.defaultError;
           if (issue2.code === "unrecognized_keys")
             return {
-              message: errorUtil.errToObj(message).message ?? defaultError
+              message: errorUtil.errToObj(message2).message ?? defaultError
             };
           return {
             message: defaultError
@@ -82435,23 +82618,23 @@ var ZodSet = class _ZodSet extends ZodType {
       return finalizeSet(elements);
     }
   }
-  min(minSize, message) {
+  min(minSize, message2) {
     return new _ZodSet({
       ...this._def,
-      minSize: { value: minSize, message: errorUtil.toString(message) }
+      minSize: { value: minSize, message: errorUtil.toString(message2) }
     });
   }
-  max(maxSize, message) {
+  max(maxSize, message2) {
     return new _ZodSet({
       ...this._def,
-      maxSize: { value: maxSize, message: errorUtil.toString(message) }
+      maxSize: { value: maxSize, message: errorUtil.toString(message2) }
     });
   }
-  size(size, message) {
-    return this.min(size, message).max(size, message);
+  size(size, message2) {
+    return this.min(size, message2).max(size, message2);
   }
-  nonempty(message) {
-    return this.min(1, message);
+  nonempty(message2) {
+    return this.min(1, message2);
   }
 };
 ZodSet.create = (valueType, params) => {
@@ -83398,12 +83581,12 @@ function cleanRegex(source) {
   const end = source.endsWith("$") ? source.length - 1 : source.length;
   return source.slice(start, end);
 }
-function floatSafeRemainder2(val, step2) {
+function floatSafeRemainder2(val, step3) {
   const valDecCount = (val.toString().split(".")[1] || "").length;
-  const stepDecCount = (step2.toString().split(".")[1] || "").length;
+  const stepDecCount = (step3.toString().split(".")[1] || "").length;
   const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
   const valInt = Number.parseInt(val.toFixed(decCount).replace(".", ""));
-  const stepInt = Number.parseInt(step2.toFixed(decCount).replace(".", ""));
+  const stepInt = Number.parseInt(step3.toFixed(decCount).replace(".", ""));
   return valInt % stepInt / 10 ** decCount;
 }
 function defineLazy(object3, key5, getter) {
@@ -83452,14 +83635,14 @@ function promiseAllObject(promisesObj) {
 }
 function randomString(length = 10) {
   const chars = "abcdefghijklmnopqrstuvwxyz";
-  let str35 = "";
+  let str37 = "";
   for (let i = 0; i < length; i++) {
-    str35 += chars[Math.floor(Math.random() * chars.length)];
+    str37 += chars[Math.floor(Math.random() * chars.length)];
   }
-  return str35;
+  return str37;
 }
-function esc(str35) {
-  return JSON.stringify(str35);
+function esc(str37) {
+  return JSON.stringify(str37);
 }
 var captureStackTrace = Error.captureStackTrace ? Error.captureStackTrace : (..._args) => {
 };
@@ -83547,8 +83730,8 @@ var getParsedType2 = (data2) => {
 };
 var propertyKeyTypes = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
 var primitiveTypes = /* @__PURE__ */ new Set(["string", "number", "bigint", "boolean", "symbol", "undefined"]);
-function escapeRegex(str35) {
-  return str35.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function escapeRegex(str37) {
+  return str37.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function clone(inst, def, params) {
   const cl = new inst._zod.constr(def ?? inst._zod.def);
@@ -83765,14 +83948,14 @@ function prefixIssues(path25, issues) {
     return iss;
   });
 }
-function unwrapMessage(message) {
-  return typeof message === "string" ? message : message?.message;
+function unwrapMessage(message2) {
+  return typeof message2 === "string" ? message2 : message2?.message;
 }
 function finalizeIssue(iss, ctx, config2) {
   const full = { ...iss, path: iss.path ?? [] };
   if (!iss.message) {
-    const message = unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config2.customError?.(iss)) ?? unwrapMessage(config2.localeError?.(iss)) ?? "Invalid input";
-    full.message = message;
+    const message2 = unwrapMessage(iss.inst?._zod.def?.error?.(iss)) ?? unwrapMessage(ctx?.error?.(iss)) ?? unwrapMessage(config2.customError?.(iss)) ?? unwrapMessage(config2.localeError?.(iss)) ?? "Invalid input";
+    full.message = message2;
   }
   delete full.inst;
   delete full.continue;
@@ -89413,8 +89596,8 @@ var ServerResultSchema = union([
   CreateTaskResultSchema
 ]);
 var McpError = class _McpError extends Error {
-  constructor(code, message, data2) {
-    super(`MCP error ${code}: ${message}`);
+  constructor(code, message2, data2) {
+    super(`MCP error ${code}: ${message2}`);
     this.code = code;
     this.data = data2;
     this.name = "McpError";
@@ -89422,19 +89605,19 @@ var McpError = class _McpError extends Error {
   /**
    * Factory method to create the appropriate error type based on the error code and data
    */
-  static fromError(code, message, data2) {
+  static fromError(code, message2, data2) {
     if (code === ErrorCode.UrlElicitationRequired && data2) {
       const errorData = data2;
       if (errorData.elicitations) {
-        return new UrlElicitationRequiredError(errorData.elicitations, message);
+        return new UrlElicitationRequiredError(errorData.elicitations, message2);
       }
     }
-    return new _McpError(code, message, data2);
+    return new _McpError(code, message2, data2);
   }
 };
 var UrlElicitationRequiredError = class extends McpError {
-  constructor(elicitations, message = `URL elicitation${elicitations.length > 1 ? "s" : ""} required`) {
-    super(ErrorCode.UrlElicitationRequired, message, {
+  constructor(elicitations, message2 = `URL elicitation${elicitations.length > 1 ? "s" : ""} required`) {
+    super(ErrorCode.UrlElicitationRequired, message2, {
       elicitations
     });
   }
@@ -89967,7 +90150,7 @@ function escapeNonAlphaNumeric(source) {
   }
   return result2;
 }
-function addFormat(schema, value4, message, refs) {
+function addFormat(schema, value4, message2, refs) {
   if (schema.format || schema.anyOf?.some((x) => x.format)) {
     if (!schema.anyOf) {
       schema.anyOf = [];
@@ -89989,13 +90172,13 @@ function addFormat(schema, value4, message, refs) {
     }
     schema.anyOf.push({
       format: value4,
-      ...message && refs.errorMessages && { errorMessage: { format: message } }
+      ...message2 && refs.errorMessages && { errorMessage: { format: message2 } }
     });
   } else {
-    setResponseValueAndErrors(schema, "format", value4, message, refs);
+    setResponseValueAndErrors(schema, "format", value4, message2, refs);
   }
 }
-function addPattern(schema, regex, message, refs) {
+function addPattern(schema, regex, message2, refs) {
   if (schema.pattern || schema.allOf?.some((x) => x.pattern)) {
     if (!schema.allOf) {
       schema.allOf = [];
@@ -90017,10 +90200,10 @@ function addPattern(schema, regex, message, refs) {
     }
     schema.allOf.push({
       pattern: stringifyRegExpWithFlags(regex, refs),
-      ...message && refs.errorMessages && { errorMessage: { pattern: message } }
+      ...message2 && refs.errorMessages && { errorMessage: { pattern: message2 } }
     });
   } else {
-    setResponseValueAndErrors(schema, "pattern", stringifyRegExpWithFlags(regex, refs), message, refs);
+    setResponseValueAndErrors(schema, "pattern", stringifyRegExpWithFlags(regex, refs), message2, refs);
   }
 }
 function stringifyRegExpWithFlags(regex, refs) {
@@ -90819,15 +91002,15 @@ var Protocol = class {
             let queuedMessage;
             while (queuedMessage = await this._taskMessageQueue.dequeue(taskId, extra.sessionId)) {
               if (queuedMessage.type === "response" || queuedMessage.type === "error") {
-                const message = queuedMessage.message;
-                const requestId = message.id;
+                const message2 = queuedMessage.message;
+                const requestId = message2.id;
                 const resolver = this._requestResolvers.get(requestId);
                 if (resolver) {
                   this._requestResolvers.delete(requestId);
                   if (queuedMessage.type === "response") {
-                    resolver(message);
+                    resolver(message2);
                   } else {
-                    const errorMessage6 = message;
+                    const errorMessage6 = message2;
                     const error2 = new McpError(errorMessage6.error.code, errorMessage6.error.message, errorMessage6.error.data);
                     resolver(error2);
                   }
@@ -90966,16 +91149,16 @@ var Protocol = class {
       this._onerror(error2);
     };
     const _onmessage = this._transport?.onmessage;
-    this._transport.onmessage = (message, extra) => {
-      _onmessage?.(message, extra);
-      if (isJSONRPCResultResponse(message) || isJSONRPCErrorResponse(message)) {
-        this._onresponse(message);
-      } else if (isJSONRPCRequest(message)) {
-        this._onrequest(message, extra);
-      } else if (isJSONRPCNotification(message)) {
-        this._onnotification(message);
+    this._transport.onmessage = (message2, extra) => {
+      _onmessage?.(message2, extra);
+      if (isJSONRPCResultResponse(message2) || isJSONRPCErrorResponse(message2)) {
+        this._onresponse(message2);
+      } else if (isJSONRPCRequest(message2)) {
+        this._onrequest(message2, extra);
+      } else if (isJSONRPCNotification(message2)) {
+        this._onnotification(message2);
       } else {
-        this._onerror(new Error(`Unknown message type: ${JSON.stringify(message)}`));
+        this._onerror(new Error(`Unknown message type: ${JSON.stringify(message2)}`));
       }
     };
     await this._transport.start();
@@ -91579,12 +91762,12 @@ var Protocol = class {
    * the error appropriately (e.g., by failing the task, logging, etc.). The Protocol layer
    * simply propagates the error.
    */
-  async _enqueueTaskMessage(taskId, message, sessionId) {
+  async _enqueueTaskMessage(taskId, message2, sessionId) {
     if (!this._taskStore || !this._taskMessageQueue) {
       throw new Error("Cannot enqueue task message: taskStore and taskMessageQueue are not configured");
     }
     const maxQueueSize = this._options?.maxTaskQueueSize;
-    await this._taskMessageQueue.enqueue(taskId, message, sessionId, maxQueueSize);
+    await this._taskMessageQueue.enqueue(taskId, message2, sessionId, maxQueueSize);
   }
   /**
    * Clears the message queue for a task and rejects any pending request resolvers.
@@ -91594,9 +91777,9 @@ var Protocol = class {
   async _clearTaskQueue(taskId, sessionId) {
     if (this._taskMessageQueue) {
       const messages = await this._taskMessageQueue.dequeueAll(taskId, sessionId);
-      for (const message of messages) {
-        if (message.type === "request" && isJSONRPCRequest(message.message)) {
-          const requestId = message.message.id;
+      for (const message2 of messages) {
+        if (message2.type === "request" && isJSONRPCRequest(message2.message)) {
+          const requestId = message2.message.id;
           const resolver = this._requestResolvers.get(requestId);
           if (resolver) {
             resolver(new McpError(ErrorCode.InternalError, "Task cancelled or completed"));
@@ -93177,8 +93360,8 @@ var ReadBuffer = class {
 function deserializeMessage(line) {
   return JSONRPCMessageSchema.parse(JSON.parse(line));
 }
-function serializeMessage(message) {
-  return JSON.stringify(message) + "\n";
+function serializeMessage(message2) {
+  return JSON.stringify(message2) + "\n";
 }
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
@@ -93210,11 +93393,11 @@ var StdioServerTransport = class {
   processReadBuffer() {
     while (true) {
       try {
-        const message = this._readBuffer.readMessage();
-        if (message === null) {
+        const message2 = this._readBuffer.readMessage();
+        if (message2 === null) {
           break;
         }
-        this.onmessage?.(message);
+        this.onmessage?.(message2);
       } catch (error2) {
         this.onerror?.(error2);
       }
@@ -93230,9 +93413,9 @@ var StdioServerTransport = class {
     this._readBuffer.clear();
     this.onclose?.();
   }
-  send(message) {
+  send(message2) {
     return new Promise((resolve4) => {
-      const json2 = serializeMessage(message);
+      const json2 = serializeMessage(message2);
       if (this._stdout.write(json2)) {
         resolve4();
       } else {
@@ -93262,8 +93445,8 @@ var ParentPortServerTransport = class {
     });
     this.port.postMessage(READY_MESSAGE);
   }
-  async send(message) {
-    this.port.postMessage(message);
+  async send(message2) {
+    this.port.postMessage(message2);
   }
   async close() {
     this.onclose?.();
@@ -94460,36 +94643,36 @@ ${content}${citation}`;
       const exercises = getExerciseList();
       const guides = getGuideList();
       const troubleshooting = getTroubleshootingList();
-      let message = "# Available LSC Documentation\n\n";
+      let message2 = "# Available LSC Documentation\n\n";
       if (helpDocs.length > 0) {
-        message += "## Official Help Documentation\n\n";
-        message += helpDocs.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
-        message += "\n\n";
+        message2 += "## Official Help Documentation\n\n";
+        message2 += helpDocs.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
+        message2 += "\n\n";
       }
       if (guides.length > 0) {
-        message += "## Guides\n\n";
-        message += guides.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
-        message += "\n\n";
+        message2 += "## Guides\n\n";
+        message2 += guides.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
+        message2 += "\n\n";
       }
       if (exercises.length > 0) {
-        message += "## Hands-on Exercises\n\n";
-        message += exercises.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
-        message += "\n\n";
+        message2 += "## Hands-on Exercises\n\n";
+        message2 += exercises.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
+        message2 += "\n\n";
       }
       if (troubleshooting.length > 0) {
-        message += "## Troubleshooting\n\n";
-        message += troubleshooting.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
-        message += "\n\n";
+        message2 += "## Troubleshooting\n\n";
+        message2 += troubleshooting.map((d) => `- **${d.title}** (\`${d.slug}\`)`).join("\n");
+        message2 += "\n\n";
       }
       const total = helpDocs.length + exercises.length + guides.length + troubleshooting.length;
       if (total === 0) {
-        message = "No documentation found. Please run the documentation processing scripts.";
+        message2 = "No documentation found. Please run the documentation processing scripts.";
       } else {
-        message += `
+        message2 += `
 Use \`get_lsc_help_doc\`, \`get_lsc_guide\`, or \`get_lsc_troubleshooting\` with a slug to get the full content.`;
       }
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -94664,9 +94847,9 @@ function buildReportData(run5) {
   };
   let total = 0;
   const rowsOf = (key5, extra) => {
-    const rows4 = asRows(obj(facts[key5]).rows);
+    const rows5 = asRows(obj(facts[key5]).rows);
     const entries2 = [];
-    for (const r of rows4) {
+    for (const r of rows5) {
       if (total >= ROW_CAP) {
         out.truncated = true;
         break;
@@ -94790,12 +94973,12 @@ function clearTargetOrg() {
 var PROBE_TTL_MS = 5 * 60 * 1e3;
 var cachedProbe;
 async function probeCli() {
-  const [installed, versionResult, orgsResult] = await Promise.all([
+  const [installed2, versionResult, orgsResult] = await Promise.all([
     isSfCliInstalled(),
     getSfCliVersion(),
     listOrgs({ connectionStatus: false })
   ]);
-  if (!installed) return { cliInstalled: false };
+  if (!installed2) return { cliInstalled: false };
   return {
     cliInstalled: true,
     cliVersion: versionResult.success ? versionResult.data : void 0,
@@ -94888,11 +95071,11 @@ async function checkSetupStatus(options2 = {}) {
   }
   return status;
 }
-function getSetupInstructions(step2) {
-  switch (step2) {
+function getSetupInstructions(step3) {
+  switch (step3) {
     case "install_cli":
       return {
-        step: step2,
+        step: step3,
         title: "Install Salesforce CLI",
         description: "The Salesforce CLI is required to connect to your org. Install it using npm:",
         command: "npm install -g @salesforce/cli",
@@ -94903,7 +95086,7 @@ function getSetupInstructions(step2) {
       };
     case "authenticate_org":
       return {
-        step: step2,
+        step: step3,
         title: "Authenticate to Your Org",
         description: "Connect to your Salesforce org using web-based authentication:",
         command: "sf org login web --alias my-lsc-org",
@@ -94915,7 +95098,7 @@ function getSetupInstructions(step2) {
       };
     case "select_default_org":
       return {
-        step: step2,
+        step: step3,
         title: "Select Target Org",
         description: "Multiple orgs found. Please select which org to work with.",
         options: [
@@ -94925,7 +95108,7 @@ function getSetupInstructions(step2) {
       };
     case "ready":
       return {
-        step: step2,
+        step: step3,
         title: "Ready",
         description: "Setup complete! You can now use LSC tools to work with your org."
       };
@@ -95071,38 +95254,38 @@ function describeText(data2, only) {
   const wanted = only?.length ? new Set(only.map((f) => f.toLowerCase())) : null;
   const all = data2.fields.filter((f) => !f.deprecatedAndHidden || wanted);
   const shown2 = wanted ? all.filter((f) => wanted.has(f.name.toLowerCase())) : all.slice(0, 100);
-  let message = `# ${data2.label} (${data2.name})
+  let message2 = `# ${data2.label} (${data2.name})
 
 `;
-  message += wanted ? `## Fields (${shown2.length} of ${data2.fields.length})
+  message2 += wanted ? `## Fields (${shown2.length} of ${data2.fields.length})
 
 ` : `## Fields (${data2.fields.length})
 
 `;
-  message += `| Field | Label | Type | Required | Updateable | Values / points to |
+  message2 += `| Field | Label | Type | Required | Updateable | Values / points to |
 `;
-  message += `| --- | --- | --- | --- | --- | --- |
+  message2 += `| --- | --- | --- | --- | --- | --- |
 `;
   for (const f of shown2) {
-    message += `| ${f.name} | ${f.label} | ${f.type} | ${f.required ? "Yes" : "No"} | ${f.updateable ? "Yes" : "No"} | ${extraFor(f)} |
+    message2 += `| ${f.name} | ${f.label} | ${f.type} | ${f.required ? "Yes" : "No"} | ${f.updateable ? "Yes" : "No"} | ${extraFor(f)} |
 `;
   }
   if (wanted) {
     const found = new Set(shown2.map((f) => f.name.toLowerCase()));
     const missing = (only ?? []).filter((f) => !found.has(f.toLowerCase()));
     if (missing.length)
-      message += `
+      message2 += `
 **Not on ${data2.name}:** ${missing.join(", ")}. Every field: call again without \`fields\`.
 `;
   } else if (data2.fields.length > 100) {
     const rest = data2.fields.slice(100).map((f) => f.name);
-    message += `
+    message2 += `
 **Other fields (${rest.length}):** ${rest.join(", ")}
 
 Pass \`fields\` to see their types and values.
 `;
   }
-  return message;
+  return message2;
 }
 function extraFor(f) {
   if (f.type === "reference" && f.referenceTo?.length)
@@ -95121,60 +95304,60 @@ function register2(server2) {
     {},
     async () => {
       const status = await checkSetupStatus({ fresh: true });
-      let message = "# LSC Plugin Setup Status\n\n";
-      message += `## Salesforce CLI
+      let message2 = "# LSC Plugin Setup Status\n\n";
+      message2 += `## Salesforce CLI
 `;
-      message += `- **Installed:** ${status.cliInstalled ? "Yes \u2713" : "No \u2717"}
+      message2 += `- **Installed:** ${status.cliInstalled ? "Yes \u2713" : "No \u2717"}
 `;
       if (status.cliVersion) {
-        message += `- **Version:** ${status.cliVersion}
+        message2 += `- **Version:** ${status.cliVersion}
 `;
       }
-      message += "\n";
-      message += `## Authenticated Orgs
+      message2 += "\n";
+      message2 += `## Authenticated Orgs
 `;
       if (status.hasAuthenticatedOrgs) {
         const listed = await listOrgs();
         const orgs = listed.success && listed.data ? [...listed.data.nonScratchOrgs || [], ...listed.data.scratchOrgs || []] : status.orgs;
-        message += formatOrgList(orgs);
-        message += "\n\n";
+        message2 += formatOrgList(orgs);
+        message2 += "\n\n";
         if (getTargetOrg()) {
-          message += `**Current Target Org:** ${getTargetOrg()}
+          message2 += `**Current Target Org:** ${getTargetOrg()}
 `;
         } else if (status.defaultOrg) {
-          message += `**Default Org:** ${status.defaultOrg.alias || status.defaultOrg.username}
+          message2 += `**Default Org:** ${status.defaultOrg.alias || status.defaultOrg.username}
 `;
         }
       } else {
-        message += "No authenticated orgs found.\n";
+        message2 += "No authenticated orgs found.\n";
       }
-      message += "\n";
+      message2 += "\n";
       if (status.nextStep && status.nextStep !== "ready") {
         const instructions = getSetupInstructions(status.nextStep);
-        message += `## Next Step: ${instructions.title}
+        message2 += `## Next Step: ${instructions.title}
 
 `;
-        message += `${instructions.description}
+        message2 += `${instructions.description}
 
 `;
         if (instructions.command) {
-          message += `\`\`\`bash
+          message2 += `\`\`\`bash
 ${instructions.command}
 \`\`\`
 
 `;
         }
         if (instructions.options) {
-          message += instructions.options.map((opt) => `- ${opt}`).join("\n");
+          message2 += instructions.options.map((opt) => `- ${opt}`).join("\n");
         }
       } else {
-        message += `## Status: Ready \u2713
+        message2 += `## Status: Ready \u2713
 
 You can now use LSC tools to query and modify your Salesforce org.
 `;
       }
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -95281,19 +95464,19 @@ sf org login web --alias my-sandbox --instance-url https://test.salesforce.com
       };
     }
     const currentTarget = getTargetOrg();
-    let message = `# Authenticated Orgs
+    let message2 = `# Authenticated Orgs
 
 ${formatOrgList(allOrgs)}
 
 `;
     if (currentTarget) {
-      message += `**Current Target:** ${currentTarget}
+      message2 += `**Current Target:** ${currentTarget}
 
 `;
     }
-    message += `Use \`set_target_org\` to select which org to work with.`;
+    message2 += `Use \`set_target_org\` to select which org to work with.`;
     return {
-      content: [{ type: "text", text: message }]
+      content: [{ type: "text", text: message2 }]
     };
   });
   server2.tool(
@@ -95389,17 +95572,17 @@ ${instructions.command}
         };
       }
       const data2 = result2.data;
-      let message = `Opened org in browser.
+      let message2 = `Opened org in browser.
 
 **Org ID:** ${data2.orgId}
 **Username:** ${data2.username}
 **URL:** ${data2.url}`;
       if (pagePath) {
-        message += `
+        message2 += `
 **Page:** ${pagePath}`;
       }
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -95456,21 +95639,21 @@ ${hint}` : ""}`
         };
       }
       const data2 = result2.data;
-      let message = `# Query Results
+      let message2 = `# Query Results
 
 `;
-      message += `**Records returned:** ${data2.totalSize}
+      message2 += `**Records returned:** ${data2.totalSize}
 
 `;
       if (data2.records.length === 0) {
-        message += "No records found.";
+        message2 += "No records found.";
       } else {
         const records = data2.records;
         const fields = Object.keys(records[0]).filter((f) => f !== "attributes");
         if (fields.length <= 8 && records.length <= 50) {
-          message += `| ${fields.join(" | ")} |
+          message2 += `| ${fields.join(" | ")} |
 `;
-          message += `| ${fields.map(() => "---").join(" | ")} |
+          message2 += `| ${fields.map(() => "---").join(" | ")} |
 `;
           for (const record2 of records) {
             const values = fields.map((f) => {
@@ -95479,17 +95662,17 @@ ${hint}` : ""}`
               if (typeof val === "object") return JSON.stringify(val);
               return String(val);
             });
-            message += `| ${values.join(" | ")} |
+            message2 += `| ${values.join(" | ")} |
 `;
           }
         } else {
-          message += "```json\n";
-          message += JSON.stringify(records, null, 2);
-          message += "\n```";
+          message2 += "```json\n";
+          message2 += JSON.stringify(records, null, 2);
+          message2 += "\n```";
         }
       }
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -95529,9 +95712,9 @@ ${result2.error}`
           ]
         };
       }
-      const message = describeText(result2.data, fields);
+      const message2 = describeText(result2.data, fields);
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -95570,21 +95753,21 @@ ${result2.error}`
           ]
         };
       }
-      let message = `# ${objectName} Record
+      let message2 = `# ${objectName} Record
 
 `;
-      message += `**ID:** ${recordId}
+      message2 += `**ID:** ${recordId}
 
 `;
-      message += "| Field | Value |\n| --- | --- |\n";
+      message2 += "| Field | Value |\n| --- | --- |\n";
       for (const [key5, value4] of Object.entries(result2.data)) {
         if (key5 !== "attributes") {
-          message += `| ${key5} | ${value4 ?? "(null)"} |
+          message2 += `| ${key5} | ${value4 ?? "(null)"} |
 `;
         }
       }
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -95771,9 +95954,9 @@ ${result2.error}`
         };
       }
       const apiVersion2 = requestedVersion ?? await orgApiVersion(effectiveOrg);
-      let message = "# Mobile Metadata Cache Generation\n\n";
+      let message2 = "# Mobile Metadata Cache Generation\n\n";
       try {
-        message += "## Step 1: Creating parent record...\n\n";
+        message2 += "## Step 1: Creating parent record...\n\n";
         const parentResult = await createRecord(
           "LifeSciMobileMetadataRecord",
           {
@@ -95797,10 +95980,10 @@ ${parentResult.error}
           };
         }
         const parentId = parentResult.data.id;
-        message += `Created parent record: \`${parentId}\`
+        message2 += `Created parent record: \`${parentId}\`
 
 `;
-        message += "## Step 2: Looking up profiles...\n\n";
+        message2 += "## Step 2: Looking up profiles...\n\n";
         const profileQuery = `SELECT Id, Name FROM Profile WHERE Name IN ('${profileNames2.join("','")}')`;
         const profileResult = await runSoqlQuery(profileQuery, effectiveOrg);
         if (!profileResult.success) {
@@ -95833,14 +96016,14 @@ SELECT Id, Name FROM Profile ORDER BY Name
             ]
           };
         }
-        message += `Found ${profiles.length} profile(s):
+        message2 += `Found ${profiles.length} profile(s):
 `;
         for (const profile of profiles) {
-          message += `- ${profile.Name}
+          message2 += `- ${profile.Name}
 `;
         }
-        message += "\n";
-        message += "## Step 3: Creating child records...\n\n";
+        message2 += "\n";
+        message2 += "## Step 3: Creating child records...\n\n";
         const childIds = [];
         for (const profile of profiles) {
           const childResult = await createRecord(
@@ -95854,21 +96037,21 @@ SELECT Id, Name FROM Profile ORDER BY Name
             effectiveOrg
           );
           if (!childResult.success) {
-            message += `- **Failed** for ${profile.Name}: ${childResult.error}
+            message2 += `- **Failed** for ${profile.Name}: ${childResult.error}
 `;
           } else {
             childIds.push(childResult.data.id);
-            message += `- Created child for ${profile.Name}: \`${childResult.data.id}\`
+            message2 += `- Created child for ${profile.Name}: \`${childResult.data.id}\`
 `;
           }
         }
-        message += "\n";
+        message2 += "\n";
         if (childIds.length === 0) {
           return {
             content: [
               {
                 type: "text",
-                text: `${message}
+                text: `${message2}
 # Failed to Create Any Child Records
 
 No child records were created. Check permissions and field values.`
@@ -95876,7 +96059,7 @@ No child records were created. Check permissions and field values.`
             ]
           };
         }
-        message += "## Step 4: Updating statuses to ValidationCompleted...\n\n";
+        message2 += "## Step 4: Updating statuses to ValidationCompleted...\n\n";
         const parentUpdateResult = await updateRecord(
           "LifeSciMobileMetadataRecord",
           parentId,
@@ -95884,10 +96067,10 @@ No child records were created. Check permissions and field values.`
           effectiveOrg
         );
         if (!parentUpdateResult.success) {
-          message += `- **Failed** to update parent ${parentId}: ${parentUpdateResult.error}
+          message2 += `- **Failed** to update parent ${parentId}: ${parentUpdateResult.error}
 `;
         } else {
-          message += `- Updated parent \`${parentId}\` to ValidationCompleted
+          message2 += `- Updated parent \`${parentId}\` to ValidationCompleted
 `;
         }
         for (const childId of childIds) {
@@ -95898,15 +96081,15 @@ No child records were created. Check permissions and field values.`
             effectiveOrg
           );
           if (!childUpdateResult.success) {
-            message += `- **Failed** to update child ${childId}: ${childUpdateResult.error}
+            message2 += `- **Failed** to update child ${childId}: ${childUpdateResult.error}
 `;
           } else {
-            message += `- Updated child \`${childId}\` to ValidationCompleted
+            message2 += `- Updated child \`${childId}\` to ValidationCompleted
 `;
           }
         }
-        message += "\n";
-        message += "## Step 5: Triggering metadata generation...\n\n";
+        message2 += "\n";
+        message2 += "## Step 5: Triggering metadata generation...\n\n";
         const generateResult = await generateMobileMetadataCache(
           parentId,
           apiVersion2,
@@ -95914,18 +96097,18 @@ No child records were created. Check permissions and field values.`
           effectiveOrg
         );
         if (!generateResult.success) {
-          message += `**Warning:** API call returned an error: ${generateResult.error}
+          message2 += `**Warning:** API call returned an error: ${generateResult.error}
 
 `;
-          message += `This may be normal - the generation runs asynchronously.
+          message2 += `This may be normal - the generation runs asynchronously.
 
 `;
         } else {
-          message += `Generation triggered successfully!
+          message2 += `Generation triggered successfully!
 
 `;
         }
-        message += "## Step 6: Waiting for generation to complete...\n\n";
+        message2 += "## Step 6: Waiting for generation to complete...\n\n";
         const maxAttempts = 30;
         const pollIntervalMs = 1e4;
         let finalStatus = "Unknown";
@@ -95937,7 +96120,7 @@ No child records were created. Check permissions and field values.`
           const statusQuery = `SELECT Id, Name, Status, IntegrationStatus, IntegrationErrorMessage FROM LifeSciMobileMetadataRecord WHERE Id = '${parentId}'`;
           const statusResult = await runSoqlQuery(statusQuery, effectiveOrg);
           if (!statusResult.success || !statusResult.data?.records?.length) {
-            message += `Poll ${attempt}: Could not query status
+            message2 += `Poll ${attempt}: Could not query status
 `;
             continue;
           }
@@ -95946,60 +96129,60 @@ No child records were created. Check permissions and field values.`
           finalIntegrationStatus = statusRecord.IntegrationStatus || "Unknown";
           errorMessage6 = statusRecord.IntegrationErrorMessage || "";
           if (finalStatus === "Active" || finalStatus === "Published") {
-            message += `Poll ${attempt}: Status = **${finalStatus}** - Cache generation completed successfully!
+            message2 += `Poll ${attempt}: Status = **${finalStatus}** - Cache generation completed successfully!
 
 `;
             pollCompleted = true;
             break;
           }
           if (finalStatus === "Error" || finalIntegrationStatus === "Error") {
-            message += `Poll ${attempt}: Status = **${finalStatus}**, IntegrationStatus = **${finalIntegrationStatus}**
+            message2 += `Poll ${attempt}: Status = **${finalStatus}**, IntegrationStatus = **${finalIntegrationStatus}**
 
 `;
-            message += `## Cache Generation FAILED
+            message2 += `## Cache Generation FAILED
 
 `;
-            message += `**Error:** ${errorMessage6 || "No error message provided"}
+            message2 += `**Error:** ${errorMessage6 || "No error message provided"}
 
 `;
             pollCompleted = true;
             break;
           }
           if (attempt % 3 === 0) {
-            message += `Poll ${attempt}: Status = ${finalStatus}, IntegrationStatus = ${finalIntegrationStatus} (still processing...)
+            message2 += `Poll ${attempt}: Status = ${finalStatus}, IntegrationStatus = ${finalIntegrationStatus} (still processing...)
 `;
           }
         }
         if (!pollCompleted) {
-          message += `
+          message2 += `
 **Timed out** after ${maxAttempts} polling attempts. Current status: ${finalStatus} / ${finalIntegrationStatus}
 
 `;
-          message += `You can check manually with:
+          message2 += `You can check manually with:
 `;
-          message += "```sql\n";
-          message += `SELECT Id, Name, Status, IntegrationStatus, IntegrationErrorMessage
+          message2 += "```sql\n";
+          message2 += `SELECT Id, Name, Status, IntegrationStatus, IntegrationErrorMessage
 `;
-          message += `FROM LifeSciMobileMetadataRecord
+          message2 += `FROM LifeSciMobileMetadataRecord
 `;
-          message += `WHERE Id = '${parentId}' OR ParentMobileMetadataRecId = '${parentId}'
+          message2 += `WHERE Id = '${parentId}' OR ParentMobileMetadataRecId = '${parentId}'
 `;
-          message += "```\n\n";
+          message2 += "```\n\n";
         }
-        message += `---
+        message2 += `---
 
 **Parent Record ID:** \`${parentId}\`
 `;
-        message += `**Child Records:** ${childIds.length}
+        message2 += `**Child Records:** ${childIds.length}
 `;
-        message += `**Final Status:** ${finalStatus}
+        message2 += `**Final Status:** ${finalStatus}
 `;
-        message += `**API Version:** ${apiVersion2}
+        message2 += `**API Version:** ${apiVersion2}
 `;
-        message += `**Prefix:** ${prefix}
+        message2 += `**Prefix:** ${prefix}
 `;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -96151,8 +96334,8 @@ ${results.join("")}` }]
       }
       try {
         let resolvedId = actionId;
-        const looksLikeId = /^[a-zA-Z0-9]{15,18}$/.test(actionId);
-        if (!looksLikeId) {
+        const looksLikeId2 = /^[a-zA-Z0-9]{15,18}$/.test(actionId);
+        if (!looksLikeId2) {
           const nameQuery = await runToolingQuery(
             `SELECT Id, MasterLabel FROM LifeSciConfigRecord WHERE MasterLabel = '${actionId.replace(/'/g, "\\'")}' OR DeveloperName = '${actionId.replace(/'/g, "\\'")}' LIMIT 1`,
             effectiveOrg
@@ -96245,25 +96428,25 @@ Deleted ${deletedFieldValues.length} field value record(s) before failure.`
             ]
           };
         }
-        let message = `# Action Deleted Successfully
+        let message2 = `# Action Deleted Successfully
 
 `;
-        message += `**Deleted:** ${label2}
+        message2 += `**Deleted:** ${label2}
 `;
-        message += `**Record ID:** ${resolvedId}
+        message2 += `**Record ID:** ${resolvedId}
 `;
-        message += `**Field Values Deleted:** ${deletedFieldValues.length}
+        message2 += `**Field Values Deleted:** ${deletedFieldValues.length}
 
 `;
-        message += `## Next Steps
+        message2 += `## Next Steps
 
 `;
-        message += `1. **Regenerate metadata cache** for changes to appear on mobile
+        message2 += `1. **Regenerate metadata cache** for changes to appear on mobile
 `;
-        message += `2. Users must sync their mobile devices
+        message2 += `2. Users must sync their mobile devices
 `;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -96306,8 +96489,8 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
       }
       try {
         let resolvedId = actionId;
-        const looksLikeId = /^[a-zA-Z0-9]{15,18}$/.test(actionId);
-        if (!looksLikeId) {
+        const looksLikeId2 = /^[a-zA-Z0-9]{15,18}$/.test(actionId);
+        if (!looksLikeId2) {
           const nameQuery = await runToolingQuery(
             `SELECT Id, MasterLabel FROM LifeSciConfigRecord WHERE MasterLabel = '${actionId.replace(/'/g, "\\'")}' OR DeveloperName = '${actionId.replace(/'/g, "\\'")}' LIMIT 1`,
             effectiveOrg
@@ -96425,23 +96608,23 @@ Provide \`label\`, \`isActive\`, or \`fieldValues\` to update.`
         }
         const hasFailures = changes.some((c) => c.includes("FAILED"));
         const title = hasFailures ? "Action Updated \u2014 Errors Occurred" : "Action Updated Successfully";
-        let message = `# ${title}
+        let message2 = `# ${title}
 
 `;
-        message += `**Record ID:** ${resolvedId}
+        message2 += `**Record ID:** ${resolvedId}
 
 `;
-        message += `## Changes
+        message2 += `## Changes
 
 `;
         for (const change2 of changes) {
-          message += `- ${change2}
+          message2 += `- ${change2}
 `;
         }
-        message += `
+        message2 += `
 **Remember:** Regenerate the metadata cache for changes to appear on mobile.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -96613,55 +96796,55 @@ ${recordResult.error}`
             "Activation skipped \u2014 fix field value errors first, then use update_admin_setting to activate"
           );
         }
-        let message = `# Quick Action Created Successfully
+        let message2 = `# Quick Action Created Successfully
 
 `;
-        message += `**Label:** ${label2}
+        message2 += `**Label:** ${label2}
 `;
-        message += `**Developer Name:** ${developerName}
+        message2 += `**Developer Name:** ${developerName}
 `;
-        message += `**Record ID:** ${recordId}
+        message2 += `**Record ID:** ${recordId}
 `;
-        message += `**Location:** ${location}
+        message2 += `**Location:** ${location}
 `;
-        message += `**Action:** ${actionName}
+        message2 += `**Action:** ${actionName}
 `;
-        message += `**Sort Order:** ${sortOrder}
+        message2 += `**Sort Order:** ${sortOrder}
 `;
-        message += `**Active:** ${isActive ?? true}
+        message2 += `**Active:** ${isActive ?? true}
 `;
         if (profiles && profiles.length > 0) {
-          message += `**Profiles:** ${profiles.join(", ")}
+          message2 += `**Profiles:** ${profiles.join(", ")}
 `;
         }
         if (fieldErrors.length > 0) {
-          message += `
+          message2 += `
 ## Warnings
 
 Some field values could not be created:
 `;
           for (const err of fieldErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `1. **Regenerate metadata cache** for the action to appear on mobile
+        message2 += `1. **Regenerate metadata cache** for the action to appear on mobile
 `;
-        message += `2. Navigate to Admin Console > Quick and Custom Action Administration to verify
+        message2 += `2. Navigate to Admin Console > Quick and Custom Action Administration to verify
 `;
-        message += `3. Test on mobile device after syncing
+        message2 += `3. Test on mobile device after syncing
 `;
         if (location === "HomePage") {
-          message += `
+          message2 += `
 **Note:** Only 5 quick actions can appear on the mobile Home floating button.
 `;
         }
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -96847,62 +97030,62 @@ ${recordResult.error}`
             "Activation skipped \u2014 fix field value errors first, then use update_admin_setting to activate"
           );
         }
-        let message = `# Custom Action Created Successfully
+        let message2 = `# Custom Action Created Successfully
 
 `;
-        message += `**Label:** ${label2}
+        message2 += `**Label:** ${label2}
 `;
-        message += `**Developer Name:** ${developerName}
+        message2 += `**Developer Name:** ${developerName}
 `;
-        message += `**Record ID:** ${recordId}
+        message2 += `**Record ID:** ${recordId}
 `;
-        message += `**Entity Type:** ${entityType}
+        message2 += `**Entity Type:** ${entityType}
 `;
-        message += `**Action Type:** ${actionType}
+        message2 += `**Action Type:** ${actionType}
 `;
-        message += `**Action Target:** ${actionTarget}
+        message2 += `**Action Target:** ${actionTarget}
 `;
-        message += `**Active:** ${shouldActivate && fieldErrors.length === 0}
+        message2 += `**Active:** ${shouldActivate && fieldErrors.length === 0}
 `;
         if (targetType) {
-          message += `**Target Type:** ${targetType}
+          message2 += `**Target Type:** ${targetType}
 `;
         }
         if (targetParameters) {
-          message += `**Parameters:** ${targetParameters}
+          message2 += `**Parameters:** ${targetParameters}
 `;
         }
         if (entityName) {
-          message += `**Entity Name:** ${entityName}
+          message2 += `**Entity Name:** ${entityName}
 `;
         }
         if (profiles && profiles.length > 0) {
-          message += `**Profiles:** ${profiles.join(", ")}
+          message2 += `**Profiles:** ${profiles.join(", ")}
 `;
         }
         if (fieldErrors.length > 0) {
-          message += `
+          message2 += `
 ## Warnings
 
 Some field values could not be created:
 `;
           for (const err of fieldErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `1. **Regenerate metadata cache** for the action to appear on mobile
+        message2 += `1. **Regenerate metadata cache** for the action to appear on mobile
 `;
-        message += `2. Navigate to Admin Console > Quick and Custom Action Administration > Custom Actions to verify
+        message2 += `2. Navigate to Admin Console > Quick and Custom Action Administration > Custom Actions to verify
 `;
-        message += `3. Test on mobile device after syncing
+        message2 += `3. Test on mobile device after syncing
 `;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -96982,15 +97165,15 @@ Use \`generate_mobile_metadata_cache\` to create one.`
             }
           }
         }
-        let message = `# Mobile Metadata Cache Status
+        let message2 = `# Mobile Metadata Cache Status
 
 `;
-        message += `**Records found:** ${records.length}
+        message2 += `**Records found:** ${records.length}
 
 `;
-        message += `| Name | Status | Integration | Profile | Error | Last Modified |
+        message2 += `| Name | Status | Integration | Profile | Error | Last Modified |
 `;
-        message += `|------|--------|-------------|---------|-------|---------------|
+        message2 += `|------|--------|-------------|---------|-------|---------------|
 `;
         for (const record2 of records) {
           const rec = record2;
@@ -97001,7 +97184,7 @@ Use \`generate_mobile_metadata_cache\` to create one.`
           const profileName3 = profileId ? profileMap[profileId] || profileId : "(parent)";
           const errorMsg = rec.IntegrationErrorMessage ? String(rec.IntegrationErrorMessage).substring(0, 50) + (String(rec.IntegrationErrorMessage).length > 50 ? "..." : "") : "-";
           const lastMod = rec.LastModifiedDate ? String(rec.LastModifiedDate).substring(0, 19).replace("T", " ") : "-";
-          message += `| ${name} | ${status} | ${integrationStatus} | ${profileName3} | ${errorMsg} | ${lastMod} |
+          message2 += `| ${name} | ${status} | ${integrationStatus} | ${profileName3} | ${errorMsg} | ${lastMod} |
 `;
         }
         const errorRecords = records.filter(
@@ -97014,18 +97197,18 @@ Use \`generate_mobile_metadata_cache\` to create one.`
           (r) => r.Status === "Active" || r.Status === "Published"
         );
         const problemRecords = [...errorRecords, ...inactiveRecords];
-        message += `
+        message2 += `
 ## Summary
 
 `;
-        message += `- **Active/Published:** ${activeRecords.length}
+        message2 += `- **Active/Published:** ${activeRecords.length}
 `;
-        message += `- **Inactive:** ${inactiveRecords.length}
+        message2 += `- **Inactive:** ${inactiveRecords.length}
 `;
-        message += `- **Errors:** ${errorRecords.length}
+        message2 += `- **Errors:** ${errorRecords.length}
 `;
         if (problemRecords.length > 0) {
-          message += `
+          message2 += `
 ## Issues Found
 
 `;
@@ -97038,24 +97221,24 @@ Use \`generate_mobile_metadata_cache\` to create one.`
             const errorCode = rec.IntegrationErrorCode ? String(rec.IntegrationErrorCode) : "";
             const errorMsg = rec.IntegrationErrorMessage ? String(rec.IntegrationErrorMessage) : "";
             const errorLog = rec.ErrorLog ? String(rec.ErrorLog) : "";
-            message += `### ${rec.Name} \u2014 ${status}
+            message2 += `### ${rec.Name} \u2014 ${status}
 `;
-            message += `- **Profile:** ${profileName3}
+            message2 += `- **Profile:** ${profileName3}
 `;
-            message += `- **Status:** ${status}
+            message2 += `- **Status:** ${status}
 `;
-            message += `- **Integration Status:** ${integrationStatus}
+            message2 += `- **Integration Status:** ${integrationStatus}
 `;
             if (errorCode) {
-              message += `- **Error Code:** ${errorCode}
+              message2 += `- **Error Code:** ${errorCode}
 `;
             }
             if (errorMsg) {
-              message += `- **Error Message:** ${errorMsg}
+              message2 += `- **Error Message:** ${errorMsg}
 `;
             }
             if (errorLog) {
-              message += `- **Error Log:**
+              message2 += `- **Error Log:**
 \`\`\`
 ${errorLog}
 \`\`\`
@@ -97063,19 +97246,19 @@ ${errorLog}
             }
             const combinedError = `${errorCode} ${errorMsg} ${errorLog}`.toUpperCase();
             if (combinedError.includes("EXCEEDED_ID_LIMIT")) {
-              message += `- **Diagnosis:** \`EXCEEDED_ID_LIMIT\` during cache generation is a **known large-org limitation**, not a configuration error. The metadata service fetches field-definition labels in a batch that overflows on orgs with many sobjects/fields (FieldDefinition does not support pagination). This is fixed in newer package versions via chunked label fetching. **Action:** upgrade the LSC managed package to the latest version; do not attempt to "fix" DB Schema or field configuration in response to this error.
+              message2 += `- **Diagnosis:** \`EXCEEDED_ID_LIMIT\` during cache generation is a **known large-org limitation**, not a configuration error. The metadata service fetches field-definition labels in a batch that overflows on orgs with many sobjects/fields (FieldDefinition does not support pagination). This is fixed in newer package versions via chunked label fetching. **Action:** upgrade the LSC managed package to the latest version; do not attempt to "fix" DB Schema or field configuration in response to this error.
 `;
             }
             if (!errorCode && !errorMsg && !errorLog && status === "Inactive") {
-              message += `- **Note:** Record is inactive with no error details. It may need to be regenerated.
+              message2 += `- **Note:** Record is inactive with no error details. It may need to be regenerated.
 `;
             }
-            message += `
+            message2 += `
 `;
           }
         }
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -97149,26 +97332,26 @@ No trigger handlers found${objectName ? ` matching "${objectName}"` : ""}.`
             ]
           };
         }
-        let message = `# Trigger Handlers${objectName ? ` (filtered: "${objectName}")` : ""}
+        let message2 = `# Trigger Handlers${objectName ? ` (filtered: "${objectName}")` : ""}
 
 `;
-        message += `| Status | DeveloperName | Label | Description |
+        message2 += `| Status | DeveloperName | Label | Description |
 `;
-        message += `|--------|--------------|-------|-------------|
+        message2 += `|--------|--------------|-------|-------------|
 `;
         for (const record2 of records) {
           const r = record2;
           const status = r.IsActive ? "\u2705 Active" : "\u274C Inactive";
-          message += `| ${status} | ${r.DeveloperName || ""} | ${r.MasterLabel || ""} | ${r.Description || ""} |
+          message2 += `| ${status} | ${r.DeveloperName || ""} | ${r.MasterLabel || ""} | ${r.Description || ""} |
 `;
         }
-        message += `
+        message2 += `
 **Total:** ${records.length} handler(s)
 `;
-        message += `
+        message2 += `
 Use \`toggle_trigger_handler\` to enable/disable a handler by its DeveloperName.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -97337,22 +97520,22 @@ No categories found. Ensure LSC is installed in the org.`
               ]
             };
           }
-          let message2 = `# Admin Console Categories
+          let message3 = `# Admin Console Categories
 
 `;
-          message2 += `| Category | Label | ID |
+          message3 += `| Category | Label | ID |
 `;
-          message2 += `|----------|-------|----|
+          message3 += `|----------|-------|----|
 `;
           for (const cat of categories) {
             const c = cat;
-            message2 += `| ${c.Category || ""} | ${c.MasterLabel || ""} | ${c.Id || ""} |
+            message3 += `| ${c.Category || ""} | ${c.MasterLabel || ""} | ${c.Id || ""} |
 `;
           }
-          message2 += `
+          message3 += `
 Use \`list_admin_settings({ category: "<name>" })\` to see settings for a specific category.`;
           return {
-            content: [{ type: "text", text: message2 }]
+            content: [{ type: "text", text: message3 }]
           };
         }
         const catQuery = `SELECT Id, Category FROM LifeSciConfigCategory WHERE Category = '${category}' LIMIT 1`;
@@ -97397,44 +97580,44 @@ No settings found for category "${category}".`
         const recordIds = records.map((r) => r.Id);
         const { fieldValuesByRecord } = await queryFieldValues(recordIds, effectiveOrg, true);
         const assignmentsByRecord = await queryAssignments(recordIds, effectiveOrg);
-        let message = `# ${category} Settings
+        let message2 = `# ${category} Settings
 
 `;
         for (const record2 of records) {
           const r = record2;
           const recordId = r.Id;
-          message += `## ${r.MasterLabel} (\`${r.DeveloperName}\`)
+          message2 += `## ${r.MasterLabel} (\`${r.DeveloperName}\`)
 `;
-          message += `- **ID:** ${recordId}
+          message2 += `- **ID:** ${recordId}
 `;
-          message += `- **Active:** ${r.IsActive ? "Yes" : "No"}
+          message2 += `- **Active:** ${r.IsActive ? "Yes" : "No"}
 `;
-          message += `- **Org-Level:** ${r.IsOrgLevel ? "Yes" : "No"}
+          message2 += `- **Org-Level:** ${r.IsOrgLevel ? "Yes" : "No"}
 `;
           const assignments = assignmentsByRecord.get(recordId);
           if (assignments && assignments.length > 0) {
-            message += `- **Profiles:** ${assignments.map((a) => a.name).join(", ")}
+            message2 += `- **Profiles:** ${assignments.map((a) => a.name).join(", ")}
 `;
           }
           const fieldValues = fieldValuesByRecord.get(recordId);
           if (fieldValues && fieldValues.length > 0) {
-            message += `- **Fields:**
+            message2 += `- **Fields:**
 `;
             for (const f of fieldValues) {
               const value4 = extractFieldValue(f);
-              message += `  - ${f.FieldName}: ${value4 !== null && value4 !== void 0 ? value4 : "(empty)"} (${f.DataType})
+              message2 += `  - ${f.FieldName}: ${value4 !== null && value4 !== void 0 ? value4 : "(empty)"} (${f.DataType})
 `;
             }
           }
-          message += `
+          message2 += `
 `;
         }
-        message += `**Total:** ${records.length} setting(s)
+        message2 += `**Total:** ${records.length} setting(s)
 `;
-        message += `
+        message2 += `
 Use \`update_admin_setting\` to modify a setting, or \`create_admin_setting\` to add a new one.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -97571,21 +97754,21 @@ ${updateResult.error}` }
         }
         const hasFailures = changes.some((c) => c.includes("FAILED"));
         const title = hasFailures ? "Admin Setting Update \u2014 Errors Occurred" : "Admin Setting Updated";
-        let message = `# ${title}
+        let message2 = `# ${title}
 
 `;
-        message += `**Record ID:** ${recordId}
+        message2 += `**Record ID:** ${recordId}
 
 `;
-        message += `## Changes
+        message2 += `## Changes
 
 `;
         for (const change2 of changes) {
-          message += `- ${change2}
+          message2 += `- ${change2}
 `;
         }
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -97720,46 +97903,46 @@ ${recordResult.error}` }
             "Activation skipped \u2014 fix field value errors first, then use update_admin_setting to activate"
           );
         }
-        let message = `# Admin Setting Created
+        let message2 = `# Admin Setting Created
 
 `;
-        message += `**Label:** ${label2}
+        message2 += `**Label:** ${label2}
 `;
-        message += `**Developer Name:** ${developerName}
+        message2 += `**Developer Name:** ${developerName}
 `;
-        message += `**Category:** ${category}
+        message2 += `**Category:** ${category}
 `;
-        message += `**Record ID:** ${recordId}
+        message2 += `**Record ID:** ${recordId}
 `;
-        message += `**Active:** ${shouldActivate && fieldErrors.length === 0}
+        message2 += `**Active:** ${shouldActivate && fieldErrors.length === 0}
 `;
-        message += `**Org-Level:** ${isOrgLevel ?? false}
+        message2 += `**Org-Level:** ${isOrgLevel ?? false}
 `;
         if (fields && fields.length > 0) {
-          message += `**Fields Created:** ${fields.length - fieldErrors.length}/${fields.length}
+          message2 += `**Fields Created:** ${fields.length - fieldErrors.length}/${fields.length}
 `;
         }
         if (fieldErrors.length > 0) {
-          message += `
+          message2 += `
 ## Warnings
 
 Some field values could not be created:
 `;
           for (const err of fieldErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `1. Verify in Admin Console
+        message2 += `1. Verify in Admin Console
 `;
-        message += `2. **Regenerate metadata cache** if this affects mobile
+        message2 += `2. **Regenerate metadata cache** if this affects mobile
 `;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -97810,33 +97993,33 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Visit Management Configuration Report\n\n";
+      let message2 = "# Visit Management Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Visit Record Types\n\n";
+        message2 += "## Visit Record Types\n\n";
         const visitRtQuery = `SELECT Id, Name, DeveloperName, IsActive FROM RecordType WHERE SobjectType = 'Visit' ORDER BY Name`;
         const visitRtResult = await runSoqlQuery(visitRtQuery, effectiveOrg);
         if (visitRtResult.success && visitRtResult.data?.records) {
           const records = visitRtResult.data.records;
           const activeRts = records.filter((r) => r.IsActive === true);
           if (records.length === 0) {
-            message += "**No Visit record types found.**\n\n";
+            message2 += "**No Visit record types found.**\n\n";
             issues.push("No Visit record types configured");
             recommendations.push(
               "Create Visit record types in Setup > Object Manager > Visit > Record Types"
             );
           } else {
-            message += `| Name | Developer Name | Active |
+            message2 += `| Name | Developer Name | Active |
 `;
-            message += `|------|----------------|--------|
+            message2 += `|------|----------------|--------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.Name} | ${rec.DeveloperName} | ${rec.IsActive ? "Yes" : "No"} |
+              message2 += `| ${rec.Name} | ${rec.DeveloperName} | ${rec.IsActive ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} (${activeRts.length} active)
 
 `;
@@ -97846,33 +98029,33 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying Visit record types: ${visitRtResult.error}
+          message2 += `Error querying Visit record types: ${visitRtResult.error}
 
 `;
         }
-        message += "## ProviderVisit Record Types\n\n";
+        message2 += "## ProviderVisit Record Types\n\n";
         const pvRtQuery = `SELECT Id, Name, DeveloperName, IsActive FROM RecordType WHERE SobjectType = 'ProviderVisit' ORDER BY Name`;
         const pvRtResult = await runSoqlQuery(pvRtQuery, effectiveOrg);
         if (pvRtResult.success && pvRtResult.data?.records) {
           const records = pvRtResult.data.records;
           const activeRts = records.filter((r) => r.IsActive === true);
           if (records.length === 0) {
-            message += "**No ProviderVisit record types found.**\n\n";
+            message2 += "**No ProviderVisit record types found.**\n\n";
             issues.push("No ProviderVisit record types configured");
             recommendations.push(
               "Create ProviderVisit record types matching each Visit record type"
             );
           } else {
-            message += `| Name | Developer Name | Active |
+            message2 += `| Name | Developer Name | Active |
 `;
-            message += `|------|----------------|--------|
+            message2 += `|------|----------------|--------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.Name} | ${rec.DeveloperName} | ${rec.IsActive ? "Yes" : "No"} |
+              message2 += `| ${rec.Name} | ${rec.DeveloperName} | ${rec.IsActive ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} (${activeRts.length} active)
 
 `;
@@ -97891,7 +98074,7 @@ ${instructions.command}
             const missingInPv = [...visitRtNames].filter((name) => !pvRtNames.has(name));
             const missingInVisit = [...pvRtNames].filter((name) => !visitRtNames.has(name));
             if (missingInPv.length > 0) {
-              message += `**Warning:** Visit record types without matching ProviderVisit record types: ${missingInPv.join(", ")}
+              message2 += `**Warning:** Visit record types without matching ProviderVisit record types: ${missingInPv.join(", ")}
 
 `;
               issues.push(
@@ -97902,147 +98085,147 @@ ${instructions.command}
               );
             }
             if (missingInVisit.length > 0) {
-              message += `**Note:** ProviderVisit record types without matching Visit record types: ${missingInVisit.join(", ")}
+              message2 += `**Note:** ProviderVisit record types without matching Visit record types: ${missingInVisit.join(", ")}
 
 `;
             }
             if (missingInPv.length === 0 && missingInVisit.length === 0 && visitRtNames.size > 0) {
-              message += "**Record type alignment: OK** - Visit and ProviderVisit record types match.\n\n";
+              message2 += "**Record type alignment: OK** - Visit and ProviderVisit record types match.\n\n";
             }
           }
         } else {
-          message += `Error querying ProviderVisit record types: ${pvRtResult.error}
+          message2 += `Error querying ProviderVisit record types: ${pvRtResult.error}
 
 `;
         }
-        message += "## Territory Visit Tracking\n\n";
+        message2 += "## Territory Visit Tracking\n\n";
         const territoryQuery = `SELECT COUNT() FROM ProviderAcctTerritoryInfo`;
         const territoryResult = await runSoqlQuery(territoryQuery, effectiveOrg);
         if (territoryResult.success && territoryResult.data) {
           const count3 = territoryResult.data.totalSize;
-          message += `**ProviderAcctTerritoryInfo records:** ${count3}
+          message2 += `**ProviderAcctTerritoryInfo records:** ${count3}
 
 `;
           if (count3 === 0) {
-            message += "No territory visit tracking records found. This is normal if no visits have been completed yet, or if the Visit Rollup Job has not run.\n\n";
+            message2 += "No territory visit tracking records found. This is normal if no visits have been completed yet, or if the Visit Rollup Job has not run.\n\n";
           }
         } else {
-          message += `Error querying ProviderAcctTerritoryInfo: ${territoryResult.error}
+          message2 += `Error querying ProviderAcctTerritoryInfo: ${territoryResult.error}
 
 `;
         }
-        message += "## Compliance Statements\n\n";
+        message2 += "## Compliance Statements\n\n";
         const complianceQuery = `SELECT Id, Name, ModuleType, StatementType FROM ComplianceStatementDef WHERE ModuleType = 'Visit'`;
         const complianceResult = await runSoqlQuery(complianceQuery, effectiveOrg);
         if (complianceResult.success && complianceResult.data?.records) {
           const records = complianceResult.data.records;
           if (records.length === 0) {
-            message += "**No compliance statements found for Visit module.**\n\n";
+            message2 += "**No compliance statements found for Visit module.**\n\n";
             issues.push("No compliance statements configured for Visit module");
             recommendations.push(
               "Create ComplianceStatementDef records with ModuleType = 'Visit' for signature capture"
             );
           } else {
-            message += `| Name | Statement Type |
+            message2 += `| Name | Statement Type |
 `;
-            message += `|------|----------------|
+            message2 += `|------|----------------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.Name} | ${rec.StatementType || "-"} |
+              message2 += `| ${rec.Name} | ${rec.StatementType || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length}
 
 `;
           }
         } else {
-          message += `Could not query compliance statements: ${complianceResult.error}
+          message2 += `Could not query compliance statements: ${complianceResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Admin Console Visit Settings\n\n";
+        message2 += "## Admin Console Visit Settings\n\n";
         const visitSettingsQuery = `SELECT Id, MasterLabel, IsActive FROM LifeSciConfigRecord WHERE LifeSciConfigCategoryId IN (SELECT Id FROM LifeSciConfigCategory WHERE Category LIKE '%Visit%') ORDER BY MasterLabel`;
         const visitSettingsResult = await runToolingQuery(visitSettingsQuery, effectiveOrg);
         if (visitSettingsResult.success && visitSettingsResult.data?.records) {
           const records = visitSettingsResult.data.records;
           if (records.length === 0) {
-            message += "No visit-related Admin Console settings found.\n\n";
+            message2 += "No visit-related Admin Console settings found.\n\n";
           } else {
-            message += `| Setting | Active |
+            message2 += `| Setting | Active |
 `;
-            message += `|---------|--------|
+            message2 += `|---------|--------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.MasterLabel} | ${rec.IsActive ? "Yes" : "No"} |
+              message2 += `| ${rec.MasterLabel} | ${rec.IsActive ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} visit setting(s)
 
 `;
           }
         } else {
-          message += `Could not query Admin Console settings via Tooling API: ${visitSettingsResult.error}
+          message2 += `Could not query Admin Console settings via Tooling API: ${visitSettingsResult.error}
 
 `;
-          message += "This is expected if no visit-specific Admin Console settings have been configured.\n\n";
+          message2 += "This is expected if no visit-specific Admin Console settings have been configured.\n\n";
         }
-        message += "## Mobile Metadata Cache\n\n";
+        message2 += "## Mobile Metadata Cache\n\n";
         const cacheQuery = `SELECT Id, Name, Status, IntegrationStatus, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status IN ('Active', 'Published') ORDER BY LastModifiedDate DESC LIMIT 5`;
         const cacheResult = await runSoqlQuery(cacheQuery, effectiveOrg);
         if (cacheResult.success && cacheResult.data?.records) {
           const records = cacheResult.data.records;
           if (records.length === 0) {
-            message += "**No active metadata cache found.**\n\n";
+            message2 += "**No active metadata cache found.**\n\n";
             issues.push("No active mobile metadata cache");
             recommendations.push(
               "Generate mobile metadata cache for profiles that need visit management on mobile"
             );
           } else {
-            message += `| Name | Status | Integration | Last Modified |
+            message2 += `| Name | Status | Integration | Last Modified |
 `;
-            message += `|------|--------|-------------|---------------|
+            message2 += `|------|--------|-------------|---------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const lastMod = rec.LastModifiedDate ? String(rec.LastModifiedDate).substring(0, 19).replace("T", " ") : "-";
-              message += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
+              message2 += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying metadata cache: ${cacheResult.error}
+          message2 += `Error querying metadata cache: ${cacheResult.error}
 
 `;
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: READY\n\n";
-          message += "No critical issues found in visit management configuration.\n\n";
+          message2 += "### Overall Status: READY\n\n";
+          message2 += "No critical issues found in visit management configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -98088,82 +98271,82 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Sample Management Configuration Report\n\n";
+      let message2 = "# Sample Management Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Sample Products\n\n";
+        message2 += "## Sample Products\n\n";
         const productQuery = `SELECT Id, Name, ProductCode, IsActive, RecordType.Name FROM Product2 WHERE IsActive = true ORDER BY Name LIMIT 50`;
         const productResult = await runSoqlQuery(productQuery, effectiveOrg);
         if (productResult.success && productResult.data?.records) {
           const records = productResult.data.records;
           if (records.length === 0) {
-            message += "**No active Product2 records found.**\n\n";
+            message2 += "**No active Product2 records found.**\n\n";
             issues.push("No active sample products configured");
             recommendations.push(
               "Create Product2 records with the record type mapped to LS Sample Product Specification Type"
             );
           } else {
-            message += `| Name | Product Code | Record Type |
+            message2 += `| Name | Product Code | Record Type |
 `;
-            message += `|------|-------------|-------------|
+            message2 += `|------|-------------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const rt = rec.RecordType;
-              message += `| ${rec.Name} | ${rec.ProductCode || "-"} | ${rt?.Name || "-"} |
+              message2 += `| ${rec.Name} | ${rec.ProductCode || "-"} | ${rt?.Name || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} active product(s)
 
 `;
           }
         } else {
-          message += `Error querying products: ${productResult.error}
+          message2 += `Error querying products: ${productResult.error}
 
 `;
         }
-        message += "## Marketable Products\n\n";
+        message2 += "## Marketable Products\n\n";
         const mpQuery = `SELECT Id, Name, ProductId, Product.Name FROM LifeSciMarketableProduct ORDER BY Name LIMIT 50`;
         const mpResult = await runSoqlQuery(mpQuery, effectiveOrg);
         if (mpResult.success && mpResult.data?.records) {
           const records = mpResult.data.records;
           if (records.length === 0) {
-            message += "**No LifeSciMarketableProduct records found.**\n\n";
+            message2 += "**No LifeSciMarketableProduct records found.**\n\n";
             issues.push("No marketable product records configured");
             recommendations.push(
               "Create LifeSciMarketableProduct records for each sample product with distribution method 'Drop' or 'Drop and Ship'"
             );
           } else {
-            message += `| Name | Product |
+            message2 += `| Name | Product |
 `;
-            message += `|------|---------|
+            message2 += `|------|---------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const prod = rec.Product;
-              message += `| ${rec.Name} | ${prod?.Name || "-"} |
+              message2 += `| ${rec.Name} | ${prod?.Name || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} marketable product(s)
 
 `;
           }
         } else {
-          message += `Error querying marketable products: ${mpResult.error}
+          message2 += `Error querying marketable products: ${mpResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Inventory Locations\n\n";
+        message2 += "## Inventory Locations\n\n";
         const locationQuery = `SELECT Id, Name, LocationType, PrimaryUserId, PrimaryUser.Name FROM Location WHERE LocationType = 'User Inventory' LIMIT 50`;
         const locationResult = await runSoqlQuery(locationQuery, effectiveOrg);
         if (locationResult.success && locationResult.data?.records) {
           const records = locationResult.data.records;
           if (records.length === 0) {
-            message += "**No User Inventory locations found.**\n\n";
+            message2 += "**No User Inventory locations found.**\n\n";
             issues.push("No User Inventory locations configured");
             recommendations.push(
               "Create Location records with LocationType = 'User Inventory' and assign a Primary User to each"
@@ -98175,17 +98358,17 @@ ${instructions.command}
             const withoutUser = records.filter(
               (r) => r.PrimaryUserId === null
             );
-            message += `| Name | Primary User |
+            message2 += `| Name | Primary User |
 `;
-            message += `|------|--------------|
+            message2 += `|------|--------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const user = rec.PrimaryUser;
-              message += `| ${rec.Name} | ${user?.Name || "**NOT ASSIGNED**"} |
+              message2 += `| ${rec.Name} | ${user?.Name || "**NOT ASSIGNED**"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} location(s) (${withUser.length} with Primary User)
 
 `;
@@ -98197,17 +98380,17 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying locations: ${locationResult.error}
+          message2 += `Error querying locations: ${locationResult.error}
 
 `;
         }
-        message += "## Production Batches\n\n";
+        message2 += "## Production Batches\n\n";
         const batchQuery = `SELECT Id, Name, UniqueIdentificationNumber, ExpirationDate, IsActive FROM ProductionBatch WHERE IsActive = true ORDER BY ExpirationDate LIMIT 50`;
         const batchResult = await runSoqlQuery(batchQuery, effectiveOrg);
         if (batchResult.success && batchResult.data?.records) {
           const records = batchResult.data.records;
           if (records.length === 0) {
-            message += "**No active ProductionBatch records found.**\n\n";
+            message2 += "**No active ProductionBatch records found.**\n\n";
             issues.push("No active production batches");
             recommendations.push(
               "Create ProductionBatch records with unique identification numbers, expiry dates, and UOM = 'Each'"
@@ -98218,23 +98401,23 @@ ${instructions.command}
               const exp = r.ExpirationDate;
               return exp && new Date(String(exp)) < now;
             });
-            message += `| Name | Lot Number | Expiration Date | Status |
+            message2 += `| Name | Lot Number | Expiration Date | Status |
 `;
-            message += `|------|------------|-----------------|--------|
+            message2 += `|------|------------|-----------------|--------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const expDate = rec.ExpirationDate ? String(rec.ExpirationDate).substring(0, 10) : "-";
               const isExpired = rec.ExpirationDate && new Date(String(rec.ExpirationDate)) < now;
-              message += `| ${rec.Name} | ${rec.UniqueIdentificationNumber || "-"} | ${expDate} | ${isExpired ? "**EXPIRED**" : "Active"} |
+              message2 += `| ${rec.Name} | ${rec.UniqueIdentificationNumber || "-"} | ${expDate} | ${isExpired ? "**EXPIRED**" : "Active"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} active batch(es)`;
             if (expired.length > 0) {
-              message += ` (${expired.length} expired)`;
+              message2 += ` (${expired.length} expired)`;
             }
-            message += "\n\n";
+            message2 += "\n\n";
             if (expired.length === records.length) {
               issues.push("All active production batches are expired");
               recommendations.push(
@@ -98247,18 +98430,18 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying production batches: ${batchResult.error}
+          message2 += `Error querying production batches: ${batchResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Inventory Levels (ProductItem)\n\n";
+        message2 += "## Inventory Levels (ProductItem)\n\n";
         const piQuery = `SELECT Id, Product2Id, Product2.Name, QuantityOnHand, Location.Name FROM ProductItem ORDER BY Product2.Name LIMIT 50`;
         const piResult = await runSoqlQuery(piQuery, effectiveOrg);
         if (piResult.success && piResult.data?.records) {
           const records = piResult.data.records;
           if (records.length === 0) {
-            message += "**No ProductItem records found. Inventory not initialized.**\n\n";
+            message2 += "**No ProductItem records found. Inventory not initialized.**\n\n";
             issues.push("No ProductItem records \u2014 inventory not initialized");
             recommendations.push(
               "Create ProductItem records (one per location-product pair) and use InventoryOperation (Transfer In) to set quantities"
@@ -98267,140 +98450,140 @@ ${instructions.command}
             const zeroQty = records.filter(
               (r) => r.QuantityOnHand === 0
             );
-            message += `| Product | Location | Qty on Hand |
+            message2 += `| Product | Location | Qty on Hand |
 `;
-            message += `|---------|----------|-------------|
+            message2 += `|---------|----------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const prod = rec.Product2;
               const loc = rec.Location;
-              message += `| ${prod?.Name || "-"} | ${loc?.Name || "-"} | ${rec.QuantityOnHand} |
+              message2 += `| ${prod?.Name || "-"} | ${loc?.Name || "-"} | ${rec.QuantityOnHand} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} product item(s)`;
             if (zeroQty.length > 0) {
-              message += ` (${zeroQty.length} with zero quantity)`;
+              message2 += ` (${zeroQty.length} with zero quantity)`;
             }
-            message += "\n\n";
+            message2 += "\n\n";
           }
         } else {
-          message += `Error querying product items: ${piResult.error}
+          message2 += `Error querying product items: ${piResult.error}
 
 `;
         }
-        message += "## Batch Allocations (ProductBatchItem)\n\n";
+        message2 += "## Batch Allocations (ProductBatchItem)\n\n";
         const pbiQuery = `SELECT COUNT() FROM ProductBatchItem WHERE IsActive = true`;
         const pbiResult = await runSoqlQuery(pbiQuery, effectiveOrg);
         if (pbiResult.success && pbiResult.data) {
           const count3 = pbiResult.data.totalSize;
-          message += `**Active ProductBatchItem records:** ${count3}
+          message2 += `**Active ProductBatchItem records:** ${count3}
 
 `;
           if (count3 === 0) {
-            message += "No active batch allocations found. Batch-level tracking will not work.\n\n";
+            message2 += "No active batch allocations found. Batch-level tracking will not work.\n\n";
             recommendations.push(
               "Create ProductBatchItem records linking ProductionBatch to ProductItem records"
             );
           }
         } else {
-          message += `Error querying batch allocations: ${pbiResult.error}
+          message2 += `Error querying batch allocations: ${pbiResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Sample Limits\n\n";
+        message2 += "## Sample Limits\n\n";
         const limitQuery = `SELECT Id, AccountId, Account.Name, ProductId, Product.Name FROM ProviderSampleLimit ORDER BY Account.Name LIMIT 50`;
         const limitResult = await runSoqlQuery(limitQuery, effectiveOrg);
         if (limitResult.success && limitResult.data?.records) {
           const records = limitResult.data.records;
           if (records.length === 0) {
-            message += "**No ProviderSampleLimit records found.**\n\n";
-            message += "Sample limits are optional but recommended for PDMA compliance.\n\n";
+            message2 += "**No ProviderSampleLimit records found.**\n\n";
+            message2 += "Sample limits are optional but recommended for PDMA compliance.\n\n";
           } else {
-            message += `| Account | Product |
+            message2 += `| Account | Product |
 `;
-            message += `|---------|----------|
+            message2 += `|---------|----------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const acct = rec.Account;
               const prod = rec.Product;
-              message += `| ${acct?.Name || "-"} | ${prod?.Name || "-"} |
+              message2 += `| ${acct?.Name || "-"} | ${prod?.Name || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} sample limit record(s)
 
 `;
           }
         } else {
-          message += `Could not query sample limits: ${limitResult.error}
+          message2 += `Could not query sample limits: ${limitResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Mobile Metadata Cache\n\n";
+        message2 += "## Mobile Metadata Cache\n\n";
         const cacheQuery = `SELECT Id, Name, Status, IntegrationStatus, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status IN ('Active', 'Published') ORDER BY LastModifiedDate DESC LIMIT 5`;
         const cacheResult = await runSoqlQuery(cacheQuery, effectiveOrg);
         if (cacheResult.success && cacheResult.data?.records) {
           const records = cacheResult.data.records;
           if (records.length === 0) {
-            message += "**No active metadata cache found.**\n\n";
+            message2 += "**No active metadata cache found.**\n\n";
             issues.push("No active mobile metadata cache");
             recommendations.push(
               "Generate mobile metadata cache for profiles that need sample management on mobile"
             );
           } else {
-            message += `| Name | Status | Integration | Last Modified |
+            message2 += `| Name | Status | Integration | Last Modified |
 `;
-            message += `|------|--------|-------------|---------------|
+            message2 += `|------|--------|-------------|---------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const lastMod = rec.LastModifiedDate ? String(rec.LastModifiedDate).substring(0, 19).replace("T", " ") : "-";
-              message += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
+              message2 += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying metadata cache: ${cacheResult.error}
+          message2 += `Error querying metadata cache: ${cacheResult.error}
 
 `;
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: READY\n\n";
-          message += "No critical issues found in sample management configuration.\n\n";
+          message2 += "### Overall Status: READY\n\n";
+          message2 += "No critical issues found in sample management configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "### Data Setup Chain Reminder\n\n";
-        message += "Records must be created in this order:\n";
-        message += "1. Product2 (with sample record type)\n";
-        message += "2. LifeSciMarketableProduct (distribution method: Drop or Drop and Ship)\n";
-        message += "3. Location (type: User Inventory, with Primary User)\n";
-        message += "4. ProductionBatch (unique ID, expiry date, UOM = Each)\n";
-        message += "5. ProductItem (one per location-product pair, QOH = 0)\n";
-        message += "6. ProductBatchItem (links batch to location, sets Remaining Quantity)\n";
+        message2 += "### Data Setup Chain Reminder\n\n";
+        message2 += "Records must be created in this order:\n";
+        message2 += "1. Product2 (with sample record type)\n";
+        message2 += "2. LifeSciMarketableProduct (distribution method: Drop or Drop and Ship)\n";
+        message2 += "3. Location (type: User Inventory, with Primary User)\n";
+        message2 += "4. ProductionBatch (unique ID, expiry date, UOM = Each)\n";
+        message2 += "5. ProductItem (one per location-product pair, QOH = 0)\n";
+        message2 += "6. ProductBatchItem (links batch to location, sets Remaining Quantity)\n";
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -98446,17 +98629,17 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Account Management Configuration Report\n\n";
+      let message2 = "# Account Management Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Accounts\n\n";
+        message2 += "## Accounts\n\n";
         const accountQuery = `SELECT Id, Name, RecordType.Name, IsPersonAccount FROM Account ORDER BY Name LIMIT 50`;
         const accountResult = await runSoqlQuery(accountQuery, effectiveOrg);
         if (accountResult.success && accountResult.data?.records) {
           const records = accountResult.data.records;
           if (records.length === 0) {
-            message += "**No Account records found.**\n\n";
+            message2 += "**No Account records found.**\n\n";
             issues.push("No Account records exist in the org");
             recommendations.push(
               "Create Account records \u2014 PersonAccount for HCPs and standard accounts for HCOs"
@@ -98468,17 +98651,17 @@ ${instructions.command}
             const businessAccounts = records.filter(
               (r) => r.IsPersonAccount === false
             );
-            message += `| Name | Record Type | Person Account |
+            message2 += `| Name | Record Type | Person Account |
 `;
-            message += `|------|-------------|----------------|
+            message2 += `|------|-------------|----------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const rt = rec.RecordType;
-              message += `| ${rec.Name} | ${rt?.Name || "-"} | ${rec.IsPersonAccount ? "Yes" : "No"} |
+              message2 += `| ${rec.Name} | ${rt?.Name || "-"} | ${rec.IsPersonAccount ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} account(s) (${personAccounts.length} Person, ${businessAccounts.length} Business)
 
 `;
@@ -98492,17 +98675,17 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying accounts: ${accountResult.error}
+          message2 += `Error querying accounts: ${accountResult.error}
 
 `;
         }
-        message += "## Healthcare Providers\n\n";
+        message2 += "## Healthcare Providers\n\n";
         const hcpQuery = `SELECT Id, Name, AccountId, Account.Name, Status, ProfessionalTitle FROM HealthcareProvider ORDER BY Name LIMIT 50`;
         const hcpResult = await runSoqlQuery(hcpQuery, effectiveOrg);
         if (hcpResult.success && hcpResult.data?.records) {
           const records = hcpResult.data.records;
           if (records.length === 0) {
-            message += "**No HealthcareProvider records found.**\n\n";
+            message2 += "**No HealthcareProvider records found.**\n\n";
             issues.push(
               "No HealthcareProvider records \u2014 provider-specific functionality will not work"
             );
@@ -98510,34 +98693,34 @@ ${instructions.command}
               "Create HealthcareProvider records linked to Account records for each HCP"
             );
           } else {
-            message += `| Name | Account | Status | Title |
+            message2 += `| Name | Account | Status | Title |
 `;
-            message += `|------|---------|--------|-------|
+            message2 += `|------|---------|--------|-------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const acct = rec.Account;
-              message += `| ${rec.Name} | ${acct?.Name || "-"} | ${rec.Status || "-"} | ${rec.ProfessionalTitle || "-"} |
+              message2 += `| ${rec.Name} | ${acct?.Name || "-"} | ${rec.Status || "-"} | ${rec.ProfessionalTitle || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} healthcare provider(s)
 
 `;
           }
         } else {
-          message += `Error querying healthcare providers: ${hcpResult.error}
+          message2 += `Error querying healthcare providers: ${hcpResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Addresses\n\n";
+        message2 += "## Addresses\n\n";
         const addressQuery = `SELECT Id, Name, ParentId, City, State, PostalCode, Country, IsPrimary FROM ContactPointAddress ORDER BY ParentId LIMIT 50`;
         const addressResult = await runSoqlQuery(addressQuery, effectiveOrg);
         if (addressResult.success && addressResult.data?.records) {
           const records = addressResult.data.records;
           if (records.length === 0) {
-            message += "**No ContactPointAddress records found.**\n\n";
+            message2 += "**No ContactPointAddress records found.**\n\n";
             issues.push(
               "No address records \u2014 accounts need addresses for visits, territory alignment, and compliance"
             );
@@ -98548,16 +98731,16 @@ ${instructions.command}
             const primaryCount = records.filter(
               (r) => r.IsPrimary === true
             ).length;
-            message += `| City | State | Postal Code | Country | Primary |
+            message2 += `| City | State | Postal Code | Country | Primary |
 `;
-            message += `|------|-------|-------------|---------|----------|
+            message2 += `|------|-------|-------------|---------|----------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.City || "-"} | ${rec.State || "-"} | ${rec.PostalCode || "-"} | ${rec.Country || "-"} | ${rec.IsPrimary ? "Yes" : "No"} |
+              message2 += `| ${rec.City || "-"} | ${rec.State || "-"} | ${rec.PostalCode || "-"} | ${rec.Country || "-"} | ${rec.IsPrimary ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} address(es) (${primaryCount} primary)
 
 `;
@@ -98566,18 +98749,18 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying addresses: ${addressResult.error}
+          message2 += `Error querying addresses: ${addressResult.error}
 
 `;
         }
-        message += "## Business Licenses\n\n";
+        message2 += "## Business Licenses\n\n";
         const licenseQuery = `SELECT Id, Name, AccountId, Account.Name, LicenseNumber, Status, ExpirationDate, ComplianceScope, IsLicenseValidated FROM BusinessLicense ORDER BY Account.Name LIMIT 50`;
         const licenseResult = await runSoqlQuery(licenseQuery, effectiveOrg);
         if (licenseResult.success && licenseResult.data?.records) {
           const records = licenseResult.data.records;
           if (records.length === 0) {
-            message += "**No BusinessLicense records found.**\n\n";
-            message += "Business licenses are optional but required for sample management compliance.\n\n";
+            message2 += "**No BusinessLicense records found.**\n\n";
+            message2 += "Business licenses are optional but required for sample management compliance.\n\n";
           } else {
             const now = /* @__PURE__ */ new Date();
             const expired = records.filter((r) => {
@@ -98590,19 +98773,19 @@ ${instructions.command}
             const withScope = records.filter(
               (r) => r.ComplianceScope != null
             );
-            message += `| Account | License # | Status | Expiration | Scope | Validated |
+            message2 += `| Account | License # | Status | Expiration | Scope | Validated |
 `;
-            message += `|---------|-----------|--------|------------|-------|-----------|
+            message2 += `|---------|-----------|--------|------------|-------|-----------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const acct = rec.Account;
               const expDate = rec.ExpirationDate ? String(rec.ExpirationDate).substring(0, 10) : "-";
               const isExpired = rec.ExpirationDate && new Date(String(rec.ExpirationDate)) < now;
-              message += `| ${acct?.Name || "-"} | ${rec.LicenseNumber || "-"} | ${rec.Status || "-"} | ${expDate}${isExpired ? " **EXPIRED**" : ""} | ${rec.ComplianceScope || "-"} | ${rec.IsLicenseValidated ? "Yes" : "No"} |
+              message2 += `| ${acct?.Name || "-"} | ${rec.LicenseNumber || "-"} | ${rec.Status || "-"} | ${expDate}${isExpired ? " **EXPIRED**" : ""} | ${rec.ComplianceScope || "-"} | ${rec.IsLicenseValidated ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} license(s) (${validated.length} validated, ${expired.length} expired, ${withScope.length} with ComplianceScope)
 
 `;
@@ -98626,24 +98809,24 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying business licenses: ${licenseResult.error}
+          message2 += `Error querying business licenses: ${licenseResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Affiliations\n\n";
+        message2 += "## Affiliations\n\n";
         const affiliationQuery = `SELECT Id, Name, AccountFromId, AccountFrom.Name, AccountToId, AccountTo.Name, Role FROM ProviderAffiliation ORDER BY AccountFrom.Name LIMIT 50`;
         const affiliationResult = await runSoqlQuery(affiliationQuery, effectiveOrg);
         if (affiliationResult.success && affiliationResult.data?.records) {
           const records = affiliationResult.data.records;
           if (records.length === 0) {
-            message += "**No ProviderAffiliation records found.**\n\n";
-            message += "Affiliations are optional but common for HCP-HCO relationships.\n\n";
+            message2 += "**No ProviderAffiliation records found.**\n\n";
+            message2 += "Affiliations are optional but common for HCP-HCO relationships.\n\n";
           } else {
             const roles = /* @__PURE__ */ new Set();
-            message += `| From Account | To Account | Role |
+            message2 += `| From Account | To Account | Role |
 `;
-            message += `|-------------|-----------|------|
+            message2 += `|-------------|-----------|------|
 `;
             for (const record2 of records) {
               const rec = record2;
@@ -98651,149 +98834,149 @@ ${instructions.command}
               const to = rec.AccountTo;
               const role = String(rec.Role || "-");
               if (rec.Role) roles.add(role);
-              message += `| ${from?.Name || "-"} | ${to?.Name || "-"} | ${role} |
+              message2 += `| ${from?.Name || "-"} | ${to?.Name || "-"} | ${role} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} affiliation(s)
 `;
             if (roles.size > 0) {
-              message += `**Roles:** ${Array.from(roles).join(", ")}
+              message2 += `**Roles:** ${Array.from(roles).join(", ")}
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying affiliations: ${affiliationResult.error}
+          message2 += `Error querying affiliations: ${affiliationResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Territory Info\n\n";
+        message2 += "## Territory Info\n\n";
         const territoryQuery = `SELECT Id, AccountId, Account.Name, LastProviderVisitDate, YearToDateProviderVisitCount FROM ProviderAcctTerritoryInfo ORDER BY Account.Name LIMIT 50`;
         const territoryResult = await runSoqlQuery(territoryQuery, effectiveOrg);
         if (territoryResult.success && territoryResult.data?.records) {
           const records = territoryResult.data.records;
           if (records.length === 0) {
-            message += "**No ProviderAcctTerritoryInfo records found.**\n\n";
-            message += "Territory info is populated by territory alignment and visit rollup jobs.\n\n";
+            message2 += "**No ProviderAcctTerritoryInfo records found.**\n\n";
+            message2 += "Territory info is populated by territory alignment and visit rollup jobs.\n\n";
           } else {
-            message += `| Account | Last Visit | YTD Visits |
+            message2 += `| Account | Last Visit | YTD Visits |
 `;
-            message += `|---------|-----------|------------|
+            message2 += `|---------|-----------|------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const acct = rec.Account;
               const lastVisit = rec.LastProviderVisitDate ? String(rec.LastProviderVisitDate).substring(0, 10) : "-";
-              message += `| ${acct?.Name || "-"} | ${lastVisit} | ${rec.YearToDateProviderVisitCount ?? "-"} |
+              message2 += `| ${acct?.Name || "-"} | ${lastVisit} | ${rec.YearToDateProviderVisitCount ?? "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} territory info record(s)
 
 `;
           }
         } else {
-          message += `Error querying territory info: ${territoryResult.error}
+          message2 += `Error querying territory info: ${territoryResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## DCR Managed Fields\n\n";
+        message2 += "## DCR Managed Fields\n\n";
         const dcrQuery = `SELECT Id, Name, ObjectApiName, FieldApiName, ApplyChangeImmediately FROM LifeSciDataChgDefMngFld ORDER BY ObjectApiName LIMIT 50`;
         const dcrResult = await runSoqlQuery(dcrQuery, effectiveOrg);
         if (dcrResult.success && dcrResult.data?.records) {
           const records = dcrResult.data.records;
           if (records.length === 0) {
-            message += "**No LifeSciDataChgDefMngFld records found.**\n\n";
-            message += "DCR managed fields are optional \u2014 only needed if data governance workflows are required.\n\n";
+            message2 += "**No LifeSciDataChgDefMngFld records found.**\n\n";
+            message2 += "DCR managed fields are optional \u2014 only needed if data governance workflows are required.\n\n";
           } else {
             const objects = /* @__PURE__ */ new Set();
-            message += `| Object | Field | Apply Immediately |
+            message2 += `| Object | Field | Apply Immediately |
 `;
-            message += `|--------|-------|-------------------|
+            message2 += `|--------|-------|-------------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const objName = String(rec.ObjectApiName || "-");
               if (rec.ObjectApiName) objects.add(objName);
-              message += `| ${objName} | ${rec.FieldApiName || "-"} | ${rec.ApplyChangeImmediately ? "Yes" : "No"} |
+              message2 += `| ${objName} | ${rec.FieldApiName || "-"} | ${rec.ApplyChangeImmediately ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} managed field(s) across ${objects.size} object(s)
 `;
             if (objects.size > 0) {
-              message += `**Objects:** ${Array.from(objects).join(", ")}
+              message2 += `**Objects:** ${Array.from(objects).join(", ")}
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying DCR managed fields: ${dcrResult.error}
+          message2 += `Error querying DCR managed fields: ${dcrResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Mobile Metadata Cache\n\n";
+        message2 += "## Mobile Metadata Cache\n\n";
         const cacheQuery = `SELECT Id, Name, Status, IntegrationStatus, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status IN ('Active', 'Published') ORDER BY LastModifiedDate DESC LIMIT 5`;
         const cacheResult = await runSoqlQuery(cacheQuery, effectiveOrg);
         if (cacheResult.success && cacheResult.data?.records) {
           const records = cacheResult.data.records;
           if (records.length === 0) {
-            message += "**No active metadata cache found.**\n\n";
+            message2 += "**No active metadata cache found.**\n\n";
             issues.push("No active mobile metadata cache");
             recommendations.push(
               "Generate mobile metadata cache for profiles that need account management on mobile"
             );
           } else {
-            message += `| Name | Status | Integration | Last Modified |
+            message2 += `| Name | Status | Integration | Last Modified |
 `;
-            message += `|------|--------|-------------|---------------|
+            message2 += `|------|--------|-------------|---------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const lastMod = rec.LastModifiedDate ? String(rec.LastModifiedDate).substring(0, 19).replace("T", " ") : "-";
-              message += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
+              message2 += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying metadata cache: ${cacheResult.error}
+          message2 += `Error querying metadata cache: ${cacheResult.error}
 
 `;
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: READY\n\n";
-          message += "No critical issues found in account management configuration.\n\n";
+          message2 += "### Overall Status: READY\n\n";
+          message2 += "No critical issues found in account management configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "### Trigger Handler Reminder\n\n";
-        message += "Ensure these trigger handlers are active:\n";
-        message += "1. DCRHandler \u2014 Data Change Request workflow\n";
-        message += "2. HardAffiliationHandler \u2014 Prevents duplicate hard affiliations\n";
-        message += "3. AffiliationReciprocalHandler \u2014 Creates reverse affiliation records\n";
-        message += "4. HealthcareProviderAffiliationHandler \u2014 Creates primary affiliation to parent org\n";
+        message2 += "### Trigger Handler Reminder\n\n";
+        message2 += "Ensure these trigger handlers are active:\n";
+        message2 += "1. DCRHandler \u2014 Data Change Request workflow\n";
+        message2 += "2. HardAffiliationHandler \u2014 Prevents duplicate hard affiliations\n";
+        message2 += "3. AffiliationReciprocalHandler \u2014 Creates reverse affiliation records\n";
+        message2 += "4. HealthcareProviderAffiliationHandler \u2014 Creates primary affiliation to parent org\n";
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -98839,17 +99022,17 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Activity Plan Configuration Report\n\n";
+      let message2 = "# Activity Plan Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Time Periods\n\n";
+        message2 += "## Time Periods\n\n";
         const tpQuery = `SELECT Id, Name, StartDate, EndDate FROM TimePeriod ORDER BY StartDate DESC LIMIT 50`;
         const tpResult = await runSoqlQuery(tpQuery, effectiveOrg);
         if (tpResult.success && tpResult.data?.records) {
           const records = tpResult.data.records;
           if (records.length === 0) {
-            message += "**No TimePeriod records found.**\n\n";
+            message2 += "**No TimePeriod records found.**\n\n";
             issues.push(
               "No TimePeriod records \u2014 activity plans cannot be created without time periods"
             );
@@ -98858,36 +99041,36 @@ ${instructions.command}
             );
           } else {
             const now = /* @__PURE__ */ new Date();
-            message += `| Name | Start Date | End Date | Status |
+            message2 += `| Name | Start Date | End Date | Status |
 `;
-            message += `|------|-----------|----------|--------|
+            message2 += `|------|-----------|----------|--------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const start = rec.StartDate ? String(rec.StartDate).substring(0, 10) : "-";
               const end = rec.EndDate ? String(rec.EndDate).substring(0, 10) : "-";
               const isCurrent2 = rec.StartDate && rec.EndDate && new Date(String(rec.StartDate)) <= now && new Date(String(rec.EndDate)) >= now;
-              message += `| ${rec.Name} | ${start} | ${end} | ${isCurrent2 ? "**Current**" : "Inactive"} |
+              message2 += `| ${rec.Name} | ${start} | ${end} | ${isCurrent2 ? "**Current**" : "Inactive"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} time period(s)
 
 `;
           }
         } else {
-          message += `Error querying time periods: ${tpResult.error}
+          message2 += `Error querying time periods: ${tpResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Activity Plans\n\n";
+        message2 += "## Activity Plans\n\n";
         const planQuery = `SELECT Id, Name, Status, IsActive, PlanType, TimePeriodId, TimePeriod.Name FROM ActivityPlan ORDER BY CreatedDate DESC LIMIT 50`;
         const planResult = await runSoqlQuery(planQuery, effectiveOrg);
         if (planResult.success && planResult.data?.records) {
           const records = planResult.data.records;
           if (records.length === 0) {
-            message += "**No ActivityPlan records found.**\n\n";
+            message2 += "**No ActivityPlan records found.**\n\n";
             issues.push("No ActivityPlan records exist");
             recommendations.push(
               "Create ActivityPlan records with PlanType, Status, and TimePeriod reference"
@@ -98895,22 +99078,22 @@ ${instructions.command}
           } else {
             const active2 = records.filter((r) => r.IsActive === true);
             const byType = {};
-            message += `| Name | Status | Active | Plan Type | Time Period |
+            message2 += `| Name | Status | Active | Plan Type | Time Period |
 `;
-            message += `|------|--------|--------|-----------|-------------|
+            message2 += `|------|--------|--------|-----------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const tp = rec.TimePeriod;
               const planType = String(rec.PlanType || "-");
               byType[planType] = (byType[planType] || 0) + 1;
-              message += `| ${rec.Name} | ${rec.Status || "-"} | ${rec.IsActive ? "Yes" : "No"} | ${planType} | ${tp?.Name || "-"} |
+              message2 += `| ${rec.Name} | ${rec.Status || "-"} | ${rec.IsActive ? "Yes" : "No"} | ${planType} | ${tp?.Name || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} plan(s) (${active2.length} active)
 `;
-            message += `**By Type:** ${Object.entries(byType).map(([k, v]) => `${k}: ${v}`).join(", ")}
+            message2 += `**By Type:** ${Object.entries(byType).map(([k, v]) => `${k}: ${v}`).join(", ")}
 
 `;
             if (active2.length === 0) {
@@ -98920,18 +99103,18 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying activity plans: ${planResult.error}
+          message2 += `Error querying activity plans: ${planResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Territory Assignments\n\n";
+        message2 += "## Territory Assignments\n\n";
         const aptQuery = `SELECT Id, ActivityPlanId, ActivityPlan.Name, TerritoryId FROM ActivityPlanTerritory ORDER BY CreatedDate DESC LIMIT 50`;
         const aptResult = await runSoqlQuery(aptQuery, effectiveOrg);
         if (aptResult.success && aptResult.data?.records) {
           const records = aptResult.data.records;
           if (records.length === 0) {
-            message += "**No ActivityPlanTerritory records found.**\n\n";
+            message2 += "**No ActivityPlanTerritory records found.**\n\n";
             if (planResult.success && planResult.data?.records && planResult.data.records.length > 0) {
               issues.push(
                 "Activity plans exist but no territory assignments \u2014 plans need ActivityPlanTerritory records"
@@ -98941,34 +99124,34 @@ ${instructions.command}
               );
             }
           } else {
-            message += `| Activity Plan | Territory ID |
+            message2 += `| Activity Plan | Territory ID |
 `;
-            message += `|--------------|-------------|
+            message2 += `|--------------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const plan3 = rec.ActivityPlan;
-              message += `| ${plan3?.Name || "-"} | ${rec.TerritoryId || "-"} |
+              message2 += `| ${plan3?.Name || "-"} | ${rec.TerritoryId || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} territory assignment(s)
 
 `;
           }
         } else {
-          message += `Error querying territory assignments: ${aptResult.error}
+          message2 += `Error querying territory assignments: ${aptResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Provider Activity Goals\n\n";
+        message2 += "## Provider Activity Goals\n\n";
         const goalQuery = `SELECT Id, Name, ActivityPlanId, ActivityPlan.Name, AccountId, Account.Name, OverallGoal, ProductLevelGoal, NonProductLevelGoal FROM ProviderActivityGoal ORDER BY Account.Name LIMIT 50`;
         const goalResult = await runSoqlQuery(goalQuery, effectiveOrg);
         if (goalResult.success && goalResult.data?.records) {
           const records = goalResult.data.records;
           if (records.length === 0) {
-            message += "**No ProviderActivityGoal records found.**\n\n";
+            message2 += "**No ProviderActivityGoal records found.**\n\n";
             if (planResult.success && planResult.data?.records && planResult.data.records.length > 0) {
               issues.push(
                 "Activity plans exist but no account goals \u2014 plans need ProviderActivityGoal records per target account"
@@ -98978,34 +99161,34 @@ ${instructions.command}
               );
             }
           } else {
-            message += `| Account | Plan | Overall Goal | Product Goal | Non-Product Goal |
+            message2 += `| Account | Plan | Overall Goal | Product Goal | Non-Product Goal |
 `;
-            message += `|---------|------|-------------|-------------|------------------|
+            message2 += `|---------|------|-------------|-------------|------------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const acct = rec.Account;
               const plan3 = rec.ActivityPlan;
-              message += `| ${acct?.Name || "-"} | ${plan3?.Name || "-"} | ${rec.OverallGoal ?? "-"} | ${rec.ProductLevelGoal ?? "-"} | ${rec.NonProductLevelGoal ?? "-"} |
+              message2 += `| ${acct?.Name || "-"} | ${plan3?.Name || "-"} | ${rec.OverallGoal ?? "-"} | ${rec.ProductLevelGoal ?? "-"} | ${rec.NonProductLevelGoal ?? "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} account goal(s)
 
 `;
           }
         } else {
-          message += `Error querying provider activity goals: ${goalResult.error}
+          message2 += `Error querying provider activity goals: ${goalResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Goal Measures\n\n";
+        message2 += "## Goal Measures\n\n";
         const measureQuery = `SELECT COUNT() FROM ProviderActivityGoalMeasure`;
         const measureResult = await runSoqlQuery(measureQuery, effectiveOrg);
         if (measureResult.success && measureResult.data) {
           const count3 = measureResult.data.totalSize;
-          message += `**ProviderActivityGoalMeasure records:** ${count3}
+          message2 += `**ProviderActivityGoalMeasure records:** ${count3}
 
 `;
           if (count3 === 0) {
@@ -99016,34 +99199,34 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying goal measures: ${measureResult.error}
+          message2 += `Error querying goal measures: ${measureResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Product Goal Measures\n\n";
+        message2 += "## Product Goal Measures\n\n";
         const prodMeasureQuery = `SELECT COUNT() FROM PrvdActvtyGoalMeasureProdt`;
         const prodMeasureResult = await runSoqlQuery(prodMeasureQuery, effectiveOrg);
         if (prodMeasureResult.success && prodMeasureResult.data) {
           const count3 = prodMeasureResult.data.totalSize;
-          message += `**PrvdActvtyGoalMeasureProdt records:** ${count3}
+          message2 += `**PrvdActvtyGoalMeasureProdt records:** ${count3}
 
 `;
           if (count3 === 0) {
-            message += "No product goal measures found. Product-level tracking is optional.\n\n";
+            message2 += "No product goal measures found. Product-level tracking is optional.\n\n";
           }
         } else {
-          message += `Error querying product goal measures: ${prodMeasureResult.error}
+          message2 += `Error querying product goal measures: ${prodMeasureResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Territory Info\n\n";
+        message2 += "## Territory Info\n\n";
         const territoryQuery = `SELECT COUNT() FROM ProviderAcctTerritoryInfo`;
         const territoryResult = await runSoqlQuery(territoryQuery, effectiveOrg);
         if (territoryResult.success && territoryResult.data) {
           const count3 = territoryResult.data.totalSize;
-          message += `**ProviderAcctTerritoryInfo records:** ${count3}
+          message2 += `**ProviderAcctTerritoryInfo records:** ${count3}
 
 `;
           if (count3 === 0) {
@@ -99052,78 +99235,78 @@ ${instructions.command}
             );
           }
         } else {
-          message += `Error querying territory info: ${territoryResult.error}
+          message2 += `Error querying territory info: ${territoryResult.error}
 
 `;
         }
-        message += "## Mobile Metadata Cache\n\n";
+        message2 += "## Mobile Metadata Cache\n\n";
         const cacheQuery = `SELECT Id, Name, Status, IntegrationStatus, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status IN ('Active', 'Published') ORDER BY LastModifiedDate DESC LIMIT 5`;
         const cacheResult = await runSoqlQuery(cacheQuery, effectiveOrg);
         if (cacheResult.success && cacheResult.data?.records) {
           const records = cacheResult.data.records;
           if (records.length === 0) {
-            message += "**No active metadata cache found.**\n\n";
+            message2 += "**No active metadata cache found.**\n\n";
             issues.push("No active mobile metadata cache");
             recommendations.push(
               "Generate mobile metadata cache for profiles that need activity plans on mobile"
             );
           } else {
-            message += `| Name | Status | Integration | Last Modified |
+            message2 += `| Name | Status | Integration | Last Modified |
 `;
-            message += `|------|--------|-------------|---------------|
+            message2 += `|------|--------|-------------|---------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const lastMod = rec.LastModifiedDate ? String(rec.LastModifiedDate).substring(0, 19).replace("T", " ") : "-";
-              message += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
+              message2 += `| ${rec.Name || "-"} | ${rec.Status} | ${rec.IntegrationStatus || "-"} | ${lastMod} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying metadata cache: ${cacheResult.error}
+          message2 += `Error querying metadata cache: ${cacheResult.error}
 
 `;
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: READY\n\n";
-          message += "No critical issues found in activity plan configuration.\n\n";
+          message2 += "### Overall Status: READY\n\n";
+          message2 += "No critical issues found in activity plan configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "### Data Setup Chain Reminder\n\n";
-        message += "Records must be created in this order:\n";
-        message += "1. TimePeriod (plan duration with start/end dates)\n";
-        message += "2. ActivityPlan (master plan with type, status, time period)\n";
-        message += "3. ActivityPlanTerritory (link plan to territories)\n";
-        message += "4. ProviderActivityGoal (account-level goals per target HCP)\n";
-        message += "5. ProviderActivityGoalMeasure (activity type targets per goal)\n";
-        message += "6. PrvdActvtyGoalMeasureProdt (optional: product-specific targets)\n";
-        message += "\n### Trigger Handler Reminder\n\n";
-        message += "Ensure these trigger handlers are active:\n";
-        message += "1. ActivityPlanTerritoryValidationHandler\n";
-        message += "2. ActivityPlanValidationHandler\n";
-        message += "3. ActivityPlanTerritoryModHandler\n";
-        message += "4. ActivityPlanTerritorySharingHandler\n";
-        message += "5. PAPATerritoryUpdateHandler\n";
-        message += "6. PAPAApproveProcessHandler\n";
+        message2 += "### Data Setup Chain Reminder\n\n";
+        message2 += "Records must be created in this order:\n";
+        message2 += "1. TimePeriod (plan duration with start/end dates)\n";
+        message2 += "2. ActivityPlan (master plan with type, status, time period)\n";
+        message2 += "3. ActivityPlanTerritory (link plan to territories)\n";
+        message2 += "4. ProviderActivityGoal (account-level goals per target HCP)\n";
+        message2 += "5. ProviderActivityGoalMeasure (activity type targets per goal)\n";
+        message2 += "6. PrvdActvtyGoalMeasureProdt (optional: product-specific targets)\n";
+        message2 += "\n### Trigger Handler Reminder\n\n";
+        message2 += "Ensure these trigger handlers are active:\n";
+        message2 += "1. ActivityPlanTerritoryValidationHandler\n";
+        message2 += "2. ActivityPlanValidationHandler\n";
+        message2 += "3. ActivityPlanTerritoryModHandler\n";
+        message2 += "4. ActivityPlanTerritorySharingHandler\n";
+        message2 += "5. PAPATerritoryUpdateHandler\n";
+        message2 += "6. PAPAApproveProcessHandler\n";
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -99169,17 +99352,17 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Territory Alignment Configuration Report\n\n";
+      let message2 = "# Territory Alignment Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Territory Model\n\n";
+        message2 += "## Territory Model\n\n";
         const modelQuery = `SELECT Id, Name, State FROM Territory2Model ORDER BY Name LIMIT 10`;
         const modelResult = await runSoqlQuery(modelQuery, effectiveOrg);
         if (modelResult.success && modelResult.data?.records) {
           const records = modelResult.data.records;
           if (records.length === 0) {
-            message += "**No Territory2Model found.**\n\n";
+            message2 += "**No Territory2Model found.**\n\n";
             issues.push(
               "No Territory Model exists \u2014 Enterprise Territory Management must be enabled and a model created"
             );
@@ -99190,15 +99373,15 @@ ${instructions.command}
             const activeModel = records.find(
               (r) => r.State === "Active"
             );
-            message += `| Name | State |
+            message2 += `| Name | State |
 |------|-------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.Name} | ${rec.State} |
+              message2 += `| ${rec.Name} | ${rec.State} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
             if (!activeModel) {
               issues.push(
                 "No Territory Model is in Active state \u2014 territory alignment will not function"
@@ -99207,89 +99390,89 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying Territory Models: ${modelResult.error}
+          message2 += `Error querying Territory Models: ${modelResult.error}
 
 `;
-          message += "Enterprise Territory Management may not be enabled in this org.\n\n";
+          message2 += "Enterprise Territory Management may not be enabled in this org.\n\n";
         }
-        message += "## Territories\n\n";
+        message2 += "## Territories\n\n";
         const territoryQuery = `SELECT Id, Name, Territory2TypeId, Territory2Type.Name, ParentTerritory2Id FROM Territory2 ORDER BY Name LIMIT 50`;
         const territoryResult = await runSoqlQuery(territoryQuery, effectiveOrg);
         if (territoryResult.success && territoryResult.data?.records) {
           const records = territoryResult.data.records;
           if (records.length === 0) {
-            message += "**No Territory2 records found.**\n\n";
+            message2 += "**No Territory2 records found.**\n\n";
             issues.push(
               "No territories exist \u2014 territory hierarchy must be built before alignment"
             );
             recommendations.push("Create Territory2 records to build the territory hierarchy");
           } else {
             const types3 = /* @__PURE__ */ new Set();
-            message += `| Name | Type | Has Parent |
+            message2 += `| Name | Type | Has Parent |
 |------|------|------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const t2type = rec.Territory2Type;
               if (t2type?.Name) types3.add(String(t2type.Name));
-              message += `| ${rec.Name} | ${t2type?.Name || "-"} | ${rec.ParentTerritory2Id ? "Yes" : "No (root)"} |
+              message2 += `| ${rec.Name} | ${t2type?.Name || "-"} | ${rec.ParentTerritory2Id ? "Yes" : "No (root)"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} territory(ies)
 `;
             if (types3.size > 0) {
-              message += `**Types:** ${Array.from(types3).join(", ")}
+              message2 += `**Types:** ${Array.from(types3).join(", ")}
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying territories: ${territoryResult.error}
+          message2 += `Error querying territories: ${territoryResult.error}
 
 `;
         }
-        message += "## Explicit Account-to-Territory Assignments (ObjectTerritory2Association)\n\n";
+        message2 += "## Explicit Account-to-Territory Assignments (ObjectTerritory2Association)\n\n";
         const assocQuery = `SELECT Id, ObjectId, Territory2Id, Territory2.Name, AssociationCause FROM ObjectTerritory2Association WHERE SobjectType = 'Account' ORDER BY Territory2.Name LIMIT 50`;
         const assocResult = await runSoqlQuery(assocQuery, effectiveOrg);
         if (assocResult.success && assocResult.data?.records) {
           const records = assocResult.data.records;
           if (records.length === 0) {
-            message += "**No ObjectTerritory2Association records found for Account.**\n\n";
-            message += "Explicit assignments are the input for the Align Account to Territory batch job.\n\n";
+            message2 += "**No ObjectTerritory2Association records found for Account.**\n\n";
+            message2 += "Explicit assignments are the input for the Align Account to Territory batch job.\n\n";
             recommendations.push(
               "Create ObjectTerritory2Association records to explicitly assign accounts to territories, or set up geo alignment rules"
             );
           } else {
             const territories = /* @__PURE__ */ new Set();
-            message += `| Account ID | Territory | Association Type |
+            message2 += `| Account ID | Territory | Association Type |
 |-----------|-----------|------------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const t2 = rec.Territory2;
               if (t2?.Name) territories.add(String(t2.Name));
-              message += `| ${rec.ObjectId} | ${t2?.Name || rec.Territory2Id} | ${rec.AssociationCause || "-"} |
+              message2 += `| ${rec.ObjectId} | ${t2?.Name || rec.Territory2Id} | ${rec.AssociationCause || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} explicit assignment(s) across ${territories.size} territory(ies)
 
 `;
           }
         } else {
-          message += `Error querying account-territory associations: ${assocResult.error}
+          message2 += `Error querying account-territory associations: ${assocResult.error}
 
 `;
         }
-        message += "## Geo Assignment Rules (Zip/Brick)\n\n";
+        message2 += "## Geo Assignment Rules (Zip/Brick)\n\n";
         const geoQuery = `SELECT Id, Name, Territory2Id, Territory2.Name, UsageType, GeoCode, EffectiveStartDate, EffectiveEndDate FROM TerrGeoAssignmentRule ORDER BY UsageType, Territory2.Name LIMIT 50`;
         const geoResult = await runSoqlQuery(geoQuery, effectiveOrg);
         if (geoResult.success && geoResult.data?.records) {
           const records = geoResult.data.records;
           if (records.length === 0) {
-            message += "**No TerrGeoAssignmentRule records found.**\n\n";
-            message += "Geo rules are optional \u2014 only needed if using zip-to-territory or brick-to-territory alignment.\n\n";
+            message2 += "**No TerrGeoAssignmentRule records found.**\n\n";
+            message2 += "Geo rules are optional \u2014 only needed if using zip-to-territory or brick-to-territory alignment.\n\n";
           } else {
             const today4 = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
             const inEffect = (r) => (!r.EffectiveStartDate || String(r.EffectiveStartDate) <= today4) && (!r.EffectiveEndDate || String(r.EffectiveEndDate) >= today4);
@@ -99302,16 +99485,16 @@ ${instructions.command}
             const brickCount = records.filter(
               (r) => r.UsageType === "BrickToTerritory"
             ).length;
-            message += `| Name | Territory | Geo Code | Usage Type | In Effect |
+            message2 += `| Name | Territory | Geo Code | Usage Type | In Effect |
 |------|-----------|----------|-----------|-----------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const t2 = rec.Territory2;
-              message += `| ${rec.Name} | ${t2?.Name || "-"} | ${rec.GeoCode || "-"} | ${rec.UsageType || "-"} | ${inEffect(rec) ? "Yes" : "No"} |
+              message2 += `| ${rec.Name} | ${t2?.Name || "-"} | ${rec.GeoCode || "-"} | ${rec.UsageType || "-"} | ${inEffect(rec) ? "Yes" : "No"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} geo rule(s) (${zipCount} zip, ${brickCount} brick, ${activeCount} in effect today)
 
 `;
@@ -99322,53 +99505,53 @@ ${instructions.command}
             }
           }
         } else {
-          message += `Error querying geo assignment rules: ${geoResult.error}
+          message2 += `Error querying geo assignment rules: ${geoResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Affiliation Alignment Rules\n\n";
+        message2 += "## Affiliation Alignment Rules\n\n";
         const affRuleQuery = `SELECT Id, Name, Territory2Id, Territory2.Name, AccountType, AffiliationRole FROM TerrProvAffilAssignRule ORDER BY Territory2.Name LIMIT 50`;
         const affRuleResult = await runSoqlQuery(affRuleQuery, effectiveOrg);
         if (affRuleResult.success && affRuleResult.data?.records) {
           const records = affRuleResult.data.records;
           if (records.length === 0) {
-            message += "**No TerrProvAffilAssignRule records found.**\n\n";
-            message += "Affiliation rules are optional \u2014 only needed if aligning affiliated accounts (HCPs at HCOs) based on provider affiliations.\n\n";
+            message2 += "**No TerrProvAffilAssignRule records found.**\n\n";
+            message2 += "Affiliation rules are optional \u2014 only needed if aligning affiliated accounts (HCPs at HCOs) based on provider affiliations.\n\n";
           } else {
             const roles = /* @__PURE__ */ new Set();
-            message += `| Territory | Account Type | Affiliation Role |
+            message2 += `| Territory | Account Type | Affiliation Role |
 |-----------|-------------|-----------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const t2 = rec.Territory2;
               if (rec.AffiliationRole) roles.add(String(rec.AffiliationRole));
-              message += `| ${t2?.Name || "-"} | ${rec.AccountType || "-"} | ${rec.AffiliationRole || "-"} |
+              message2 += `| ${t2?.Name || "-"} | ${rec.AccountType || "-"} | ${rec.AffiliationRole || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} affiliation rule(s)
 `;
             if (roles.size > 0) {
-              message += `**Roles used:** ${Array.from(roles).join(", ")}
+              message2 += `**Roles used:** ${Array.from(roles).join(", ")}
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying affiliation alignment rules: ${affRuleResult.error}
+          message2 += `Error querying affiliation alignment rules: ${affRuleResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "## Provider Account Territory Info (ProviderAcctTerritoryInfo)\n\n";
+        message2 += "## Provider Account Territory Info (ProviderAcctTerritoryInfo)\n\n";
         const patiQuery = `SELECT Id, AccountId, Account.Name, Territory2Id, Territory2.Name, LastProviderVisitDate, YearToDateProviderVisitCount FROM ProviderAcctTerritoryInfo ORDER BY Account.Name LIMIT 50`;
         const patiResult = await runSoqlQuery(patiQuery, effectiveOrg);
         if (patiResult.success && patiResult.data?.records) {
           const records = patiResult.data.records;
           if (records.length === 0) {
-            message += "**No ProviderAcctTerritoryInfo records found.**\n\n";
+            message2 += "**No ProviderAcctTerritoryInfo records found.**\n\n";
             issues.push(
               "No ProviderAcctTerritoryInfo records \u2014 the Align Account to Territory batch job has not been run or no assignments exist"
             );
@@ -99377,7 +99560,7 @@ ${instructions.command}
             );
           } else {
             const territories = /* @__PURE__ */ new Set();
-            message += `| Account | Territory | Last Visit | YTD Visits |
+            message2 += `| Account | Territory | Last Visit | YTD Visits |
 |---------|-----------|-----------|------------|
 `;
             for (const record2 of records) {
@@ -99386,49 +99569,49 @@ ${instructions.command}
               const t2 = rec.Territory2;
               if (t2?.Name) territories.add(String(t2.Name));
               const lastVisit = rec.LastProviderVisitDate ? String(rec.LastProviderVisitDate).substring(0, 10) : "-";
-              message += `| ${acct?.Name || rec.AccountId} | ${t2?.Name || "-"} | ${lastVisit} | ${rec.YearToDateProviderVisitCount ?? "-"} |
+              message2 += `| ${acct?.Name || rec.AccountId} | ${t2?.Name || "-"} | ${lastVisit} | ${rec.YearToDateProviderVisitCount ?? "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} territory info record(s) across ${territories.size} territory(ies)
 
 `;
           }
         } else {
-          message += `Error querying ProviderAcctTerritoryInfo: ${patiResult.error}
+          message2 += `Error querying ProviderAcctTerritoryInfo: ${patiResult.error}
 
 `;
-          message += "This object may not be available in the org.\n\n";
+          message2 += "This object may not be available in the org.\n\n";
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: CONFIGURED\n\n";
-          message += "No critical issues found in territory alignment configuration.\n\n";
+          message2 += "### Overall Status: CONFIGURED\n\n";
+          message2 += "No critical issues found in territory alignment configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "### Batch Jobs Reminder\n\n";
-        message += "Run these jobs from Admin Console > Territory Management Jobs when assignments or rules change:\n";
-        message += "1. **Align Account to Territory** \u2014 processes ObjectTerritory2Association records\n";
-        message += "2. **Align Zip to Territory** \u2014 processes zip-to-territory geo rules\n";
-        message += "3. **Align Brick to Territory** \u2014 processes brick-to-territory geo rules\n";
-        message += "4. **Affiliation Alignment** \u2014 runs automatically after the above three jobs if affiliation rules exist\n";
+        message2 += "### Batch Jobs Reminder\n\n";
+        message2 += "Run these jobs from Admin Console > Territory Management Jobs when assignments or rules change:\n";
+        message2 += "1. **Align Account to Territory** \u2014 processes ObjectTerritory2Association records\n";
+        message2 += "2. **Align Zip to Territory** \u2014 processes zip-to-territory geo rules\n";
+        message2 += "3. **Align Brick to Territory** \u2014 processes brick-to-territory geo rules\n";
+        message2 += "4. **Affiliation Alignment** \u2014 runs automatically after the above three jobs if affiliation rules exist\n";
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -99474,20 +99657,20 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# User Management Configuration Report\n\n";
+      let message2 = "# User Management Configuration Report\n\n";
       const issues = [];
       const recommendations = [];
       try {
-        message += "## Package Licenses\n\n";
+        message2 += "## Package Licenses\n\n";
         const pkgQuery = `SELECT NamespacePrefix, AllowedLicenses, UsedLicenses, Status FROM PackageLicense WHERE NamespacePrefix IN ('lsc4ce', 'HealthCloudGA', 'industrywavedemo') ORDER BY NamespacePrefix`;
         const pkgResult = await runSoqlQuery(pkgQuery, effectiveOrg);
         if (pkgResult.success && pkgResult.data?.records) {
           const records = pkgResult.data.records;
           if (records.length === 0) {
-            message += "**No LSC-related package licenses found.**\n\n";
+            message2 += "**No LSC-related package licenses found.**\n\n";
             issues.push("No LSC package licenses detected \u2014 LSC packages may not be installed");
           } else {
-            message += `| Namespace | Allowed | Used | Available | Status |
+            message2 += `| Namespace | Allowed | Used | Available | Status |
 |-----------|---------|------|-----------|--------|
 `;
             for (const record2 of records) {
@@ -99495,7 +99678,7 @@ ${instructions.command}
               const allowed = Number(rec.AllowedLicenses) || 0;
               const used2 = Number(rec.UsedLicenses) || 0;
               const available = allowed - used2;
-              message += `| ${rec.NamespacePrefix} | ${allowed} | ${used2} | ${available} | ${rec.Status} |
+              message2 += `| ${rec.NamespacePrefix} | ${allowed} | ${used2} | ${available} | ${rec.Status} |
 `;
               if (available === 0 && allowed > 0) {
                 issues.push(
@@ -99507,25 +99690,25 @@ ${instructions.command}
                 );
               }
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying package licenses: ${pkgResult.error}
+          message2 += `Error querying package licenses: ${pkgResult.error}
 
 `;
         }
-        message += "## Permission Set Licenses (PSLs)\n\n";
+        message2 += "## Permission Set Licenses (PSLs)\n\n";
         const pslQuery = `SELECT DeveloperName, MasterLabel, TotalLicenses, UsedLicenses FROM PermissionSetLicense WHERE DeveloperName LIKE '%LifeScience%' OR DeveloperName LIKE '%HealthCloud%' OR DeveloperName LIKE '%IndustrySales%' OR DeveloperName LIKE '%CLM%' OR DeveloperName LIKE '%SampleManagement%' ORDER BY DeveloperName`;
         const pslResult = await runSoqlQuery(pslQuery, effectiveOrg);
         if (pslResult.success && pslResult.data?.records) {
           const records = pslResult.data.records;
           if (records.length === 0) {
-            message += "**No LSC-related PSLs found.**\n\n";
+            message2 += "**No LSC-related PSLs found.**\n\n";
             issues.push(
               "No LSC Permission Set Licenses found \u2014 LSC packages may not be installed or licensed"
             );
           } else {
-            message += `| PSL | Total | Used | Available |
+            message2 += `| PSL | Total | Used | Available |
 |-----|-------|------|-----------|
 `;
             for (const record2 of records) {
@@ -99533,7 +99716,7 @@ ${instructions.command}
               const total = Number(rec.TotalLicenses) || 0;
               const used2 = Number(rec.UsedLicenses) || 0;
               const available = total - used2;
-              message += `| ${rec.MasterLabel} | ${total} | ${used2} | ${available} |
+              message2 += `| ${rec.MasterLabel} | ${total} | ${used2} | ${available} |
 `;
               if (available === 0 && total > 0) {
                 issues.push(
@@ -99545,20 +99728,20 @@ ${instructions.command}
                 );
               }
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying PSLs: ${pslResult.error}
+          message2 += `Error querying PSLs: ${pslResult.error}
 
 `;
         }
-        message += "## LSC Permission Sets\n\n";
+        message2 += "## LSC Permission Sets\n\n";
         const psQuery = `SELECT Id, Name, Label, NamespacePrefix FROM PermissionSet WHERE (NamespacePrefix IN ('lsc4ce', 'HealthCloudGA') OR Label LIKE '%Life Science%' OR Label LIKE '%Sample%' OR Label LIKE '%CLM%') AND IsOwnedByProfile = false ORDER BY Label`;
         const psResult = await runSoqlQuery(psQuery, effectiveOrg);
         if (psResult.success && psResult.data?.records) {
           const records = psResult.data.records;
           if (records.length === 0) {
-            message += "**No LSC permission sets found.**\n\n";
+            message2 += "**No LSC permission sets found.**\n\n";
           } else {
             const psIds = records.map((r) => `'${r.Id}'`).join(",");
             const assignCountQuery = `SELECT PermissionSetId, COUNT(Id) cnt FROM PermissionSetAssignment WHERE PermissionSetId IN (${psIds}) GROUP BY PermissionSetId`;
@@ -99570,49 +99753,49 @@ ${instructions.command}
                 assignCounts.set(String(r.PermissionSetId), Number(r.cnt) || 0);
               }
             }
-            message += `| Label | Namespace | Assignments |
+            message2 += `| Label | Namespace | Assignments |
 |-------|-----------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const count3 = assignCounts.get(String(rec.Id)) || 0;
-              message += `| ${rec.Label} | ${rec.NamespacePrefix || "-"} | ${count3} |
+              message2 += `| ${rec.Label} | ${rec.NamespacePrefix || "-"} | ${count3} |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error querying permission sets: ${psResult.error}
+          message2 += `Error querying permission sets: ${psResult.error}
 
 `;
         }
-        message += "## Active Users by Profile\n\n";
+        message2 += "## Active Users by Profile\n\n";
         const profileQuery = `SELECT Profile.Name profileName, COUNT(Id) userCount FROM User WHERE IsActive = true GROUP BY Profile.Name ORDER BY COUNT(Id) DESC`;
         const profileResult = await runSoqlQuery(profileQuery, effectiveOrg);
         if (profileResult.success && profileResult.data?.records) {
           const records = profileResult.data.records;
-          message += `| Profile | Active Users |
+          message2 += `| Profile | Active Users |
 |---------|--------------|
 `;
           for (const record2 of records) {
             const rec = record2;
             const profileName3 = rec.profileName;
-            message += `| ${profileName3 || "Unknown"} | ${rec.userCount} |
+            message2 += `| ${profileName3 || "Unknown"} | ${rec.userCount} |
 `;
           }
-          message += "\n";
+          message2 += "\n";
         } else {
-          message += `Error querying user profiles: ${profileResult.error}
+          message2 += `Error querying user profiles: ${profileResult.error}
 
 `;
         }
-        message += "## Role Hierarchy\n\n";
+        message2 += "## Role Hierarchy\n\n";
         const roleQuery = `SELECT Id, Name, DeveloperName, ParentRoleId FROM UserRole ORDER BY Name LIMIT 100`;
         const roleResult = await runSoqlQuery(roleQuery, effectiveOrg);
         if (roleResult.success && roleResult.data?.records) {
           const records = roleResult.data.records;
           if (records.length === 0) {
-            message += "**No UserRole records found.**\n\n";
+            message2 += "**No UserRole records found.**\n\n";
             issues.push(
               "No role hierarchy exists \u2014 data visibility will not work correctly for managers"
             );
@@ -99623,31 +99806,31 @@ ${instructions.command}
             const rootCount = records.filter(
               (r) => !r.ParentRoleId
             ).length;
-            message += `| Role | Has Parent |
+            message2 += `| Role | Has Parent |
 |------|------------|
 `;
             for (const record2 of records) {
               const rec = record2;
-              message += `| ${rec.Name} | ${rec.ParentRoleId ? "Yes" : "No (root)"} |
+              message2 += `| ${rec.Name} | ${rec.ParentRoleId ? "Yes" : "No (root)"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} role(s), ${rootCount} root role(s)
 
 `;
           }
         } else {
-          message += `Error querying roles: ${roleResult.error}
+          message2 += `Error querying roles: ${roleResult.error}
 
 `;
         }
-        message += "## User-Territory Associations\n\n";
+        message2 += "## User-Territory Associations\n\n";
         const utaQuery = `SELECT UserId, User.Name, User.Username, Territory2Id, Territory2.Name, RoleInTerritory2 FROM UserTerritory2Association ORDER BY Territory2.Name, User.Name LIMIT 100`;
         const utaResult = await runSoqlQuery(utaQuery, effectiveOrg);
         if (utaResult.success && utaResult.data?.records) {
           const records = utaResult.data.records;
           if (records.length === 0) {
-            message += "**No UserTerritory2Association records found.**\n\n";
+            message2 += "**No UserTerritory2Association records found.**\n\n";
             issues.push("No users are assigned to territories \u2014 users will not see account data");
             recommendations.push(
               "Assign users to territories in Setup > Territory Models > [Model] > [Territory] > Assigned Users"
@@ -99655,7 +99838,7 @@ ${instructions.command}
           } else {
             const territories = /* @__PURE__ */ new Set();
             const users = /* @__PURE__ */ new Set();
-            message += `| User | Territory | Role |
+            message2 += `| User | Territory | Role |
 |------|-----------|------|
 `;
             for (const record2 of records) {
@@ -99664,38 +99847,38 @@ ${instructions.command}
               const t2 = rec.Territory2;
               if (t2?.Name) territories.add(String(t2.Name));
               if (rec.UserId) users.add(String(rec.UserId));
-              message += `| ${user?.Name || rec.UserId} | ${t2?.Name || "-"} | ${rec.RoleInTerritory2 || "-"} |
+              message2 += `| ${user?.Name || rec.UserId} | ${t2?.Name || "-"} | ${rec.RoleInTerritory2 || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} association(s), ${users.size} user(s) across ${territories.size} territory(ies)
 
 `;
           }
         } else {
-          message += `Error querying user-territory associations: ${utaResult.error}
+          message2 += `Error querying user-territory associations: ${utaResult.error}
 
 `;
-          message += "Enterprise Territory Management may not be enabled.\n\n";
+          message2 += "Enterprise Territory Management may not be enabled.\n\n";
         }
-        message += "## Users Without Territory Assignments\n\n";
+        message2 += "## Users Without Territory Assignments\n\n";
         const noTerritoryQuery = `SELECT Id, Name, Username, Profile.Name FROM User WHERE IsActive = true AND Id NOT IN (SELECT UserId FROM UserTerritory2Association) AND (Profile.Name LIKE '%Life Science%' OR Profile.Name LIKE '%LSC%') ORDER BY Name LIMIT 50`;
         const noTerritoryResult = await runSoqlQuery(noTerritoryQuery, effectiveOrg);
         if (noTerritoryResult.success && noTerritoryResult.data?.records) {
           const records = noTerritoryResult.data.records;
           if (records.length === 0) {
-            message += "All LSC-profiled users have territory assignments.\n\n";
+            message2 += "All LSC-profiled users have territory assignments.\n\n";
           } else {
-            message += `| Name | Username | Profile |
+            message2 += `| Name | Username | Profile |
 |------|----------|---------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const profile = rec.Profile;
-              message += `| ${rec.Name} | ${rec.Username} | ${profile?.Name || "-"} |
+              message2 += `| ${rec.Name} | ${rec.Username} | ${profile?.Name || "-"} |
 `;
             }
-            message += `
+            message2 += `
 **${records.length} LSC user(s) without territory assignments.**
 
 `;
@@ -99705,38 +99888,38 @@ ${instructions.command}
             recommendations.push("Assign these users to territories in Setup > Territory Models");
           }
         } else {
-          message += "Could not check (Territory Management may not be enabled).\n\n";
+          message2 += "Could not check (Territory Management may not be enabled).\n\n";
         }
-        message += "---\n\n## Summary\n\n";
+        message2 += "---\n\n## Summary\n\n";
         if (issues.length === 0) {
-          message += "### Overall Status: CONFIGURED\n\n";
-          message += "No critical issues found in user management configuration.\n\n";
+          message2 += "### Overall Status: CONFIGURED\n\n";
+          message2 += "No critical issues found in user management configuration.\n\n";
         } else {
-          message += "### Overall Status: NEEDS ATTENTION\n\n";
-          message += "### Issues Found\n\n";
+          message2 += "### Overall Status: NEEDS ATTENTION\n\n";
+          message2 += "### Issues Found\n\n";
           for (let i = 0; i < issues.length; i++) {
-            message += `${i + 1}. ${issues[i]}
+            message2 += `${i + 1}. ${issues[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
         if (recommendations.length > 0) {
-          message += "### Recommendations\n\n";
+          message2 += "### Recommendations\n\n";
           for (let i = 0; i < recommendations.length; i++) {
-            message += `${i + 1}. ${recommendations[i]}
+            message2 += `${i + 1}. ${recommendations[i]}
 `;
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "### User Provisioning Reminder\n\n";
-        message += "When adding new LSC users, follow this order:\n";
-        message += "1. **Create User** \u2014 Set profile, role, and active status\n";
-        message += "2. **Assign PSLs** \u2014 Required before permission sets (Setup > Users > [User] > PSL Assignments)\n";
-        message += "3. **Assign Permission Sets** \u2014 Use `assign_permission_set` tool or Setup UI\n";
-        message += "4. **Assign to Territory** \u2014 Setup > Territory Models > [Territory] > Assigned Users\n";
-        message += "5. **Run alignment batch job** \u2014 Admin Console > Territory Management Jobs\n";
+        message2 += "### User Provisioning Reminder\n\n";
+        message2 += "When adding new LSC users, follow this order:\n";
+        message2 += "1. **Create User** \u2014 Set profile, role, and active status\n";
+        message2 += "2. **Assign PSLs** \u2014 Required before permission sets (Setup > Users > [User] > PSL Assignments)\n";
+        message2 += "3. **Assign Permission Sets** \u2014 Use `assign_permission_set` tool or Setup UI\n";
+        message2 += "4. **Assign to Territory** \u2014 Setup > Territory Models > [Territory] > Assigned Users\n";
+        message2 += "5. **Run alignment batch job** \u2014 Admin Console > Territory Management Jobs\n";
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -99890,17 +100073,17 @@ ${listResult.error || "No layout metadata returned."}`
               ]
             };
           }
-          let message = "# Available Visit Page Layouts\n\n";
-          message += "Select a layout and call this tool again with the `layoutName` parameter.\n\n";
+          let message2 = "# Available Visit Page Layouts\n\n";
+          message2 += "Select a layout and call this tool again with the `layoutName` parameter.\n\n";
           for (const layout of visitLayouts) {
-            message += `- \`${layout.fullName}\`
+            message2 += `- \`${layout.fullName}\`
 `;
           }
-          message += `
+          message2 += `
 **Object to add:** \`${objectName}\`
 `;
           return {
-            content: [{ type: "text", text: message }]
+            content: [{ type: "text", text: message2 }]
           };
         }
         const fullLayoutName = layoutName2.startsWith("Visit-") ? layoutName2 : `Visit-${layoutName2}`;
@@ -100096,7 +100279,7 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
 
 // src/validation/rules-loader.ts
 var import_yaml = __toESM(require_dist2(), 1);
-import { readFileSync as readFileSync7, readdirSync as readdirSync6, existsSync as existsSync6 } from "fs";
+import { readFileSync as readFileSync7, readdirSync as readdirSync7, existsSync as existsSync6 } from "fs";
 import { join as join8, dirname as dirname5 } from "path";
 import { fileURLToPath as fileURLToPath3 } from "url";
 
@@ -100412,7 +100595,7 @@ function loadAllRules() {
     console.error(`Rules directory not found: ${RULES_DIR}`);
     return ruleFiles;
   }
-  const files = readdirSync6(RULES_DIR).filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"));
+  const files = readdirSync7(RULES_DIR).filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"));
   for (const file of files) {
     if (file.startsWith("_")) continue;
     try {
@@ -100937,8 +101120,8 @@ function formatFailedCheck(result2) {
   }
   output += `**How to fix:**
 `;
-  for (const step2 of result2.rule.resolution.steps) {
-    output += `1. ${step2}
+  for (const step3 of result2.rule.resolution.steps) {
+    output += `1. ${step3}
 `;
   }
   if (result2.rule.resolution.ui_path) {
@@ -101149,7 +101332,7 @@ ${cause.by_design ? "" : "\n"}`;
 `;
     out += `**${cause.by_design ? "What to do" : "Fix"}:**
 `;
-    cause.fix.forEach((step2, i) => out += `${i + 1}. ${step2}
+    cause.fix.forEach((step3, i) => out += `${i + 1}. ${step3}
 `);
     if (cause.ui_path) out += `
 **Where:** ${cause.ui_path}
@@ -101174,7 +101357,7 @@ _The check doesn't cover everything: ${cause.check_scope}_
 `;
     out += `**Fix:**
 `;
-    rule.resolution.steps.forEach((step2, i) => out += `${i + 1}. ${step2}
+    rule.resolution.steps.forEach((step3, i) => out += `${i + 1}. ${step3}
 `);
     if (rule.resolution.ui_path) out += `
 **Where:** ${rule.resolution.ui_path}
@@ -101352,12 +101535,12 @@ async function focusTerritoryIds(org) {
   focus.territories ??= query(
     `SELECT Territory2Id FROM UserTerritory2Association WHERE IsActive = true AND User.IsActive = true AND User.Profile.Name = ${inList([focus.profile])} AND Territory2.Territory2Model.State = 'Active' GROUP BY Territory2Id`,
     org
-  ).then((rows4) => rows4.map((r) => String(r.Territory2Id)).filter(Boolean));
+  ).then((rows5) => rows5.map((r) => String(r.Territory2Id)).filter(Boolean));
   return focus.territories;
 }
 function spread(ids, max) {
-  const step2 = Math.max(1, Math.ceil(ids.length / max));
-  return ids.filter((_2, i) => i % step2 === 0);
+  const step3 = Math.max(1, Math.ceil(ids.length / max));
+  return ids.filter((_2, i) => i % step3 === 0);
 }
 
 // src/studio/scope.ts
@@ -101497,11 +101680,11 @@ function rel(r, path25) {
   return path25.split(".").reduce((v, k) => v?.[k], r);
 }
 var TooManyAssignments = class extends Error {
-  constructor(rows4) {
+  constructor(rows5) {
     super(
-      `About ${rows4.toLocaleString("en-US")} territory assignments \u2014 too many to count by territory here.`
+      `About ${rows5.toLocaleString("en-US")} territory assignments \u2014 too many to count by territory here.`
     );
-    this.rows = rows4;
+    this.rows = rows5;
   }
 };
 function uncountedAccounts(err) {
@@ -101516,8 +101699,8 @@ function uncountedAccounts(err) {
   };
 }
 async function countBy(soql6, key5, org) {
-  const rows4 = await query(soql6, org);
-  return new Map(rows4.map((r) => [String(r[key5]), Number(r.cnt ?? r.expr0 ?? 0)]));
+  const rows5 = await query(soql6, org);
+  return new Map(rows5.map((r) => [String(r[key5]), Number(r.cnt ?? r.expr0 ?? 0)]));
 }
 function activeTerritories(org) {
   return sharedRead(org, "studio:territories", async () => {
@@ -101528,11 +101711,11 @@ function activeTerritories(org) {
     const model = models.find((m) => m.State === "Active");
     const fields = `Id, Name, DeveloperName, Territory2ModelId, Territory2Model.State, Territory2Type.MasterLabel, ParentTerritory2Id, ParentTerritory2.Name`;
     if (model) {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT ${fields} FROM Territory2 WHERE Territory2ModelId = '${model.Id}' ORDER BY Name`,
         org
       );
-      return { rows: rows4, model, capped: false };
+      return { rows: rows5, model, capped: false };
     }
     const r = await queryResult(
       `SELECT ${fields} FROM Territory2 ORDER BY Name LIMIT ${UNSCOPED_TERRITORY_LIMIT}`,
@@ -101560,11 +101743,11 @@ async function fieldProfiles(org) {
     if (names5.length) return names5;
   } catch {
   }
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Name FROM Profile WHERE Name LIKE '%Life Science%' OR Name LIKE 'LS %' OR Name LIKE '%LSC%'`,
     org
   );
-  return rows4.map((r) => String(r.Name));
+  return rows5.map((r) => String(r.Name));
 }
 var collectTerritoryUsers = async (org) => {
   const models = settle(
@@ -101584,8 +101767,8 @@ var collectTerritoryUsers = async (org) => {
     (m) => m.get("objectterritory2association")
   );
   const accountsPerTerritory = settle(
-    Promise.all([territoryIds(), ot2aRows]).then(([ids, rows4]) => {
-      if (rows4 && rows4 > OT2A_COUNT_LIMIT) throw new TooManyAssignments(rows4);
+    Promise.all([territoryIds(), ot2aRows]).then(([ids, rows5]) => {
+      if (rows5 && rows5 > OT2A_COUNT_LIMIT) throw new TooManyAssignments(rows5);
       return countGroupedBy(
         "ObjectTerritory2Association",
         "Territory2Id",
@@ -101642,9 +101825,9 @@ var collectTerritoryUsers = async (org) => {
         description: "Enterprise Territory Management models. Only one can be active."
       },
       async () => {
-        const rows4 = await unwrap(models);
+        const rows5 = await unwrap(models);
         const findings = [];
-        if (!rows4.some((m) => m.State === "Active")) {
+        if (!rows5.some((m) => m.State === "Active")) {
           findings.push({
             severity: "error",
             title: "No active territory model",
@@ -101652,7 +101835,7 @@ var collectTerritoryUsers = async (org) => {
           });
         }
         return {
-          items: rows4.map(
+          items: rows5.map(
             (m) => item(String(m.Id), String(m.Name), {
               sublabel: String(m.State),
               active: m.State === "Active",
@@ -101741,14 +101924,14 @@ var collectTerritoryUsers = async (org) => {
         description: "ObjectTerritory2Association \u2014 accounts assigned to territories, by territory."
       },
       async () => {
-        const [{ rows: rows4 }, accountsResult] = await Promise.all([
+        const [{ rows: rows5 }, accountsResult] = await Promise.all([
           unwrap(territories),
           accountsPerTerritory
         ]);
         if (!accountsResult.ok)
           return { items: [], findings: [uncountedAccounts(accountsResult.error)] };
         const accounts = accountsResult.value;
-        const names5 = new Map(rows4.map((t) => [String(t.Id), String(t.Name)]));
+        const names5 = new Map(rows5.map((t) => [String(t.Id), String(t.Name)]));
         const sorted3 = [...accounts.entries()].filter(([, n2]) => n2 > 0).sort((a, b) => b[1] - a[1]);
         const items = sorted3.slice(0, TERRITORY_DISPLAY_LIMIT).map(
           ([id2, n2]) => item(`ota:${id2}`, names5.get(id2) ?? id2, {
@@ -101775,16 +101958,16 @@ var collectTerritoryUsers = async (org) => {
         description: "TerrGeoAssignmentRule \u2014 postal-code / geography based alignment."
       },
       async () => {
-        const rows4 = await optionalQuery(
+        const rows5 = await optionalQuery(
           `SELECT Id, Name, Territory2Id, Territory2.Name, UsageType, GeoCodeType, GeoCode, EffectiveStartDate, EffectiveEndDate FROM TerrGeoAssignmentRule ORDER BY UsageType, Territory2.Name LIMIT 500`,
           org
         );
-        if (!rows4) return { items: [], findings: [NOT_AVAILABLE] };
-        const total = rows4.length === RULE_LIMIT ? await count(`SELECT COUNT() FROM TerrGeoAssignmentRule`, org) : rows4.length;
+        if (!rows5) return { items: [], findings: [NOT_AVAILABLE] };
+        const total = rows5.length === RULE_LIMIT ? await count(`SELECT COUNT() FROM TerrGeoAssignmentRule`, org) : rows5.length;
         const today4 = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
         return {
-          findings: total > rows4.length ? [showingNote(rows4.length, total, "geo rules")] : [],
-          items: rows4.map(
+          findings: total > rows5.length ? [showingNote(rows5.length, total, "geo rules")] : [],
+          items: rows5.map(
             (r) => item(String(r.Id), String(r.Name), {
               sublabel: [rel(r, "Territory2.Name"), r.GeoCode, r.UsageType].filter(Boolean).join(" \xB7 "),
               // Geo rules have no active flag; a rule applies between its effective dates.
@@ -101810,15 +101993,15 @@ var collectTerritoryUsers = async (org) => {
         description: "TerrProvAffilAssignRule \u2014 align providers through their affiliations."
       },
       async () => {
-        const rows4 = await optionalQuery(
+        const rows5 = await optionalQuery(
           `SELECT Id, Name, Territory2Id, Territory2.Name, AccountType, AffiliationRole FROM TerrProvAffilAssignRule ORDER BY Territory2.Name LIMIT 500`,
           org
         );
-        if (!rows4) return { items: [], findings: [NOT_AVAILABLE] };
-        const total = rows4.length === RULE_LIMIT ? await count(`SELECT COUNT() FROM TerrProvAffilAssignRule`, org) : rows4.length;
+        if (!rows5) return { items: [], findings: [NOT_AVAILABLE] };
+        const total = rows5.length === RULE_LIMIT ? await count(`SELECT COUNT() FROM TerrProvAffilAssignRule`, org) : rows5.length;
         return {
-          findings: total > rows4.length ? [showingNote(rows4.length, total, "affiliation rules")] : [],
-          items: rows4.map(
+          findings: total > rows5.length ? [showingNote(rows5.length, total, "affiliation rules")] : [],
+          items: rows5.map(
             (r) => item(String(r.Id), String(r.Name), {
               sublabel: [rel(r, "Territory2.Name"), r.AffiliationRole].filter(Boolean).join(" \xB7 "),
               properties: {
@@ -101874,11 +102057,11 @@ var collectTerritoryUsers = async (org) => {
         description: "Active users on LSC field profiles, with their territories and licenses."
       },
       async () => {
-        const { total, users: rows4, territoriesByUser } = await unwrap(fieldUsers);
+        const { total, users: rows5, territoriesByUser } = await unwrap(fieldUsers);
         const lscPsl = (await psls).ok ? (await unwrap(psls)).find((p) => LSC_PSL2.test(String(p.DeveloperName))) : void 0;
         let noTerritory = 0;
         let noPsl = 0;
-        const items = rows4.map((u) => {
+        const items = rows5.map((u) => {
           const terrs = territoriesByUser.get(String(u.Id)) ?? [];
           const pslRows = rel(u, "PermissionSetLicenseAssignments.records") ?? [];
           const psls2 = pslRows.map((a) => String(rel(a, "PermissionSetLicense.MasterLabel")));
@@ -101925,7 +102108,7 @@ var collectTerritoryUsers = async (org) => {
           });
         });
         const findings = [];
-        const partial2 = total > rows4.length ? ` (of the first ${rows4.length.toLocaleString("en-US")})` : "";
+        const partial2 = total > rows5.length ? ` (of the first ${rows5.length.toLocaleString("en-US")})` : "";
         if (noTerritory)
           findings.push({
             severity: "warning",
@@ -101936,8 +102119,8 @@ var collectTerritoryUsers = async (org) => {
             severity: "warning",
             title: `${noPsl} users have no Life Science Commercial license${partial2}`
           });
-        if (total > rows4.length)
-          findings.push(showingNote(rows4.length, total, "field users", "In name order"));
+        if (total > rows5.length)
+          findings.push(showingNote(rows5.length, total, "field users", "In name order"));
         fieldUserTotal = total;
         return { items, findings };
       }
@@ -101976,9 +102159,9 @@ var collectTerritoryUsers = async (org) => {
         description: "LSC-related permission set licenses and capacity."
       },
       async () => {
-        const rows4 = await unwrap(psls);
+        const rows5 = await unwrap(psls);
         return {
-          items: rows4.map((r) => {
+          items: rows5.map((r) => {
             const used2 = Number(r.UsedLicenses ?? 0);
             const total = Number(r.TotalLicenses ?? 0);
             const findings = [];
@@ -102018,18 +102201,18 @@ var collectTerritoryUsers = async (org) => {
         description: "LSC permission sets and how many users have each."
       },
       async () => {
-        const rows4 = await query(
+        const rows5 = await query(
           `SELECT Id, Name, Label, NamespacePrefix FROM PermissionSet WHERE ${LSC_PS_FILTER} ORDER BY Label`,
           org
         );
         const counts2 = await countGroupedBy(
           "PermissionSetAssignment",
           "PermissionSetId",
-          rows4.map((r) => String(r.Id)),
+          rows5.map((r) => String(r.Id)),
           org
         );
         return {
-          items: rows4.map((r) => {
+          items: rows5.map((r) => {
             const n2 = counts2.get(String(r.Id)) ?? 0;
             return item(String(r.Id), String(r.Label), {
               sublabel: `${n2} users${r.NamespacePrefix ? ` \xB7 ${r.NamespacePrefix}` : ""}`,
@@ -103463,14 +103646,14 @@ async function layoutProfiles(fullName, org) {
     const layout = layouts.length === 1 ? layouts[0] : layouts.find((l) => l.TableEnumOrId === table);
     if (!layout) return null;
     assertId(String(layout.Id));
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Profile.Name FROM ProfileLayout WHERE LayoutId = '${layout.Id}'`,
       org,
       true
     );
     return [
       ...new Set(
-        rows4.map((r) => r.Profile?.Name).filter((n2) => typeof n2 === "string" && !!n2)
+        rows5.map((r) => r.Profile?.Name).filter((n2) => typeof n2 === "string" && !!n2)
       )
     ].sort();
   } catch {
@@ -103515,12 +103698,12 @@ var NOT_RELATED_LIST = /(Share|Feed|History|ChangeEvent|__hd|__e)$/;
 async function layoutableRelatedLists(object3, org) {
   try {
     if (!/^[A-Za-z0-9_]+$/.test(object3)) return null;
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT RelatedListName FROM RelatedListDefinition WHERE ParentEntityDefinitionId = '${object3}' AND IsLayoutable = true`,
       org,
       true
     );
-    return rows4.length ? new Set(rows4.map((r) => String(r.RelatedListName))) : null;
+    return rows5.length ? new Set(rows5.map((r) => String(r.RelatedListName))) : null;
   } catch {
     return null;
   }
@@ -103659,14 +103842,14 @@ async function loadAppsViaTooling(org) {
       org,
       true
     );
-    const rows4 = list2.filter((r) => r.ManageableState !== "installed");
+    const rows5 = list2.filter((r) => r.ManageableState !== "installed");
     const cache4 = appCache.get(org) ?? /* @__PURE__ */ new Map();
     appCache.set(org, cache4);
-    const live = new Set(rows4.map((r) => String(r.Id)));
+    const live = new Set(rows5.map((r) => String(r.Id)));
     for (const id2 of [...cache4.keys()]) if (!live.has(id2)) cache4.delete(id2);
-    const apps = new Array(rows4.length).fill(null);
+    const apps = new Array(rows5.length).fill(null);
     const stale = [];
-    rows4.forEach((r, i) => {
+    rows5.forEach((r, i) => {
       const hit = cache4.get(String(r.Id));
       const modified = String(r.LastModifiedDate ?? "");
       if (hit && modified && hit.modified === modified && hit.readAt > Date.parse(modified) + APP_SETTLE_MS)
@@ -103677,7 +103860,7 @@ async function loadAppsViaTooling(org) {
     const worker = async () => {
       for (let n2 = next++; n2 < stale.length; n2 = next++) {
         const i = stale[n2];
-        const id2 = String(rows4[i].Id);
+        const id2 = String(rows5[i].Id);
         assertId(id2);
         const readAt = Date.now();
         const [row] = await query(
@@ -103688,24 +103871,24 @@ async function loadAppsViaTooling(org) {
         const m = row?.Metadata;
         if (!m) throw new Error(`No metadata for app ${id2}`);
         const rowsOf = (v) => Array.isArray(v) ? v : [];
-        const str35 = (v) => typeof v === "string" ? v : void 0;
+        const str37 = (v) => typeof v === "string" ? v : void 0;
         const dev = String(row.DeveloperName ?? "");
         const ns3 = typeof row.NamespacePrefix === "string" && row.NamespacePrefix ? row.NamespacePrefix : "";
         const app = {
           fullName: ns3 ? `${ns3}__${dev}` : dev,
-          label: str35(m.label) || dev,
+          label: str37(m.label) || dev,
           profileActionOverrides: rowsOf(m.profileActionOverrides).map((o) => ({
-            content: str35(o.content),
-            profile: str35(o.profile),
-            formFactor: str35(o.formFactor)
+            content: str37(o.content),
+            profile: str37(o.profile),
+            formFactor: str37(o.formFactor)
           })),
           actionOverrides: rowsOf(m.actionOverrides).map((o) => ({
-            content: str35(o.content),
-            formFactor: str35(o.formFactor)
+            content: str37(o.content),
+            formFactor: str37(o.formFactor)
           }))
         };
         apps[i] = app;
-        cache4.set(id2, { modified: String(rows4[i].LastModifiedDate ?? ""), readAt, app });
+        cache4.set(id2, { modified: String(rows5[i].LastModifiedDate ?? ""), readAt, app });
       }
     };
     await Promise.all(Array.from({ length: Math.min(APP_READS_IN_FLIGHT, stale.length) }, worker));
@@ -103802,15 +103985,15 @@ function knownFlexiPageReach(fullName, org) {
   };
 }
 async function isManagedFlexiPage(fullName, org) {
-  const sep6 = fullName.indexOf("__");
-  const [ns3, name] = sep6 > 0 ? [fullName.slice(0, sep6), fullName.slice(sep6 + 2)] : [null, fullName];
+  const sep7 = fullName.indexOf("__");
+  const [ns3, name] = sep7 > 0 ? [fullName.slice(0, sep7), fullName.slice(sep7 + 2)] : [null, fullName];
   try {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT ManageableState FROM FlexiPage WHERE DeveloperName = ${soqlString4(name)} AND NamespacePrefix ${ns3 ? `= ${soqlString4(ns3)}` : "= null"}`,
       org,
       true
     );
-    return rows4.some((r) => r.ManageableState === "installed");
+    return rows5.some((r) => r.ManageableState === "installed");
   } catch {
     return false;
   }
@@ -104003,8 +104186,8 @@ async function fetchCache(org) {
     )
   ]);
   const seen = /* @__PURE__ */ new Set();
-  const rows4 = [...live, ...attempts].filter((r) => !seen.has(String(r.Id)) && seen.add(String(r.Id))).sort((a, b) => String(b.LastModifiedDate).localeCompare(String(a.LastModifiedDate)));
-  const ids = [...new Set(rows4.map((r) => r.ProfileId).filter(Boolean))];
+  const rows5 = [...live, ...attempts].filter((r) => !seen.has(String(r.Id)) && seen.add(String(r.Id))).sort((a, b) => String(b.LastModifiedDate).localeCompare(String(a.LastModifiedDate)));
+  const ids = [...new Set(rows5.map((r) => r.ProfileId).filter(Boolean))];
   const names5 = /* @__PURE__ */ new Map();
   const profileRows2 = await Promise.all(
     chunkIds(ids).map(
@@ -104012,20 +104195,20 @@ async function fetchCache(org) {
     )
   );
   for (const p of profileRows2.flat()) names5.set(String(p.Id), String(p.Name));
-  return rows4.map((row) => ({
+  return rows5.map((row) => ({
     row,
     profile: row.ProfileId ? names5.get(String(row.ProfileId)) ?? String(row.ProfileId) : null
   }));
 }
 var isLiveCache = (c) => c.row.Status === "Active" || c.row.Status === "Published";
 function cacheFindings(r) {
-  const message = r.IntegrationErrorMessage || r.IntegrationErrorCode;
-  if (message || /error|fail/i.test(String(r.IntegrationStatus || ""))) {
+  const message2 = r.IntegrationErrorMessage || r.IntegrationErrorCode;
+  if (message2 || /error|fail/i.test(String(r.IntegrationStatus || ""))) {
     return [
       {
         severity: "error",
         title: "Cache generation failed",
-        detail: String(message || `Integration status: ${r.IntegrationStatus}`)
+        detail: String(message2 || `Integration status: ${r.IntegrationStatus}`)
       }
     ];
   }
@@ -104411,8 +104594,8 @@ function unknownName(r, key5, kind, name, known) {
   };
 }
 function rewriteList(raw, from, to) {
-  const sep6 = raw.includes(";") ? ";" : ",";
-  return splitList(raw).flatMap((v) => v === from ? to ? [to] : [] : [v]).join(sep6);
+  const sep7 = raw.includes(";") ? ";" : ",";
+  return splitList(raw).flatMap((v) => v === from ? to ? [to] : [] : [v]).join(sep7);
 }
 function actionFindings(r, known) {
   const findings = [];
@@ -104671,13 +104854,13 @@ var collectActionsHome = async (org) => {
         description: "Lightning home pages (FlexiPage, Type = HomePage) used by the LSC web app."
       },
       async () => {
-        const rows4 = await query(
+        const rows5 = await query(
           `SELECT Id, DeveloperName, MasterLabel, NamespacePrefix, Description, LastModifiedDate FROM FlexiPage WHERE Type = 'HomePage' ORDER BY MasterLabel`,
           org,
           true
         );
         return {
-          items: rows4.map(
+          items: rows5.map(
             (r) => item(String(r.Id), String(r.MasterLabel), {
               sublabel: r.NamespacePrefix ? `${r.DeveloperName} \xB7 ${r.NamespacePrefix}` : String(r.DeveloperName),
               properties: {
@@ -104777,9 +104960,9 @@ async function standardSetAssignments(org) {
   return new Map(sets.map((r) => [String(r.Name), counts2.get(String(r.Id)) ?? 0]));
 }
 async function countBy2(soql6, key5, org) {
-  const rows4 = await query(soql6, org);
+  const rows5 = await query(soql6, org);
   return new Map(
-    rows4.filter((r) => r[key5]).map((r) => [String(r[key5]), Number(r.cnt ?? r.expr0 ?? 0)])
+    rows5.filter((r) => r[key5]).map((r) => [String(r[key5]), Number(r.cnt ?? r.expr0 ?? 0)])
   );
 }
 var collectBriefings = async (org) => {
@@ -104905,9 +105088,9 @@ var collectBriefings = async (org) => {
         description: "Permission set licenses Briefings and its text generation depend on."
       },
       async () => {
-        const rows4 = await unwrap(psls);
-        const found = new Set(rows4.map((r) => String(r.DeveloperName)));
-        const items = rows4.map((r) => {
+        const rows5 = await unwrap(psls);
+        const found = new Set(rows5.map((r) => String(r.DeveloperName)));
+        const items = rows5.map((r) => {
           const total = Number(r.TotalLicenses ?? 0);
           const used2 = Number(r.UsedLicenses ?? 0);
           const findings = [];
@@ -105023,12 +105206,12 @@ var collectBriefings = async (org) => {
         description: "Flows that generate the briefing text and schedule it daily. Clone the schedule template rather than activating it."
       },
       async () => {
-        const [rows4, on2, generated] = await Promise.all([
+        const [rows5, on2, generated] = await Promise.all([
           unwrap(flows),
           unwrap(enabled),
           unwrap(newestContent)
         ]);
-        const briefingFlows = rows4.filter((f) => f.Label !== SUMMARY_FLOW_LABEL);
+        const briefingFlows = rows5.filter((f) => f.Label !== SUMMARY_FLOW_LABEL);
         const template = briefingFlows.find((f) => SCHEDULE_FLOW.test(String(f.ApiName)));
         const textGen = briefingFlows.find((f) => TEXT_GEN_FLOW.test(String(f.ApiName)));
         const clones = briefingFlows.filter(
@@ -105110,10 +105293,10 @@ var collectBriefings = async (org) => {
         description: "PrstContentDefinition \u2014 what a briefing is and the content type it produces."
       },
       async () => {
-        const rows4 = await unwrap(definitions);
-        if (rows4 === null) return { items: [], findings: [NOT_ENABLED] };
+        const rows5 = await unwrap(definitions);
+        if (rows5 === null) return { items: [], findings: [NOT_ENABLED] };
         const findings = [];
-        if (!rows4.some((r) => r.IsActive)) {
+        if (!rows5.some((r) => r.IsActive)) {
           findings.push({
             severity: "error",
             title: "No active content definition",
@@ -105121,7 +105304,7 @@ var collectBriefings = async (org) => {
           });
         }
         return {
-          items: rows4.map(
+          items: rows5.map(
             (r) => item(String(r.Id), String(r.MasterLabel), {
               sublabel: `${r.ContentType} \xB7 ${r.IsActive ? "Active" : "Inactive"}`,
               active: r.IsActive,
@@ -105143,14 +105326,14 @@ var collectBriefings = async (org) => {
         description: "PrstCntntDefAssignment \u2014 the profiles that receive daily briefings, with their readiness."
       },
       async () => {
-        const [rows4, userCounts, generated, caches, schema] = await Promise.all([
+        const [rows5, userCounts, generated, caches, schema] = await Promise.all([
           unwrap(assignments),
           unwrap(briefingUsers),
           unwrap(content),
           unwrap(cache4),
           unwrap(dbSchema)
         ]);
-        if (rows4 === null) return { items: [], findings: [NOT_ENABLED] };
+        if (rows5 === null) return { items: [], findings: [NOT_ENABLED] };
         const withContent = /* @__PURE__ */ new Set();
         for (const r of generated ?? []) if (r.pn) withContent.add(String(r.pn));
         const syncing = (profile) => REQUIRED_SYNC_OBJECTS.some(
@@ -105158,7 +105341,7 @@ var collectBriefings = async (org) => {
         );
         const liveCache2 = (profile) => caches.some((c) => c.profile === profile && isLiveCache(c));
         const orgCache = caches.some((c) => c.profile === null && isLiveCache(c));
-        const items = rows4.map((a) => {
+        const items = rows5.map((a) => {
           const profile = String(rel2(a, "AssignedTo.Name"));
           const findings2 = [];
           if (a.IsActive) {
@@ -105204,7 +105387,7 @@ var collectBriefings = async (org) => {
           });
         });
         const findings = [];
-        if (!rows4.some((a) => a.IsActive)) {
+        if (!rows5.some((a) => a.IsActive)) {
           findings.push({
             severity: "error",
             title: "No active content definition assignments",
@@ -105233,15 +105416,15 @@ var collectBriefings = async (org) => {
         description: "PresentationContent \u2014 the briefings produced in the last 30 days, by profile."
       },
       async () => {
-        const [rows4, on2, newestRows] = await Promise.all([
+        const [rows5, on2, newestRows] = await Promise.all([
           unwrap(content),
           unwrap(enabled),
           unwrap(newestContent)
         ]);
-        if (rows4 === null) return { items: [], findings: [NOT_ENABLED] };
+        if (rows5 === null) return { items: [], findings: [NOT_ENABLED] };
         const byProfile = /* @__PURE__ */ new Map();
         const newest2 = String(newestRows?.[0]?.CreatedDate ?? "");
-        for (const r of rows4) {
+        for (const r of rows5) {
           const profile = r.pn ? String(r.pn) : "Unknown profile";
           const latest = String(r.latest ?? "");
           const cur = byProfile.get(profile) ?? { total: 0, latest: "" };
@@ -105445,7 +105628,7 @@ var collectBriefings = async (org) => {
         }
         return {
           items: [...latest.values()].map(({ row, profile, parts }) => {
-            const message = row.IntegrationErrorMessage || (/error|fail/i.test(String(row.IntegrationStatus ?? "")) ? `Integration status: ${row.IntegrationStatus}` : "");
+            const message2 = row.IntegrationErrorMessage || (/error|fail/i.test(String(row.IntegrationStatus ?? "")) ? `Integration status: ${row.IntegrationStatus}` : "");
             return item(String(row.Id), profile ?? "Org level", {
               sublabel: `${row.Status} \xB7 ${scalar2(row.LastModifiedDate)}`,
               active: true,
@@ -105457,7 +105640,7 @@ var collectBriefings = async (org) => {
                 Profile: profile ?? "Org level"
               },
               audience: profile ? profileAudience(profile) : void 0,
-              findings: message ? [{ severity: "error", title: "Cache generation failed", detail: String(message) }] : []
+              findings: message2 ? [{ severity: "error", title: "Cache generation failed", detail: String(message2) }] : []
             });
           })
         };
@@ -105718,8 +105901,8 @@ function describeFlow(meta) {
           effect: `Runs flow ${el.flowName}`
         };
       case "customErrors": {
-        const message = (el.customErrorMessages ?? []).map((m) => m.errorMessage).find(Boolean);
-        const effect = `Stops the save with an error${message ? `: "${message}"` : ""}`;
+        const message2 = (el.customErrorMessages ?? []).map((m) => m.errorMessage).find(Boolean);
+        const effect = `Stops the save with an error${message2 ? `: "${message2}"` : ""}`;
         errors.push(label2);
         return {
           kind: "error",
@@ -109242,13 +109425,13 @@ pp$5.parseAwait = function(forInit) {
   return this.finishNode(node, "AwaitExpression");
 };
 var pp$4 = Parser.prototype;
-pp$4.raise = function(pos, message) {
+pp$4.raise = function(pos, message2) {
   var loc = getLineInfo(this.input, pos);
-  message += " (" + loc.line + ":" + loc.column + ")";
+  message2 += " (" + loc.line + ":" + loc.column + ")";
   if (this.sourceFile) {
-    message += " in " + this.sourceFile;
+    message2 += " in " + this.sourceFile;
   }
-  var err = new SyntaxError(message);
+  var err = new SyntaxError(message2);
   err.pos = pos;
   err.loc = loc;
   err.raisedAt = this.pos;
@@ -109500,8 +109683,8 @@ RegExpValidationState.prototype.reset = function reset(start, pattern, flags) {
     this.switchN = unicode && this.parser.options.ecmaVersion >= 9;
   }
 };
-RegExpValidationState.prototype.raise = function raise(message) {
-  this.parser.raiseRecoverable(this.start, "Invalid regular expression: /" + this.source + "/: " + message);
+RegExpValidationState.prototype.raise = function raise(message2) {
+  this.parser.raiseRecoverable(this.start, "Invalid regular expression: /" + this.source + "/: " + message2);
 };
 RegExpValidationState.prototype.at = function at(i, forceU) {
   if (forceU === void 0) forceU = false;
@@ -111145,9 +111328,9 @@ pp.getTokenFromCode = function(code) {
   this.raise(this.pos, "Unexpected character '" + codePointToString(code) + "'");
 };
 pp.finishOp = function(type, size) {
-  var str35 = this.input.slice(this.pos, this.pos + size);
+  var str37 = this.input.slice(this.pos, this.pos + size);
   this.pos += size;
-  return this.finishToken(type, str35);
+  return this.finishToken(type, str37);
 };
 pp.readRegexp = function() {
   var escaped, inClass, start = this.pos;
@@ -111233,17 +111416,17 @@ pp.readInt = function(radix, len, maybeLegacyOctalNumericLiteral) {
   }
   return total;
 };
-function stringToNumber(str35, isLegacyOctalNumericLiteral) {
+function stringToNumber(str37, isLegacyOctalNumericLiteral) {
   if (isLegacyOctalNumericLiteral) {
-    return parseInt(str35, 8);
+    return parseInt(str37, 8);
   }
-  return parseFloat(str35.replace(/_/g, ""));
+  return parseFloat(str37.replace(/_/g, ""));
 }
-function stringToBigInt(str35) {
+function stringToBigInt(str37) {
   if (typeof BigInt !== "function") {
     return null;
   }
-  return BigInt(str35.replace(/_/g, ""));
+  return BigInt(str37.replace(/_/g, ""));
 }
 pp.readRadixNumber = function(radix) {
   var start = this.pos;
@@ -111365,11 +111548,11 @@ pp.tryReadTemplateToken = function() {
   }
   this.inTemplateElement = false;
 };
-pp.invalidStringToken = function(position6, message) {
+pp.invalidStringToken = function(position6, message2) {
   if (this.inTemplateElement && this.options.ecmaVersion >= 9) {
     throw INVALID_TEMPLATE_ESCAPE_ERROR;
   } else {
-    this.raise(position6, message);
+    this.raise(position6, message2);
   }
 };
 pp.readTmplToken = function() {
@@ -112162,7 +112345,7 @@ function triggerHandlerRows(org) {
 async function collectObjects(feature, org) {
   const found = [];
   const s11 = await surface("objects", async () => {
-    const rows4 = await rowsForObjects(
+    const rows5 = await rowsForObjects(
       org,
       "entities",
       true,
@@ -112170,7 +112353,7 @@ async function collectObjects(feature, org) {
       feature.objects,
       (r) => r.QualifiedApiName
     );
-    const byName = new Map(rows4.map((r) => [r.QualifiedApiName, r]));
+    const byName = new Map(rows5.map((r) => [r.QualifiedApiName, r]));
     const items = [];
     const findings = [];
     for (const name of feature.objects) {
@@ -112202,7 +112385,7 @@ async function collectObjects(feature, org) {
 function collectRecordTypes(objects, org) {
   return surface("recordTypes", async () => {
     if (objects.length === 0) return { items: [] };
-    const rows4 = await rowsForObjects(
+    const rows5 = await rowsForObjects(
       org,
       "recordTypes",
       false,
@@ -112211,7 +112394,7 @@ function collectRecordTypes(objects, org) {
       (r) => r.SobjectType
     );
     return {
-      items: rows4.map(
+      items: rows5.map(
         (r) => item(r.Id, r.Name, {
           sublabel: r.SobjectType,
           active: r.IsActive,
@@ -112229,7 +112412,7 @@ var SIDEBAR_OBJECT = "Visit";
 function collectLayouts(objects, org) {
   return surface("layouts", async () => {
     if (objects.length === 0) return { items: [] };
-    const rows4 = await rowsForObjects(
+    const rows5 = await rowsForObjects(
       org,
       "layouts",
       true,
@@ -112238,7 +112421,7 @@ function collectLayouts(objects, org) {
       (r) => r.TableEnumOrId
     );
     return {
-      items: rows4.map(
+      items: rows5.map(
         (r) => item(r.Id, r.Name, {
           sublabel: r.TableEnumOrId,
           properties: { Object: scalar2(r.TableEnumOrId) },
@@ -112267,10 +112450,10 @@ function collectCustomScripts(feature, org) {
       `SELECT Id, Name, ComponentName, Type, ObjectName, OperationEventType, CodeText, CreatedDate FROM LifeScienceCustomScript WHERE ${scope2.join(" OR ")} ORDER BY CreatedDate, Id`,
       org
     );
-    const rows4 = feature.objects.every((o) => ALL_OBJECTS_LOWER.has(o.toLowerCase())) ? await unionRows(org, "customScripts", false, customScriptsSql).catch(own) : await own();
+    const rows5 = feature.objects.every((o) => ALL_OBJECTS_LOWER.has(o.toLowerCase())) ? await unionRows(org, "customScripts", false, customScriptsSql).catch(own) : await own();
     const objects = new Set(feature.objects.map((o) => o.toLowerCase()));
     const isVav = (r) => r.Type === "VisitActionValidation";
-    const relevant = rows4.filter(
+    const relevant = rows5.filter(
       (r) => objects.has(String(r.ObjectName || "").toLowerCase()) || feature.includeVisitActionValidation && isVav(r)
     );
     const vavs = relevant.filter(isVav);
@@ -112334,7 +112517,7 @@ function collectCustomScripts(feature, org) {
 function collectValidationRules(objects, org) {
   return surface("validationRules", async () => {
     if (objects.length === 0) return { items: [] };
-    const rows4 = await rowsForObjects(
+    const rows5 = await rowsForObjects(
       org,
       "validationRules",
       true,
@@ -112343,7 +112526,7 @@ function collectValidationRules(objects, org) {
       (r) => r.EntityDefinition?.QualifiedApiName
     );
     return {
-      items: rows4.map((r) => {
+      items: rows5.map((r) => {
         const obj12 = r.EntityDefinition?.QualifiedApiName;
         return item(r.Id, r.ValidationName, {
           sublabel: obj12,
@@ -112367,7 +112550,7 @@ function collectValidationRules(objects, org) {
 function collectApexTriggers(objects, org) {
   return surface("apexTriggers", async () => {
     if (objects.length === 0) return { items: [] };
-    const rows4 = await rowsForObjects(
+    const rows5 = await rowsForObjects(
       org,
       "apexTriggers",
       true,
@@ -112375,7 +112558,7 @@ function collectApexTriggers(objects, org) {
       objects,
       (r) => r.TableEnumOrId
     );
-    const items = rows4.map(
+    const items = rows5.map(
       (r) => item(r.Id, r.Name, {
         sublabel: r.TableEnumOrId,
         active: r.Status === "Active",
@@ -112401,10 +112584,10 @@ function collectApexTriggers(objects, org) {
 function collectFlows(objects, org) {
   return surface("flows", async () => {
     if (objects.length === 0) return { items: [] };
-    const rows4 = await recordTriggeredFlows(org);
+    const rows5 = await recordTriggeredFlows(org);
     const labels2 = new Set(objects.map((o) => o.label));
     return {
-      items: rows4.filter((r) => labels2.has(r.TriggerObjectOrEventLabel)).map(
+      items: rows5.filter((r) => labels2.has(r.TriggerObjectOrEventLabel)).map(
         (r) => item(r.DurableId, r.Label, {
           sublabel: `${r.TriggerObjectOrEventLabel} \xB7 ${r.TriggerType}`,
           active: r.IsActive,
@@ -112422,9 +112605,9 @@ function collectFlows(objects, org) {
 }
 function collectTriggerHandlers(feature, org) {
   return surface("triggerHandlers", async () => {
-    const rows4 = await triggerHandlerRows(org);
+    const rows5 = await triggerHandlerRows(org);
     return {
-      items: rows4.filter(
+      items: rows5.filter(
         (r) => matchesAny(
           `${r.DeveloperName} ${r.MasterLabel} ${r.Description || ""}`,
           feature.handlerKeywords
@@ -112594,12 +112777,12 @@ async function resolveIdNames(records, org) {
 }
 function collectCompliance2(moduleType, org) {
   return surface("compliance", async () => {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Id, Name, ModuleType, StatementType FROM ComplianceStatementDef WHERE ModuleType = '${moduleType.replace(/'/g, "\\'")}' ORDER BY Name`,
       org
     );
     return {
-      items: rows4.map(
+      items: rows5.map(
         (r) => item(r.Id, r.Name, {
           sublabel: r.StatementType,
           properties: { Module: scalar2(r.ModuleType), "Statement type": scalar2(r.StatementType) }
@@ -112687,11 +112870,11 @@ async function gatherFeatureMap(feature, org) {
   };
 }
 async function collectProfileOptions(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Profile.Name pn, COUNT(Id) cnt FROM User WHERE IsActive = true AND UserType = 'Standard' GROUP BY Profile.Name ORDER BY COUNT(Id) DESC`,
     org
   );
-  return rows4.filter((r) => r.pn).map((r) => ({ name: String(r.pn), users: Number(r.cnt ?? r.expr0 ?? 0) }));
+  return rows5.filter((r) => r.pn).map((r) => ({ name: String(r.pn), users: Number(r.cnt ?? r.expr0 ?? 0) }));
 }
 async function collectItemDetail(kind, id2, org) {
   if (!(kind === "flow" ? FLOW_KEY_PATTERN : ID_PATTERN).test(id2))
@@ -112825,12 +113008,12 @@ var loadDbSchema = (org) => collectCategoryRecords(
   { strict: true, cache: true }
 );
 async function loadHandlers(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT DeveloperName, MasterLabel, IsActive FROM LifeScienceTriggerHandler`,
     org,
     true
   );
-  return rows4.map((r) => ({
+  return rows5.map((r) => ({
     developerName: String(r.DeveloperName),
     label: String(r.MasterLabel ?? r.DeveloperName),
     active: !!r.IsActive
@@ -113000,15 +113183,15 @@ var readiness = {
         },
         async () => {
           const where3 = `Status = 'InProgress' AND CreatedDate = LAST_N_DAYS:${STUCK_WINDOW_DAYS} AND CreatedDate < LAST_N_DAYS:14`;
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, Account.Name, CreatedDate FROM Visit WHERE ${where3} ORDER BY CreatedDate LIMIT 6`,
             org
           );
-          const n2 = rows4.length === 6 ? await count(`SELECT COUNT() FROM Visit WHERE ${where3}`, org) : rows4.length;
+          const n2 = rows5.length === 6 ? await count(`SELECT COUNT() FROM Visit WHERE ${where3}`, org) : rows5.length;
           return {
             pass: n2 === 0,
             detail: n2 ? `${plural(n2, "visit")} from the last ${STUCK_WINDOW_DAYS} days In Progress for more than 14 days.` : `No visit from the last ${STUCK_WINDOW_DAYS} days has been In Progress for more than 14 days.`,
-            examples: rows4.map((r) => String(r.Name))
+            examples: rows5.map((r) => String(r.Name))
           };
         }
       ),
@@ -113118,18 +113301,18 @@ var readiness = {
           surface: "customScripts"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, ObjectName, OperationEventType, CodeText FROM LifeScienceCustomScript WHERE Type = 'VisitActionValidation' ORDER BY CreatedDate, Id`,
             org
           );
-          if (!rows4.length)
+          if (!rows5.length)
             return {
               pass: true,
               skip: true,
               detail: "No Visit Action Validation scripts \u2014 optional."
             };
           const problems = [];
-          const [running, ...ignored] = rows4;
+          const [running, ...ignored] = rows5;
           if (ignored.length)
             problems.push(
               `${ignored.map((r) => r.Name).join(", ")} will not run \u2014 only "${running.Name}" does`
@@ -113217,11 +113400,11 @@ var SAMPLE_ROWS2 = 500;
 var DISBURSEMENT_WINDOW_DAYS = 90;
 var many2 = (n2, one, more) => `${n2} ${n2 === 1 ? one : more}`;
 async function sampleLocations(where3, org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, PrimaryUserId FROM Location WHERE ${where3} LIMIT ${SAMPLE_ROWS2}`,
     org
   );
-  return { rows: rows4, complete: rows4.length < SAMPLE_ROWS2 };
+  return { rows: rows5, complete: rows5.length < SAMPLE_ROWS2 };
 }
 var allOf = (n2, one, more) => n2 === 1 ? `the only ${one}` : `all ${n2} ${more}`;
 function checkedNote(s11, one, more) {
@@ -113310,12 +113493,12 @@ var readiness2 = {
           if (!total) return NO_USER_LOCATIONS;
           const s11 = await unassigned();
           const stock = await unassignedStock();
-          const rows4 = s11.rows.filter((r) => stock.has(String(r.Id)));
+          const rows5 = s11.rows.filter((r) => stock.has(String(r.Id)));
           const scope2 = s11.complete ? "" : ` Checked a sample of ${SAMPLE_ROWS2} User Inventory locations with no Primary User, not every one in the org.`;
           return {
-            pass: rows4.length === 0,
-            detail: rows4.length ? `${rows4.length} of ${total} User Inventory locations hold stock but have no Primary User.${scope2}` : `No User Inventory location holds stock without a Primary User.${scope2}`,
-            examples: rows4.slice(0, 5).map((r) => String(r.Name))
+            pass: rows5.length === 0,
+            detail: rows5.length ? `${rows5.length} of ${total} User Inventory locations hold stock but have no Primary User.${scope2}` : `No User Inventory location holds stock without a Primary User.${scope2}`,
+            examples: rows5.slice(0, 5).map((r) => String(r.Name))
           };
         }
       ),
@@ -113334,12 +113517,12 @@ var readiness2 = {
           if (!total) return NO_USER_LOCATIONS;
           const s11 = await unassigned();
           const stock = await unassignedStock();
-          const rows4 = s11.rows.filter((r) => !stock.has(String(r.Id)));
+          const rows5 = s11.rows.filter((r) => !stock.has(String(r.Id)));
           const scope2 = s11.complete ? "" : ` Checked a sample of ${SAMPLE_ROWS2} User Inventory locations with no Primary User, not every one in the org.`;
           return {
-            pass: rows4.length === 0,
-            detail: rows4.length ? `${rows4.length} of ${total} User Inventory locations have no Primary User and no stock.${scope2}` : `Every empty User Inventory location has a Primary User.${scope2}`,
-            examples: rows4.slice(0, 5).map((r) => String(r.Name))
+            pass: rows5.length === 0,
+            detail: rows5.length ? `${rows5.length} of ${total} User Inventory locations have no Primary User and no stock.${scope2}` : `Every empty User Inventory location has a Primary User.${scope2}`,
+            examples: rows5.slice(0, 5).map((r) => String(r.Name))
           };
         }
       ),
@@ -113357,18 +113540,18 @@ var readiness2 = {
           uiPath: "Locations tab"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, PrimaryUser.Name FROM Location WHERE ${USER_LOCATION} AND PrimaryUserId != null AND PrimaryUser.IsActive = false LIMIT 5`,
             org
           );
-          const n2 = rows4.length < 5 ? rows4.length : await count(
+          const n2 = rows5.length < 5 ? rows5.length : await count(
             `SELECT COUNT() FROM Location WHERE ${USER_LOCATION} AND PrimaryUserId != null AND PrimaryUser.IsActive = false`,
             org
           );
           return {
             pass: n2 === 0,
             detail: n2 ? `${plural(n2, "location")} belong to deactivated users.` : "Every location's Primary User is active.",
-            examples: rows4.map((r) => String(r.Name))
+            examples: rows5.map((r) => String(r.Name))
           };
         }
       ),
@@ -113571,7 +113754,7 @@ var readiness2 = {
               skip: true,
               detail: `No sample disbursements in the last ${DISBURSEMENT_WINDOW_DAYS} days.`
             };
-          const rows4 = n2 ? await query(
+          const rows5 = n2 ? await query(
             `SELECT Name FROM ProductDisbursement WHERE ${window2} AND IsResolutionRequired = true LIMIT 5`,
             org
           ) : [];
@@ -113579,7 +113762,7 @@ var readiness2 = {
           return {
             pass: n2 === 0,
             detail: n2 ? `${n2} of ${total} need resolution. ${scope2}` : `None needs resolution. ${scope2}`,
-            examples: rows4.map((r) => String(r.Name))
+            examples: rows5.map((r) => String(r.Name))
           };
         }
       ),
@@ -113720,12 +113903,12 @@ async function loadSample(org) {
   if (focus && !focus.length)
     return { rows: [], accounts: /* @__PURE__ */ new Map(), complete: true, focused: true };
   const inTerritories = focus ? ` AND Territory2Id IN (${inList(spread(focus, SAMPLE_TERRITORIES))})` : "";
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT AccountId, Account.Name, Account.IsPersonAccount, Territory2Id, PreferredAddressId FROM ProviderAcctTerritoryInfo WHERE IsActive = true AND AccountId != null${inTerritories} LIMIT ${SAMPLE_ROWS3}`,
     org
   );
   const accounts = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
+  for (const r of rows5) {
     const a = r.Account ?? {};
     accounts.set(String(r.AccountId), {
       name: String(a.Name ?? r.AccountId),
@@ -113733,9 +113916,9 @@ async function loadSample(org) {
     });
   }
   return {
-    rows: rows4,
+    rows: rows5,
     accounts,
-    complete: rows4.length < SAMPLE_ROWS3 && (!focus || focus.length <= SAMPLE_TERRITORIES),
+    complete: rows5.length < SAMPLE_ROWS3 && (!focus || focus.length <= SAMPLE_TERRITORIES),
     focused: !!focus
   };
 }
@@ -114086,14 +114269,14 @@ var readiness3 = {
             };
           const where3 = `Status IN ('NotProcessed', 'Failed', 'Retry') AND CreatedDate = LAST_N_DAYS:${DCR_WINDOW_DAYS} AND CreatedDate < LAST_N_DAYS:${DCR_STALE_DAYS}`;
           const n2 = await count(`SELECT COUNT() FROM LifeSciDataChangeRequest WHERE ${where3}`, org);
-          const rows4 = n2 ? await query(
+          const rows5 = n2 ? await query(
             `SELECT Name, Status, FailureReason FROM LifeSciDataChangeRequest WHERE ${where3} LIMIT 5`,
             org
           ) : [];
           return {
             pass: n2 === 0,
             detail: n2 ? `${plural(n2, "request")} from the last ${DCR_WINDOW_DAYS} days unprocessed for more than ${DCR_STALE_DAYS} days.` : `No request from the last ${DCR_WINDOW_DAYS} days is stuck.`,
-            examples: rows4.map((r) => `${r.Name} (${r.Status})`)
+            examples: rows5.map((r) => `${r.Name} (${r.Status})`)
           };
         }
       ),
@@ -114226,15 +114409,15 @@ init_shared();
 init_helpers2();
 var lazy = memoFocus;
 var countOf = count;
-var labels = (rows4) => rows4.map(rowLabel);
+var labels = (rows5) => rows5.map(rowLabel);
 var loadHandlers2 = (org) => lazy(async () => {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT DeveloperName, MasterLabel, IsActive FROM LifeScienceTriggerHandler`,
     org,
     true
   );
   return new Map(
-    rows4.map((r) => [
+    rows5.map((r) => [
       String(r.DeveloperName),
       {
         developerName: String(r.DeveloperName),
@@ -114382,15 +114565,15 @@ var readiness4 = {
         focusTerritoryIds(org)
       ]);
       const mine = focus && new Set(focus);
-      const rows4 = mine ? all.filter((t) => mine.has(String(t.Id))) : all;
+      const rows5 = mine ? all.filter((t) => mine.has(String(t.Id))) : all;
       const users = await countGroupedBy(
         "UserTerritory2Association",
         "Territory2Id",
-        rows4.map((t) => String(t.Id)),
+        rows5.map((t) => String(t.Id)),
         org,
         "IsActive = true"
       );
-      return rows4.filter((t) => users.get(String(t.Id))).map((t) => ({
+      return rows5.filter((t) => users.get(String(t.Id))).map((t) => ({
         Territory2Id: String(t.Id),
         tname: String(t.Name),
         cnt: users.get(String(t.Id))
@@ -114409,11 +114592,11 @@ var readiness4 = {
       const goals = /* @__PURE__ */ new Map();
       await Promise.all(
         plans.map(async (p) => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name FROM ProviderActivityGoal WHERE ActivityPlanId = '${p.Id}' LIMIT ${perPlan}`,
             org
           );
-          goals.set(String(p.Id), rows4);
+          goals.set(String(p.Id), rows5);
         })
       );
       const complete = plans.length === all.length && [...goals.values()].every((g) => g.length < perPlan);
@@ -114471,15 +114654,15 @@ var readiness4 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, EndDate FROM TimePeriod WHERE StartDate <= TODAY AND EndDate >= TODAY ORDER BY EndDate`,
             org
           );
-          if (rows4.length)
+          if (rows5.length)
             return {
               pass: true,
-              detail: `${plural(rows4.length, "time period")} cover today.`,
-              examples: labels(rows4)
+              detail: `${plural(rows5.length, "time period")} cover today.`,
+              examples: labels(rows5)
             };
           const total = await countOf(`SELECT COUNT() FROM TimePeriod`, org);
           return {
@@ -114531,14 +114714,14 @@ var readiness4 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, TimePeriod.EndDate FROM ActivityPlan WHERE IsActive = true AND TimePeriod.EndDate < TODAY ORDER BY TimePeriod.EndDate DESC LIMIT 50`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active plan")} past their time period.`,
-            examples: labels(rows4)
+            detail: `${plural(rows5.length, "active plan")} past their time period.`,
+            examples: labels(rows5)
           } : { pass: true, detail: "None." };
         }
       ),
@@ -114562,11 +114745,11 @@ var readiness4 = {
             plans.map((p) => String(p.Id)),
             org
           );
-          const rows4 = plans.filter((p) => !linked.has(String(p.Id)));
-          return rows4.length ? {
+          const rows5 = plans.filter((p) => !linked.has(String(p.Id)));
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active plan")} with no territory.`,
-            examples: labels(rows4.slice(0, 50))
+            detail: `${plural(rows5.length, "active plan")} with no territory.`,
+            examples: labels(rows5.slice(0, 50))
           } : { pass: true, detail: "All linked." };
         }
       ),
@@ -114584,15 +114767,15 @@ var readiness4 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT ActivityPlan.Name, Territory.Name FROM ActivityPlanTerritory WHERE Territory.Territory2Model.State != 'Active' LIMIT 50`,
             org
           );
           const label2 = (r) => `${r.ActivityPlan?.Name} \u2192 ${r.Territory?.Name}`;
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "link")} point outside the active model.`,
-            examples: rows4.map(label2)
+            detail: `${plural(rows5.length, "link")} point outside the active model.`,
+            examples: rows5.map(label2)
           } : { pass: true, detail: "All in the active model." };
         }
       ),
@@ -114653,12 +114836,12 @@ var readiness4 = {
         async () => {
           const s11 = await goalSample();
           if (!s11.plans.length) return { pass: true, detail: "No active plans." };
-          const rows4 = s11.plans.filter((p) => !s11.goals.get(String(p.Id))?.length);
+          const rows5 = s11.plans.filter((p) => !s11.goals.get(String(p.Id))?.length);
           const scope2 = s11.plans.length === s11.totalPlans ? `Checked all ${many4(s11.totalPlans, "active plan", "active plans")}.` : `Checked ${s11.plans.length} of ${s11.totalPlans} active plans, not every one in the org.`;
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active plan")} with no goals. ${scope2}`,
-            examples: labels(rows4.slice(0, 50))
+            detail: `${plural(rows5.length, "active plan")} with no goals. ${scope2}`,
+            examples: labels(rows5.slice(0, 50))
           } : { pass: true, detail: `All have goals. ${scope2}` };
         }
       ),
@@ -114679,7 +114862,7 @@ var readiness4 = {
           const s11 = await goalSample();
           const names5 = new Map([...s11.plans].map((p) => [String(p.Id), String(p.Name ?? p.Id)]));
           const goals = [...s11.goals].flatMap(
-            ([plan3, rows4]) => rows4.map((g) => ({ id: String(g.Id), label: `${g.Name ?? g.Id} (${names5.get(plan3)})` }))
+            ([plan3, rows5]) => rows5.map((g) => ({ id: String(g.Id), label: `${g.Name ?? g.Id} (${names5.get(plan3)})` }))
           );
           if (!goals.length) return { pass: true, skip: true, detail: "No goals on active plans." };
           const measured = new Set((await measures()).map((m) => String(m.ProviderActivityGoalId)));
@@ -114722,14 +114905,14 @@ var readiness4 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name FROM ActivityPlan WHERE IsActive = true AND IsCalculationEnabled = false LIMIT 50`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active plan")} with calculation off.`,
-            examples: labels(rows4)
+            detail: `${plural(rows5.length, "active plan")} with calculation off.`,
+            examples: labels(rows5)
           } : { pass: true, detail: "All active plans calculate." };
         }
       ),
@@ -114780,16 +114963,16 @@ var readiness4 = {
           uiPath: "Admin Console > Activity Plans > Jobs"
         },
         async () => {
-          const rows4 = await failedJobs(org, [
+          const rows5 = await failedJobs(org, [
             "%ActivityPlan%",
             "%AccountGoals%",
             "%ProviderActivity%"
           ]);
           const label2 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "failed run")} in the last 14 days.`,
-            examples: rows4.map(label2)
+            detail: `${plural(rows5.length, "failed run")} in the last 14 days.`,
+            examples: rows5.map(label2)
           } : { pass: true, detail: "No failed runs in the last 14 days." };
         }
       ),
@@ -114868,15 +115051,15 @@ var readiness5 = {
         },
         async () => {
           const where3 = `IsActive = true AND EffectiveEndDate < TODAY`;
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, EffectiveEndDate FROM ProductGuidance WHERE ${where3} ORDER BY EffectiveEndDate DESC LIMIT 5`,
             org
           );
-          const n2 = rows4.length < 5 ? rows4.length : await count(`SELECT COUNT() FROM ProductGuidance WHERE ${where3}`, org);
+          const n2 = rows5.length < 5 ? rows5.length : await count(`SELECT COUNT() FROM ProductGuidance WHERE ${where3}`, org);
           return {
             pass: n2 === 0,
             detail: n2 ? `${plural(n2, "active message")} past the end date.` : "No active message is past its end date.",
-            examples: rows4.map(
+            examples: rows5.map(
               (r) => `${r.Name} (ended ${String(r.EffectiveEndDate).slice(0, 10)})`
             )
           };
@@ -114897,11 +115080,11 @@ var readiness5 = {
             return { pass: true, skip: true, detail: "No active messages." };
           const where3 = `IsActive = true AND ProductReferenceRecordId IN (SELECT Id FROM LifeSciMarketableProduct WHERE IsActive = false)`;
           const n2 = await count(`SELECT COUNT() FROM ProductGuidance WHERE ${where3}`, org);
-          const rows4 = n2 ? await query(`SELECT Name FROM ProductGuidance WHERE ${where3} LIMIT 5`, org) : [];
+          const rows5 = n2 ? await query(`SELECT Name FROM ProductGuidance WHERE ${where3} LIMIT 5`, org) : [];
           return {
             pass: n2 === 0,
             detail: n2 ? `${plural(n2, "active message")} on inactive products.` : "Every active message is on an active product.",
-            examples: rows4.map((r) => String(r.Name))
+            examples: rows5.map((r) => String(r.Name))
           };
         }
       ),
@@ -115028,12 +115211,12 @@ var hasHave3 = (n2) => n2 === 1 ? "has" : "have";
 function checkedNote3(n2, one, more) {
   return n2 < SAMPLE_ROWS4 ? `Checked all ${many6(n2, one, more)}.` : `Checked a sample of ${SAMPLE_ROWS4} ${more}, not every one in the org.`;
 }
-function missingResult(rows4, children2, one, more, what) {
-  const bare2 = rows4.filter((r) => !children2.has(String(r.Id)));
-  const scope2 = checkedNote3(rows4.length, one, more);
+function missingResult(rows5, children2, one, more, what) {
+  const bare2 = rows5.filter((r) => !children2.has(String(r.Id)));
+  const scope2 = checkedNote3(rows5.length, one, more);
   return bare2.length ? {
     pass: false,
-    detail: `${bare2.length} of ${many6(rows4.length, one, more)} ${hasHave3(bare2.length)} no ${what}. ${scope2}`,
+    detail: `${bare2.length} of ${many6(rows5.length, one, more)} ${hasHave3(bare2.length)} no ${what}. ${scope2}`,
     examples: bare2.slice(0, 5).map((r) => String(r.Name ?? r.Id))
   } : {
     pass: true,
@@ -115160,15 +115343,15 @@ var readiness6 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await plans();
-          if (!rows4.length) return { pass: true, skip: true, detail: "No account plans yet." };
+          const rows5 = await plans();
+          if (!rows5.length) return { pass: true, skip: true, detail: "No account plans yet." };
           const children2 = await countGroupedBy(
             "AccountPlanObjective",
             "AccountPlanId",
             await planIds(),
             org
           );
-          return missingResult(rows4, children2, "account plan", "account plans", "objectives");
+          return missingResult(rows5, children2, "account plan", "account plans", "objectives");
         }
       ),
       runCheck(
@@ -115183,15 +115366,15 @@ var readiness6 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await plans();
-          if (!rows4.length) return { pass: true, skip: true, detail: "No account plans yet." };
+          const rows5 = await plans();
+          if (!rows5.length) return { pass: true, skip: true, detail: "No account plans yet." };
           const children2 = await countGroupedBy(
             "AccountPlanParticipant",
             "AccountPlanId",
             await planIds(),
             org
           );
-          return missingResult(rows4, children2, "account plan", "account plans", "participants");
+          return missingResult(rows5, children2, "account plan", "account plans", "participants");
         }
       ),
       runCheck(
@@ -115206,9 +115389,9 @@ var readiness6 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await objectives();
-          if (!rows4.length) return { pass: true, skip: true, detail: "No objectives yet." };
-          const ids = rows4.map((r) => String(r.Id));
+          const rows5 = await objectives();
+          if (!rows5.length) return { pass: true, skip: true, detail: "No objectives yet." };
+          const ids = rows5.map((r) => String(r.Id));
           const children2 = await countGroupedBy(
             "ActionPlan",
             "TargetId",
@@ -115216,7 +115399,7 @@ var readiness6 = {
             org,
             "ActionPlanType = 'KAM'"
           );
-          return missingResult(rows4, children2, "objective", "objectives", "action plan");
+          return missingResult(rows5, children2, "objective", "objectives", "action plan");
         }
       ),
       runCheck(
@@ -115541,7 +115724,7 @@ init_helpers2();
 var SAMPLE_ROWS6 = 500;
 var INACTIVE_USERS = 2e3;
 var many7 = (n2, one, more) => `${n2} ${n2 === 1 ? one : more}`;
-var checkedNote4 = (rows4, one, more) => rows4.length < SAMPLE_ROWS6 ? `Checked all ${many7(rows4.length, one, more)}.` : `Checked a sample of ${SAMPLE_ROWS6} ${more}, not every one in the org.`;
+var checkedNote4 = (rows5, one, more) => rows5.length < SAMPLE_ROWS6 ? `Checked all ${many7(rows5.length, one, more)}.` : `Checked a sample of ${SAMPLE_ROWS6} ${more}, not every one in the org.`;
 async function emptyLists(where3, org) {
   const sampled = await query(
     `SELECT Id, Name FROM LifeScienceAccountList WHERE ${where3} LIMIT ${SAMPLE_ROWS6}`,
@@ -115681,14 +115864,14 @@ var readiness8 = {
           );
           if (!owners.size) return { pass: true, detail: `All list owners are active. ${scope2}` };
           const n2 = [...owners.values()].reduce((a, b) => a + b, 0);
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name FROM LifeScienceAccountList WHERE OwnerId IN (${inList([...owners.keys()].slice(0, 200))}) LIMIT 20`,
             org
           );
           return {
             pass: false,
             detail: `${plural(n2, "list")} owned by ${many7(owners.size, "inactive user", "inactive users")}. ${scope2}`,
-            examples: labels(rows4)
+            examples: labels(rows5)
           };
         }
       ),
@@ -115706,14 +115889,14 @@ var readiness8 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name FROM LifeScienceAccountList WHERE (Type = 'Filter' OR (Type = 'AdvancedFilter' AND ReportIdentifier = null)) AND Id NOT IN (SELECT LifeScienceAccountListId FROM LifeScienceAccountListObject) LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "filter")} with no object.`,
-            examples: labels(rows4)
+            detail: `${plural(rows5.length, "filter")} with no object.`,
+            examples: labels(rows5)
           } : { pass: true, detail: "Every filter has an object." };
         }
       ),
@@ -115729,14 +115912,14 @@ var readiness8 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await listsMissing(
+          const rows5 = await listsMissing(
             "LifeSciAcctListFilterCrit",
             "Type IN ('Filter', 'AdvancedFilter')"
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "filter")} with no criteria.`,
-            examples: labels(rows4)
+            detail: `${plural(rows5.length, "filter")} with no criteria.`,
+            examples: labels(rows5)
           } : { pass: true, detail: "Every filter has criteria." };
         }
       ),
@@ -115752,11 +115935,11 @@ var readiness8 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await listsMissing("LifeSciAccountListColumn", "Id != null");
-          return rows4.length ? {
+          const rows5 = await listsMissing("LifeSciAccountListColumn", "Id != null");
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "list")} with no columns.`,
-            examples: labels(rows4)
+            detail: `${plural(rows5.length, "list")} with no columns.`,
+            examples: labels(rows5)
           } : { pass: true, detail: "Every list has columns." };
         }
       ),
@@ -115874,22 +116057,22 @@ async function syncResult2(org, schema, objects, main2 = objects[0]) {
   };
 }
 async function handlersResult2(org, names5) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT DeveloperName, MasterLabel, IsActive FROM LifeScienceTriggerHandler WHERE DeveloperName IN (${inList(names5)})`,
     org,
     true
   );
-  if (!rows4.length)
+  if (!rows5.length)
     return {
       pass: true,
       skip: true,
       detail: "None of these handlers exist in this org's package version."
     };
-  const off = rows4.filter((r) => !r.IsActive);
-  if (!off.length) return { pass: true, detail: `${plural(rows4.length, "handler")} active.` };
+  const off = rows5.filter((r) => !r.IsActive);
+  if (!off.length) return { pass: true, detail: `${plural(rows5.length, "handler")} active.` };
   return {
     pass: false,
-    detail: `${off.length} of ${rows4.length} are switched off: ${off.map((r) => r.DeveloperName).join(", ")}.`,
+    detail: `${off.length} of ${rows5.length} are switched off: ${off.map((r) => r.DeveloperName).join(", ")}.`,
     examples: off.map((r) => String(r.DeveloperName)),
     fixes: off.map((r) => ({
       kind: "setActive",
@@ -115904,8 +116087,8 @@ async function handlersResult2(org, names5) {
     }))
   };
 }
-function nameList(rows4, key5 = "Name") {
-  return rows4.map((r) => String(r[key5] ?? r.Id));
+function nameList(rows5, key5 = "Name") {
+  return rows5.map((r) => String(r[key5] ?? r.Id));
 }
 
 // src/studio/readiness/features/consent.ts
@@ -116018,14 +116201,14 @@ var readiness9 = {
           const total = await count(`SELECT COUNT() FROM CommSubscription`, org);
           if (!total)
             return { pass: true, skip: true, detail: "No communication subscriptions yet." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name FROM CommSubscription WHERE Id NOT IN (SELECT CommunicationSubscriptionId FROM CommSubscriptionChannelType) LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "subscription")} have no channel.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "subscription")} have no channel.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "subscription")} have a channel.` };
         }
       ),
@@ -116044,15 +116227,15 @@ var readiness9 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, CommunicationSubscription.Name, EngagementChannelType.Name FROM CommSubscriptionChannelType WHERE EngagementChannelTypeId IN (SELECT Id FROM EngagementChannelType WHERE IsActive = false) LIMIT 20`,
             org
           );
           const label2 = (r) => `${r.CommunicationSubscription?.Name ?? "?"} \u2192 ${r.EngagementChannelType?.Name ?? "?"}`;
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "mapping")} point at an inactive channel type.`,
-            examples: rows4.map(label2)
+            detail: `${plural(rows5.length, "mapping")} point at an inactive channel type.`,
+            examples: rows5.map(label2)
           } : { pass: true, detail: "Every mapping points at an active channel type." };
         }
       ),
@@ -116071,14 +116254,14 @@ var readiness9 = {
           const total = await count(`SELECT COUNT() FROM CommSubscription`, org);
           if (!total)
             return { pass: true, skip: true, detail: "No communication subscriptions yet." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name FROM CommSubscription WHERE DataUsePurposeId = null LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "subscription")} have no data use purpose.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "subscription")} have no data use purpose.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "subscription")} have one.` };
         }
       ),
@@ -116097,18 +116280,18 @@ var readiness9 = {
           surface: "compliance"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, StatementText FROM ComplianceStatementDef WHERE ModuleType = 'Consent' LIMIT 200`,
             org
           );
-          if (!rows4.length)
+          if (!rows5.length)
             return { pass: true, skip: true, detail: "No consent compliance statements." };
-          const blank2 = rows4.filter((r) => !String(r.StatementText ?? "").trim());
+          const blank2 = rows5.filter((r) => !String(r.StatementText ?? "").trim());
           return blank2.length ? {
             pass: false,
-            detail: `${blank2.length} of ${plural(rows4.length, "statement")} have no text.`,
+            detail: `${blank2.length} of ${plural(rows5.length, "statement")} have no text.`,
             examples: nameList(blank2)
-          } : { pass: true, detail: `${plural(rows4.length, "statement")}, all with text.` };
+          } : { pass: true, detail: `${plural(rows5.length, "statement")}, all with text.` };
         }
       ),
       runCheck(
@@ -116154,19 +116337,19 @@ var readiness9 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, EffectiveToDate FROM CommSubscriptionConsent WHERE PrivacyConsentStatus = 'OptIn' LIMIT ${SAMPLE_ROWS7}`,
             org
           );
-          if (!rows4.length) return { pass: true, skip: true, detail: "No Opt In consents." };
+          if (!rows5.length) return { pass: true, skip: true, detail: "No Opt In consents." };
           const today4 = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA");
-          const expired = rows4.filter(
+          const expired = rows5.filter(
             (r) => r.EffectiveToDate && String(r.EffectiveToDate).slice(0, 10) < today4
           );
-          const scope2 = rows4.length < SAMPLE_ROWS7 ? `Checked all ${plural(rows4.length, "Opt In consent")}.` : `Checked a sample of ${SAMPLE_ROWS7} Opt In consents, not every one in the org.`;
+          const scope2 = rows5.length < SAMPLE_ROWS7 ? `Checked all ${plural(rows5.length, "Opt In consent")}.` : `Checked a sample of ${SAMPLE_ROWS7} Opt In consents, not every one in the org.`;
           return expired.length ? {
             pass: false,
-            detail: `${expired.length} of ${rows4.length} ${expired.length === 1 ? "is" : "are"} past the end date. ${scope2}`,
+            detail: `${expired.length} of ${rows5.length} ${expired.length === 1 ? "is" : "are"} past the end date. ${scope2}`,
             examples: expired.slice(0, 5).map((r) => `${r.Name} (ended ${String(r.EffectiveToDate).slice(0, 10)})`)
           } : { pass: true, detail: `None is past its end date. ${scope2}` };
         }
@@ -116272,8 +116455,8 @@ var TRACKING_OBJECTS = ["PresentationClickStrmEntry"];
 var ACTIVE = `FROM Presentation WHERE Status = 'Active'`;
 var SAMPLE_ROWS8 = 500;
 async function loadActive(org) {
-  const rows4 = await query(`SELECT Id, Name ${ACTIVE} LIMIT ${SAMPLE_ROWS8}`, org);
-  return { rows: rows4, ids: rows4.map((r) => String(r.Id)), complete: rows4.length < SAMPLE_ROWS8 };
+  const rows5 = await query(`SELECT Id, Name ${ACTIVE} LIMIT ${SAMPLE_ROWS8}`, org);
+  return { rows: rows5, ids: rows5.map((r) => String(r.Id)), complete: rows5.length < SAMPLE_ROWS8 };
 }
 function checkedNote5(s11) {
   return s11.complete ? `Checked all ${plural(s11.rows.length, "active presentation")}.` : `Checked a sample of ${SAMPLE_ROWS8} active presentations, not every one in the org.`;
@@ -116322,12 +116505,12 @@ var readiness10 = {
             org,
             "RowCause != 'Owner'"
           );
-          const rows4 = s11.rows.filter((r) => !shared.has(String(r.Id)));
+          const rows5 = s11.rows.filter((r) => !shared.has(String(r.Id)));
           const scope2 = checkedNote5(s11);
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${s11.rows.length} ${rows4.length === 1 ? "isn't" : "aren't"} distributed. ${scope2}`,
-            examples: nameList(rows4.slice(0, 20))
+            detail: `${rows5.length} of ${s11.rows.length} ${rows5.length === 1 ? "isn't" : "aren't"} distributed. ${scope2}`,
+            examples: nameList(rows5.slice(0, 20))
           } : { pass: true, detail: `Every one is distributed. ${scope2}` };
         }
       ),
@@ -116354,12 +116537,12 @@ var readiness10 = {
             s11.ids,
             org
           );
-          const rows4 = s11.rows.filter((r) => !paged.has(String(r.Id)));
+          const rows5 = s11.rows.filter((r) => !paged.has(String(r.Id)));
           const scope2 = checkedNote5(s11);
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${s11.rows.length} ${rows4.length === 1 ? "has" : "have"} no pages. ${scope2}`,
-            examples: nameList(rows4.slice(0, 20))
+            detail: `${rows5.length} of ${s11.rows.length} ${rows5.length === 1 ? "has" : "have"} no pages. ${scope2}`,
+            examples: nameList(rows5.slice(0, 20))
           } : { pass: true, detail: `Every one has pages. ${scope2}` };
         }
       ),
@@ -116380,7 +116563,7 @@ var readiness10 = {
         async () => {
           const s11 = await active2();
           if (!s11.rows.length) return NO_ACTIVE;
-          const rows4 = await queryByIds(
+          const rows5 = await queryByIds(
             "Presentation.Name, PresentationPage.Name",
             "PresentationLinkedPage",
             "PresentationId",
@@ -116390,10 +116573,10 @@ var readiness10 = {
           );
           const label2 = (r) => `${r.Presentation?.Name ?? "?"} \u2192 ${r.PresentationPage?.Name ?? "?"}`;
           const scope2 = checkedNote5(s11);
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "inactive page")} in active presentations. ${scope2}`,
-            examples: rows4.slice(0, 20).map(label2)
+            detail: `${plural(rows5.length, "inactive page")} in active presentations. ${scope2}`,
+            examples: rows5.slice(0, 20).map(label2)
           } : { pass: true, detail: `No active presentation includes an inactive page. ${scope2}` };
         }
       ),
@@ -116412,14 +116595,14 @@ var readiness10 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, ActivationDate, DeactivationDate ${ACTIVE} AND (DeactivationDate < TODAY OR ActivationDate > TODAY) LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active presentation")} outside the dates.`,
-            examples: nameList(rows4.slice(0, 20))
+            detail: `${plural(rows5.length, "active presentation")} outside the dates.`,
+            examples: nameList(rows5.slice(0, 20))
           } : { pass: true, detail: "All within their dates." };
         }
       ),
@@ -116573,14 +116756,14 @@ var readiness11 = {
         async () => {
           const total = await count(`SELECT COUNT() ${activeTemplates}`, org);
           if (!total) return { pass: true, skip: true, detail: "No active email templates." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name ${activeTemplates} AND Id NOT IN (SELECT ParentId FROM LifeSciEmailTemplateShare WHERE RowCause != 'Owner') LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "active template")} aren't shared with anyone.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "active template")} aren't shared with anyone.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "active template")} are shared.` };
         }
       ),
@@ -116602,14 +116785,14 @@ var readiness11 = {
         async () => {
           const total = await count(`SELECT COUNT() ${activeTemplates}`, org);
           if (!total) return { pass: true, skip: true, detail: "No active email templates." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name ${activeTemplates} AND CommunicationSubscriptionId = null AND ShouldIgnoreEmailConsent = false LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "active template")} have no subscription and still require consent.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "active template")} have no subscription and still require consent.`,
+            examples: nameList(rows5)
           } : {
             pass: true,
             detail: `All ${plural(total, "active template")} have a subscription or ignore consent.`
@@ -116631,14 +116814,14 @@ var readiness11 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, EffectiveEndDate ${activeTemplates} AND EffectiveEndDate < TODAY LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "active template")} past the end date.`,
-            examples: rows4.map((r) => `${r.Name} (ended ${r.EffectiveEndDate})`)
+            detail: `${plural(rows5.length, "active template")} past the end date.`,
+            examples: rows5.map((r) => `${r.Name} (ended ${r.EffectiveEndDate})`)
           } : { pass: true, detail: "None have ended." };
         }
       ),
@@ -116660,14 +116843,14 @@ var readiness11 = {
         async () => {
           const total = await count(`SELECT COUNT() ${activeTemplates}`, org);
           if (!total) return { pass: true, skip: true, detail: "No active email templates." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name ${activeTemplates} AND ProductId = null LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "active template")} have no product.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "active template")} have no product.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "active template")} have a product.` };
         }
       ),
@@ -116898,14 +117081,14 @@ var readiness12 = {
               pass: true,
               detail: `Survey's org-wide default is ${owd}, so reps can read all ${plural(total, "mobile survey")}.`
             };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name ${MOBILE} AND Id NOT IN (SELECT ParentId FROM SurveyShare WHERE RowCause != 'Owner') LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${owd ? "Survey's org-wide default is Private and " : ""}${rows4.length} of ${plural(total, "mobile survey")} aren't shared with anyone but the owner.`,
-            examples: nameList(rows4)
+            detail: `${owd ? "Survey's org-wide default is Private and " : ""}${rows5.length} of ${plural(total, "mobile survey")} aren't shared with anyone but the owner.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "mobile survey")} are shared.` };
         }
       ),
@@ -116949,14 +117132,14 @@ var readiness12 = {
         async () => {
           const total = await count(`SELECT COUNT() ${MOBILE}`, org);
           if (!total) return { pass: true, skip: true, detail: "No mobile surveys." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name ${MOBILE} AND ActiveVersionId = null LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "mobile survey")} have no active version.`,
-            examples: nameList(rows4)
+            detail: `${rows5.length} of ${plural(total, "mobile survey")} have no active version.`,
+            examples: nameList(rows5)
           } : { pass: true, detail: `All ${plural(total, "mobile survey")} have one.` };
         }
       ),
@@ -116980,14 +117163,14 @@ var readiness12 = {
             org
           );
           if (!total) return { pass: true, skip: true, detail: "No active survey versions." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, Survey.Name FROM SurveyVersion WHERE SurveyStatus = 'Active' AND Id NOT IN (SELECT SurveyVersionId FROM SurveyQuestion) LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "active version")} have no questions.`,
-            examples: rows4.map(
+            detail: `${rows5.length} of ${plural(total, "active version")} have no questions.`,
+            examples: rows5.map(
               (r) => String(r.Survey?.Name ?? r.Name)
             )
           } : { pass: true, detail: `All ${plural(total, "active version")} have questions.` };
@@ -117069,8 +117252,8 @@ var HANDLERS5 = ["NotificationTerritorySharingHandler"];
 var ALERT_OBJECTS = ["AppAlert", "AppAlertUserResponse"];
 var SAMPLE_ROWS9 = 500;
 var allOf2 = (n2, one, more) => n2 === 1 ? `the only ${one}` : `all ${n2} ${more}`;
-function checkedNote6(rows4, one, more) {
-  return rows4.length < SAMPLE_ROWS9 ? `Checked ${allOf2(rows4.length, one, more)}.` : `Checked a sample of ${SAMPLE_ROWS9} ${more}, not every one in the org.`;
+function checkedNote6(rows5, one, more) {
+  return rows5.length < SAMPLE_ROWS9 ? `Checked ${allOf2(rows5.length, one, more)}.` : `Checked a sample of ${SAMPLE_ROWS9} ${more}, not every one in the org.`;
 }
 var LIVE = `FROM AppAlert WHERE EffectiveDate <= TODAY AND (ValidUntilDate = null OR ValidUntilDate >= TODAY)`;
 var readiness13 = {
@@ -117121,14 +117304,14 @@ var readiness13 = {
           const ownerProfile = (r) => String(
             r.Owner?.Profile?.Name ?? ""
           ).toLowerCase();
-          const rows4 = live.filter(
+          const rows5 = live.filter(
             (r) => !territories.has(String(r.Id)) && !shares.has(String(r.Id)) && !reps.has(ownerProfile(r))
           );
           const scope2 = checkedNote6(live, "alert in effect", "alerts in effect");
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${live.length} have no territory and reach nobody but their owner. ${scope2}`,
-            examples: nameList(rows4.slice(0, 20), "Subject")
+            detail: `${rows5.length} of ${live.length} have no territory and reach nobody but their owner. ${scope2}`,
+            examples: nameList(rows5.slice(0, 20), "Subject")
           } : { pass: true, detail: `Every one is targeted. ${scope2}` };
         }
       ),
@@ -117172,15 +117355,15 @@ var readiness13 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Subject, EffectiveDate, ValidUntilDate FROM AppAlert WHERE ValidUntilDate >= TODAY LIMIT ${SAMPLE_ROWS9}`,
             org
           );
-          if (!rows4.length)
+          if (!rows5.length)
             return { pass: true, skip: true, detail: "No alert has an end date still to come." };
-          const bad = rows4.filter((r) => String(r.ValidUntilDate) < String(r.EffectiveDate));
+          const bad = rows5.filter((r) => String(r.ValidUntilDate) < String(r.EffectiveDate));
           const note = checkedNote6(
-            rows4,
+            rows5,
             "alert with an end date to come",
             "alerts with an end date to come"
           );
@@ -117206,14 +117389,14 @@ var readiness13 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Subject FROM AppAlert WHERE DisplayContextType IN ('Tab', 'Object') AND DisplayContextName = null LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "alert")} with a Tab or Object context and no name.`,
-            examples: nameList(rows4, "Subject")
+            detail: `${plural(rows5.length, "alert")} with a Tab or Object context and no name.`,
+            examples: nameList(rows5, "Subject")
           } : { pass: true, detail: "None." };
         }
       ),
@@ -117231,14 +117414,14 @@ var readiness13 = {
         async () => {
           const total = await count(`SELECT COUNT() ${LIVE} AND Type = 'Announcement'`, org);
           if (!total) return { pass: true, skip: true, detail: "No announcements are in effect." };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Subject ${LIVE} AND Type = 'Announcement' AND ImageUrl = null LIMIT 20`,
             org
           );
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${rows4.length} of ${plural(total, "announcement")} have no image.`,
-            examples: nameList(rows4, "Subject")
+            detail: `${rows5.length} of ${plural(total, "announcement")} have no image.`,
+            examples: nameList(rows5, "Subject")
           } : { pass: true, detail: `All ${plural(total, "announcement")} have an image.` };
         }
       ),
@@ -117257,18 +117440,18 @@ var readiness13 = {
           surface: "objects"
         },
         async () => {
-          const rows4 = await query(`SELECT Id FROM AppAlert LIMIT ${SAMPLE_ROWS9}`, org);
-          if (!rows4.length) return { pass: true, skip: true, detail: "No alerts yet." };
+          const rows5 = await query(`SELECT Id FROM AppAlert LIMIT ${SAMPLE_ROWS9}`, org);
+          if (!rows5.length) return { pass: true, skip: true, detail: "No alerts yet." };
           const expired = (await queryByIds(
             "Id",
             "AppAlert",
             "Id",
-            rows4.map((r) => String(r.Id)),
+            rows5.map((r) => String(r.Id)),
             org,
             "ValidUntilDate < TODAY"
           )).length;
-          const detail = `${expired} of ${rows4.length} have expired. ${checkedNote6(rows4, "alert", "alerts")}`;
-          return { pass: expired * 2 <= rows4.length, detail };
+          const detail = `${expired} of ${rows5.length} have expired. ${checkedNote6(rows5, "alert", "alerts")}`;
+          return { pass: expired * 2 <= rows5.length, detail };
         }
       ),
       runCheck(
@@ -117314,11 +117497,11 @@ async function fieldUsersReadResult(org, object3, label2) {
   const [totals, grants] = await Promise.all([
     query(`${users} GROUP BY Profile.Name`, org),
     held.then(
-      (rows4) => queryByIds(
+      (rows5) => queryByIds(
         "ParentId",
         "ObjectPermissions",
         "ParentId",
-        rows4.map((r) => String(r.PermissionSetId)),
+        rows5.map((r) => String(r.PermissionSetId)),
         org,
         `SobjectType = '${object3}' AND PermissionsRead = true`
       )
@@ -117362,11 +117545,11 @@ async function withLscUsers(profiles, org) {
 }
 async function profilesWithApps(profiles, org) {
   if (!profiles.length) return /* @__PURE__ */ new Set();
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Parent.Profile.Name pn, COUNT(Id) cnt FROM SetupEntityAccess WHERE SetupEntityType = 'TabSet' AND Parent.IsOwnedByProfile = true AND Parent.Profile.Name IN (${inList(profiles)}) GROUP BY Parent.Profile.Name`,
     org
   );
-  return new Set(rows4.map((r) => String(r.pn ?? "").toLowerCase()));
+  return new Set(rows5.map((r) => String(r.pn ?? "").toLowerCase()));
 }
 async function changedConfig(org, categories, since) {
   const after = new Date(since).toISOString();
@@ -117584,8 +117767,8 @@ var readiness14 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await scores();
-          const latest = rows4.map((r) => String(r.LastModifiedDate ?? "")).sort().pop();
+          const rows5 = await scores();
+          const latest = rows5.map((r) => String(r.LastModifiedDate ?? "")).sort().pop();
           const age = daysSince(latest) ?? 0;
           return {
             pass: age <= STALE_DAYS3,
@@ -117608,11 +117791,11 @@ var readiness14 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await scores();
-          const scope2 = scoresNote(rows4.length, SAMPLE_ROWS10);
-          const noTotal = rows4.filter((r) => r.TotalScore == null);
-          const noRank = rows4.filter((r) => r.Rank == null);
-          const bad = rows4.filter((r) => r.TotalScore == null || r.Rank == null);
+          const rows5 = await scores();
+          const scope2 = scoresNote(rows5.length, SAMPLE_ROWS10);
+          const noTotal = rows5.filter((r) => r.TotalScore == null);
+          const noRank = rows5.filter((r) => r.Rank == null);
+          const bad = rows5.filter((r) => r.TotalScore == null || r.Rank == null);
           return bad.length ? {
             pass: false,
             detail: `${many8(noTotal.length, "score", "scores")} without a total and ${many8(noRank.length, "score", "scores")} without a rank. ${scope2}`,
@@ -117634,12 +117817,12 @@ var readiness14 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await scores();
-          const scope2 = scoresNote(rows4.length, SAMPLE_ROWS10);
-          const none2 = rows4.filter((r) => !r.TerritoryId);
+          const rows5 = await scores();
+          const scope2 = scoresNote(rows5.length, SAMPLE_ROWS10);
+          const none2 = rows5.filter((r) => !r.TerritoryId);
           return none2.length ? {
             pass: false,
-            detail: `${none2.length} of ${many8(rows4.length, "score", "scores")} ${hasHave4(none2.length)} no territory. ${scope2}`,
+            detail: `${none2.length} of ${many8(rows5.length, "score", "scores")} ${hasHave4(none2.length)} no territory. ${scope2}`,
             examples: none2.slice(0, 5).map((r) => label(r))
           } : { pass: true, detail: `Every score checked has a territory. ${scope2}` };
         })
@@ -117659,12 +117842,12 @@ var readiness14 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, ScoreExplainabilityInfo FROM TerritoryAccountScore ORDER BY SystemModstamp DESC LIMIT ${EXPLAIN_SAMPLE}`,
             org
           );
-          const scope2 = scoresNote(rows4.length, EXPLAIN_SAMPLE, "scores' explanations");
-          const filled = rows4.filter((r) => r.ScoreExplainabilityInfo);
+          const scope2 = scoresNote(rows5.length, EXPLAIN_SAMPLE, "scores' explanations");
+          const filled = rows5.filter((r) => r.ScoreExplainabilityInfo);
           if (!filled.length)
             return {
               pass: true,
@@ -117704,24 +117887,24 @@ var readiness14 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Id, Name, DueDate, Status, Account.Name FROM TerritoryAcctRcmdAction LIMIT ${SAMPLE_ROWS10}`,
             org
           );
-          if (!rows4.length)
+          if (!rows5.length)
             return {
               pass: true,
               skip: true,
               detail: "No recommended actions exist (Next Best Action not in use)."
             };
           const day4 = today();
-          const overdue = rows4.filter(
+          const overdue = rows5.filter(
             (r) => r.Status === "Upcoming" && r.DueDate && String(r.DueDate).slice(0, 10) < day4
           );
-          const scope2 = rows4.length < SAMPLE_ROWS10 ? `Checked all ${many8(rows4.length, "recommended action", "recommended actions")}.` : `Checked a sample of ${SAMPLE_ROWS10} recommended actions, not every one in the org.`;
+          const scope2 = rows5.length < SAMPLE_ROWS10 ? `Checked all ${many8(rows5.length, "recommended action", "recommended actions")}.` : `Checked a sample of ${SAMPLE_ROWS10} recommended actions, not every one in the org.`;
           return overdue.length ? {
             pass: false,
-            detail: `${overdue.length} of ${rows4.length} ${isAre2(overdue.length)} still Upcoming past the due date. ${scope2}`,
+            detail: `${overdue.length} of ${rows5.length} ${isAre2(overdue.length)} still Upcoming past the due date. ${scope2}`,
             examples: overdue.slice(0, 5).map((r) => label(r, `due ${String(r.DueDate).slice(0, 10)}`))
           } : { pass: true, detail: `None is Upcoming past its due date. ${scope2}` };
         })
@@ -118005,23 +118188,23 @@ var readiness15 = {
           surface: "objects"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, StartDateTime, EndDateTime FROM MngEvent WHERE EndDateTime != null LIMIT ${SAMPLE_ROWS11}`,
             org
           );
-          if (!rows4.length)
+          if (!rows5.length)
             return { pass: true, skip: true, detail: "No event has an end date yet." };
-          const bad = rows4.filter(
+          const bad = rows5.filter(
             (r) => Date.parse(String(r.EndDateTime)) < Date.parse(String(r.StartDateTime))
           );
           const scope2 = checkedNote7(
-            rows4.length,
+            rows5.length,
             "event with an end date",
             "events with an end date"
           );
           return bad.length ? {
             pass: false,
-            detail: `${bad.length} of ${rows4.length} ${bad.length === 1 ? "ends" : "end"} before ${bad.length === 1 ? "it starts" : "they start"}. ${scope2}`,
+            detail: `${bad.length} of ${rows5.length} ${bad.length === 1 ? "ends" : "end"} before ${bad.length === 1 ? "it starts" : "they start"}. ${scope2}`,
             examples: bad.slice(0, 5).map((r) => String(r.Name))
           } : { pass: true, detail: `Every one ends after it starts. ${scope2}` };
         })
@@ -118078,21 +118261,21 @@ var readiness15 = {
           );
           if (defs)
             return { pass: true, detail: `${plural(defs, "event compliance statement")} defined.` };
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT Name, ComplianceStatements FROM MngEvent LIMIT ${SAMPLE_ROWS11}`,
             org
           );
-          const withStatements = rows4.filter((r) => hasStatements(r.ComplianceStatements));
-          const scope2 = checkedNote7(rows4.length, "event", "events");
+          const withStatements = rows5.filter((r) => hasStatements(r.ComplianceStatements));
+          const scope2 = checkedNote7(rows5.length, "event", "events");
           if (!withStatements.length)
             return {
               pass: true,
               skip: true,
-              detail: rows4.length ? `No event carries compliance statements, and none are defined. ${scope2}` : "No events, and no compliance statements defined for them."
+              detail: rows5.length ? `No event carries compliance statements, and none are defined. ${scope2}` : "No events, and no compliance statements defined for them."
             };
           return {
             pass: false,
-            detail: `${withStatements.length} of ${rows4.length} events ${withStatements.length === 1 ? "carries" : "carry"} compliance statements but no definition exists. ${scope2}`,
+            detail: `${withStatements.length} of ${rows5.length} events ${withStatements.length === 1 ? "carries" : "carry"} compliance statements but no definition exists. ${scope2}`,
             examples: withStatements.slice(0, 5).map((r) => String(r.Name))
           };
         })
@@ -118291,14 +118474,14 @@ var readiness16 = {
           surface: "recordTypes"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT SobjectType, Name FROM RecordType WHERE SobjectType IN ('Inquiry', 'Case') AND IsActive = true`,
             org
           );
           const cases = new Set(
-            rows4.filter((r) => r.SobjectType === "Case").map((r) => String(r.Name))
+            rows5.filter((r) => r.SobjectType === "Case").map((r) => String(r.Name))
           );
-          const inquiries2 = rows4.filter((r) => r.SobjectType === "Inquiry").map((r) => String(r.Name));
+          const inquiries2 = rows5.filter((r) => r.SobjectType === "Inquiry").map((r) => String(r.Name));
           if (!inquiries2.length)
             return { pass: true, skip: true, detail: "Inquiry has no active record types." };
           const bare2 = inquiries2.filter((n2) => !cases.has(n2));
@@ -118386,11 +118569,11 @@ var readiness16 = {
           surface: "triggerHandlers"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT DeveloperName FROM Group WHERE Type = 'Queue' AND DeveloperName IN (${inList(QUEUES)})`,
             org
           );
-          const have = new Set(rows4.map((r) => String(r.DeveloperName)));
+          const have = new Set(rows5.map((r) => String(r.DeveloperName)));
           const missing = QUEUES.filter((q2) => !have.has(q2));
           return missing.length ? { pass: false, detail: `Missing queue: ${missing.join(", ")}.`, examples: missing } : { pass: true, detail: "Both queues exist." };
         })
@@ -118515,11 +118698,11 @@ var readiness17 = {
           surface: "licenses"
         },
         gate(async () => {
-          const rows4 = await query(
+          const rows5 = await query(
             `SELECT DeveloperName, MasterLabel, TotalLicenses, UsedLicenses FROM PermissionSetLicense WHERE DeveloperName IN (${inList(REQUIRED_PSLS.map((p) => p.name))})`,
             org
           );
-          const found = new Map(rows4.map((r) => [String(r.DeveloperName), r]));
+          const found = new Map(rows5.map((r) => [String(r.DeveloperName), r]));
           const problems = REQUIRED_PSLS.flatMap((p) => {
             const r = found.get(p.name);
             if (!r) return [`${p.label}: not in this org`];
@@ -118622,8 +118805,8 @@ var readiness17 = {
           surface: "permissionSets"
         },
         gate(async () => {
-          const rows4 = await standardSetAssignments(org);
-          const missing = STANDARD_PERMISSION_SETS.filter((p) => !rows4.get(p.name)).map(
+          const rows5 = await standardSetAssignments(org);
+          const missing = STANDARD_PERMISSION_SETS.filter((p) => !rows5.get(p.name)).map(
             (p) => p.label
           );
           return missing.length ? {
@@ -118648,22 +118831,22 @@ var readiness17 = {
           surface: "accountSummarization"
         },
         gate(async () => {
-          const rows4 = await optionalQuery2(
+          const rows5 = await optionalQuery2(
             `SELECT SystemModstamp FROM PrvdAccountTerritorySummary ORDER BY SystemModstamp DESC LIMIT 1`,
             org
           );
-          if (rows4 === null)
+          if (rows5 === null)
             return {
               pass: true,
               skip: true,
               detail: "Account Summarization isn't set up in this org."
             };
-          if (!rows4.length)
+          if (!rows5.length)
             return {
               pass: false,
               detail: "No account summaries exist, so Account Summarization has never run."
             };
-          const age = daysSince(rows4[0].SystemModstamp) ?? 0;
+          const age = daysSince(rows5[0].SystemModstamp) ?? 0;
           return {
             pass: age <= STALE_DAYS,
             detail: `The newest account summary was updated ${plural(age, "day")} ago.`
@@ -118685,13 +118868,13 @@ var readiness17 = {
           surface: "generated"
         },
         gate(async () => {
-          const rows4 = await optionalQuery2(
+          const rows5 = await optionalQuery2(
             `SELECT CreatedDate FROM PresentationContent ORDER BY CreatedDate DESC LIMIT 1`,
             org
           );
-          if (rows4 === null) return OFF4;
-          if (!rows4.length) return { pass: false, detail: "No briefings have been generated." };
-          const age = daysSince(rows4[0].CreatedDate) ?? 0;
+          if (rows5 === null) return OFF4;
+          if (!rows5.length) return { pass: false, detail: "No briefings have been generated." };
+          const age = daysSince(rows5[0].CreatedDate) ?? 0;
           return {
             pass: age <= STALE_DAYS,
             detail: `The newest briefing was created ${plural(age, "day")} ago.`
@@ -118751,14 +118934,14 @@ var readiness17 = {
           surface: "flows"
         },
         gate(async () => {
-          const rows4 = (await flows()).filter(
+          const rows5 = (await flows()).filter(
             (f) => f.Label !== SUMMARY_FLOW_LABEL && !TEXT_GEN_FLOW.test(String(f.ApiName))
           );
-          const active2 = rows4.filter((f) => f.ActiveVersionId);
+          const active2 = rows5.filter((f) => f.ActiveVersionId);
           if (!active2.length)
             return {
               pass: false,
-              detail: rows4.length ? `${plural(rows4.length, "schedule flow")} found, none active.` : "No schedule flow found."
+              detail: rows5.length ? `${plural(rows5.length, "schedule flow")} found, none active.` : "No schedule flow found."
             };
           const template = active2.some((f) => SCHEDULE_FLOW.test(String(f.ApiName)));
           return {
@@ -118912,12 +119095,12 @@ function fieldFix(r, field3, from, to, label2) {
 async function fieldsOf(org, objects, fields) {
   const out = /* @__PURE__ */ new Map();
   for (let i = 0; i < objects.length; i += 40) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT EntityDefinition.QualifiedApiName, QualifiedApiName FROM FieldDefinition WHERE EntityDefinition.QualifiedApiName IN (${inList(objects.slice(i, i + 40))}) AND QualifiedApiName IN (${inList(fields)})`,
       org,
       true
     );
-    for (const r of rows4) {
+    for (const r of rows5) {
       const obj12 = String(
         r.EntityDefinition?.QualifiedApiName ?? ""
       ).toLowerCase();
@@ -119626,8 +119809,8 @@ var MAX_OWNLESS = 2e3;
 var many11 = (n2, one, more) => `${n2} ${n2 === 1 ? one : more}`;
 function spread2(items, max) {
   if (max <= 0) return [];
-  const step2 = Math.max(1, Math.ceil(items.length / max));
-  return items.filter((_2, i) => i % step2 === 0).slice(0, max);
+  const step3 = Math.max(1, Math.ceil(items.length / max));
+  return items.filter((_2, i) => i % step3 === 0).slice(0, max);
 }
 var readiness19 = {
   ruleFiles: ["territory-alignment-config.yaml"],
@@ -119636,22 +119819,22 @@ var readiness19 = {
     const schema = loadDbSchema2(org);
     const profiles = lazy(() => fieldProfiles(org));
     const lscPsl = lazy(async () => {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, DeveloperName, MasterLabel, TotalLicenses, UsedLicenses, Status FROM PermissionSetLicense WHERE DeveloperName LIKE '%LSC4CE%' OR DeveloperName LIKE '%LifeScienceCommercial%'`,
         org
       );
-      return rows4.filter((r) => LSC_PSL2.test(String(r.DeveloperName)));
+      return rows5.filter((r) => LSC_PSL2.test(String(r.DeveloperName)));
     });
     const free = (p) => p.Status === "Active" && Number(p.TotalLicenses) > Number(p.UsedLicenses);
     const fieldUsers = async (extra) => {
       const names5 = await profiles();
       if (names5.length === 0) return null;
       const where3 = `IsActive = true AND Profile.Name IN (${inList(names5)}) ${extra}`;
-      const [total, rows4] = await Promise.all([
+      const [total, rows5] = await Promise.all([
         count(`SELECT COUNT() FROM User WHERE ${where3}`, org),
         query(`SELECT Id, Name FROM User WHERE ${where3} ORDER BY Name LIMIT 200`, org)
       ]);
-      return { total, rows: rows4 };
+      return { total, rows: rows5 };
     };
     return Promise.all([
       handlersCheck(
@@ -119699,7 +119882,7 @@ var readiness19 = {
             `AND Id NOT IN (SELECT AssigneeId FROM PermissionSetLicenseAssign WHERE PermissionSetLicenseId IN (${inList(psls.map((p) => String(p.Id)))}))`
           );
           if (!found) return { pass: true, skip: true, detail: "No iPad profiles found." };
-          const { total, rows: rows4 } = found;
+          const { total, rows: rows5 } = found;
           if (total === 0) return { pass: true, detail: "Every field user is licensed." };
           const open = psls.filter(free);
           const psl = open.length === 1 ? open[0] : void 0;
@@ -119707,9 +119890,9 @@ var readiness19 = {
             return {
               pass: false,
               detail: `${plural(total, "field user")} without it.`,
-              examples: labels(rows4)
+              examples: labels(rows5)
             };
-          const fixes = rows4.slice(0, MAX_FIXES).map((u) => ({
+          const fixes = rows5.slice(0, MAX_FIXES).map((u) => ({
             kind: "assignPsl",
             label: `Assign ${psl.MasterLabel} to ${u.Name}`,
             userId: String(u.Id),
@@ -119720,7 +119903,7 @@ var readiness19 = {
           return {
             pass: false,
             detail: `${plural(total, "field user")} without it.`,
-            examples: labels(rows4),
+            examples: labels(rows5),
             fixes
           };
         }
@@ -119880,9 +120063,9 @@ var readiness19 = {
           let complete = true;
           const sample = async (soql6) => (await Promise.all(
             chunks8.map(async (ids) => {
-              const rows4 = await query(`${soql6(inList(ids))} LIMIT ${share}`, org);
-              if (rows4.length >= share) complete = false;
-              return rows4;
+              const rows5 = await query(`${soql6(inList(ids))} LIMIT ${share}`, org);
+              if (rows5.length >= share) complete = false;
+              return rows5;
             })
           )).flat();
           const [info, alignments] = await Promise.all([
@@ -119953,7 +120136,7 @@ var readiness19 = {
           uiPath: "Admin Console > Territory Management Jobs"
         },
         async () => {
-          const rows4 = await failedJobs(org, [
+          const rows5 = await failedJobs(org, [
             "%Territor%Align%",
             "%Align%Territor%",
             "%ZipToTerritory%",
@@ -119961,10 +120144,10 @@ var readiness19 = {
             "%Affiliation%Align%"
           ]);
           const label2 = (r) => `${r.ApexClass?.Name}: ${String(r.ExtendedStatus ?? r.Status).slice(0, 80)}`;
-          return rows4.length ? {
+          return rows5.length ? {
             pass: false,
-            detail: `${plural(rows4.length, "failed run")} in the last 14 days.`,
-            examples: rows4.map(label2)
+            detail: `${plural(rows5.length, "failed run")} in the last 14 days.`,
+            examples: rows5.map(label2)
           } : { pass: true, detail: "No failed runs in the last 14 days." };
         }
       ),
@@ -120434,14 +120617,14 @@ async function checkRuleNow(rule, org) {
   const details = outcome.details ?? {};
   const found = typeof details.count === "number" ? `Found ${details.count}.` : Array.isArray(details.records) ? `Found ${details.records.length}.` : void 0;
   if (outcome.passed) return { ...base2, status: "pass", ...found ? { detail: found } : {} };
-  let rows4 = details.records ?? [];
+  let rows5 = details.records ?? [];
   if (rule.check.error_detail_query) {
     try {
-      rows4 = await query(rule.check.error_detail_query, org, rule.check.type.startsWith("tooling"));
+      rows5 = await query(rule.check.error_detail_query, org, rule.check.type.startsWith("tooling"));
     } catch {
     }
   }
-  const examples = rows4.slice(0, MAX_EXAMPLES2).map(rowLabel);
+  const examples = rows5.slice(0, MAX_EXAMPLES2).map(rowLabel);
   return {
     ...base2,
     status: "fail",
@@ -120500,28 +120683,28 @@ var STALE_SYNC_DAYS = 14;
 function rel3(r, path25) {
   return path25.split(".").reduce((v, k) => v?.[k], r);
 }
-var str21 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
+var str22 = (v) => typeof v === "string" ? v : v == null ? "" : String(v);
 var ieq2 = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 var PUBLISHED_TIMEOUT_MS = 6e4;
 async function traceUser(userId, featureId, org) {
   assertId(userId);
   const feature = featureId ? getFeature(featureId) : void 0;
   if (featureId && !feature) throw new Error(`Unknown feature: ${featureId}`);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, Username, IsActive, ProfileId, Profile.Name, Profile.UserLicense.Name, UserRole.Name FROM User WHERE Id = '${userId}'`,
     org
   );
-  const u = rows4[0];
+  const u = rows5[0];
   if (!u) throw new Error(`User ${userId} not found`);
   const user = {
     id: userId,
-    name: str21(u.Name),
-    username: str21(u.Username),
+    name: str22(u.Name),
+    username: str22(u.Username),
     active: u.IsActive === true,
-    profileId: str21(u.ProfileId) || null,
-    profile: str21(rel3(u, "Profile.Name")) || null,
-    license: str21(rel3(u, "Profile.UserLicense.Name")) || null,
-    role: str21(rel3(u, "UserRole.Name")) || null
+    profileId: str22(u.ProfileId) || null,
+    profile: str22(rel3(u, "Profile.Name")) || null,
+    license: str22(rel3(u, "Profile.UserLicense.Name")) || null,
+    role: str22(rel3(u, "UserRole.Name")) || null
   };
   const base2 = gather(user, feature, org);
   const facts = {
@@ -120590,8 +120773,8 @@ function gather(user, feature, org) {
       `SELECT QualifiedApiName FROM EntityDefinition WHERE QualifiedApiName IN (${inList(objects)})`,
       org
     ).then(
-      (rows4) => {
-        const have = new Set(rows4.map((r) => str21(r.QualifiedApiName).toLowerCase()));
+      (rows5) => {
+        const have = new Set(rows5.map((r) => str22(r.QualifiedApiName).toLowerCase()));
         return {
           present: objects.filter((o) => have.has(o.toLowerCase())),
           absent: objects.filter((o) => !have.has(o.toLowerCase()))
@@ -120604,7 +120787,7 @@ function gather(user, feature, org) {
 }
 function setsNote(assignments) {
   const labels2 = [
-    ...new Set(assignments.map((a) => str21(rel3(a, "PermissionSet.Label"))).filter(Boolean))
+    ...new Set(assignments.map((a) => str22(rel3(a, "PermissionSet.Label"))).filter(Boolean))
   ];
   if (!labels2.length) return "No permission sets assigned.";
   const lsc = (l) => /life ?sci|\blsc\b/i.test(l);
@@ -120665,14 +120848,14 @@ function checkLscPsl(user, facts, _org) {
     async () => {
       const { assigned, available } = await facts.psls;
       const have = assigned.filter(
-        (a) => LSC_PSL2.test(str21(rel3(a, "PermissionSetLicense.DeveloperName")))
+        (a) => LSC_PSL2.test(str22(rel3(a, "PermissionSetLicense.DeveloperName")))
       );
       if (have.length)
         return {
           pass: true,
-          detail: have.map((a) => str21(rel3(a, "PermissionSetLicense.MasterLabel"))).join(", ")
+          detail: have.map((a) => str22(rel3(a, "PermissionSetLicense.MasterLabel"))).join(", ")
         };
-      const lsc = available.filter((p) => LSC_PSL2.test(str21(p.DeveloperName)));
+      const lsc = available.filter((p) => LSC_PSL2.test(str22(p.DeveloperName)));
       const withSeats = lsc.filter(
         (p) => p.Status === "Active" && Number(p.TotalLicenses) > Number(p.UsedLicenses)
       );
@@ -120680,22 +120863,22 @@ function checkLscPsl(user, facts, _org) {
       if (withSeats.length > 1) {
         return {
           pass: false,
-          detail: `None assigned. ${withSeats.length} LSC licenses have free seats: ${withSeats.map((p) => str21(p.MasterLabel)).join(", ")}.`
+          detail: `None assigned. ${withSeats.length} LSC licenses have free seats: ${withSeats.map((p) => str22(p.MasterLabel)).join(", ")}.`
         };
       }
       const fixes = open ? [
         {
           kind: "assignPsl",
-          label: `Assign ${str21(open.MasterLabel)} to ${user.name}`,
+          label: `Assign ${str22(open.MasterLabel)} to ${user.name}`,
           userId: user.id,
           userName: user.name,
-          pslId: str21(open.Id),
-          pslLabel: str21(open.MasterLabel)
+          pslId: str22(open.Id),
+          pslLabel: str22(open.MasterLabel)
         }
       ] : [];
       return {
         pass: false,
-        detail: open ? `None assigned. ${str21(open.MasterLabel)} has ${Number(open.TotalLicenses) - Number(open.UsedLicenses)} of ${open.TotalLicenses} seats free.` : lsc.length ? "None assigned, and no Life Sciences Commercial licenses are free \u2014 buy or release seats first." : "None assigned, and the org has no Life Sciences Commercial license.",
+        detail: open ? `None assigned. ${str22(open.MasterLabel)} has ${Number(open.TotalLicenses) - Number(open.UsedLicenses)} of ${open.TotalLicenses} seats free.` : lsc.length ? "None assigned, and no Life Sciences Commercial licenses are free \u2014 buy or release seats first." : "None assigned, and the org has no Life Sciences Commercial license.",
         fixes
       };
     }
@@ -120723,7 +120906,7 @@ function checkPermissions(user, feature, facts, org) {
         facts.objects
       ]);
       const setNames = [
-        ...new Set(assignments.map((a) => str21(rel3(a, "PermissionSet.Label"))).filter(Boolean))
+        ...new Set(assignments.map((a) => str22(rel3(a, "PermissionSet.Label"))).filter(Boolean))
       ];
       if (!feature?.objects.length) {
         return {
@@ -120737,12 +120920,12 @@ function checkPermissions(user, feature, facts, org) {
           skip: true,
           detail: `None of ${feature.title}'s objects are in this org (${absent.join(", ")}). The feature may not be enabled or licensed.`
         };
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT EntityDefinition.QualifiedApiName, IsReadable FROM UserEntityAccess WHERE UserId = '${user.id}' AND EntityDefinition.QualifiedApiName IN (${inList(objects)})`,
         org
       );
       const readable3 = new Set(
-        rows4.filter((r) => r.IsReadable === true).map((r) => str21(rel3(r, "EntityDefinition.QualifiedApiName")).toLowerCase())
+        rows5.filter((r) => r.IsReadable === true).map((r) => str22(rel3(r, "EntityDefinition.QualifiedApiName")).toLowerCase())
       );
       const missing = objects.filter((o) => !readable3.has(o.toLowerCase()));
       return {
@@ -120765,11 +120948,11 @@ function checkTerritory(user, facts) {
       uiPath: "Setup > Territories"
     },
     async () => {
-      const rows4 = await facts.territories;
-      const active2 = rows4.filter(
-        (r) => str21(rel3(r, "Territory2.Territory2Model.State")) === "Active"
+      const rows5 = await facts.territories;
+      const active2 = rows5.filter(
+        (r) => str22(rel3(r, "Territory2.Territory2Model.State")) === "Active"
       );
-      const names5 = active2.map((r) => str21(rel3(r, "Territory2.Name")));
+      const names5 = active2.map((r) => str22(rel3(r, "Territory2.Name")));
       if (active2.length)
         return {
           pass: true,
@@ -120777,7 +120960,7 @@ function checkTerritory(user, facts) {
         };
       return {
         pass: false,
-        detail: rows4.length ? `Only in territories of inactive models (${rows4.length}).` : "Not assigned to any territory."
+        detail: rows5.length ? `Only in territories of inactive models (${rows5.length}).` : "Not assigned to any territory."
       };
     }
   );
@@ -120786,7 +120969,7 @@ var MAX_FILTER_TERRITORIES = 5;
 var MAX_REACH_TERRITORIES = 200;
 function tableFor(records, sobject2, user, setNames) {
   const candidates = records.filter(
-    (r2) => r2.isActive && r2.fields.Type !== "CONFIGURATION" && ieq2(str21(r2.fields.SObject), sobject2) && reaches2(audienceOf(r2), user, setNames)
+    (r2) => r2.isActive && r2.fields.Type !== "CONFIGURATION" && ieq2(str22(r2.fields.SObject), sobject2) && reaches2(audienceOf(r2), user, setNames)
   ).sort((a, b) => a.developerName.localeCompare(b.developerName));
   const byProfile = candidates.find((r2) => {
     const a = audienceOf(r2);
@@ -120798,8 +120981,8 @@ function tableFor(records, sobject2, user, setNames) {
     entry: {
       developerName: r.developerName,
       sobject: sobject2,
-      type: str21(r.fields.Type),
-      whereSoql: str21(r.fields.WhereSoql).trim() || null,
+      type: str22(r.fields.Type),
+      whereSoql: str22(r.fields.WhereSoql).trim() || null,
       profileIds: /* @__PURE__ */ new Set(),
       profileNames: /* @__PURE__ */ new Set(),
       permissionSets: /* @__PURE__ */ new Set()
@@ -120808,12 +120991,12 @@ function tableFor(records, sobject2, user, setNames) {
   };
 }
 async function accountReach(user, facts, org) {
-  const [rows4, records, assignments] = await Promise.all([
+  const [rows5, records, assignments] = await Promise.all([
     facts.territories,
     facts.dbSchema,
     facts.assignments
   ]);
-  const territories = rows4.filter((r) => str21(rel3(r, "Territory2.Territory2Model.State")) === "Active").map((r) => ({ id: str21(r.Territory2Id), name: str21(rel3(r, "Territory2.Name")) })).sort((a, b) => a.name.localeCompare(b.name));
+  const territories = rows5.filter((r) => str22(rel3(r, "Territory2.Territory2Model.State")) === "Active").map((r) => ({ id: str22(r.Territory2Id), name: str22(rel3(r, "Territory2.Name")) })).sort((a, b) => a.name.localeCompare(b.name));
   if (!territories.length) return null;
   const list2 = inList(territories.slice(0, MAX_REACH_TERRITORIES).map((t) => t.id));
   const ot2a = `FROM ObjectTerritory2Association WHERE SobjectType = 'Account' AND Territory2Id IN (${list2})`;
@@ -120821,7 +121004,7 @@ async function accountReach(user, facts, org) {
   const pati = `FROM ProviderAcctTerritoryInfo WHERE Territory2Id IN (${list2})`;
   const hidden = `${pati} AND IsAvailableOffline = false`;
   const unaligned = `AccountId NOT IN (SELECT ObjectId ${ot2a})`;
-  const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+  const setNames = assignments.flatMap((a) => [str22(rel3(a, "PermissionSet.Label")), str22(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
   const accountTable = tableFor(records, "Account", user, setNames);
   const ot2aTable = tableFor(records, "ObjectTerritory2Association", user, setNames);
   const querier2 = {
@@ -120851,7 +121034,7 @@ async function accountReach(user, facts, org) {
     return acc?.status === "counted" && !acc.lowerBound ? { territory: t.name, records: acc.records } : { territory: t.name, records: null, note: acc?.note ?? "not counted" };
   };
   const names5 = (soql6, field3) => query(soql6, org).then(
-    (rows5) => [...new Set(rows5.map((r) => str21(rel3(r, field3))).filter(Boolean))],
+    (rows6) => [...new Set(rows6.map((r) => str22(rel3(r, field3))).filter(Boolean))],
     () => []
   );
   const [
@@ -121006,7 +121189,7 @@ function checkDbSchema(user, feature, facts) {
         facts.assignments,
         facts.objects
       ]);
-      const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+      const setNames = assignments.flatMap((a) => [str22(rel3(a, "PermissionSet.Label")), str22(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
       const mine = records.filter(
         (r) => r.isActive && r.fields.Type !== "CONFIGURATION" && reaches2(audienceOf(r), user, setNames)
       );
@@ -121021,7 +121204,7 @@ function checkDbSchema(user, feature, facts) {
           skip: true,
           detail: `None of ${feature.title}'s objects are in this org (${absent.join(", ")}).`
         };
-      const synced = new Set(mine.map((r) => str21(r.fields.SObject).toLowerCase()));
+      const synced = new Set(mine.map((r) => str22(r.fields.SObject).toLowerCase()));
       const missing = objects.filter((o) => !synced.has(o.toLowerCase()));
       const primaryMissing = missing.includes(objects[0]);
       return {
@@ -121045,7 +121228,7 @@ function checkActions(user, feature, facts) {
     },
     async () => {
       const [records, assignments] = await Promise.all([facts.actions, facts.assignments]);
-      const setNames = assignments.flatMap((a) => [str21(rel3(a, "PermissionSet.Label")), str21(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
+      const setNames = assignments.flatMap((a) => [str22(rel3(a, "PermissionSet.Label")), str22(rel3(a, "PermissionSet.Name"))]).filter(Boolean);
       const related = records.filter(
         (r) => r.isActive && matchesAny(
           `${r.developerName} ${r.label ?? ""} ${Object.values(r.fields).filter((v) => typeof v === "string").join(" ")}`,
@@ -121152,17 +121335,17 @@ function checkCache(user, facts) {
       uiPath: "Admin Console > Mobile > Metadata Cache"
     },
     async () => {
-      const rows4 = await facts.caches;
-      const active2 = rows4.find((r) => r.Status === "Active");
+      const rows5 = await facts.caches;
+      const active2 = rows5.find((r) => r.Status === "Active");
       if (!user.profile) return { pass: false, detail: "No profile to publish for." };
       if (!active2) {
-        const latest = rows4[0];
+        const latest = rows5[0];
         return {
           pass: false,
-          detail: latest ? `No Active cache for ${user.profile}; the latest is ${str21(latest.Status)}${latest.IntegrationErrorMessage ? ` (${str21(latest.IntegrationErrorMessage)})` : ""}.` : `${user.profile} has never been published.`
+          detail: latest ? `No Active cache for ${user.profile}; the latest is ${str22(latest.Status)}${latest.IntegrationErrorMessage ? ` (${str22(latest.IntegrationErrorMessage)})` : ""}.` : `${user.profile} has never been published.`
         };
       }
-      return { pass: true, detail: `Active since ${str21(active2.LastModifiedDate).slice(0, 10)}.` };
+      return { pass: true, detail: `Active since ${str22(active2.LastModifiedDate).slice(0, 10)}.` };
     }
   );
 }
@@ -121180,25 +121363,25 @@ function checkLastSync(user, facts) {
       uiPath: "Reports > Device Sync Summaries"
     },
     async () => {
-      const rows4 = await facts.syncs;
-      if (!rows4.length)
+      const rows5 = await facts.syncs;
+      if (!rows5.length)
         return { pass: false, detail: "No sync has ever been reported for this user." };
-      const done = rows4.find((r) => r.DownloadEnd);
-      const latest = rows4[0];
+      const done = rows5.find((r) => r.DownloadEnd);
+      const latest = rows5[0];
       if (!done)
         return {
           pass: false,
-          detail: `${plural(rows4.length, "sync")} reported, none finished downloading.`
+          detail: `${plural(rows5.length, "sync")} reported, none finished downloading.`
         };
-      const days = Math.floor((Date.now() - Date.parse(str21(done.DownloadEnd))) / 864e5);
-      const when = str21(done.DownloadEnd).slice(0, 10);
+      const days = Math.floor((Date.now() - Date.parse(str22(done.DownloadEnd))) / 864e5);
+      const when = str22(done.DownloadEnd).slice(0, 10);
       if (days > STALE_SYNC_DAYS)
         return { pass: false, detail: `Last finished sync was ${when} (${days} days ago).` };
-      const inProgress = Date.now() - Date.parse(str21(latest.DownloadStart || latest.CreatedDate)) < 30 * 6e4;
+      const inProgress = Date.now() - Date.parse(str22(latest.DownloadStart || latest.CreatedDate)) < 30 * 6e4;
       const failedSince = latest !== done && !latest.DownloadEnd && !inProgress;
       return {
         pass: !failedSince,
-        detail: failedSince ? `Last finished sync ${when}, but the latest attempt (${str21(latest.CreatedDate).slice(0, 10)}) didn't finish.` : `Last finished sync ${when}.`
+        detail: failedSince ? `Last finished sync ${when}, but the latest attempt (${str22(latest.CreatedDate).slice(0, 10)}) didn't finish.` : `Last finished sync ${when}.`
       };
     }
   );
@@ -121216,17 +121399,17 @@ function toMatch(r) {
     profile: profile ? String(profile) : null
   };
 }
-function chooseUser(term, rows4) {
-  const matches = rows4.map(toMatch);
+function chooseUser(term, rows5) {
+  const matches = rows5.map(toMatch);
   if (matches.length === 0) return { kind: "none" };
   if (matches.length === 1) return { kind: "one", user: matches[0] };
   const t = term.trim().toLowerCase();
-  const exact = rows4.filter((r, i) => {
+  const exact = rows5.filter((r, i) => {
     const m = matches[i];
     return m.id.toLowerCase() === t || m.username.toLowerCase() === t || String(r.Email ?? "").toLowerCase() === t || m.name.toLowerCase() === t;
   });
   if (exact.length === 1) return { kind: "one", user: toMatch(exact[0]) };
-  const active2 = rows4.filter((r) => r.IsActive === true);
+  const active2 = rows5.filter((r) => r.IsActive === true);
   if (active2.length === 1 && exact.length === 0) return { kind: "one", user: toMatch(active2[0]) };
   return { kind: "many", matches: matches.slice(0, MAX_MATCHES2) };
 }
@@ -121237,10 +121420,10 @@ async function findUser(term, run5) {
     return chooseUser(t, await run5(`${select} WHERE Id = ${inList([t])}`));
   }
   const like = t.replace(/[\\'%_]/g, (c) => `\\${c}`);
-  const rows4 = await run5(
+  const rows5 = await run5(
     `${select} WHERE IsActive = true AND (Name LIKE '%${like}%' OR Username LIKE '%${like}%' OR Email LIKE '%${like}%') ORDER BY Name LIMIT 25`
   );
-  if (rows4.length > 0) return chooseUser(t, rows4);
+  if (rows5.length > 0) return chooseUser(t, rows5);
   const inactive = await run5(
     `${select} WHERE IsActive = false AND (Name LIKE '%${like}%' OR Username LIKE '%${like}%' OR Email LIKE '%${like}%') ORDER BY Name LIMIT 25`
   );
@@ -121351,28 +121534,28 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
           ]
         };
       }
-      let message = "# Available Validation Groups\n\n";
-      message += "Use these group names with the `audit_mobile_config` tool:\n\n";
-      message += "| Group ID | Name | Rules |\n";
-      message += "|----------|------|-------|\n";
+      let message2 = "# Available Validation Groups\n\n";
+      message2 += "Use these group names with the `audit_mobile_config` tool:\n\n";
+      message2 += "| Group ID | Name | Rules |\n";
+      message2 += "|----------|------|-------|\n";
       for (const group2 of groups) {
-        message += `| \`${group2.id}\` | ${group2.name} | ${group2.ruleCount} |
+        message2 += `| \`${group2.id}\` | ${group2.name} | ${group2.ruleCount} |
 `;
       }
-      message += "\n## Group Descriptions\n\n";
+      message2 += "\n## Group Descriptions\n\n";
       for (const group2 of groups) {
-        message += `### ${group2.name} (\`${group2.id}\`)
+        message2 += `### ${group2.name} (\`${group2.id}\`)
 `;
-        message += `${group2.description}
+        message2 += `${group2.description}
 
 `;
       }
-      message += "## Usage\n\n";
-      message += "```\n";
-      message += "audit_mobile_config({ group: 'mobile-login-check' })\n";
-      message += "```\n";
+      message2 += "## Usage\n\n";
+      message2 += "```\n";
+      message2 += "audit_mobile_config({ group: 'mobile-login-check' })\n";
+      message2 += "```\n";
       return {
-        content: [{ type: "text", text: message }]
+        content: [{ type: "text", text: message2 }]
       };
     }
   );
@@ -121565,7 +121748,7 @@ This may indicate that the Tooling API column names differ from expected. Use \`
             ]
           };
         }
-        const rows4 = [];
+        const rows5 = [];
         for (const record2 of records) {
           const r = record2;
           const fieldValues = fieldValuesByRecord.get(r.Id) || [];
@@ -121588,9 +121771,9 @@ This may indicate that the Tooling API column names differ from expected. Use \`
               continue;
             }
           }
-          rows4.push(row);
+          rows5.push(row);
         }
-        if (rows4.length === 0) {
+        if (rows5.length === 0) {
           return {
             content: [
               {
@@ -121602,31 +121785,31 @@ No records match filter "${filter}". Total records in org: ${records.length}.`
             ]
           };
         }
-        let message = `# DB Schema Records
+        let message2 = `# DB Schema Records
 
 `;
-        message += `| Name | SObject | Type | Active | SOQL Filter | OneWaySync | Attachments |
+        message2 += `| Name | SObject | Type | Active | SOQL Filter | OneWaySync | Attachments |
 `;
-        message += `|------|---------|------|--------|-------------|------------|-------------|
+        message2 += `|------|---------|------|--------|-------------|------------|-------------|
 `;
         let activeCount = 0;
         let dataCount = 0;
         let configCount = 0;
-        for (const row of rows4) {
+        for (const row of rows5) {
           if (row.active) activeCount++;
           if (row.type === "DATA") dataCount++;
           if (row.type === "CONFIGURATION") configCount++;
           const filterDisplay = row.filter ? row.filter.length > 40 ? row.filter.substring(0, 37) + "..." : row.filter : "";
-          message += `| ${row.name} | ${row.sobject} | ${row.type} | ${row.active ? "Yes" : "No"} | ${filterDisplay} | ${row.oneWaySync ? "Yes" : "No"} | ${row.attachments} |
+          message2 += `| ${row.name} | ${row.sobject} | ${row.type} | ${row.active ? "Yes" : "No"} | ${filterDisplay} | ${row.oneWaySync ? "Yes" : "No"} | ${row.attachments} |
 `;
         }
-        message += `
-**Total:** ${rows4.length} record(s) \u2014 ${activeCount} active, ${rows4.length - activeCount} inactive \u2014 ${dataCount} DATA, ${configCount} CONFIGURATION
+        message2 += `
+**Total:** ${rows5.length} record(s) \u2014 ${activeCount} active, ${rows5.length - activeCount} inactive \u2014 ${dataCount} DATA, ${configCount} CONFIGURATION
 `;
-        message += `
+        message2 += `
 Use \`get_db_schema\` to see full details for a specific record.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -121681,38 +121864,38 @@ No record named "${fullName}". Use \`list_db_schema\` to see all available recor
         );
         const fieldValues = fvMap.get(recordId) || [];
         const assignmentMap = await queryAssignments([recordId], effectiveOrg);
-        let message = `# ${record2.MasterLabel} (\`${record2.DeveloperName}\`)
+        let message2 = `# ${record2.MasterLabel} (\`${record2.DeveloperName}\`)
 
 `;
-        message += `- **Record ID:** ${recordId}
+        message2 += `- **Record ID:** ${recordId}
 `;
-        message += `- **Active:** ${record2.IsActive ? "Yes" : "No"}
+        message2 += `- **Active:** ${record2.IsActive ? "Yes" : "No"}
 `;
-        message += `- **Org-Level:** ${record2.IsOrgLevel ? "Yes" : "No"}
+        message2 += `- **Org-Level:** ${record2.IsOrgLevel ? "Yes" : "No"}
 `;
         if (fvError) {
-          message += `
+          message2 += `
 ## Field Values
 
 Query failed: ${fvError}
 `;
         } else if (fieldValues.length > 0) {
-          message += `
+          message2 += `
 ## Field Values
 
 `;
-          message += `| Field | Value | Data Type | ID |
+          message2 += `| Field | Value | Data Type | ID |
 `;
-          message += `|-------|-------|-----------|----|
+          message2 += `|-------|-------|-----------|----|
 `;
           for (const f of fieldValues) {
             const value4 = extractFieldValue(f);
             const displayValue = value4 !== null && value4 !== void 0 ? String(value4) : "(empty)";
-            message += `| ${f.FieldName} | ${displayValue} | ${f.DataType} | ${f.Id} |
+            message2 += `| ${f.FieldName} | ${displayValue} | ${f.DataType} | ${f.Id} |
 `;
           }
         } else {
-          message += `
+          message2 += `
 ## Field Values
 
 No field values found.
@@ -121720,25 +121903,25 @@ No field values found.
         }
         const assignments = assignmentMap.get(recordId) || [];
         if (assignments.length > 0) {
-          message += `
+          message2 += `
 ## Profile Assignments
 
 `;
           for (const a of assignments) {
-            message += `- ${a.name} (${a.level})
+            message2 += `- ${a.name} (${a.level})
 `;
           }
         } else {
-          message += `
+          message2 += `
 ## Profile Assignments
 
 No profile assignments found.
 `;
         }
-        message += `
+        message2 += `
 Use \`update_db_schema\` to modify this record or \`toggle_db_schema\` to enable/disable it.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -121923,66 +122106,66 @@ ${recordResult.error}`
             "Activation skipped \u2014 fix field value errors first, then use update_db_schema to activate"
           );
         }
-        let message = `# DB Schema Record Created
+        let message2 = `# DB Schema Record Created
 
 `;
-        message += `- **Name:** ${devName}
+        message2 += `- **Name:** ${devName}
 `;
-        message += `- **SObject:** ${objectName}
+        message2 += `- **SObject:** ${objectName}
 `;
-        message += `- **Type:** ${type || "DATA"}
+        message2 += `- **Type:** ${type || "DATA"}
 `;
-        message += `- **Active:** ${shouldActivate && fieldErrors.length === 0}
+        message2 += `- **Active:** ${shouldActivate && fieldErrors.length === 0}
 `;
-        message += `- **Record ID:** ${recordId}
+        message2 += `- **Record ID:** ${recordId}
 `;
-        message += `- **OneWaySync:** ${oneWaySync ?? false}
+        message2 += `- **OneWaySync:** ${oneWaySync ?? false}
 `;
-        if (whereSoql) message += `- **SOQL Filter:** ${whereSoql}
+        if (whereSoql) message2 += `- **SOQL Filter:** ${whereSoql}
 `;
-        if (attachmentsSupport) message += `- **Attachments:** ${attachmentsSupport}
+        if (attachmentsSupport) message2 += `- **Attachments:** ${attachmentsSupport}
 `;
         if (permissionSets && permissionSets.length)
-          message += `- **PermissionSets:** ${permissionSets.join("; ")}
+          message2 += `- **PermissionSets:** ${permissionSets.join("; ")}
 `;
         const totalFields = fieldDefs.length;
         const successFields = totalFields - fieldErrors.length;
-        message += `- **Fields Created:** ${successFields}/${totalFields}
+        message2 += `- **Fields Created:** ${successFields}/${totalFields}
 `;
         if (profiles && profiles.length > 0) {
           const successProfiles = profiles.length - profileErrors.length;
-          message += `- **Profiles Assigned:** ${successProfiles}/${profiles.length}
+          message2 += `- **Profiles Assigned:** ${successProfiles}/${profiles.length}
 `;
         }
         if (fieldErrors.length > 0) {
-          message += `
+          message2 += `
 ## Field Creation Warnings
 
 `;
           for (const err of fieldErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
         if (profileErrors.length > 0) {
-          message += `
+          message2 += `
 ## Profile Assignment Warnings
 
 `;
           for (const err of profileErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
+        message2 += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
 `;
-        message += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
+        message2 += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -122190,16 +122373,16 @@ Cannot safely update without knowing current values.`
               `SELECT Id FROM LifeSciConfigAssignment WHERE LifeSciConfigRecordId = '${recordId}' AND AssignedToId = '${profileId}' AND AssignmentLevel = 'Profile'`,
               effectiveOrg
             ) : null;
-            const rows4 = held?.data?.records ?? [];
+            const rows5 = held?.data?.records ?? [];
             if (!profileId) {
               changes.push(`Profile ${profile}: FAILED \u2014 Profile not found`);
             } else if (!held?.success) {
               changes.push(`Profile ${profile}: FAILED \u2014 ${held?.error}`);
-            } else if (!rows4.length) {
+            } else if (!rows5.length) {
               changes.push(`Profile ${profile}: not assigned`);
             } else {
               let failed2 = "";
-              for (const row of rows4) {
+              for (const row of rows5) {
                 const res = await deleteToolingRecord(
                   "LifeSciConfigAssignment",
                   String(row.Id),
@@ -122227,28 +122410,28 @@ No changes specified. Provide at least one field to update (whereSoql, oneWaySyn
         }
         const hasFailures = changes.some((c) => c.includes("FAILED"));
         const title = hasFailures ? "DB Schema Update \u2014 Errors Occurred" : "DB Schema Record Updated";
-        let message = `# ${title}
+        let message2 = `# ${title}
 
 `;
-        message += `**Record:** ${fullName} (${recordId})
+        message2 += `**Record:** ${fullName} (${recordId})
 
 `;
-        message += `## Changes
+        message2 += `## Changes
 
 `;
         for (const change2 of changes) {
-          message += `- ${change2}
+          message2 += `- ${change2}
 `;
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
+        message2 += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
 `;
-        message += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
+        message2 += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -122329,30 +122512,30 @@ ${updateResult.error}`
             ]
           };
         }
-        let message = `# DB Schema Record ${active2 ? "Enabled" : "Disabled"}
+        let message2 = `# DB Schema Record ${active2 ? "Enabled" : "Disabled"}
 
 `;
-        message += `**Record:** ${fullName}
+        message2 += `**Record:** ${fullName}
 `;
-        message += `**Status:** ${wasActive ? "Active" : "Inactive"} \u2192 ${active2 ? "Active" : "Inactive"}
+        message2 += `**Status:** ${wasActive ? "Active" : "Inactive"} \u2192 ${active2 ? "Active" : "Inactive"}
 `;
         if (!active2) {
-          message += `
+          message2 += `
 ## \u26A0\uFE0F Destructive to Local Mobile Data
 
 `;
-          message += `Disabling a DB Schema record is **not** just a visibility toggle. On each device's next sync, the mobile app runs \`DELETE FROM <table>\` for any object that is no longer in the metadata \u2014 so **all locally cached records for \`${record2.MasterLabel ?? fullName}\` on the iPad are wiped**. Any unsynced offline edits to that object are lost. Re-enabling later re-syncs from the server, but local-only/unsynced data does not come back. Only disable when you intend to remove the object from mobile entirely.
+          message2 += `Disabling a DB Schema record is **not** just a visibility toggle. On each device's next sync, the mobile app runs \`DELETE FROM <table>\` for any object that is no longer in the metadata \u2014 so **all locally cached records for \`${record2.MasterLabel ?? fullName}\` on the iPad are wiped**. Any unsynced offline edits to that object are lost. Re-enabling later re-syncs from the server, but local-only/unsynced data does not come back. Only disable when you intend to remove the object from mobile entirely.
 `;
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
+        message2 += `**Regenerate the mobile metadata cache** for changes to take effect on the iPad app.
 `;
-        message += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
+        message2 += `Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -122454,7 +122637,7 @@ ${fvError}`
           };
         }
         const assignmentsByRecord = await queryAssignments(recordIds, effectiveOrg);
-        const rows4 = [];
+        const rows5 = [];
         for (const record2 of records) {
           const r = record2;
           const recordId = r.Id;
@@ -122466,7 +122649,7 @@ ${fvError}`
           const uiType = getField("Type") || "";
           if (uiType && uiType !== "TAB") continue;
           const assignments = assignmentsByRecord.get(recordId) || [];
-          rows4.push({
+          rows5.push({
             id: recordId,
             name: r.DeveloperName,
             label: r.MasterLabel,
@@ -122476,8 +122659,8 @@ ${fvError}`
             profiles: assignments.map((a) => a.name)
           });
         }
-        rows4.sort((a, b) => (a.tabOrder ?? 999) - (b.tabOrder ?? 999));
-        if (rows4.length === 0) {
+        rows5.sort((a, b) => (a.tabOrder ?? 999) - (b.tabOrder ?? 999));
+        if (rows5.length === 0) {
           return {
             content: [
               {
@@ -122489,25 +122672,25 @@ No Tab-type UI Settings records found (${records.length} total UI records exist 
             ]
           };
         }
-        let message = `# Navigation Tabs (${rows4.length})
+        let message2 = `# Navigation Tabs (${rows5.length})
 
 `;
-        message += `| Name | Label | Tab Name | Tab Order | Active | Profiles |
+        message2 += `| Name | Label | Tab Name | Tab Order | Active | Profiles |
 `;
-        message += `|------|-------|----------|-----------|--------|----------|
+        message2 += `|------|-------|----------|-----------|--------|----------|
 `;
-        for (const row of rows4) {
+        for (const row of rows5) {
           const profiles = row.profiles.length > 0 ? row.profiles.join(", ") : "_(none)_";
-          message += `| \`${row.name}\` | ${row.label} | ${row.tabName || "_(unset)_"} | ${row.tabOrder ?? "_(unset)_"} | ${row.active ? "Yes" : "No"} | ${profiles} |
+          message2 += `| \`${row.name}\` | ${row.label} | ${row.tabName || "_(unset)_"} | ${row.tabOrder ?? "_(unset)_"} | ${row.active ? "Yes" : "No"} | ${profiles} |
 `;
         }
-        message += `
-**Total:** ${rows4.length} tab(s)`;
-        message += `
+        message2 += `
+**Total:** ${rows5.length} tab(s)`;
+        message2 += `
 
 Use \`add_navigation_tab\` to add a new tab, or \`update_admin_setting\` to modify an existing one.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -122667,57 +122850,57 @@ ${recordResult.error}` }
             "Activation skipped \u2014 fix field value errors first, then activate manually via update_admin_setting"
           );
         }
-        let message = `# Navigation Tab Created
+        let message2 = `# Navigation Tab Created
 
 `;
-        message += `- **Developer Name:** \`${developerName}\`
+        message2 += `- **Developer Name:** \`${developerName}\`
 `;
-        message += `- **Label:** ${label2}
+        message2 += `- **Label:** ${label2}
 `;
-        message += `- **Tab Name:** ${tabName}
+        message2 += `- **Tab Name:** ${tabName}
 `;
-        message += `- **Tab Order:** ${tabOrder}
+        message2 += `- **Tab Order:** ${tabOrder}
 `;
-        message += `- **Active:** ${activated}
+        message2 += `- **Active:** ${activated}
 `;
-        message += `- **Record ID:** ${recordId}
+        message2 += `- **Record ID:** ${recordId}
 `;
         if (profiles && profiles.length > 0) {
           const successProfiles = profiles.length - profileErrors.length;
-          message += `- **Profiles Assigned:** ${successProfiles}/${profiles.length}
+          message2 += `- **Profiles Assigned:** ${successProfiles}/${profiles.length}
 `;
         }
         if (fieldErrors.length > 0) {
-          message += `
+          message2 += `
 ## Field Creation Warnings
 
 `;
           for (const err of fieldErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
         if (profileErrors.length > 0) {
-          message += `
+          message2 += `
 ## Profile Assignment Warnings
 
 `;
           for (const err of profileErrors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 ## Next Steps
 
 `;
-        message += `1. Verify the tab appears in **Admin Console > Mobile > UI Settings**.
+        message2 += `1. Verify the tab appears in **Admin Console > Mobile > UI Settings**.
 `;
-        message += `2. **Regenerate the mobile metadata cache** for the tab to appear in the iPad app.
+        message2 += `2. **Regenerate the mobile metadata cache** for the tab to appear in the iPad app.
 `;
-        message += `   Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
+        message2 += `   Use \`generate_mobile_metadata_cache\` with the relevant profile names.`;
         return {
-          content: [{ type: "text", text: message }]
+          content: [{ type: "text", text: message2 }]
         };
       } catch (error2) {
         return {
@@ -123557,8 +123740,8 @@ function buildSlideHtml(title, pngBase64) {
 </body>
 </html>`;
 }
-function escapeHtml(str35) {
-  return str35.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function escapeHtml(str37) {
+  return str37.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function createSlideZipFromDir(zipPath, slideDir, thumbnailPath) {
   return new Promise((resolve4, reject) => {
@@ -123688,22 +123871,22 @@ Alternatively, use the default LibreOffice SVG engine by omitting the \`conversi
           }
         }
       }
-      let message = `# Uploading Presentation: ${presentationName}
+      let message2 = `# Uploading Presentation: ${presentationName}
 
 `;
-      message += `**Format:** ${format.toUpperCase()}
+      message2 += `**Format:** ${format.toUpperCase()}
 `;
-      message += `**Source:** ${resolvedPaths.length === 1 ? resolvedPaths[0] : `${resolvedPaths.length} files`}
+      message2 += `**Source:** ${resolvedPaths.length === 1 ? resolvedPaths[0] : `${resolvedPaths.length} files`}
 
 `;
       if (format === "pdf") {
         const gsInstalled = await checkGhostscriptInstalled();
         if (!gsInstalled) {
-          message += `> **Note:** Ghostscript not found. PDF will be uploaded without rasterization.
+          message2 += `> **Note:** Ghostscript not found. PDF will be uploaded without rasterization.
 `;
-          message += `> The LSC iPad player requires image-based PDFs. If the presentation doesn't render
+          message2 += `> The LSC iPad player requires image-based PDFs. If the presentation doesn't render
 `;
-          message += `> on iPad, install Ghostscript: \`brew install ghostscript\`
+          message2 += `> on iPad, install Ghostscript: \`brew install ghostscript\`
 
 `;
         }
@@ -123713,17 +123896,17 @@ Alternatively, use the default LibreOffice SVG engine by omitting the \`conversi
         pdf: "Rasterizing PDF for iPad compatibility",
         "html-zip": "Validating HTML ZIP files"
       };
-      message += `## Step 1: ${formatLabels[format]}...
+      message2 += `## Step 1: ${formatLabels[format]}...
 
 `;
       if (format === "pptx") {
-        message += `**Engine:** ${engine === "pandoc" ? "Pandoc reveal.js" : "LibreOffice Impress HTML Export"}
+        message2 += `**Engine:** ${engine === "pandoc" ? "Pandoc reveal.js" : "LibreOffice Impress HTML Export"}
 
 `;
       }
       const prepResult = await preparePresentation(resolvedPaths, format, presentationName, engine);
       if (!prepResult.success) {
-        let failMsg = message + `**Preparation failed:** ${prepResult.error}`;
+        let failMsg = message2 + `**Preparation failed:** ${prepResult.error}`;
         if (prepResult.diagnostics) {
           failMsg += `
 
@@ -123736,11 +123919,11 @@ ${prepResult.diagnostics}
           content: [{ type: "text", text: failMsg }]
         };
       }
-      message += `Prepared ${prepResult.pages.length} page(s) for upload.
+      message2 += `Prepared ${prepResult.pages.length} page(s) for upload.
 
 `;
       if (prepResult.diagnostics) {
-        message += `<details><summary>Conversion diagnostics</summary>
+        message2 += `<details><summary>Conversion diagnostics</summary>
 
 \`\`\`
 ${prepResult.diagnostics}
@@ -123750,7 +123933,7 @@ ${prepResult.diagnostics}
 
 `;
       }
-      message += `## Step 2: Uploading to Salesforce...
+      message2 += `## Step 2: Uploading to Salesforce...
 
 `;
       const uploadedPages = [];
@@ -123769,28 +123952,28 @@ ${prepResult.diagnostics}
             contentDocumentId: uploadResult.data.contentDocumentId,
             name: page.name
           });
-          message += `- Page ${page.pageNumber} (${page.name}): uploaded (ContentVersion: ${uploadResult.data.id})
+          message2 += `- Page ${page.pageNumber} (${page.name}): uploaded (ContentVersion: ${uploadResult.data.id})
 `;
         } else {
           uploadErrors.push(`Page ${page.pageNumber}: ${uploadResult.error}`);
-          message += `- Page ${page.pageNumber} (${page.name}): **FAILED** \u2014 ${uploadResult.error}
+          message2 += `- Page ${page.pageNumber} (${page.name}): **FAILED** \u2014 ${uploadResult.error}
 `;
         }
       }
-      message += "\n";
+      message2 += "\n";
       if (uploadErrors.length > 0 && uploadedPages.length === 0) {
-        message += `## Upload Failed
+        message2 += `## Upload Failed
 
 All page uploads failed. Check org authentication and file permissions.
 `;
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       }
       if (uploadErrors.length > 0) {
-        message += `**Warning:** ${uploadErrors.length} page(s) failed to upload. The presentation will be created with ${uploadedPages.length} page(s).
+        message2 += `**Warning:** ${uploadErrors.length} page(s) failed to upload. The presentation will be created with ${uploadedPages.length} page(s).
 
 `;
       }
-      message += `## Step 3: Creating presentation record...
+      message2 += `## Step 3: Creating presentation record...
 
 `;
       const contentTypeMap = {
@@ -123819,20 +124002,20 @@ All page uploads failed. Check org authentication and file permissions.
         effectiveOrg
       );
       if (!bulkResult.success) {
-        message += `**Presentation creation failed:** ${bulkResult.error}
+        message2 += `**Presentation creation failed:** ${bulkResult.error}
 
 `;
         if (bulkResult.rawOutput) {
-          message += `**Raw API response:**
+          message2 += `**Raw API response:**
 \`\`\`json
 ${bulkResult.rawOutput}
 \`\`\`
 
 `;
         }
-        message += `The ${uploadedPages.length} file(s) were uploaded successfully as ContentVersion records. You can create the presentation manually in Admin Console > Intelligent Content > Presentations.
+        message2 += `The ${uploadedPages.length} file(s) were uploaded successfully as ContentVersion records. You can create the presentation manually in Admin Console > Intelligent Content > Presentations.
 `;
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       }
       const presData = bulkResult.data;
       const jobId = presData?.jobId || "unknown";
@@ -123840,56 +124023,56 @@ ${bulkResult.rawOutput}
       if (isSuccess === false) {
         const apiMessage = presData?.message || "Unknown error";
         const errors = presData?.errors || [];
-        message += `**Presentation creation failed:** ${apiMessage}
+        message2 += `**Presentation creation failed:** ${apiMessage}
 `;
         if (errors.length > 0) {
-          message += `
+          message2 += `
 **Errors:**
 `;
           for (const err of errors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        message += `
+        message2 += `
 The ${uploadedPages.length} file(s) were uploaded successfully as ContentVersion records. You can create the presentation manually in Admin Console > Intelligent Content > Presentations.
 `;
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       }
-      message += `Presentation job submitted successfully!
+      message2 += `Presentation job submitted successfully!
 
 `;
-      message += `| Field | Value |
+      message2 += `| Field | Value |
 `;
-      message += `|-------|-------|
+      message2 += `|-------|-------|
 `;
-      message += `| Job ID | ${jobId} |
+      message2 += `| Job ID | ${jobId} |
 `;
-      message += `| Name | ${presentationName} |
+      message2 += `| Name | ${presentationName} |
 `;
-      message += `| Format | ${format.toUpperCase()} |
+      message2 += `| Format | ${format.toUpperCase()} |
 `;
-      message += `| Content Type | ${contentTypeMap[format]} |
+      message2 += `| Content Type | ${contentTypeMap[format]} |
 `;
-      message += `| Pages | ${uploadedPages.length} |
+      message2 += `| Pages | ${uploadedPages.length} |
 `;
-      if (presentationId) message += `| External ID | ${presentationId} |
+      if (presentationId) message2 += `| External ID | ${presentationId} |
 `;
-      if (activationDate) message += `| Activation Date | ${activationDate} |
+      if (activationDate) message2 += `| Activation Date | ${activationDate} |
 `;
-      if (deactivationDate) message += `| Deactivation Date | ${deactivationDate} |
+      if (deactivationDate) message2 += `| Deactivation Date | ${deactivationDate} |
 `;
-      message += "\n";
-      message += `## Next Steps
+      message2 += "\n";
+      message2 += `## Next Steps
 
 `;
-      message += `1. **Distribute to territories:** Use \`distribute_presentation\` with the presentation ID above, or go to Admin Console > Intelligent Content > Presentations > Distribution
+      message2 += `1. **Distribute to territories:** Use \`distribute_presentation\` with the presentation ID above, or go to Admin Console > Intelligent Content > Presentations > Distribution
 `;
-      message += `2. **Activate:** The presentation is created as inactive. Set \`Status\` to \`Active\` using \`update_record\` when ready for reps. (Note: the field is \`Status\`, NOT \`IsActive\`.)
+      message2 += `2. **Activate:** The presentation is created as inactive. Set \`Status\` to \`Active\` using \`update_record\` when ready for reps. (Note: the field is \`Status\`, NOT \`IsActive\`.)
 `;
-      message += `3. **Assign products/messages:** Edit the presentation to assign products to pages.
+      message2 += `3. **Assign products/messages:** Edit the presentation to assign products to pages.
 `;
-      message += `4. **Regenerate mobile cache:** Use \`generate_mobile_metadata_cache\` for affected profiles.
+      message2 += `4. **Regenerate mobile cache:** Use \`generate_mobile_metadata_cache\` for affected profiles.
 `;
       if (prepResult.outputDir) {
         try {
@@ -123898,7 +124081,7 @@ The ${uploadedPages.length} file(s) were uploaded successfully as ContentVersion
         } catch {
         }
       }
-      return { content: [{ type: "text", text: message }] };
+      return { content: [{ type: "text", text: message2 }] };
     }
   );
   server2.tool(
@@ -123959,7 +124142,7 @@ ${instructions.command}
           ]
         };
       }
-      let message = `# Distribute Presentation to Territories
+      let message2 = `# Distribute Presentation to Territories
 
 `;
       let resolvedPresentationId = presentationId;
@@ -123986,7 +124169,7 @@ Use \`run_soql\` to search: \`SELECT Id, Name FROM Presentation ORDER BY Name\``
         }
         resolvedPresentationId = lookupResult.data.records[0].Id;
         resolvedPresentationName = lookupResult.data.records[0].Name;
-        message += `Resolved presentation: **${resolvedPresentationName}** (${resolvedPresentationId})
+        message2 += `Resolved presentation: **${resolvedPresentationName}** (${resolvedPresentationId})
 
 `;
       }
@@ -124027,7 +124210,7 @@ Ensure the territory IDs are valid Territory2 record IDs.`
       }
       const unknownIds = territoryIds.filter((tid) => !territoryToGroup.has(tid));
       if (unknownIds.length > 0) {
-        message += `**Warning:** No ${groupType} group found for ${unknownIds.length} territory ID(s): ${unknownIds.map((tid) => nameMap.get(tid) || tid).join(", ")}
+        message2 += `**Warning:** No ${groupType} group found for ${unknownIds.length} territory ID(s): ${unknownIds.map((tid) => nameMap.get(tid) || tid).join(", ")}
 
 `;
       }
@@ -124036,14 +124219,14 @@ Ensure the territory IDs are valid Territory2 record IDs.`
           content: [
             {
               type: "text",
-              text: `${message}# No Valid Territory Groups
+              text: `${message2}# No Valid Territory Groups
 
 No ${groupType} groups found for any of the provided territory IDs.`
             }
           ]
         };
       }
-      message += `Found **${territoryToGroup.size}** territory group(s) (type: ${groupType}).
+      message2 += `Found **${territoryToGroup.size}** territory group(s) (type: ${groupType}).
 
 `;
       const existingShareResult = await runSoqlQuery(
@@ -124064,16 +124247,16 @@ No ${groupType} groups found for any of the provided territory IDs.`
       }
       const skipped = territoryToGroup.size - toCreate.length;
       if (skipped > 0) {
-        message += `Skipping **${skipped}** territory/territories already distributed.
+        message2 += `Skipping **${skipped}** territory/territories already distributed.
 
 `;
       }
       if (toCreate.length === 0) {
-        message += `## Already Distributed
+        message2 += `## Already Distributed
 
 All ${territoryToGroup.size} territories already have share records. No changes made.
 `;
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       }
       const pageResult = await runSoqlQuery(
         `SELECT Id FROM PresentationPage WHERE Id IN (SELECT PresentationPageId FROM PresentationLinkedPage WHERE PresentationId = '${resolvedPresentationId}')`,
@@ -124085,11 +124268,11 @@ All ${territoryToGroup.size} territories already have share records. No changes 
           pageIds.push(rec.Id);
         }
       }
-      message += `## Creating ${toCreate.length} Distribution Record(s)...
+      message2 += `## Creating ${toCreate.length} Distribution Record(s)...
 
 `;
       if (pageIds.length > 0) {
-        message += `Found **${pageIds.length}** page(s) \u2014 will also create page-level sharing.
+        message2 += `Found **${pageIds.length}** page(s) \u2014 will also create page-level sharing.
 
 `;
       }
@@ -124136,44 +124319,44 @@ All ${territoryToGroup.size} territories already have share records. No changes 
           }
         }
       }
-      message += `## Summary
+      message2 += `## Summary
 
 `;
-      message += `| Metric | Count |
+      message2 += `| Metric | Count |
 `;
-      message += `|--------|-------|
+      message2 += `|--------|-------|
 `;
-      message += `| Presentation shares created | ${created} |
+      message2 += `| Presentation shares created | ${created} |
 `;
-      message += `| Page shares created | ${pageSharesCreated} |
+      message2 += `| Page shares created | ${pageSharesCreated} |
 `;
-      message += `| Skipped (already distributed) | ${skipped} |
+      message2 += `| Skipped (already distributed) | ${skipped} |
 `;
-      message += `| Errors | ${errors.length} |
+      message2 += `| Errors | ${errors.length} |
 `;
-      message += `| Total territories | ${territoryToGroup.size} |
+      message2 += `| Total territories | ${territoryToGroup.size} |
 `;
-      message += "\n";
+      message2 += "\n";
       if (errors.length > 0) {
-        message += `### Errors
+        message2 += `### Errors
 
 `;
         for (const err of errors) {
-          message += `- ${err}
+          message2 += `- ${err}
 `;
         }
-        message += "\n";
+        message2 += "\n";
       }
       if (created > 0) {
-        message += `## Next Steps
+        message2 += `## Next Steps
 
 `;
-        message += `1. **Activate** the presentation if not already active.
+        message2 += `1. **Activate** the presentation if not already active.
 `;
-        message += `2. **Regenerate mobile cache** for affected profiles: \`generate_mobile_metadata_cache\`
+        message2 += `2. **Regenerate mobile cache** for affected profiles: \`generate_mobile_metadata_cache\`
 `;
       }
-      return { content: [{ type: "text", text: message }] };
+      return { content: [{ type: "text", text: message2 }] };
     }
   );
   server2.tool(
@@ -124252,7 +124435,7 @@ ${instructions.command}
           ]
         };
       }
-      let message = `# Assign Presentation Content
+      let message2 = `# Assign Presentation Content
 
 `;
       let resolvedPresentationId = presentationId;
@@ -124279,7 +124462,7 @@ Use \`run_soql\` to search: \`SELECT Id, Name FROM Presentation ORDER BY Name\``
         }
         resolvedPresentationId = lookupResult.data.records[0].Id;
         resolvedPresentationName = lookupResult.data.records[0].Name;
-        message += `Resolved presentation: **${resolvedPresentationName}** (${resolvedPresentationId})
+        message2 += `Resolved presentation: **${resolvedPresentationName}** (${resolvedPresentationId})
 
 `;
       }
@@ -124317,7 +124500,7 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
           };
         }
         if (pages.length > 0) {
-          message += `Found **${pages.length}** page(s) in the presentation.
+          message2 += `Found **${pages.length}** page(s) in the presentation.
 
 `;
         }
@@ -124328,7 +124511,7 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
       let productsSkipped = 0;
       const errors = [];
       if (hasTopics) {
-        message += `## Topics
+        message2 += `## Topics
 
 `;
         const allTopicIds = [];
@@ -124392,9 +124575,9 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
               errors.push(`Topic ${topic.name}: ${result2.error}`);
             }
           }
-          message += `- Assigned: ${topicsAssigned}
+          message2 += `- Assigned: ${topicsAssigned}
 `;
-          message += `- Skipped (already assigned): ${topicsSkipped}
+          message2 += `- Skipped (already assigned): ${topicsSkipped}
 
 `;
         }
@@ -124406,7 +124589,7 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
           effectiveOrg
         );
         if (productLookup.success && productLookup.data && productLookup.data.records.length > 0) {
-          message += `## Auto-Detected Products
+          message2 += `## Auto-Detected Products
 
 `;
           const pageIds = pages.map((p) => `'${p.Id}'`).join(",");
@@ -124448,15 +124631,15 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
                 errors.push(`Auto-product "${prodName}" \u2192 page "${p.Name}": ${result2.error}`);
               }
             }
-            message += `- **${prodName}** (${prodId}): assigned to ${assigned} page(s), skipped ${skipped}
+            message2 += `- **${prodName}** (${prodId}): assigned to ${assigned} page(s), skipped ${skipped}
 `;
           }
-          message += `
+          message2 += `
 `;
         }
       }
       if (hasProducts) {
-        message += `## Products
+        message2 += `## Products
 
 `;
         const pageByNumber = /* @__PURE__ */ new Map();
@@ -124550,54 +124733,54 @@ Presentation "${resolvedPresentationName || resolvedPresentationId}" has no link
             );
           }
         }
-        message += `- Assigned: ${productsAssigned}
+        message2 += `- Assigned: ${productsAssigned}
 `;
-        message += `- Skipped (already assigned): ${productsSkipped}
+        message2 += `- Skipped (already assigned): ${productsSkipped}
 
 `;
       }
-      message += `## Summary
+      message2 += `## Summary
 
 `;
-      message += `| Metric | Count |
+      message2 += `| Metric | Count |
 `;
-      message += `|--------|-------|
+      message2 += `|--------|-------|
 `;
       if (hasTopics) {
-        message += `| Topics assigned | ${topicsAssigned} |
+        message2 += `| Topics assigned | ${topicsAssigned} |
 `;
-        message += `| Topics skipped | ${topicsSkipped} |
+        message2 += `| Topics skipped | ${topicsSkipped} |
 `;
       }
       if (hasProducts) {
-        message += `| Products assigned | ${productsAssigned} |
+        message2 += `| Products assigned | ${productsAssigned} |
 `;
-        message += `| Products skipped | ${productsSkipped} |
+        message2 += `| Products skipped | ${productsSkipped} |
 `;
       }
-      message += `| Errors | ${errors.length} |
+      message2 += `| Errors | ${errors.length} |
 `;
-      message += "\n";
+      message2 += "\n";
       if (errors.length > 0) {
-        message += `### Errors
+        message2 += `### Errors
 
 `;
         for (const err of errors) {
-          message += `- ${err}
+          message2 += `- ${err}
 `;
         }
-        message += "\n";
+        message2 += "\n";
       }
       if (topicsAssigned > 0 || productsAssigned > 0) {
-        message += `## Next Steps
+        message2 += `## Next Steps
 
 `;
-        message += `1. **Verify** assignments in Admin Console > Intelligent Content > Presentations
+        message2 += `1. **Verify** assignments in Admin Console > Intelligent Content > Presentations
 `;
-        message += `2. **Regenerate mobile cache** if needed: \`generate_mobile_metadata_cache\`
+        message2 += `2. **Regenerate mobile cache** if needed: \`generate_mobile_metadata_cache\`
 `;
       }
-      return { content: [{ type: "text", text: message }] };
+      return { content: [{ type: "text", text: message2 }] };
     }
   );
 }
@@ -125032,10 +125215,10 @@ ${srcOnlyDetail}`;
 ${tgtOnlyDetail}`;
           }
         }
-        let message = `# Org Diff: ${sourceOrg} \u2194 ${targetOrg}
+        let message2 = `# Org Diff: ${sourceOrg} \u2194 ${targetOrg}
 
 `;
-        message += `**Scope:** ${effectiveScope}
+        message2 += `**Scope:** ${effectiveScope}
 
 `;
         const totalDifferences = summary.reduce(
@@ -125043,66 +125226,66 @@ ${tgtOnlyDetail}`;
           0
         );
         if (totalDifferences === 0) {
-          message += `**\u2705 No differences found** across all checked categories.
+          message2 += `**\u2705 No differences found** across all checked categories.
 
 `;
         } else {
-          message += `**\u26A0\uFE0F ${totalDifferences} difference(s) found.**
+          message2 += `**\u26A0\uFE0F ${totalDifferences} difference(s) found.**
 
 `;
         }
-        message += `## Summary
+        message2 += `## Summary
 
 `;
-        message += `| Category | Matches | Differences | Only in ${sourceOrg} | Only in ${targetOrg} |
+        message2 += `| Category | Matches | Differences | Only in ${sourceOrg} | Only in ${targetOrg} |
 `;
-        message += `|----------|---------|-------------|----------------------|----------------------|
+        message2 += `|----------|---------|-------------|----------------------|----------------------|
 `;
         for (const s11 of summary) {
-          message += `| ${s11.category} | ${s11.matches} | ${s11.differences} | ${s11.onlyInSource} | ${s11.onlyInTarget} |
+          message2 += `| ${s11.category} | ${s11.matches} | ${s11.differences} | ${s11.onlyInSource} | ${s11.onlyInTarget} |
 `;
         }
-        message += "\n";
+        message2 += "\n";
         if (detailSections) {
-          message += `## Differences (Field-by-Field)
+          message2 += `## Differences (Field-by-Field)
 
 `;
-          message += detailSections;
+          message2 += detailSections;
         }
         if (onlyInSourceSection) {
-          message += `## Only in ${sourceOrg}
+          message2 += `## Only in ${sourceOrg}
 
 `;
-          message += onlyInSourceSection;
+          message2 += onlyInSourceSection;
         }
         if (onlyInTargetSection) {
-          message += `## Only in ${targetOrg}
+          message2 += `## Only in ${targetOrg}
 
 `;
-          message += onlyInTargetSection;
+          message2 += onlyInTargetSection;
         }
         if (totalDifferences > 0) {
-          message += `## Recommended Actions
+          message2 += `## Recommended Actions
 
 `;
-          message += `Review each difference above and decide which org has the correct configuration. To align:
+          message2 += `Review each difference above and decide which org has the correct configuration. To align:
 
 `;
-          message += `- **Trigger Handlers:** \`toggle_trigger_handler({ handlerName: "...", active: true/false, targetOrg: "..." })\`
+          message2 += `- **Trigger Handlers:** \`toggle_trigger_handler({ handlerName: "...", active: true/false, targetOrg: "..." })\`
 `;
-          message += `- **Admin Settings:** \`update_admin_setting({ recordName: "...", fields: {...}, targetOrg: "..." })\`
+          message2 += `- **Admin Settings:** \`update_admin_setting({ recordName: "...", fields: {...}, targetOrg: "..." })\`
 `;
-          message += `- **DB Schema:** \`update_db_schema({ recordName: "...", fields: {...}, targetOrg: "..." })\`
+          message2 += `- **DB Schema:** \`update_db_schema({ recordName: "...", fields: {...}, targetOrg: "..." })\`
 `;
-          message += `- **Actions:** \`update_lsc_action({ id: "...", fields: {...}, targetOrg: "..." })\`
+          message2 += `- **Actions:** \`update_lsc_action({ id: "...", fields: {...}, targetOrg: "..." })\`
 `;
-          message += `- **Missing records:** Use the corresponding \`create_*\` tool to add the record to the org where it's missing
+          message2 += `- **Missing records:** Use the corresponding \`create_*\` tool to add the record to the org where it's missing
 
 `;
-          message += `Re-run \`diff_orgs\` after making changes to verify alignment.
+          message2 += `Re-run \`diff_orgs\` after making changes to verify alignment.
 `;
         }
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       } catch (error2) {
         return {
           content: [
@@ -125206,15 +125389,15 @@ function register13(server2) {
 ${result2.error}` }] };
         }
         const records = result2.data?.records || [];
-        let message = `${title}
+        let message2 = `${title}
 
 `;
         if (records.length === 0) {
-          message += "No users found matching the criteria.\n";
-          return { content: [{ type: "text", text: message }] };
+          message2 += "No users found matching the criteria.\n";
+          return { content: [{ type: "text", text: message2 }] };
         }
         if (filterBy === "permission-set") {
-          message += `| Name | Username | Profile | Permission Set |
+          message2 += `| Name | Username | Profile | Permission Set |
 |------|----------|---------|----------------|
 `;
           for (const record2 of records) {
@@ -125222,11 +125405,11 @@ ${result2.error}` }] };
             const assignee = rec.Assignee;
             const profile = assignee?.Profile;
             const ps = rec.PermissionSet;
-            message += `| ${assignee?.Name || "-"} | ${assignee?.Username || "-"} | ${profile?.Name || "-"} | ${ps?.Label || "-"} |
+            message2 += `| ${assignee?.Name || "-"} | ${assignee?.Username || "-"} | ${profile?.Name || "-"} | ${ps?.Label || "-"} |
 `;
           }
         } else if (filterBy === "territory") {
-          message += `| Name | Username | Profile | Territory | Role |
+          message2 += `| Name | Username | Profile | Territory | Role |
 |------|----------|---------|-----------|------|
 `;
           for (const record2 of records) {
@@ -125234,25 +125417,25 @@ ${result2.error}` }] };
             const user = rec.User;
             const profile = user?.Profile;
             const t2 = rec.Territory2;
-            message += `| ${user?.Name || "-"} | ${user?.Username || "-"} | ${profile?.Name || "-"} | ${t2?.Name || "-"} | ${rec.RoleInTerritory2 || "-"} |
+            message2 += `| ${user?.Name || "-"} | ${user?.Username || "-"} | ${profile?.Name || "-"} | ${t2?.Name || "-"} | ${rec.RoleInTerritory2 || "-"} |
 `;
           }
         } else {
-          message += `| Name | Username | Profile | Role |
+          message2 += `| Name | Username | Profile | Role |
 |------|----------|---------|------|
 `;
           for (const record2 of records) {
             const rec = record2;
             const profile = rec.Profile;
             const role = rec.UserRole;
-            message += `| ${rec.Name} | ${rec.Username} | ${profile?.Name || "-"} | ${role?.Name || "-"} |
+            message2 += `| ${rec.Name} | ${rec.Username} | ${profile?.Name || "-"} | ${role?.Name || "-"} |
 `;
           }
         }
-        message += `
+        message2 += `
 **Total:** ${records.length} user(s)
 `;
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       } catch (error2) {
         return {
           content: [
@@ -125285,15 +125468,15 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
         };
       }
       try {
-        let message = "# LSC Permission Sets & Licenses\n\n";
-        message += "## Permission Sets\n\n";
+        let message2 = "# LSC Permission Sets & Licenses\n\n";
+        message2 += "## Permission Sets\n\n";
         const psFilter = includeAllNamespaces ? "IsOwnedByProfile = false" : "(NamespacePrefix IN ('lsc4ce', 'HealthCloudGA') OR Label LIKE '%Life Science%' OR Label LIKE '%Sample%' OR Label LIKE '%CLM%' OR Label LIKE '%Health Cloud%' OR Label LIKE '%Industry Sales%') AND IsOwnedByProfile = false";
         const psQuery = `SELECT Id, Name, Label, NamespacePrefix FROM PermissionSet WHERE ${psFilter} ORDER BY Label LIMIT 200`;
         const psResult = await runSoqlQuery(psQuery, effectiveOrg);
         if (psResult.success && psResult.data?.records) {
           const records = psResult.data.records;
           if (records.length === 0) {
-            message += "No matching permission sets found.\n\n";
+            message2 += "No matching permission sets found.\n\n";
           } else {
             const psIds = records.map((r) => `'${r.Id}'`).join(",");
             const countQuery2 = `SELECT PermissionSetId, COUNT(Id) cnt FROM PermissionSetAssignment WHERE PermissionSetId IN (${psIds}) GROUP BY PermissionSetId`;
@@ -125305,35 +125488,35 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
                 counts2.set(String(r.PermissionSetId), Number(r.cnt) || 0);
               }
             }
-            message += `| Label | API Name | Namespace | Assignments |
+            message2 += `| Label | API Name | Namespace | Assignments |
 |-------|----------|-----------|-------------|
 `;
             for (const record2 of records) {
               const rec = record2;
               const count3 = counts2.get(String(rec.Id)) || 0;
-              message += `| ${rec.Label} | ${rec.Name} | ${rec.NamespacePrefix || "-"} | ${count3} |
+              message2 += `| ${rec.Label} | ${rec.Name} | ${rec.NamespacePrefix || "-"} | ${count3} |
 `;
             }
-            message += `
+            message2 += `
 **Total:** ${records.length} permission set(s)
 
 `;
           }
         } else {
-          message += `Error: ${psResult.error}
+          message2 += `Error: ${psResult.error}
 
 `;
         }
-        message += "## Permission Set Licenses (PSL Capacity)\n\n";
+        message2 += "## Permission Set Licenses (PSL Capacity)\n\n";
         const pslFilter = includeAllNamespaces ? "TotalLicenses > 0" : "(DeveloperName LIKE '%LifeScience%' OR DeveloperName LIKE '%HealthCloud%' OR DeveloperName LIKE '%IndustrySales%' OR DeveloperName LIKE '%CLM%' OR DeveloperName LIKE '%SampleManagement%') AND TotalLicenses > 0";
         const pslQuery = `SELECT DeveloperName, MasterLabel, TotalLicenses, UsedLicenses FROM PermissionSetLicense WHERE ${pslFilter} ORDER BY MasterLabel`;
         const pslResult = await runSoqlQuery(pslQuery, effectiveOrg);
         if (pslResult.success && pslResult.data?.records) {
           const records = pslResult.data.records;
           if (records.length === 0) {
-            message += "No matching PSLs found.\n\n";
+            message2 += "No matching PSLs found.\n\n";
           } else {
-            message += `| PSL | Total | Used | Available | Utilization |
+            message2 += `| PSL | Total | Used | Available | Utilization |
 |-----|-------|------|-----------|-------------|
 `;
             for (const record2 of records) {
@@ -125343,17 +125526,17 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
               const available = total - used2;
               const utilization = total > 0 ? Math.round(used2 / total * 100) : 0;
               const status = available === 0 ? " **FULL**" : available < 5 ? " *Low*" : "";
-              message += `| ${rec.MasterLabel} | ${total} | ${used2} | ${available}${status} | ${utilization}% |
+              message2 += `| ${rec.MasterLabel} | ${total} | ${used2} | ${available}${status} | ${utilization}% |
 `;
             }
-            message += "\n";
+            message2 += "\n";
           }
         } else {
-          message += `Error: ${pslResult.error}
+          message2 += `Error: ${pslResult.error}
 
 `;
         }
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       } catch (error2) {
         return {
           content: [
@@ -125457,17 +125640,17 @@ The following usernames were not found or are inactive: ${notFound.join(", ")}`
           }
         }
         const toAssign = resolvedIds.filter((id2) => !alreadyAssigned.has(id2));
-        let message = `# Assign Permission Set: ${psLabel}
+        let message2 = `# Assign Permission Set: ${psLabel}
 
 `;
         if (alreadyAssigned.size > 0) {
-          message += `**Skipped** ${alreadyAssigned.size} user(s) who already have this permission set.
+          message2 += `**Skipped** ${alreadyAssigned.size} user(s) who already have this permission set.
 
 `;
         }
         if (toAssign.length === 0) {
-          message += "All specified users already have this permission set. No changes made.\n";
-          return { content: [{ type: "text", text: message }] };
+          message2 += "All specified users already have this permission set. No changes made.\n";
+          return { content: [{ type: "text", text: message2 }] };
         }
         const results = [];
         const errors = [];
@@ -125487,20 +125670,20 @@ The following usernames were not found or are inactive: ${notFound.join(", ")}`
           }
         }
         if (results.length > 0) {
-          message += `**Assigned** "${psLabel}" to ${results.length} user(s).
+          message2 += `**Assigned** "${psLabel}" to ${results.length} user(s).
 
 `;
         }
         if (errors.length > 0) {
-          message += `**Failed** for ${errors.length} user(s):
+          message2 += `**Failed** for ${errors.length} user(s):
 `;
           for (const err of errors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
-          message += "\nCommon causes: missing required PSL, user already has the assignment via a group, or insufficient permissions.\n";
+          message2 += "\nCommon causes: missing required PSL, user already has the assignment via a group, or insufficient permissions.\n";
         }
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       } catch (error2) {
         return {
           content: [
@@ -125592,7 +125775,7 @@ None of the specified users have "${psLabel}" assigned. No changes made.`
             ]
           };
         }
-        let message = `# Unassign Permission Set: ${psLabel}
+        let message2 = `# Unassign Permission Set: ${psLabel}
 
 `;
         const results = [];
@@ -125612,19 +125795,19 @@ None of the specified users have "${psLabel}" assigned. No changes made.`
           }
         }
         if (results.length > 0) {
-          message += `**Removed** "${psLabel}" from ${results.length} user(s): ${results.join(", ")}
+          message2 += `**Removed** "${psLabel}" from ${results.length} user(s): ${results.join(", ")}
 
 `;
         }
         if (errors.length > 0) {
-          message += `**Failed** for ${errors.length} user(s):
+          message2 += `**Failed** for ${errors.length} user(s):
 `;
           for (const err of errors) {
-            message += `- ${err}
+            message2 += `- ${err}
 `;
           }
         }
-        return { content: [{ type: "text", text: message }] };
+        return { content: [{ type: "text", text: message2 }] };
       } catch (error2) {
         return {
           content: [
@@ -126114,7 +126297,7 @@ function assignmentKey(a) {
 function recordKey(kind, developerName) {
   return `${kind === "triggerHandler" ? "th" : "record"}:${developerName.toLowerCase()}`;
 }
-function flattenSnapshot(snapshot4) {
+function flattenSnapshot(snapshot5) {
   const map = /* @__PURE__ */ new Map();
   const addRecords = (recs, fallbackCategory) => {
     for (const r of recs || []) {
@@ -126131,10 +126314,10 @@ function flattenSnapshot(snapshot4) {
       });
     }
   };
-  addRecords(snapshot4.adminSettings, "");
-  addRecords(snapshot4.dbSchema, "DbSchema");
-  addRecords(snapshot4.actions, "");
-  for (const h of snapshot4.triggerHandlers || []) {
+  addRecords(snapshot5.adminSettings, "");
+  addRecords(snapshot5.dbSchema, "DbSchema");
+  addRecords(snapshot5.actions, "");
+  for (const h of snapshot5.triggerHandlers || []) {
     map.set(recordKey("triggerHandler", h.developerName), {
       kind: "triggerHandler",
       category: "TriggerHandler",
@@ -126657,11 +126840,11 @@ async function writeExport(filename, data2) {
   return p;
 }
 async function backupTarget(targetOrg, categories) {
-  const snapshot4 = await collectConfig(targetOrg, categories);
+  const snapshot5 = await collectConfig(targetOrg, categories);
   const safeOrg = targetOrg.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const filename = `backup-${safeOrg}-${fileStamp(snapshot4.exportedAt)}.json`;
-  const p = await writeExport(filename, snapshot4);
-  return { path: p, snapshot: snapshot4 };
+  const filename = `backup-${safeOrg}-${fileStamp(snapshot5.exportedAt)}.json`;
+  const p = await writeExport(filename, snapshot5);
+  return { path: p, snapshot: snapshot5 };
 }
 
 // src/server/import-ui-server.ts
@@ -127081,8 +127264,8 @@ Please connect to a Salesforce org first.`
         "db_schema",
         "actions"
       ];
-      const snapshot4 = await collectConfig(effectiveOrg, exportCategories);
-      const json2 = JSON.stringify(snapshot4, null, 2);
+      const snapshot5 = await collectConfig(effectiveOrg, exportCategories);
+      const json2 = JSON.stringify(snapshot5, null, 2);
       return {
         content: [
           {
@@ -127090,8 +127273,8 @@ Please connect to a Salesforce org first.`
             text: `# LSC Configuration Export
 
 **Org:** ${effectiveOrg}
-**Exported:** ${snapshot4.exportedAt}
-**Format:** v${snapshot4.version}
+**Exported:** ${snapshot5.exportedAt}
+**Format:** v${snapshot5.version}
 **Categories:** ${exportCategories.join(", ")}
 
 \`\`\`json
@@ -127698,13 +127881,13 @@ Failed to parse records JSON: ${e instanceof Error ? e.message : "Unknown error"
 
 // src/tools/metadata.ts
 init_cli();
-import { readdirSync as readdirSync12, readFileSync as readFileSync15, statSync as statSync5 } from "node:fs";
-import { join as join16, relative } from "node:path";
+import { readdirSync as readdirSync13, readFileSync as readFileSync15, statSync as statSync5 } from "node:fs";
+import { join as join16, relative as relative2 } from "node:path";
 var RETRIEVED_TEXT_LIMIT = 6e4;
 function retrievedFilesText(dir, limit = RETRIEVED_TEXT_LIMIT) {
   const files = [];
   const walk5 = (d) => {
-    for (const name of readdirSync12(d).sort()) {
+    for (const name of readdirSync13(d).sort()) {
       const p = join16(d, name);
       if (statSync5(p).isDirectory()) walk5(p);
       else files.push(p);
@@ -127719,7 +127902,7 @@ function retrievedFilesText(dir, limit = RETRIEVED_TEXT_LIMIT) {
   let out = "";
   const skipped = [];
   for (const f of files) {
-    const rel5 = relative(dir, f);
+    const rel5 = relative2(dir, f);
     const text12 = readFileSync15(f, "utf8");
     if (text12.length > left || text12.includes("\0")) {
       skipped.push(rel5);
@@ -127915,17 +128098,17 @@ ${instructions.command}
           ]
         };
       }
-      let message = "# Briefings (Daily Podcasts) Configuration Report\n\n";
+      let message2 = "# Briefings (Daily Podcasts) Configuration Report\n\n";
       const issues = [];
       const warnings = [];
       const checkResults = [];
       let briefingsEnabled = false;
       try {
-        message += "## 1. Briefings Toggle\n\n";
+        message2 += "## 1. Briefings Toggle\n\n";
         const toggleQuery = `SELECT COUNT(Id) FROM PresentationContent`;
         const toggleResult = await runSoqlQuery(toggleQuery, effectiveOrg);
         if (toggleResult.success) {
-          message += "\u2705 **Briefings is enabled** (PresentationContent object accessible)\n\n";
+          message2 += "\u2705 **Briefings is enabled** (PresentationContent object accessible)\n\n";
           briefingsEnabled = true;
           checkResults.push({
             num: 1,
@@ -127936,11 +128119,11 @@ ${instructions.command}
         } else {
           const errorMsg = toggleResult.error || "";
           if (errorMsg.includes("not supported") || errorMsg.includes("INVALID_TYPE")) {
-            message += "\u274C **Briefings is NOT enabled** \u2014 PresentationContent object does not exist\n\n";
+            message2 += "\u274C **Briefings is NOT enabled** \u2014 PresentationContent object does not exist\n\n";
             issues.push(
               "Briefings toggle is OFF \u2192 Setup \u2192 Life Sciences for Customer Engagement Setup \u2192 Configure Briefings \u2192 Toggle ON"
             );
-            message += "> When the toggle is OFF, all Briefings objects are inaccessible and Field Insights flows don't appear.\n\n";
+            message2 += "> When the toggle is OFF, all Briefings objects are inaccessible and Field Insights flows don't appear.\n\n";
             checkResults.push({
               num: 1,
               check: "Briefings Toggle",
@@ -127948,7 +128131,7 @@ ${instructions.command}
               detail: "PresentationContent object does not exist"
             });
           } else {
-            message += `\u26A0\uFE0F Could not determine toggle status: ${errorMsg}
+            message2 += `\u26A0\uFE0F Could not determine toggle status: ${errorMsg}
 
 `;
             warnings.push("Could not verify Briefings toggle \u2014 check manually in Setup");
@@ -127960,12 +128143,12 @@ ${instructions.command}
             });
           }
         }
-        message += "## 2. Permission Set Licenses\n\n";
+        message2 += "## 2. Permission Set Licenses\n\n";
         const pslQuery = `SELECT DeveloperName, MasterLabel, TotalLicenses, UsedLicenses FROM PermissionSetLicense WHERE DeveloperName IN (${REQUIRED_PSLS.map((p) => `'${p.name}'`).join(",")})`;
         const pslResult = await runSoqlQuery(pslQuery, effectiveOrg);
         if (pslResult.success && pslResult.data?.records) {
           const foundNames = /* @__PURE__ */ new Set();
-          message += "| PSL | Total | Used | Status |\n|-----|-------|------|--------|\n";
+          message2 += "| PSL | Total | Used | Status |\n|-----|-------|------|--------|\n";
           for (const record2 of pslResult.data.records) {
             const r = record2;
             const label2 = r.MasterLabel;
@@ -127973,22 +128156,22 @@ ${instructions.command}
             const used2 = r.UsedLicenses;
             foundNames.add(r.DeveloperName);
             const status = total > 0 ? "\u2705" : "\u274C";
-            message += `| ${label2} | ${total} | ${used2} | ${status} |
+            message2 += `| ${label2} | ${total} | ${used2} | ${status} |
 `;
             if (total === 0) {
               issues.push(`PSL "${label2}" has 0 total licenses \u2014 contact Salesforce account team`);
             }
           }
-          message += "\n";
+          message2 += "\n";
           const pslMissing = REQUIRED_PSLS.filter((p) => !foundNames.has(p.name)).map(
             (p) => p.label
           );
           for (const req of pslMissing) {
-            message += `\u274C **Missing:** ${req}
+            message2 += `\u274C **Missing:** ${req}
 `;
             issues.push(`PSL "${req}" not found \u2014 contact Salesforce account team`);
           }
-          message += "\n";
+          message2 += "\n";
           if (pslMissing.length === 0) {
             checkResults.push({
               num: 2,
@@ -128005,7 +128188,7 @@ ${instructions.command}
             });
           }
         } else {
-          message += `Error querying PSLs: ${pslResult.error}
+          message2 += `Error querying PSLs: ${pslResult.error}
 
 `;
           checkResults.push({
@@ -128015,28 +128198,28 @@ ${instructions.command}
             detail: "Query error"
           });
         }
-        message += "## 3. Permission Sets\n\n";
+        message2 += "## 3. Permission Sets\n\n";
         const standardPs = [
           { name: "HealthCloudStarter", label: "Health Cloud Starter" },
           { name: "EinsteinGPTPromptTemplateManager", label: "Prompt Template Manager" },
           { name: "EinsteinGPTPromptTemplateUser", label: "Prompt Template User" },
           { name: "AccsAgtfrceForLifeSciCustEngmt", label: "Access LSC CE Agentforce" }
         ];
-        message += "### Standard Permission Sets\n\n";
-        message += "| Permission Set | Assignments | Status |\n|---------------|-------------|--------|\n";
+        message2 += "### Standard Permission Sets\n\n";
+        message2 += "| Permission Set | Assignments | Status |\n|---------------|-------------|--------|\n";
         for (const ps of standardPs) {
           const countQuery2 = `SELECT COUNT(Id) FROM PermissionSetAssignment WHERE PermissionSet.Name = '${ps.name}'`;
           const countResult = await runSoqlQuery(countQuery2, effectiveOrg);
           const count3 = countResult.success && countResult.data?.records ? countResult.data.records[0]["expr0"] : 0;
           const status = count3 > 0 ? "\u2705" : "\u274C";
-          message += `| ${ps.label} | ${count3} | ${status} |
+          message2 += `| ${ps.label} | ${count3} | ${status} |
 `;
           if (count3 === 0) {
             issues.push(`${ps.label} (${ps.name}) has 0 assignments`);
           }
         }
-        message += "\n";
-        message += "### Briefings Permissions (Manage / Use)\n\n";
+        message2 += "\n";
+        message2 += "### Briefings Permissions (Manage / Use)\n\n";
         const adminPsQuery = `SELECT Id, Label FROM PermissionSet WHERE PermissionsStoriesAdmin = true AND IsCustom = true`;
         const adminPsResult = await runSoqlQuery(adminPsQuery, effectiveOrg);
         let foundAdmin = false;
@@ -128044,7 +128227,7 @@ ${instructions.command}
           foundAdmin = true;
           for (const record2 of adminPsResult.data.records) {
             const r = record2;
-            message += `\u2705 Manage Briefings: **${r.Label}**
+            message2 += `\u2705 Manage Briefings: **${r.Label}**
 `;
           }
         }
@@ -128055,23 +128238,23 @@ ${instructions.command}
           foundUser = true;
           for (const record2 of userPsResult.data.records) {
             const r = record2;
-            message += `\u2705 Use Briefings: **${r.Label}**
+            message2 += `\u2705 Use Briefings: **${r.Label}**
 `;
           }
         }
         if (!foundAdmin) {
-          message += "\u274C No permission set with **Manage Briefings** (PermissionsStoriesAdmin) found\n";
+          message2 += "\u274C No permission set with **Manage Briefings** (PermissionsStoriesAdmin) found\n";
           issues.push(
             "Clone 'Life Sciences Commercial Admin', enable 'Manage Briefings' system permission, assign to admins"
           );
         }
         if (!foundUser) {
-          message += "\u274C No permission set with **Use Briefings** (PermissionsStoriesUser) found \u2014 **#1 reason Briefings doesn't show up**\n";
+          message2 += "\u274C No permission set with **Use Briefings** (PermissionsStoriesUser) found \u2014 **#1 reason Briefings doesn't show up**\n";
           issues.push(
             "Clone 'Life Sciences Field Sales Representative', enable 'Use Briefings' system permission, assign to end users"
           );
         }
-        message += "\n";
+        message2 += "\n";
         const standardPsOk = !issues.some((i) => i.includes("has 0 assignments"));
         checkResults.push({
           num: 3,
@@ -128111,29 +128294,29 @@ ${instructions.command}
             detail: "No perm set with PermissionsStoriesUser found"
           });
         }
-        message += "## 4. Account Summarization\n\n";
+        message2 += "## 4. Account Summarization\n\n";
         const summFlowQuery = `SELECT Id, Label, ActiveVersionId FROM FlowDefinitionView WHERE Label = 'Generate Provider Account Territory Summary'`;
         const summFlowResult = await runSoqlQuery(summFlowQuery, effectiveOrg);
         if (summFlowResult.success && summFlowResult.data?.records?.length) {
           const flow = summFlowResult.data.records[0];
           if (flow.ActiveVersionId) {
-            message += "\u2705 Account Summarization flow: **Active**\n";
+            message2 += "\u2705 Account Summarization flow: **Active**\n";
           } else {
-            message += "\u274C Account Summarization flow exists but is **NOT active**\n";
+            message2 += "\u274C Account Summarization flow exists but is **NOT active**\n";
             issues.push("Activate the 'Generate Provider Account Territory Summary' flow");
           }
         } else {
-          message += "\u26A0\uFE0F No flow labelled 'Generate Provider Account Territory Summary' \u2014 another flow may produce the summaries (see the record count below)\n";
+          message2 += "\u26A0\uFE0F No flow labelled 'Generate Provider Account Territory Summary' \u2014 another flow may produce the summaries (see the record count below)\n";
         }
         const summRecQuery = `SELECT COUNT(Id) FROM PrvdAccountTerritorySummary`;
         const summRecResult = await runSoqlQuery(summRecQuery, effectiveOrg);
         if (summRecResult.success && summRecResult.data?.records) {
           const count3 = summRecResult.data.records[0]["expr0"];
           if (count3 > 0) {
-            message += `\u2705 Summary records: **${count3}** PrvdAccountTerritorySummary records
+            message2 += `\u2705 Summary records: **${count3}** PrvdAccountTerritorySummary records
 `;
           } else {
-            message += "\u274C No PrvdAccountTerritorySummary records \u2014 summarization hasn't run\n";
+            message2 += "\u274C No PrvdAccountTerritorySummary records \u2014 summarization hasn't run\n";
             issues.push(
               "Account Summarization hasn't produced records \u2014 verify it's configured and the flow has run"
             );
@@ -128144,25 +128327,25 @@ ${instructions.command}
         if (textGenResult.success && textGenResult.data?.records?.length) {
           const flow = textGenResult.data.records[0];
           if (flow.ActiveVersionId) {
-            message += `\u2705 Generate Daily Briefings Text flow: **Active** (${flow.Label})
+            message2 += `\u2705 Generate Daily Briefings Text flow: **Active** (${flow.Label})
 `;
           } else {
-            message += "\u274C Generate Daily Briefings Text flow is **NOT active**\n";
+            message2 += "\u274C Generate Daily Briefings Text flow is **NOT active**\n";
             issues.push(
               "'Generate Daily Briefings Text' flow (ApiName: GenDailyBriefingsText) is not active"
             );
           }
         } else {
-          message += "\u274C Generate Daily Briefings Text flow not found\n";
+          message2 += "\u274C Generate Daily Briefings Text flow not found\n";
           if (!briefingsEnabled) {
-            message += "> This flow appears after the Briefings toggle is enabled.\n";
+            message2 += "> This flow appears after the Briefings toggle is enabled.\n";
           } else {
             issues.push(
               "'Generate Daily Briefings Text' flow missing \u2014 verify managed package installation"
             );
           }
         }
-        message += "\n";
+        message2 += "\n";
         {
           const summOk = summFlowResult.success && summFlowResult.data?.records?.length && summFlowResult.data.records[0].ActiveVersionId;
           const textGenOk = textGenResult.success && textGenResult.data?.records?.length && textGenResult.data.records[0].ActiveVersionId;
@@ -128191,23 +128374,23 @@ ${instructions.command}
           }
         }
         if (briefingsEnabled) {
-          message += "## 5. Content Definition & Assignments\n\n";
+          message2 += "## 5. Content Definition & Assignments\n\n";
           const defQuery = `SELECT Id, DeveloperName, MasterLabel, IsActive, ContentType FROM PrstContentDefinition LIMIT 5`;
           const defResult = await runSoqlQuery(defQuery, effectiveOrg);
           if (defResult.success && defResult.data?.records?.length) {
             for (const record2 of defResult.data.records) {
               const r = record2;
               const active2 = r.IsActive ? "Active" : "Inactive";
-              message += `\u2705 Definition: **${r.MasterLabel}** (ContentType: ${r.ContentType}, ${active2})
+              message2 += `\u2705 Definition: **${r.MasterLabel}** (ContentType: ${r.ContentType}, ${active2})
 `;
             }
           } else if (defResult.error?.includes("not supported")) {
-            message += "\u23ED\uFE0F PrstContentDefinition not accessible \u2014 admin may need StoriesAdmin permission\n";
+            message2 += "\u23ED\uFE0F PrstContentDefinition not accessible \u2014 admin may need StoriesAdmin permission\n";
             warnings.push(
               "PrstContentDefinition not accessible \u2014 verify admin has 'Manage Field Insights Definitions' permission"
             );
           } else {
-            message += "\u274C No PrstContentDefinition record found\n";
+            message2 += "\u274C No PrstContentDefinition record found\n";
             issues.push(
               "Create Content Definition \u2192 Setup \u2192 Life Sciences for Customer Engagement Setup \u2192 Configure Briefings \u2192 Manage Assignments"
             );
@@ -128216,22 +128399,22 @@ ${instructions.command}
           const assignResult = await runSoqlQuery(assignQuery, effectiveOrg);
           if (assignResult.success && assignResult.data?.records?.length) {
             const assignments = assignResult.data.records;
-            message += `\u2705 Active assignments: **${assignments.length}** profile(s)
+            message2 += `\u2705 Active assignments: **${assignments.length}** profile(s)
 `;
             for (const a of assignments) {
               const profileQuery = `SELECT Name FROM Profile WHERE Id = '${a.AssignedToId}'`;
               const profileResult = await runSoqlQuery(profileQuery, effectiveOrg);
               if (profileResult.success && profileResult.data?.records?.length) {
                 const profileName3 = profileResult.data.records[0].Name;
-                message += `  - ${profileName3}
+                message2 += `  - ${profileName3}
 `;
               }
             }
           } else if (!assignResult.error?.includes("not supported")) {
-            message += "\u274C No active Content Definition Assignments\n";
+            message2 += "\u274C No active Content Definition Assignments\n";
             issues.push("Add user profiles in Configure Briefings \u2192 Manage Assignments");
           }
-          message += "\n";
+          message2 += "\n";
           const defOk = defResult.success && defResult.data?.records?.length;
           const assignOk = assignResult.success && assignResult.data?.records?.length;
           if (defOk && assignOk) {
@@ -128258,8 +128441,8 @@ ${instructions.command}
             });
           }
         } else {
-          message += "## 5. Content Definition & Assignments\n\n";
-          message += "\u23ED\uFE0F Skipped \u2014 Briefings toggle is OFF (objects not accessible)\n\n";
+          message2 += "## 5. Content Definition & Assignments\n\n";
+          message2 += "\u23ED\uFE0F Skipped \u2014 Briefings toggle is OFF (objects not accessible)\n\n";
           checkResults.push({
             num: 7,
             check: "Content Definition & Assignments",
@@ -128267,27 +128450,27 @@ ${instructions.command}
             detail: "Briefings toggle is OFF"
           });
         }
-        message += "## 6. Scheduled Flow\n\n";
+        message2 += "## 6. Scheduled Flow\n\n";
         const templateFlowQuery = `SELECT Id, Label, ApiName, ActiveVersionId FROM FlowDefinitionView WHERE ApiName IN ('SchdDlyBriefingsOfPrvdAcct', 'stories__SchdDlyBriefingsOfPrvdAcct')`;
         const templateFlowResult = await runSoqlQuery(templateFlowQuery, effectiveOrg);
         if (templateFlowResult.success && templateFlowResult.data?.records?.length) {
           const flow = templateFlowResult.data.records[0];
           const isActive = !!flow.ActiveVersionId;
           if (isActive) {
-            message += `\u26A0\uFE0F Original template flow: **${flow.Label}** \u2014 ACTIVE (best practice: use a clone instead)
+            message2 += `\u26A0\uFE0F Original template flow: **${flow.Label}** \u2014 ACTIVE (best practice: use a clone instead)
 `;
             warnings.push(
               "Original template flow is active \u2014 best practice is to clone it, set Daily frequency, and activate the clone instead."
             );
           } else {
-            message += `\u2705 Original template flow: **${flow.Label}** \u2014 Correctly inactive (template)
+            message2 += `\u2705 Original template flow: **${flow.Label}** \u2014 Correctly inactive (template)
 `;
           }
         } else {
           if (!briefingsEnabled) {
-            message += "\u23ED\uFE0F Scheduling flow template not found \u2014 appears after the Briefings toggle is enabled.\n";
+            message2 += "\u23ED\uFE0F Scheduling flow template not found \u2014 appears after the Briefings toggle is enabled.\n";
           } else {
-            message += "\u274C Scheduling flow template (ApiName: SchdDlyBriefingsOfPrvdAcct) not found\n";
+            message2 += "\u274C Scheduling flow template (ApiName: SchdDlyBriefingsOfPrvdAcct) not found\n";
             issues.push("Scheduling flow template not found \u2014 verify managed package installation");
           }
         }
@@ -128297,17 +128480,17 @@ ${instructions.command}
           const pipelineResult = await runSoqlQuery(pipelineQuery, effectiveOrg);
           if (pipelineResult.success && pipelineResult.data?.records?.length) {
             const latest = pipelineResult.data.records[0];
-            message += `\u2705 Pipeline running \u2014 latest PresentationContent record: ${latest.CreatedDate}
+            message2 += `\u2705 Pipeline running \u2014 latest PresentationContent record: ${latest.CreatedDate}
 `;
             pipelineRunning = true;
           } else {
-            message += "\u26A0\uFE0F No PresentationContent records yet \u2014 the scheduling flow clone may not have fired yet\n";
+            message2 += "\u26A0\uFE0F No PresentationContent records yet \u2014 the scheduling flow clone may not have fired yet\n";
             warnings.push(
               "No PresentationContent records generated yet. Verify an admin has cloned the scheduling flow, set Daily frequency, and activated it. If just set up, check back after the next scheduled run."
             );
           }
         }
-        message += "\n";
+        message2 += "\n";
         {
           const templateOk = templateFlowResult.success && templateFlowResult.data?.records?.length;
           if (templateOk && pipelineRunning) {
@@ -128334,13 +128517,13 @@ ${instructions.command}
           }
         }
         if (briefingsEnabled) {
-          message += "## 7. PresentationContent Read Access\n\n";
+          message2 += "## 7. PresentationContent Read Access\n\n";
           const readAccessQuery = `SELECT COUNT(Id) FROM ObjectPermissions WHERE SobjectType = 'PresentationContent' AND PermissionsRead = true`;
           const readAccessResult = await runSoqlQuery(readAccessQuery, effectiveOrg);
           if (readAccessResult.success && readAccessResult.data?.records) {
             const count3 = readAccessResult.data.records[0]["expr0"];
             if (count3 > 0) {
-              message += `\u2705 **${count3}** permission set(s) grant read access to PresentationContent
+              message2 += `\u2705 **${count3}** permission set(s) grant read access to PresentationContent
 `;
               checkResults.push({
                 num: 9,
@@ -128349,7 +128532,7 @@ ${instructions.command}
                 detail: `${count3} perm sets grant read access`
               });
             } else {
-              message += "\u26A0\uFE0F No permission sets grant read access to PresentationContent\n";
+              message2 += "\u26A0\uFE0F No permission sets grant read access to PresentationContent\n";
               warnings.push("No read access to PresentationContent \u2014 Briefings icon won't appear");
               checkResults.push({
                 num: 9,
@@ -128359,7 +128542,7 @@ ${instructions.command}
               });
             }
           }
-          message += "\n";
+          message2 += "\n";
         } else {
           checkResults.push({
             num: 9,
@@ -128368,7 +128551,7 @@ ${instructions.command}
             detail: "Briefings toggle is OFF"
           });
         }
-        message += "## 8. DB Schema Configs\n\n";
+        message2 += "## 8. DB Schema Configs\n\n";
         const requiredDbSchema = [
           "DbSchema_PresentationContent",
           "DbSchema_PrstCntntUsageSummary",
@@ -128382,23 +128565,23 @@ ${instructions.command}
           if (dbResult.success && dbResult.data?.records?.length) {
             const r = dbResult.data.records[0];
             if (r.IsActive) {
-              message += `\u2705 ${name}: **Active**
+              message2 += `\u2705 ${name}: **Active**
 `;
               dbSchemaFound++;
             } else {
-              message += `\u26A0\uFE0F ${name}: **Inactive**
+              message2 += `\u26A0\uFE0F ${name}: **Inactive**
 `;
               warnings.push(`${name} exists but is inactive \u2014 enable it in Admin Console`);
             }
           } else {
-            message += `\u274C ${name}: **Not found**
+            message2 += `\u274C ${name}: **Not found**
 `;
             issues.push(
               `Create ${name} in Admin Console \u2192 Mobile \u2192 Object Metadata Cache Configuration`
             );
           }
         }
-        message += `
+        message2 += `
 **${dbSchemaFound}/4** required DB Schema configs active.
 
 `;
@@ -128440,7 +128623,7 @@ ${instructions.command}
           });
         }
         if (username) {
-          message += `## 9. User Check: ${username}
+          message2 += `## 9. User Check: ${username}
 
 `;
           const userQuery = `SELECT Id, Name, ProfileId, Profile.Name FROM User WHERE Username = '${username}'`;
@@ -128450,7 +128633,7 @@ ${instructions.command}
             const userId = user.Id;
             const profileId = user.ProfileId;
             const profileName3 = user.Profile?.Name || "Unknown";
-            message += `\u2705 User found: **${user.Name}** (Profile: ${profileName3})
+            message2 += `\u2705 User found: **${user.Name}** (Profile: ${profileName3})
 `;
             const userBriefingsQuery = `SELECT PermissionSet.Label FROM PermissionSetAssignment WHERE AssigneeId = '${userId}' AND PermissionSet.PermissionsStoriesUser = true`;
             const userBriefingsResult = await runSoqlQuery(userBriefingsQuery, effectiveOrg);
@@ -128458,10 +128641,10 @@ ${instructions.command}
               const ps = userBriefingsResult.data.records[0];
               const psData = ps["PermissionSet"];
               const label2 = psData?.Label || "assigned";
-              message += `\u2705 Has Use Briefings permission (via **${label2}**)
+              message2 += `\u2705 Has Use Briefings permission (via **${label2}**)
 `;
             } else {
-              message += "\u274C User does NOT have Use Briefings permission (PermissionsStoriesUser) assigned\n";
+              message2 += "\u274C User does NOT have Use Briefings permission (PermissionsStoriesUser) assigned\n";
               issues.push(
                 `User ${username} needs a permission set with 'Use Briefings' (PermissionsStoriesUser) enabled`
               );
@@ -128470,10 +128653,10 @@ ${instructions.command}
               const assignCheckQuery = `SELECT Id FROM PrstCntntDefAssignment WHERE IsActive = true AND AssignedToId = '${profileId}'`;
               const assignCheckResult = await runSoqlQuery(assignCheckQuery, effectiveOrg);
               if (assignCheckResult.success && assignCheckResult.data?.records?.length) {
-                message += `\u2705 Profile **${profileName3}** is in an active Content Definition Assignment
+                message2 += `\u2705 Profile **${profileName3}** is in an active Content Definition Assignment
 `;
               } else if (!assignCheckResult.error?.includes("not supported")) {
-                message += `\u274C Profile **${profileName3}** is NOT in any active Content Definition Assignment
+                message2 += `\u274C Profile **${profileName3}** is NOT in any active Content Definition Assignment
 `;
                 issues.push(
                   `Add profile "${profileName3}" to Configure Briefings \u2192 Manage Assignments`
@@ -128482,61 +128665,61 @@ ${instructions.command}
               const readQuery = `SELECT Id FROM PermissionSetAssignment WHERE AssigneeId = '${userId}' AND PermissionSetId IN (SELECT ParentId FROM ObjectPermissions WHERE SobjectType = 'PresentationContent' AND PermissionsRead = true)`;
               const readResult = await runSoqlQuery(readQuery, effectiveOrg);
               if (readResult.success && readResult.data?.records?.length) {
-                message += "\u2705 Has read access to PresentationContent\n";
+                message2 += "\u2705 Has read access to PresentationContent\n";
               } else {
-                message += "\u274C Does NOT have read access to PresentationContent \u2014 Briefings icon won't appear\n";
+                message2 += "\u274C Does NOT have read access to PresentationContent \u2014 Briefings icon won't appear\n";
                 issues.push(`User ${username} needs read access to PresentationContent object`);
               }
             }
           } else {
-            message += `\u274C User **${username}** not found in org
+            message2 += `\u274C User **${username}** not found in org
 `;
             issues.push(`User "${username}" not found`);
           }
-          message += "\n";
+          message2 += "\n";
         }
-        message += "---\n\n## Briefings Diagnostic Summary\n\n";
-        message += "| # | Check | Status | Detail |\n";
-        message += "|---|-------|--------|--------|\n";
+        message2 += "---\n\n## Briefings Diagnostic Summary\n\n";
+        message2 += "| # | Check | Status | Detail |\n";
+        message2 += "|---|-------|--------|--------|\n";
         for (const r of checkResults) {
-          message += `| ${r.num} | ${r.check} | ${r.status} | ${r.detail} |
+          message2 += `| ${r.num} | ${r.check} | ${r.status} | ${r.detail} |
 `;
         }
-        message += "\n";
+        message2 += "\n";
         if (issues.length === 0 && warnings.length === 0) {
-          message += "### \u2705 All checks passed \u2014 Briefings is correctly configured.\n";
+          message2 += "### \u2705 All checks passed \u2014 Briefings is correctly configured.\n";
         } else {
           if (issues.length > 0) {
-            message += `### \u274C ${issues.length} Issue(s) Found
+            message2 += `### \u274C ${issues.length} Issue(s) Found
 
 `;
             issues.forEach((issue2, i) => {
-              message += `${i + 1}. ${issue2}
+              message2 += `${i + 1}. ${issue2}
 `;
             });
-            message += "\n";
+            message2 += "\n";
           }
           if (warnings.length > 0) {
-            message += `### \u26A0\uFE0F ${warnings.length} Warning(s)
+            message2 += `### \u26A0\uFE0F ${warnings.length} Warning(s)
 
 `;
             warnings.forEach((warning, i) => {
-              message += `${i + 1}. ${warning}
+              message2 += `${i + 1}. ${warning}
 `;
             });
-            message += "\n";
+            message2 += "\n";
           }
         }
-        message += "### \u{1F4F1} Mobile Metadata Cache\n\n";
-        message += "Regenerate the metadata cache (`generate_mobile_metadata_cache`) whenever data or configuration changes. ";
-        message += "Once the cache is generated successfully, end users just need to sync their iPad to pick up the latest content.\n";
+        message2 += "### \u{1F4F1} Mobile Metadata Cache\n\n";
+        message2 += "Regenerate the metadata cache (`generate_mobile_metadata_cache`) whenever data or configuration changes. ";
+        message2 += "Once the cache is generated successfully, end users just need to sync their iPad to pick up the latest content.\n";
       } catch (error2) {
-        message += `
+        message2 += `
 
 **Error during check:** ${error2 instanceof Error ? error2.message : String(error2)}
 `;
       }
-      return { content: [{ type: "text", text: message }] };
+      return { content: [{ type: "text", text: message2 }] };
     }
   );
 }
@@ -129025,7 +129208,7 @@ function buildConsent(input) {
     return cp.provider ? `${cp.provider}: ${cp.value}` : cp.value;
   };
   const subscriptions = subs.map((s11) => {
-    const rows4 = [];
+    const rows5 = [];
     for (const sct of scts.filter((c) => c.subscriptionId === s11.id)) {
       const ids = cpIdsByChannel.get(sct.channelId) ?? [];
       ids.forEach((cpId, i) => {
@@ -129034,7 +129217,7 @@ function buildConsent(input) {
         const consent = consents.find(
           (c) => c.subscriptionChannelId === sct.id && c.contactPointId === cpId
         );
-        rows4.push({
+        rows5.push({
           title: `${channelName.get(sct.channelId) ?? ""} ${i + 1}`,
           channelId: sct.channelId,
           subscriptionChannelId: sct.id,
@@ -129044,8 +129227,8 @@ function buildConsent(input) {
         });
       });
     }
-    rows4.sort((a, b) => ci(a.title, b.title));
-    return { id: s11.id, name: s11.name, rows: rows4 };
+    rows5.sort((a, b) => ci(a.title, b.title));
+    return { id: s11.id, name: s11.name, rows: rows5 };
   }).sort((a, b) => ci(a.name, b.name));
   let global2;
   if (settings.globalChannel !== "Topic Only") {
@@ -129054,9 +129237,9 @@ function buildConsent(input) {
       const key5 = `${row.channelId}|${row.contactPointId}`;
       groups.set(key5, [...groups.get(key5) ?? [], row]);
     }
-    global2 = [...groups.values()].map((rows4) => {
-      const states = new Set(rows4.map((r) => r.state));
-      return { ...rows4[0], state: states.size === 1 ? rows4[0].state : "Partial" };
+    global2 = [...groups.values()].map((rows5) => {
+      const states = new Set(rows5.map((r) => r.state));
+      return { ...rows5[0], state: states.size === 1 ? rows5[0].state : "Partial" };
     }).sort((a, b) => ci(a.title, b.title));
   }
   const addable = channels.filter((c) => settings.multipleChannelValueEnabled || !cpIdsByChannel.get(c.id)?.length).map((c) => c.name);
@@ -129131,8 +129314,8 @@ async function loadConsent(org, accountId, now = /* @__PURE__ */ new Date()) {
     const full = s4(r.FullAddress) || [r.Street, r.City, r.State, r.PostalCode].map(s4).filter(Boolean).join(", ");
     if (full) contactPoints[s4(r.Id)] = { id: s4(r.Id), value: full };
   }
-  const snapshot4 = snapshots[0];
-  const snapshotId = snapshot4 ? s4(snapshot4.Id) : void 0;
+  const snapshot5 = snapshots[0];
+  const snapshotId = snapshot5 ? s4(snapshot5.Id) : void 0;
   const consents = consentRows.filter((r) => !snapshotId || s4(r.CommSubConsentCmplSnpshtId) === snapshotId).map((r) => ({
     subscriptionChannelId: s4(r.CommSubscriptionChannelTypeId),
     channelId: s4(r.EngagementChannelTypeId),
@@ -129159,10 +129342,10 @@ async function loadConsent(org, accountId, now = /* @__PURE__ */ new Date()) {
     settings,
     ...built,
     proof: proofMethods(settings),
-    lastSnapshot: snapshot4 ? {
+    lastSnapshot: snapshot5 ? {
       id: snapshotId,
-      verbal: String(snapshot4.IsVerbalConsent) === "true",
-      documentReference: s4(snapshot4.ConsentDocumentReference) || void 0
+      verbal: String(snapshot5.IsVerbalConsent) === "true",
+      documentReference: s4(snapshot5.ConsentDocumentReference) || void 0
     } : void 0,
     gaps: [
       "subscriptions the device hides for restricted products or the account's attributes",
@@ -129203,13 +129386,13 @@ function isAfter(modifiedIso, boundaryMs) {
 function soqlTime2(ms2) {
   return new Date(ms2).toISOString().replace(/\.\d{3}Z$/, ".000Z");
 }
-var str22 = (v) => typeof v === "string" ? v : "";
+var str23 = (v) => typeof v === "string" ? v : "";
 var nested = (r, key5) => r[key5] && typeof r[key5] === "object" ? r[key5] : {};
 function modifiedBy(r) {
-  return str22(nested(r, "LastModifiedBy").Name) || null;
+  return str23(nested(r, "LastModifiedBy").Name) || null;
 }
 function isoTime(v) {
-  const at2 = Date.parse(str22(v));
+  const at2 = Date.parse(str23(v));
   return Number.isFinite(at2) ? new Date(at2).toISOString() : "";
 }
 function build(kind, name, label2, r, type, live = false) {
@@ -129225,82 +129408,82 @@ function build(kind, name, label2, r, type, live = false) {
     reach: { desktop: "now", ipad: live ? "live" : "publish" }
   };
 }
-function layoutItems(rows4, scope2) {
+function layoutItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const entity = str22(nested(r, "EntityDefinition").QualifiedApiName) || str22(r.TableEnumOrId);
-    const label2 = str22(r.Name);
+  for (const r of rows5) {
+    const entity = str23(nested(r, "EntityDefinition").QualifiedApiName) || str23(r.TableEnumOrId);
+    const label2 = str23(r.Name);
     if (!entity || !label2) continue;
     const name = resolveName(scope2, `${entity}-${label2}`);
     if (name !== null) out.push(build("layout", name, label2, r, "Layout"));
   }
   return out;
 }
-function compactLayoutItems(rows4, scope2) {
+function compactLayoutItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const object3 = str22(r.SobjectType);
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const object3 = str23(r.SobjectType);
+    const dev = str23(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
     if (name !== null)
-      out.push(build("compactLayout", name, str22(r.MasterLabel) || dev, r, "CompactLayout"));
+      out.push(build("compactLayout", name, str23(r.MasterLabel) || dev, r, "CompactLayout"));
   }
   return out;
 }
-function flexiPageItems(rows4, scope2) {
+function flexiPageItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const dev = str23(r.DeveloperName);
     if (!dev) continue;
     const name = resolveName(scope2, dev);
     if (name !== null)
-      out.push(build("flexiPage", name, str22(r.MasterLabel) || dev, r, "FlexiPage"));
+      out.push(build("flexiPage", name, str23(r.MasterLabel) || dev, r, "FlexiPage"));
   }
   return out;
 }
-function appItems(rows4, app) {
+function appItems(rows5, app) {
   if (!app) return [];
   const out = [];
-  for (const r of rows4) {
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const dev = str23(r.DeveloperName);
     if (!dev) continue;
-    const ns3 = str22(r.NamespacePrefix);
+    const ns3 = str23(r.NamespacePrefix);
     const fullName = ns3 ? `${ns3}__${dev}` : dev;
     if (fullName !== app) continue;
-    out.push(build("app", fullName, str22(r.Label) || dev, r, "CustomApplication"));
+    out.push(build("app", fullName, str23(r.Label) || dev, r, "CustomApplication"));
   }
   return out;
 }
-function recordTypeItems(rows4, scope2) {
+function recordTypeItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const object3 = str22(r.SobjectType);
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const object3 = str23(r.SobjectType);
+    const dev = str23(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
-    if (name !== null) out.push(build("recordType", name, str22(r.Name) || dev, r, "RecordType"));
+    if (name !== null) out.push(build("recordType", name, str23(r.Name) || dev, r, "RecordType"));
   }
   return out;
 }
-function listViewItems(rows4, scope2) {
+function listViewItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const object3 = str22(r.SobjectType);
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const object3 = str23(r.SobjectType);
+    const dev = str23(r.DeveloperName);
     if (!object3 || !dev) continue;
     const name = resolveName(scope2, `${object3}.${dev}`);
-    if (name !== null) out.push(build("listView", name, str22(r.Name) || dev, r, "ListView", true));
+    if (name !== null) out.push(build("listView", name, str23(r.Name) || dev, r, "ListView", true));
   }
   return out;
 }
-function tabItems(rows4, scope2) {
+function tabItems(rows5, scope2) {
   const out = [];
-  for (const r of rows4) {
-    const dev = str22(r.DeveloperName);
+  for (const r of rows5) {
+    const dev = str23(r.DeveloperName);
     if (!dev) continue;
     const name = resolveName(scope2, dev);
-    if (name !== null) out.push(build("tab", name, str22(r.MasterLabel) || dev, r, "CustomTab"));
+    if (name !== null) out.push(build("tab", name, str23(r.MasterLabel) || dev, r, "CustomTab"));
   }
   return out;
 }
@@ -129353,16 +129536,16 @@ function sortItems(items) {
 // src/studio/overview-logic.ts
 var text4 = (v) => typeof v === "string" ? v : "";
 function cacheError(r) {
-  const message = text4(r.IntegrationErrorMessage) || text4(r.IntegrationErrorCode);
-  if (message) return message;
+  const message2 = text4(r.IntegrationErrorMessage) || text4(r.IntegrationErrorCode);
+  if (message2) return message2;
   if (/error|fail/i.test(text4(r.IntegrationStatus)))
     return `Integration status: ${text4(r.IntegrationStatus)}`;
   if (/fail|error/i.test(text4(r.Status))) return `Status: ${text4(r.Status)}`;
   return null;
 }
-function cachesByProfile(rows4) {
+function cachesByProfile(rows5) {
   const out = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
+  for (const r of rows5) {
     const profileId = text4(r.ProfileId);
     if (!profileId) continue;
     const at2 = Date.parse(text4(r.LastModifiedDate));
@@ -129376,8 +129559,8 @@ function cachesByProfile(rows4) {
         entry.activeStartedAt = Number.isFinite(created) ? Math.min(created, at2) : at2;
       }
     } else {
-      const message = cacheError(r);
-      if (message && (!entry.failed || at2 > entry.failed.at)) entry.failed = { at: at2, message };
+      const message2 = cacheError(r);
+      if (message2 && (!entry.failed || at2 > entry.failed.at)) entry.failed = { at: at2, message: message2 };
     }
   }
   for (const entry of out.values()) {
@@ -129672,11 +129855,11 @@ function cached3(map, key5, ttl, load) {
 }
 function allApps(org) {
   return cached3(appListCache, org, TTL_MS2, async () => {
-    const rows4 = await query(
+    const rows5 = await query(
       "SELECT ApplicationId, Name, NamespacePrefix, Label FROM AppMenuItem WHERE Type = 'TabSet'",
       org
     );
-    return rows4.map((r) => {
+    return rows5.map((r) => {
       const ns3 = String(r.NamespacePrefix ?? "");
       const name = String(r.Name ?? "");
       return {
@@ -129786,11 +129969,11 @@ async function appProfiles(fullName, org) {
     const app = (await allApps(org)).find((a) => a.fullName === fullName);
     if (!app) return null;
     assertId(app.id);
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Parent.Profile.Name FROM SetupEntityAccess WHERE SetupEntityType = 'TabSet' AND SetupEntityId = '${app.id}' AND Parent.IsOwnedByProfile = true`,
       org
     );
-    const names5 = rows4.flatMap((r) => {
+    const names5 = rows5.flatMap((r) => {
       const p = r.Parent?.Profile?.Name;
       return p ? [profileName(p)] : [];
     });
@@ -129832,13 +130015,13 @@ async function liveCache(profile, org) {
   const found = profiles.find((p) => text5(p.Name).toLowerCase() === profile.toLowerCase());
   if (!found) throw new Error(`Profile not found: ${profile}`);
   const profileId = text5(found.Id);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, CreatedDate, LastModifiedDate FROM LifeSciMobileMetadataRecord
      WHERE ProfileId = '${profileId}' AND ParentMobileMetadataRecId != null AND Status = 'Active'
      ORDER BY LastModifiedDate DESC LIMIT 1`,
     org
   );
-  const r = rows4[0];
+  const r = rows5[0];
   if (!r) return { profileId, cache: null };
   const generatedAt = Date.parse(text5(r.LastModifiedDate));
   const startedAt = Date.parse(text5(r.CreatedDate));
@@ -129931,13 +130114,13 @@ async function fetchConfigEdits(org, since) {
   return out;
 }
 async function flexiPageRows(since, org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, DeveloperName, MasterLabel, LastModifiedDate FROM FlexiPage WHERE ${since}`,
     org,
     true
   );
-  if (rows4.length === 0) return rows4;
-  const earliest = rows4.map((r) => text5(r.LastModifiedDate)).sort()[0];
+  if (rows5.length === 0) return rows5;
+  const earliest = rows5.map((r) => text5(r.LastModifiedDate)).sort()[0];
   const who = /* @__PURE__ */ new Map();
   try {
     const trail = await query(
@@ -129950,9 +130133,9 @@ async function flexiPageRows(since, org) {
       if (label2 && name && !who.has(label2)) who.set(label2, name);
     }
   } catch {
-    return rows4;
+    return rows5;
   }
-  return rows4.map((r) => {
+  return rows5.map((r) => {
     const name = who.get(text5(r.MasterLabel).trim().toLowerCase()) ?? who.get(text5(r.DeveloperName).trim().toLowerCase());
     return name ? { ...r, LastModifiedBy: { Name: name } } : r;
   });
@@ -129966,7 +130149,7 @@ async function collectUnpublished(profile, org, known) {
   }
   const boundary = cache4.startedAt;
   const since = `LastModifiedDate > ${soqlTime2(boundary)}`;
-  const recent2 = (rows4) => rows4.filter((r) => isAfter(r.LastModifiedDate, boundary));
+  const recent2 = (rows5) => rows5.filter((r) => isAfter(r.LastModifiedDate, boundary));
   const scopes = {
     layouts: nameIndex(known?.layouts),
     compactLayouts: nameIndex(known?.compactLayouts),
@@ -130168,11 +130351,11 @@ async function gatherOverview(org) {
         uiPath: "Setup > Installed Packages > Manage Licenses"
       },
       async () => {
-        const rows4 = await query(
+        const rows5 = await query(
           `SELECT NamespacePrefix, AllowedLicenses, UsedLicenses FROM PackageLicense WHERE NamespacePrefix = 'lsc4ce'`,
           org
         );
-        const r = rows4[0];
+        const r = rows5[0];
         const allowed = Number(r?.AllowedLicenses);
         if (!r || !(allowed > 0))
           return { pass: true, skip: true, detail: "Unlimited or no package license found." };
@@ -130283,13 +130466,13 @@ async function gatherOverview(org) {
         uiPath: "Setup > Territory Models"
       },
       async () => {
-        const rows4 = await query(`SELECT Id, Name, State FROM Territory2Model`, org);
-        if (rows4.length === 0)
+        const rows5 = await query(`SELECT Id, Name, State FROM Territory2Model`, org);
+        if (rows5.length === 0)
           return { pass: true, skip: true, detail: "No territory models in this org." };
-        const active2 = rows4.filter((r) => r.State === "Active");
+        const active2 = rows5.filter((r) => r.State === "Active");
         return {
           pass: active2.length === 1,
-          detail: `${active2.length} of ${plural(rows4.length, "model")} active`,
+          detail: `${active2.length} of ${plural(rows5.length, "model")} active`,
           examples: active2.map((r) => String(r.Name))
         };
       }
@@ -130312,14 +130495,14 @@ async function gatherOverview(org) {
         const ids = (await lscProfiles2()).map((p) => p.id);
         if (!ids.length) return { pass: true, skip: true, detail: "No iPad profiles found." };
         const where3 = `FROM User WHERE IsActive = true AND UserType = 'Standard' AND ProfileId IN (${inList(ids)}) AND Id NOT IN (SELECT UserId FROM UserTerritory2Association WHERE Territory2.Territory2ModelId = '${model.Id}')`;
-        const [total, rows4] = await Promise.all([
+        const [total, rows5] = await Promise.all([
           count(`SELECT COUNT() ${where3}`, org),
           query(`SELECT Id, Name ${where3} ORDER BY Name LIMIT 200`, org)
         ]);
         return {
           pass: total === 0,
           detail: total ? `${plural(total, "user")} with no territory` : void 0,
-          examples: rows4.map((r) => String(r.Name))
+          examples: rows5.map((r) => String(r.Name))
         };
       }
     ),
@@ -130434,22 +130617,22 @@ async function profilesBehind(org, byProfile, names5) {
 }
 var pslLabel = (p) => `${p.name} (${p.used}/${p.total})`;
 async function fetchPsls(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT MasterLabel, DeveloperName, TotalLicenses, UsedLicenses FROM PermissionSetLicense WHERE Status = 'Active' AND TotalLicenses > 0 AND (DeveloperName LIKE '%LSC%' OR DeveloperName LIKE 'LifeSci%')`,
     org
   );
-  return rows4.map((r) => ({
+  return rows5.map((r) => ({
     name: String(r.MasterLabel ?? r.DeveloperName),
     used: Number(r.UsedLicenses ?? 0),
     total: Number(r.TotalLicenses)
   }));
 }
 async function fetchLscProfiles(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Profile.Name pn, ProfileId pid, COUNT(Id) cnt FROM User WHERE IsActive = true AND UserType = 'Standard' AND Id IN (SELECT AssigneeId FROM PermissionSetLicenseAssign WHERE ${LSC_PSL3}) GROUP BY Profile.Name, ProfileId ORDER BY COUNT(Id) DESC`,
     org
   );
-  return rows4.filter((r) => r.pid).map((r) => ({ id: String(r.pid), name: String(r.pn), users: Number(r.cnt ?? r.expr0 ?? 0) }));
+  return rows5.filter((r) => r.pid).map((r) => ({ id: String(r.pid), name: String(r.pn), users: Number(r.cnt ?? r.expr0 ?? 0) }));
 }
 function fetchSettings(org) {
   return collectCategoryRecords(
@@ -130508,11 +130691,11 @@ async function fetchCloneGaps(org) {
     for (const p of g.missing) {
       const covered = /* @__PURE__ */ new Set();
       for (const chunk2 of chunkIds(users)) {
-        const rows4 = await query(
+        const rows5 = await query(
           `SELECT AssigneeId FROM PermissionSetAssignment WHERE AssigneeId IN (${inList(chunk2)}) AND PermissionSet.${p} = true`,
           org
         );
-        for (const r of rows4) covered.add(String(r.AssigneeId));
+        for (const r of rows5) covered.add(String(r.AssigneeId));
       }
       const lacking = users.filter((u) => !covered.has(u));
       if (lacking.length) missing.push(p);
@@ -130616,13 +130799,13 @@ function jobOutcome(parent, children2) {
 }
 async function publishStatus(parentId, org) {
   if (!ID_PATTERN.test(parentId)) throw new Error(`Invalid record Id: ${parentId}`);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Status, IntegrationStatus, IntegrationErrorMessage, ErrorLog, MetadataDocumentId, Profile.Name FROM LifeSciMobileMetadataRecord WHERE Id = '${parentId}' OR ParentMobileMetadataRecId = '${parentId}'`,
     org
   );
-  const parent = rows4.find((r) => r.Id === parentId);
+  const parent = rows5.find((r) => r.Id === parentId);
   if (!parent) throw new Error("The publish job no longer exists.");
-  const children2 = rows4.filter((r) => r.Id !== parentId);
+  const children2 = rows5.filter((r) => r.Id !== parentId);
   const profiles = children2.map((r) => String(r.Profile?.Name ?? "")).filter(Boolean);
   const { state, error: error2 } = jobOutcome(parent, children2);
   return { parentId, state, status: String(parent.Status ?? "Unknown"), profiles, error: error2 };
@@ -130785,8 +130968,8 @@ async function collectMetadataCache(org) {
       org
     ).then((r) => Number(r[0]?.n ?? r[0]?.expr0 ?? 0))
   ]);
-  const jobs3 = buildJobs(parents.records, jobChildren);
-  const states = new Map(jobs3.map((j) => [j.id, j]));
+  const jobs4 = buildJobs(parents.records, jobChildren);
+  const states = new Map(jobs4.map((j) => [j.id, j]));
   const older = [
     ...new Set(
       records.map((r) => String(r.ParentMobileMetadataRecId ?? "")).filter((id2) => id2 && !states.has(id2))
@@ -130826,19 +131009,19 @@ async function collectMetadataCache(org) {
     org,
     collectedAt: (/* @__PURE__ */ new Date()).toISOString(),
     profiles: profileRows(profiles, records, states, unpublished),
-    jobs: jobs3,
+    jobs: jobs4,
     jobsTotal,
     notes
   };
 }
 async function cacheLog(recordId, org) {
   if (!ID_PATTERN.test(recordId)) throw new Error(`Invalid record Id: ${recordId}`);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Profile.Name, ErrorLog FROM LifeSciMobileMetadataRecord WHERE Id = '${recordId}' OR ParentMobileMetadataRecId = '${recordId}'`,
     org
   );
   return {
-    logs: rows4.map((r) => ({
+    logs: rows5.map((r) => ({
       id: String(r.Id),
       profile: (r.Profile?.Name ?? null) || null,
       log: cacheErrorText(r.ErrorLog)
@@ -130853,11 +131036,11 @@ var FILE_PREVIEW_BYTES = 1 << 20;
 var downloads = /* @__PURE__ */ new Map();
 async function ensureZip(recordId, org) {
   if (!ID_PATTERN.test(recordId)) throw new Error(`Invalid record Id: ${recordId}`);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, Profile.Name, LastModifiedDate, MetadataDocument.LatestPublishedVersionId, MetadataDocument.ContentSize FROM LifeSciMobileMetadataRecord WHERE Id = '${recordId}'`,
     org
   );
-  const r = rows4[0];
+  const r = rows5[0];
   if (!r) throw new Error("This cache record no longer exists.");
   const doc = r.MetadataDocument ?? null;
   if (!doc?.LatestPublishedVersionId)
@@ -131043,14 +131226,14 @@ function buildList(input) {
     const cur = newest2.get(sid);
     if (!cur || s5(inv.CreatedDate) > s5(cur.CreatedDate)) newest2.set(sid, inv);
   }
-  const rows4 = [];
+  const rows5 = [];
   for (const [sid, inv] of newest2) {
     const sv = surveys.get(sid);
     const ver = versions.get(s5(sv.ActiveVersionId));
     const resp = input.responses.filter((r) => s5(r.InvitationId) === s5(inv.Id)).sort((a, b) => s5(b.LastModifiedDate).localeCompare(s5(a.LastModifiedDate)))[0];
     const raw = s5(resp?.Status).toLowerCase();
     const done = raw === "completed" || raw === "completedandmigrated";
-    rows4.push({
+    rows5.push({
       id: sid,
       invitationId: s5(inv.Id),
       name: s5(sv.Name),
@@ -131063,7 +131246,7 @@ function buildList(input) {
       expires: s5(inv.InviteExpiryDateTime) || void 0
     });
   }
-  return rows4.sort((a, b) => a.name.localeCompare(b.name, void 0, { sensitivity: "base" }));
+  return rows5.sort((a, b) => a.name.localeCompare(b.name, void 0, { sensitivity: "base" }));
 }
 
 // src/studio/screens/surveys/surveys.ts
@@ -131211,7 +131394,7 @@ function decodeLayoutName(fullName, object3) {
   }
 }
 var lit = (s11) => `'${s11.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
-var first = (rows4, key5 = "Id") => rows4[0] && typeof rows4[0][key5] === "string" ? rows4[0][key5] : null;
+var first = (rows5, key5 = "Id") => rows5[0] && typeof rows5[0][key5] === "string" ? rows5[0][key5] : null;
 async function lookup(ref3, org) {
   switch (ref3.type) {
     case "layout": {
@@ -131279,11 +131462,11 @@ async function lookup(ref3, org) {
     }
     case "flow": {
       if (!SF_ID.test(ref3.id)) return null;
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT ActiveVersionId, LatestVersionId FROM FlowDefinitionView WHERE DurableId = ${lit(ref3.id)} LIMIT 1`,
         org
       );
-      return first(rows4, "ActiveVersionId") ?? first(rows4, "LatestVersionId");
+      return first(rows5, "ActiveVersionId") ?? first(rows5, "LatestVersionId");
     }
     case "validationRule":
     case "apexTrigger":
@@ -131405,7 +131588,7 @@ var unused = (d, ipadNote = "The iPad ignores this.") => ({
   ipad: "unused",
   ipadNote
 });
-var str23 = (name, label2, description) => used({ name, label: label2, type: "String", ...description ? { description } : {} });
+var str24 = (name, label2, description) => used({ name, label: label2, type: "String", ...description ? { description } : {} });
 var bool2 = (name, label2, def = "false", description) => used({ name, label: label2, type: "Boolean", default: def, ...description ? { description } : {} });
 var int3 = (name, label2, min = 1, max = 9999, description) => used({ name, label: label2, type: "Integer", min, max, ...description ? { description } : {} });
 var MOBILE_HEIGHT = used({
@@ -131422,29 +131605,29 @@ var INLINE_LWC_NOTE = "The iPad runs this inline LWC but passes it only its heig
 var NO_PROPERTIES_NOTE = "The iPad draws this component but doesn't read any of its properties.";
 var UNTRACED_NOTE = "Studio hasn't traced which properties the iPad reads for this component.";
 var GRL_KEYS = [
-  str23("objectName", "Object"),
-  str23("fieldSetName", "Field set"),
-  str23("label", "Label"),
-  str23("whereClause", "Where clause"),
-  str23("relationshipFieldName", "Relationship field"),
-  str23("allowedRecordTypes", "Allowed record types"),
-  str23("newActionComponent", "New action component"),
-  str23("handlerForUpdateDelete", "Update and delete handler"),
-  str23("viewAllComponent", "View all component"),
-  str23("DisplayAsMobile", "Display as (mobile)")
+  str24("objectName", "Object"),
+  str24("fieldSetName", "Field set"),
+  str24("label", "Label"),
+  str24("whereClause", "Where clause"),
+  str24("relationshipFieldName", "Relationship field"),
+  str24("allowedRecordTypes", "Allowed record types"),
+  str24("newActionComponent", "New action component"),
+  str24("handlerForUpdateDelete", "Update and delete handler"),
+  str24("viewAllComponent", "View all component"),
+  str24("DisplayAsMobile", "Display as (mobile)")
 ];
 var range = (prefix, label2, n2) => Array.from({ length: n2 }, (_2, i) => bool2(`${prefix}${i + 1}`, `${label2} ${i + 1}`, "false"));
 var DYNAMIC_LIST_PROPS = [
-  str23("relatedListApiName", "Related list"),
-  str23("parentFieldApiName", "Parent field"),
-  str23("relatedListLabel", "Label"),
-  str23(
+  str24("relatedListApiName", "Related list"),
+  str24("parentFieldApiName", "Parent field"),
+  str24("relatedListLabel", "Label"),
+  str24(
     "relatedListDisplayType",
     "Display type",
     "The iPad draws a grid whatever this says; it only picks the list component."
   ),
-  str23("sortFieldAlias", "Sort column"),
-  str23("sortFieldOrder", "Sort order"),
+  str24("sortFieldAlias", "Sort column"),
+  str24("sortFieldOrder", "Sort order"),
   int3("maxRecordsToDisplay", "Records to show", 1, 9999, "Same as Rows to show."),
   bool2(
     "showActionBar",
@@ -131485,10 +131668,10 @@ var CURATED = {
   // SFComponentAccordion/SFComponentAccordion.swift:94 (defaultSectionName)
   "flexipage:accordion": {
     label: "Accordion",
-    properties: [str23("defaultSectionName", "Section open at first")]
+    properties: [str24("defaultSectionName", "Section open at first")]
   },
   // DynamicForms/ViewModels/FieldSectionLayoutViewModel.swift:23 (label)
-  "flexipage:fieldSection": { label: "Field section", properties: [str23("label", "Label")] },
+  "flexipage:fieldSection": { label: "Field section", properties: [str24("label", "Label")] },
   // OCE/Classes/UI/RichText/RichTextCoordinator.swift:32-33 (richTextValue, decorate); :41 decorate matters off the Home page
   "flexipage:richText": {
     label: "Rich text",
@@ -131521,7 +131704,7 @@ var CURATED = {
         9999,
         "The iPad shows 5 rows unless the list is dynamic or an advanced grid."
       ),
-      str23("relatedListComponentOverride", "Component override")
+      str24("relatedListComponentOverride", "Component override")
     ]
   },
   // Core/DynamicRelatedLists/DynamicRelatedListProperties.swift:15-26, 96-100; SFComponentRelatedListVC.swift:769-779
@@ -131535,7 +131718,7 @@ var CURATED = {
         9999,
         "The iPad shows 5 rows unless the list is dynamic or an advanced grid."
       ),
-      str23("relatedListComponentOverride", "Component override"),
+      str24("relatedListComponentOverride", "Component override"),
       ...DYNAMIC_LIST_PROPS
     ]
   },
@@ -131543,7 +131726,7 @@ var CURATED = {
     label: "Related list",
     properties: [
       int3("rowsToDisplay", "Rows to show", 1, 9999),
-      str23("relatedListComponentOverride", "Component override"),
+      str24("relatedListComponentOverride", "Component override"),
       ...DYNAMIC_LIST_PROPS
     ]
   },
@@ -131559,10 +131742,10 @@ var CURATED = {
     label: "Report chart",
     properties: [
       used({ name: "reportName", label: "Report", type: "String", required: true }),
-      str23("label", "Label"),
+      str24("label", "Label"),
       int3("cacheAge", "Cache age", 0, 9999999),
       bool2("showRefreshButton", "Show refresh button"),
-      str23(
+      str24(
         "reportFilter",
         "Report filter column",
         "On a record page the report is filtered to the record on this column."
@@ -131573,8 +131756,8 @@ var CURATED = {
   "flexipage:filterListCard": {
     label: "List view",
     properties: [
-      str23("entityName", "Object"),
-      str23("filterName", "List view"),
+      str24("entityName", "Object"),
+      str24("filterName", "List view"),
       int3("pageSize", "Records per page", 1, 9999),
       bool2("enableInlineEdit", "Inline edit"),
       bool2("hideActionBar", "Hide action bar"),
@@ -131584,14 +131767,14 @@ var CURATED = {
   // OCE/Classes/UI/Tableau/TableauViewCoordinator.swift:17-18, 32-33 (vizUrl, height; height defaults to 500)
   "tableau:tableauViz": {
     label: "Tableau",
-    properties: [str23("vizUrl", "Viz URL"), int3("height", "Height", 1, 9999)]
+    properties: [str24("vizUrl", "Viz URL"), int3("height", "Height", 1, 9999)]
   },
   // OCEDemo/DynamicUI/Tableau Components/SFComponentEmbeddedMetric.swift:22-27, 52-57
   "analytics_embedding:metric": {
     label: "CRM Analytics metric",
     properties: [
-      str23("metricId", "Metric"),
-      str23("semanticModelId", "Semantic model"),
+      str24("metricId", "Metric"),
+      str24("semanticModelId", "Semantic model"),
       bool2("showAppliedFilters", "Show applied filters"),
       bool2("showChart", "Show chart"),
       bool2("showInsightSummary", "Show insight summary"),
@@ -131602,8 +131785,8 @@ var CURATED = {
   "analytics_embedding:dashboard": {
     label: "CRM Analytics dashboard",
     properties: [
-      str23("dashboardId", "Dashboard"),
-      str23("filterString", "Filters"),
+      str24("dashboardId", "Dashboard"),
+      str24("filterString", "Filters"),
       int3("height", "Height", 1, 9999)
     ]
   },
@@ -131611,8 +131794,8 @@ var CURATED = {
   "analytics_embedding:visualization": {
     label: "CRM Analytics visualization",
     properties: [
-      str23("visualizationApiName", "Visualization"),
-      str23("filterString", "Filters"),
+      str24("visualizationApiName", "Visualization"),
+      str24("filterString", "Filters"),
       int3("height", "Height", 1, 9999)
     ]
   },
@@ -131655,9 +131838,9 @@ var CURATED = {
   "flowruntime:interview": {
     label: "Flow",
     properties: [
-      str23("flowName", "Flow", "Required: the iPad shows nothing without it."),
-      str23("flowLayout", "Layout"),
-      str23("flowArguments", "Arguments", "JSON list of arguments.")
+      str24("flowName", "Flow", "Required: the iPad shows nothing without it."),
+      str24("flowLayout", "Layout"),
+      str24("flowArguments", "Arguments", "JSON list of arguments.")
     ]
   },
   // DynamicUI/DynamicUI/Compliance Statements/ComplianceStatementsComponentVC.swift:99-100
@@ -131669,8 +131852,8 @@ var CURATED = {
   profilingQuestions: {
     label: "Profiling questions",
     properties: [
-      str23("formTemplate", "Form template"),
-      str23("profilingMode", "Mode", "view or edit")
+      str24("formTemplate", "Form template"),
+      str24("profilingMode", "Mode", "view or edit")
     ],
     unlisted: "unknown",
     note: UNTRACED_NOTE
@@ -131692,14 +131875,14 @@ var CURATED = {
   CustomerInfoDashboard: {
     label: "Customer info",
     properties: [
-      str23("accountFieldSet", "Account field set"),
-      str23("addressFieldSet", "Address field set")
+      str24("accountFieldSet", "Account field set"),
+      str24("addressFieldSet", "Address field set")
     ]
   },
   // module/KAM/KAM/BusinessObjective/AccountPlan/SFComponentSituationalAnalysis.swift:88
   accountPlanAnalysis: {
     label: "Account plan analysis",
-    properties: [str23("relatedListApiName", "Related list")]
+    properties: [str24("relatedListApiName", "Related list")]
   },
   // module/Meetings/module/MeetingsModule.swift:294; DynamicUI/GenericRelatedList/Models/GenericRelatedList.Configuration.swift:57-67 (objectName and fieldSetName are required)
   LSCVideoCallRecordingList: { label: "Video call recordings", properties: GRL_KEYS },
@@ -131752,13 +131935,13 @@ var SUFFIX_CURATED = [
     }
   ],
   // OCE/Classes/AccountTeamComponent/SFComponentAccountTeam.swift:87 (case-insensitive)
-  ["accountTeamView", { label: "Account team", properties: [str23("fieldSetName", "Field set")] }],
+  ["accountTeamView", { label: "Account team", properties: [str24("fieldSetName", "Field set")] }],
   // OCEDemo/Tabs/NextBestCustomer/NextBestCustomersViewModel.swift:166-175
   [
     "NbcTopCards",
     {
       label: "Next Best Customers",
-      properties: [int3("totalCards", "Cards to show", 1, 9999), str23("graphName", "Graph")]
+      properties: [int3("totalCards", "Cards to show", 1, 9999), str24("graphName", "Graph")]
     }
   ],
   // OCEDemo/DynamicUI/SFComponentCustomerRatingsVC.swift:72-78
@@ -131767,7 +131950,7 @@ var SUFFIX_CURATED = [
     {
       label: "Customer ratings",
       properties: [
-        str23("layoutName", "Layout", "Required: the iPad shows nothing without it."),
+        str24("layoutName", "Layout", "Required: the iPad shows nothing without it."),
         bool2("isAbleToCreateATP", "Can create ATP"),
         bool2("showProductRatingsInGroups", "Show product ratings in groups")
       ]
@@ -131779,11 +131962,11 @@ var SUFFIX_CURATED = [
     {
       label: "Sales chart",
       properties: [
-        str23("title", "Title"),
-        str23("salesDataType", "Sales data type"),
-        str23("rangeOfUnits", "Range of units"),
-        str23("dataSet", "Data set"),
-        str23("type", "Chart type"),
+        str24("title", "Title"),
+        str24("salesDataType", "Sales data type"),
+        str24("rangeOfUnits", "Range of units"),
+        str24("dataSet", "Data set"),
+        str24("type", "Chart type"),
         ...range("measure", "Measure", 8),
         ...range("filter", "Filter", 8)
       ]
@@ -131804,8 +131987,8 @@ var SUFFIX_CURATED = [
     {
       label: "Gantt chart",
       properties: [
-        str23("ganttCustomMetadataRecordName", "Configuration record"),
-        str23("metadataConfigName", "Configuration name")
+        str24("ganttCustomMetadataRecordName", "Configuration record"),
+        str24("metadataConfigName", "Configuration name")
       ]
     }
   ],
@@ -131844,11 +132027,11 @@ var SUFFIX_CURATED = [
   // module/Orders/Orders/ViewOrder/View/SFComponentTransactionSummary.swift:120; CreateOrder/Utils/OrderLineColumnBuilder.swift:159
   [
     "transactionSummary",
-    { label: "Transaction summary", properties: [str23("footerFields", "Footer fields")] }
+    { label: "Transaction summary", properties: [str24("footerFields", "Footer fields")] }
   ],
   [
     "salesTxnLineTable",
-    { label: "Sales transactions", properties: [str23("displayFields", "Display fields")] }
+    { label: "Sales transactions", properties: [str24("displayFields", "Display fields")] }
   ]
 ];
 function curatedFor(component2) {
@@ -131870,12 +132053,12 @@ function markBundleProps(component2, defs) {
 async function jsMetaOf(component2, org) {
   const [ns3, name] = component2.includes(":") ? component2.split(":") : ["c", component2];
   const nsClause = ns3 === "c" ? "LightningComponentBundle.NamespacePrefix = null" : `LightningComponentBundle.NamespacePrefix = '${ns3}'`;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Source FROM LightningComponentResource WHERE FilePath LIKE '%.js-meta.xml' AND LightningComponentBundle.DeveloperName = '${name}' AND ${nsClause} LIMIT 1`,
     org,
     true
   );
-  const source = rows4[0]?.Source;
+  const source = rows5[0]?.Source;
   return typeof source === "string" && source.trim() ? source : null;
 }
 var STANDARD_NAMESPACES = /* @__PURE__ */ new Set([
@@ -132057,9 +132240,9 @@ function buildCatalog(input) {
   ];
 }
 var ACTIVITY_CHILDREN = /* @__PURE__ */ new Set(["Event", "EventRelation", "Task", "TaskRelation"]);
-var str24 = (v) => typeof v === "string" ? v : "";
+var str25 = (v) => typeof v === "string" ? v : "";
 async function inlineLwcs(org, pageType) {
-  const rows4 = await query(
+  const rows5 = await query(
     "SELECT DeveloperName, NamespacePrefix, MasterLabel FROM LightningComponentBundle WHERE DeveloperName LIKE 'lscMobileInline%'",
     org,
     true
@@ -132072,35 +132255,35 @@ async function inlineLwcs(org, pageType) {
   ).catch(() => []);
   for (const m of metas) {
     const b = m.LightningComponentBundle ?? {};
-    const source = str24(m.Source);
+    const source = str25(m.Source);
     if (!source.trim()) continue;
-    const ns3 = str24(b.NamespacePrefix);
+    const ns3 = str25(b.NamespacePrefix);
     declares.set(
-      `${ns3}:${str24(b.DeveloperName)}`,
+      `${ns3}:${str25(b.DeveloperName)}`,
       parseJsMeta(source, pageType === "HomePage" ? "HomePage" : "RecordPage").some(
         (d) => d.name === "mobileHeight"
       )
     );
   }
-  return rows4.filter((r) => /^lscMobileInline_\w+$/i.test(str24(r.DeveloperName))).map((r) => {
-    const name = str24(r.DeveloperName);
-    const ns3 = str24(r.NamespacePrefix);
+  return rows5.filter((r) => /^lscMobileInline_\w+$/i.test(str25(r.DeveloperName))).map((r) => {
+    const name = str25(r.DeveloperName);
+    const ns3 = str25(r.NamespacePrefix);
     const height = declares.get(`${ns3}:${name}`);
     return {
       component: ns3 ? `${ns3}:${name}` : name,
-      label: str24(r.MasterLabel) || `LWC \xB7 ${name.slice(16)}`,
+      label: str25(r.MasterLabel) || `LWC \xB7 ${name.slice(16)}`,
       ...height === false ? { height } : {}
     };
   });
 }
 async function syncedObjects2(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT ObjectValue, TextValue FROM LifeSciConfigFieldValue
      WHERE FieldName = 'SObject' AND LifeSciConfigRecord.IsActive = true AND LifeSciConfigRecord.LifeSciConfigCategory.Category = 'DbSchema'`,
     org,
     true
   );
-  return new Set(rows4.map((r) => str24(r.ObjectValue) || str24(r.TextValue)).filter(Boolean));
+  return new Set(rows5.map((r) => str25(r.ObjectValue) || str25(r.TextValue)).filter(Boolean));
 }
 async function collectCatalog(pageType, sobject2, org) {
   if (sobject2 !== null && !/^\w+$/.test(sobject2))
@@ -132145,48 +132328,48 @@ var FixTracker = class {
   }
   /** Run one step, marking it running, then done or failed. A key that wasn't planned just runs. */
   async run(key5, fn) {
-    const step2 = this.find(key5);
-    if (!step2) return fn();
-    step2.state = "running";
-    step2.startedAt = Date.now();
+    const step3 = this.find(key5);
+    if (!step3) return fn();
+    step3.state = "running";
+    step3.startedAt = Date.now();
     try {
       const value4 = await fn();
-      step2.state = "done";
+      step3.state = "done";
       return value4;
     } catch (err) {
-      step2.state = "failed";
+      step3.state = "failed";
       throw err;
     } finally {
-      step2.endedAt = Date.now();
+      step3.endedAt = Date.now();
     }
   }
   /** For a stretch of code with early returns: mark a step running now, and done with `end`. Safe to call twice. */
   begin(key5) {
-    const step2 = this.find(key5);
-    if (step2 && step2.state === "waiting") {
-      step2.state = "running";
-      step2.startedAt = Date.now();
+    const step3 = this.find(key5);
+    if (step3 && step3.state === "waiting") {
+      step3.state = "running";
+      step3.startedAt = Date.now();
     }
   }
   end(key5) {
-    const step2 = this.find(key5);
-    if (step2 && step2.state === "running") {
-      step2.state = "done";
-      step2.endedAt = Date.now();
+    const step3 = this.find(key5);
+    if (step3 && step3.state === "running") {
+      step3.state = "done";
+      step3.endedAt = Date.now();
     }
   }
   /** Mark a step failed (for code that used `begin`). */
   fail(key5) {
-    const step2 = this.find(key5);
-    if (step2 && step2.state === "running") {
-      step2.state = "failed";
-      step2.endedAt = Date.now();
+    const step3 = this.find(key5);
+    if (step3 && step3.state === "running") {
+      step3.state = "failed";
+      step3.endedAt = Date.now();
     }
   }
   /** Say how far a step is ("2 of 3 profiles"). */
   detail(key5, text12) {
-    const step2 = this.find(key5);
-    if (step2) step2.detail = text12;
+    const step3 = this.find(key5);
+    if (step3) step3.detail = text12;
   }
   /** A hook for a metadata retrieve or deploy that reports Salesforce's own status on `key`. */
   statusHook(key5) {
@@ -132533,13 +132716,13 @@ async function accessOptions(org, search) {
     )
   ]);
   const truncated = {};
-  const cut = async (key5, rows4, totalQuery) => {
-    if (rows4.length <= OPTION_LIMIT) return rows4;
+  const cut = async (key5, rows5, totalQuery) => {
+    if (rows5.length <= OPTION_LIMIT) return rows5;
     truncated[key5] = {
       listed: OPTION_LIMIT,
-      total: await count(totalQuery, org).catch(() => rows4.length)
+      total: await count(totalQuery, org).catch(() => rows5.length)
     };
-    return rows4.slice(0, OPTION_LIMIT);
+    return rows5.slice(0, OPTION_LIMIT);
   };
   const [setRows, groupRows, territoryRows] = await Promise.all([
     cut("permissionSets", sets, `SELECT COUNT() FROM PermissionSet WHERE ${setWhere}`),
@@ -132746,8 +132929,8 @@ function change(kind, key5, rec, extra = {}) {
     ...extra
   };
 }
-function diffSnapshots(snapshot4, live, meta) {
-  const before = flattenSnapshot(snapshot4);
+function diffSnapshots(snapshot5, live, meta) {
+  const before = flattenSnapshot(snapshot5);
   const after = flattenSnapshot(live);
   const changes = [];
   for (const [key5, b] of before) {
@@ -132828,15 +133011,15 @@ function recent(kind, name, featureId, r, detail) {
   };
 }
 async function newest(soql6, limit, org, tooling3, source, full) {
-  const rows4 = await query(`${soql6} LIMIT ${limit + 1}`, org, tooling3);
-  if (rows4.length <= limit) return rows4;
+  const rows5 = await query(`${soql6} LIMIT ${limit + 1}`, org, tooling3);
+  if (rows5.length <= limit) return rows5;
   full.push(source);
-  return rows4.slice(0, limit);
+  return rows5.slice(0, limit);
 }
 var newer = (a, b) => !a || String(b.LastModifiedDate) > String(a.LastModifiedDate) ? b : a;
 async function recentConfig(since, org, full) {
   const rel5 = "LifeSciConfigRecord.DeveloperName, LifeSciConfigRecord.MasterLabel, LifeSciConfigRecord.LifeSciConfigCategoryId";
-  const [rows4, values, assignments, cats] = await Promise.all([
+  const [rows5, values, assignments, cats] = await Promise.all([
     newest(
       `SELECT Id, DeveloperName, MasterLabel, LifeSciConfigCategoryId, LastModifiedDate, LastModifiedBy.Name FROM LifeSciConfigRecord WHERE LastModifiedDate >= ${since} ORDER BY LastModifiedDate DESC`,
       200,
@@ -132865,7 +133048,7 @@ async function recentConfig(since, org, full) {
   ]);
   const category = new Map(cats.map((c) => [c.Id, c.Category]));
   const byId = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
+  for (const r of rows5) {
     byId.set(String(r.Id), {
       dev: r.DeveloperName,
       label: r.MasterLabel,
@@ -132900,7 +133083,7 @@ async function recentConfig(since, org, full) {
   });
 }
 async function recentHandlers(since, org, full) {
-  const rows4 = await newest(
+  const rows5 = await newest(
     `SELECT DeveloperName, MasterLabel, LastModifiedDate, LastModifiedBy.Name FROM LifeScienceTriggerHandler WHERE LastModifiedDate >= ${since} ORDER BY LastModifiedDate DESC`,
     100,
     org,
@@ -132908,7 +133091,7 @@ async function recentHandlers(since, org, full) {
     "Trigger handlers",
     full
   );
-  return rows4.map(
+  return rows5.map(
     (r) => recent(
       "triggerHandler",
       r.MasterLabel || r.DeveloperName,
@@ -132925,7 +133108,7 @@ async function recentHandlers(since, org, full) {
   );
 }
 async function recentValidationRules(since, org, full) {
-  const rows4 = await newest(
+  const rows5 = await newest(
     `SELECT ValidationName, EntityDefinition.QualifiedApiName, LastModifiedDate, LastModifiedBy.Name FROM ValidationRule WHERE LastModifiedDate >= ${since} AND EntityDefinition.QualifiedApiName IN (${inList(LSC_OBJECTS)}) ORDER BY LastModifiedDate DESC`,
     100,
     org,
@@ -132933,7 +133116,7 @@ async function recentValidationRules(since, org, full) {
     "Validation rules",
     full
   );
-  return rows4.map((r) => {
+  return rows5.map((r) => {
     const object3 = r.EntityDefinition?.QualifiedApiName;
     return recent(
       "validationRule",
@@ -132945,7 +133128,7 @@ async function recentValidationRules(since, org, full) {
   });
 }
 async function recentApexTriggers(since, org, full) {
-  const rows4 = await newest(
+  const rows5 = await newest(
     `SELECT Name, TableEnumOrId, LastModifiedDate, LastModifiedBy.Name FROM ApexTrigger WHERE LastModifiedDate >= ${since} AND TableEnumOrId IN (${inList(LSC_OBJECTS)}) ORDER BY LastModifiedDate DESC`,
     100,
     org,
@@ -132953,7 +133136,7 @@ async function recentApexTriggers(since, org, full) {
     "Apex triggers",
     full
   );
-  return rows4.map(
+  return rows5.map(
     (r) => recent(
       "apexTrigger",
       r.Name,
@@ -132964,7 +133147,7 @@ async function recentApexTriggers(since, org, full) {
   );
 }
 async function recentLayouts(since, org, full) {
-  const rows4 = await newest(
+  const rows5 = await newest(
     `SELECT Name, TableEnumOrId, LastModifiedDate, LastModifiedBy.Name FROM Layout WHERE LastModifiedDate >= ${since} AND TableEnumOrId IN (${inList(LSC_OBJECTS)}) AND NamespacePrefix = null ORDER BY LastModifiedDate DESC`,
     100,
     org,
@@ -132972,7 +133155,7 @@ async function recentLayouts(since, org, full) {
     "Page layouts",
     full
   );
-  return rows4.map(
+  return rows5.map(
     (r) => recent(
       "layout",
       r.Name,
@@ -132989,13 +133172,13 @@ async function recentFlows(since, org, full) {
     (a, b) => Date.parse(String(b.LastModifiedDate)) - Date.parse(String(a.LastModifiedDate))
   );
   if (inWindow.length > limit) full.push("Flows");
-  const rows4 = inWindow.slice(0, limit).map((r) => ({
+  const rows5 = inWindow.slice(0, limit).map((r) => ({
     ApiName: r.ApiName,
     Label: r.Label,
     TriggerObjectOrEventLabel: r.TriggerObjectOrEventLabel,
     LastModifiedDate: r.LastModifiedDate
   }));
-  return rows4.map((r) => {
+  return rows5.map((r) => {
     const object3 = r.TriggerObjectOrEventLabel;
     return recent(
       "flow",
@@ -133038,7 +133221,7 @@ async function recentChanges(org, days = DEFAULT_DAYS) {
 }
 async function attachModifiers(changes, org) {
   const targets = changes.filter((c) => c.kind !== "removed");
-  const stamp = (c, r) => {
+  const stamp2 = (c, r) => {
     c.modifiedAt = r.LastModifiedDate;
     c.modifiedBy = nameOf2(r);
   };
@@ -133050,13 +133233,13 @@ async function attachModifiers(changes, org) {
     const names5 = [...byName.keys()];
     const object3 = kind === "triggerHandler" ? "LifeScienceTriggerHandler" : "LifeSciConfigRecord";
     for (let i = 0; i < names5.length; i += 80) {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT Id, DeveloperName, LastModifiedDate, LastModifiedBy.Name FROM ${object3} WHERE DeveloperName IN (${inList(names5.slice(i, i + 80).map((n2) => byName.get(n2).developerName))})`,
         org,
         true
       );
-      const latest = new Map(rows4.map((r) => [String(r.Id), r]));
-      if (kind === "record" && rows4.length) {
+      const latest = new Map(rows5.map((r) => [String(r.Id), r]));
+      if (kind === "record" && rows5.length) {
         const ids = inList([...latest.keys()]);
         const children2 = await Promise.all(
           ["LifeSciConfigFieldValue", "LifeSciConfigAssignment"].map(
@@ -133076,7 +133259,7 @@ async function attachModifiers(changes, org) {
       }
       for (const r of latest.values()) {
         const c = byName.get(String(r.DeveloperName).toLowerCase());
-        if (c) stamp(c, r);
+        if (c) stamp2(c, r);
       }
     }
   };
@@ -133085,11 +133268,11 @@ async function attachModifiers(changes, org) {
 
 // src/studio/drift-store.ts
 import fs15 from "node:fs/promises";
-import os2 from "node:os";
+import os3 from "node:os";
 import path15 from "node:path";
 var ID_RE = /^[0-9TZ-]{10,40}$/;
 function dataDir() {
-  return process.env.LSC_STUDIO_DATA_DIR || path15.join(os2.homedir(), ".lsc-studio");
+  return process.env.LSC_STUDIO_DATA_DIR || path15.join(os3.homedir(), ".lsc-studio");
 }
 function orgDir(org) {
   return path15.join(dataDir(), "snapshots", org.replace(/[^a-zA-Z0-9._@-]/g, "_"));
@@ -133263,8 +133446,8 @@ async function snapshot(rec, org) {
   const names5 = async (sobject2, level) => {
     const ids = assignments.filter((a) => a.AssignmentLevel === level).map((a) => String(a.AssignedToId));
     if (!ids.length) return [];
-    const rows4 = await query(`SELECT Id, Name FROM ${sobject2} WHERE Id IN (${inList(ids)})`, org);
-    return rows4.map((r) => String(r.Name));
+    const rows5 = await query(`SELECT Id, Name FROM ${sobject2} WHERE Id IN (${inList(ids)})`, org);
+    return rows5.map((r) => String(r.Name));
   };
   return {
     recordId,
@@ -133283,8 +133466,8 @@ async function snapshot(rec, org) {
 }
 async function resolveNames(sobject2, names5, org) {
   if (!names5.length) return { found: [], missing: [] };
-  const rows4 = await query(`SELECT Id, Name FROM ${sobject2} WHERE Name IN (${inList(names5)})`, org);
-  const byName = new Map(rows4.map((r) => [String(r.Name).toLowerCase(), String(r.Id)]));
+  const rows5 = await query(`SELECT Id, Name FROM ${sobject2} WHERE Name IN (${inList(names5)})`, org);
+  const byName = new Map(rows5.map((r) => [String(r.Name).toLowerCase(), String(r.Id)]));
   return {
     found: names5.filter((n2) => byName.has(n2.toLowerCase())).map((n2) => ({ name: n2, id: byName.get(n2.toLowerCase()) })),
     missing: names5.filter((n2) => !byName.has(n2.toLowerCase()))
@@ -133490,13 +133673,13 @@ async function applyCreate(fix, org, progress) {
   const recordId = created.data.id;
   wrote();
   const children2 = [];
-  const fail2 = async (step2, error2) => {
+  const fail2 = async (step3, error2) => {
     for (const c of children2.reverse()) await deleteToolingRecord(c.sobject, c.id, org);
     await deleteToolingRecord("LifeSciConfigRecord", recordId, org);
     progress?.fail("write");
     return {
       ok: false,
-      message: `Couldn't ${step2}: ${error2 || "unknown error"}. Nothing was created.`
+      message: `Couldn't ${step3}: ${error2 || "unknown error"}. Nothing was created.`
     };
   };
   for (const f of plan3.fields) {
@@ -133603,9 +133786,9 @@ async function applyDelete(fix, org, progress) {
       };
     }
   }
-  for (const [i, step2] of steps.entries()) {
+  for (const [i, step3] of steps.entries()) {
     progress?.detail("write", `${i} of ${steps.length} records`);
-    const res = await deleteToolingRecord(step2.sobject, step2.id, org);
+    const res = await deleteToolingRecord(step3.sobject, step3.id, org);
     if (!res.success) {
       progress?.fail("write");
       if (!i && snap.active)
@@ -134142,7 +134325,7 @@ function appTabWarnings(ops2) {
 // src/studio/metadata/copy-fix.ts
 init_cli();
 import * as fs16 from "fs";
-import * as os3 from "os";
+import * as os4 from "os";
 import * as path16 from "path";
 
 // src/studio/diff.ts
@@ -134793,7 +134976,7 @@ async function deleteCopy(fix, org) {
   return res.success ? null : errorOf(res);
 }
 async function deployTogether(files, org, onStatus) {
-  const dir = fs16.mkdtempSync(path16.join(os3.tmpdir(), "studio-copy-deploy-"));
+  const dir = fs16.mkdtempSync(path16.join(os4.tmpdir(), "studio-copy-deploy-"));
   try {
     for (const f of files) {
       const folder = path16.join(dir, path16.basename(path16.dirname(f.filePath)));
@@ -134857,7 +135040,7 @@ init_helpers2();
 init_cli();
 init_helpers2();
 import * as fs17 from "fs";
-import * as os4 from "os";
+import * as os5 from "os";
 import * as path17 from "path";
 
 // src/studio/scripts/library.ts
@@ -134872,7 +135055,7 @@ var day3 = (iso2) => {
   const d = new Date(String(iso2 ?? ""));
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { day: "numeric", month: "short" });
 };
-var str25 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
+var str26 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
 function isMissingObject2(e) {
   return /INVALID_TYPE|sObject type .* is not supported|doesn't exist|does not exist|No such column|NOT_FOUND/i.test(
     String(e?.message ?? e)
@@ -134882,18 +135065,18 @@ async function readBundles(org, names5) {
   const out = /* @__PURE__ */ new Map();
   const valid = [...new Set(names5.filter((n2) => /^\w+$/.test(n2)))];
   for (let i = 0; i < valid.length; i += 150) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Id, DeveloperName, NamespacePrefix, ManageableState, LastModifiedDate FROM LightningComponentBundle WHERE DeveloperName IN (${inList(valid.slice(i, i + 150))})`,
       org,
       true
     );
-    for (const r of rows4) {
+    for (const r of rows5) {
       out.set(String(r.DeveloperName).toLowerCase(), {
         id: String(r.Id),
         developerName: String(r.DeveloperName),
-        namespace: str25(r.NamespacePrefix),
-        manageableState: str25(r.ManageableState),
-        lastModifiedDate: str25(r.LastModifiedDate)
+        namespace: str26(r.NamespacePrefix),
+        manageableState: str26(r.ManageableState),
+        lastModifiedDate: str26(r.LastModifiedDate)
       });
     }
   }
@@ -134916,7 +135099,7 @@ async function readSharing(org) {
       org,
       true
     );
-    const internalAccess = str25(row?.InternalSharingModel);
+    const internalAccess = str26(row?.InternalSharingModel);
     if (internalAccess === "Private") {
       return {
         internalAccess,
@@ -134979,8 +135162,8 @@ function summaryFrom(r, bundle, s11) {
   const type = r.Type;
   const diags = analyzeScript(code, {
     type,
-    objectName: str25(r.ObjectName),
-    operationEventType: str25(r.OperationEventType)
+    objectName: str26(r.ObjectName),
+    operationEventType: str26(r.OperationEventType)
   });
   const findingCount = {
     error: diags.filter((d) => d.severity === "error").length,
@@ -134991,11 +135174,11 @@ function summaryFrom(r, bundle, s11) {
     name: String(r.Name ?? ""),
     componentName: String(r.ComponentName ?? ""),
     type,
-    objectName: str25(r.ObjectName),
-    operationEventType: str25(r.OperationEventType),
+    objectName: str26(r.ObjectName),
+    operationEventType: str26(r.OperationEventType),
     createdDate: String(r.CreatedDate ?? ""),
     lastModifiedDate: String(r.LastModifiedDate ?? ""),
-    lastModifiedBy: str25(r.LastModifiedBy?.Name),
+    lastModifiedBy: str26(r.LastModifiedBy?.Name),
     codeSize: code.length,
     lwc: {
       exists: !!bundle,
@@ -135010,10 +135193,10 @@ function summaryFrom(r, bundle, s11) {
 }
 var SCRIPT_FIELDS = "Id, Name, ComponentName, Type, ObjectName, OperationEventType, CodeText, CreatedDate, LastModifiedDate, LastModifiedBy.Name";
 async function readStageObjects(org) {
-  let rows4 = [];
+  let rows5 = [];
   let note;
   try {
-    rows4 = await query(
+    rows5 = await query(
       "SELECT Id, Name, ObjectName, IsControlledByStagePath, ValidationCustomScriptId, ChecklistCustomScriptId FROM LifeSciStageObject ORDER BY Name",
       org
     );
@@ -135022,7 +135205,7 @@ async function readStageObjects(org) {
       note = "The stage objects couldn't be read, so which scripts are assigned isn't shown.";
   }
   const pathObjects = /* @__PURE__ */ new Set();
-  if (rows4.length) {
+  if (rows5.length) {
     try {
       for (const p of await query(
         "SELECT StageObjectId FROM LifeSciStagePath GROUP BY StageObjectId",
@@ -135032,17 +135215,17 @@ async function readStageObjects(org) {
     } catch (e) {
       if (!isMissingObject2(e))
         note = "The stage paths couldn't be read, so whether assigned scripts can run isn't checked.";
-      for (const r of rows4) pathObjects.add(String(r.Id));
+      for (const r of rows5) pathObjects.add(String(r.Id));
     }
   }
   return {
-    stageObjects: rows4.map((r) => ({
+    stageObjects: rows5.map((r) => ({
       id: String(r.Id),
       name: String(r.Name ?? ""),
       objectName: String(r.ObjectName ?? ""),
       controlledByStagePath: r.IsControlledByStagePath === true,
-      validationScriptId: str25(r.ValidationCustomScriptId),
-      checklistScriptId: str25(r.ChecklistCustomScriptId)
+      validationScriptId: str26(r.ValidationCustomScriptId),
+      checklistScriptId: str26(r.ChecklistCustomScriptId)
     })),
     pathObjects,
     note
@@ -135076,9 +135259,9 @@ async function collectScriptLibrary(org) {
     codeTextWritable: false,
     note
   });
-  let rows4;
+  let rows5;
   try {
-    rows4 = await query(
+    rows5 = await query(
       `SELECT ${SCRIPT_FIELDS} FROM LifeScienceCustomScript ORDER BY CreatedDate, Id`,
       org
     );
@@ -135094,7 +135277,7 @@ async function collectScriptLibrary(org) {
     readStageObjects(org),
     readBundles(
       org,
-      rows4.map((r) => String(r.ComponentName ?? ""))
+      rows5.map((r) => String(r.ComponentName ?? ""))
     ).catch(() => {
       notes.push("The LWC bundles couldn't be read, so whether each script has one isn't shown.");
       return /* @__PURE__ */ new Map();
@@ -135103,8 +135286,8 @@ async function collectScriptLibrary(org) {
     codeTextWritable(org)
   ]);
   if (stage.note) notes.push(stage.note);
-  const s11 = statusing(rows4, stage.stageObjects, stage.pathObjects);
-  const scripts = rows4.map((r) => summaryFrom(r, bundles.get(String(r.ComponentName ?? "").toLowerCase()), s11)).sort(
+  const s11 = statusing(rows5, stage.stageObjects, stage.pathObjects);
+  const scripts = rows5.map((r) => summaryFrom(r, bundles.get(String(r.ComponentName ?? "").toLowerCase()), s11)).sort(
     (a, b) => (TYPE_ORDER[a.type] ?? 9) - (TYPE_ORDER[b.type] ?? 9) || a.createdDate.localeCompare(b.createdDate) || a.id.localeCompare(b.id)
   );
   return {
@@ -135223,7 +135406,7 @@ var bundleMetaXml = (label2, apiVersion2) => `<?xml version="1.0" encoding="UTF-
 async function createBundle(org, componentName, label2, code, onStatus) {
   const problem = lwcNameProblem(componentName);
   if (problem) return { ok: false, error: problem };
-  const dir = fs17.mkdtempSync(path17.join(os4.tmpdir(), "studio-script-bundle-"));
+  const dir = fs17.mkdtempSync(path17.join(os5.tmpdir(), "studio-script-bundle-"));
   try {
     const folder = path17.join(dir, "lwc", componentName);
     fs17.mkdirSync(folder, { recursive: true });
@@ -135536,9 +135719,9 @@ async function createScript(org, input, hooks = {}) {
   return { ok: true, scriptId, createdBundle };
 }
 async function stageReferences(org, scriptId) {
-  let rows4 = [];
+  let rows5 = [];
   try {
-    rows4 = await query(
+    rows5 = await query(
       `SELECT Id, Name, ValidationCustomScriptId, ChecklistCustomScriptId FROM LifeSciStageObject WHERE ValidationCustomScriptId = '${scriptId}' OR ChecklistCustomScriptId = '${scriptId}'`,
       org
     );
@@ -135546,7 +135729,7 @@ async function stageReferences(org, scriptId) {
     return [];
   }
   const out = [];
-  for (const r of rows4) {
+  for (const r of rows5) {
     const id2 = String(r.Id);
     const name = String(r.Name ?? "");
     if (r.ValidationCustomScriptId && String(r.ValidationCustomScriptId).startsWith(scriptId.slice(0, 15)))
@@ -135650,8 +135833,8 @@ function codeProblem(code) {
 async function planSave(fix, org, progress) {
   assertId(fix.scriptId);
   const preview = { org, title: fix.label, changes: [], warnings: [] };
-  const blocked2 = (message) => ({
-    preview: { ...preview, blocked: message },
+  const blocked2 = (message2) => ({
+    preview: { ...preview, blocked: message2 },
     writable: false
   });
   const row = await step(progress, "read", () => readScriptRow(org, fix.scriptId));
@@ -135781,11 +135964,11 @@ async function stageNames(org, ids) {
   const out = /* @__PURE__ */ new Map();
   if (ids.length === 0) return out;
   ids.forEach(assertId);
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, Name, ObjectName, ValidationCustomScriptId, ChecklistCustomScriptId FROM LifeSciStageObject WHERE Id IN (${ids.map((i) => `'${i}'`).join(",")})`,
     org
   );
-  for (const r of rows4) out.set(String(r.Id).slice(0, 15), r);
+  for (const r of rows5) out.set(String(r.Id).slice(0, 15), r);
   return out;
 }
 async function previewCreateScript(fix, org, progress) {
@@ -136847,7 +137030,7 @@ import {
   createWriteStream as createWriteStream3,
   existsSync as existsSync19,
   mkdirSync as mkdirSync10,
-  readdirSync as readdirSync17,
+  readdirSync as readdirSync18,
   readFileSync as readFileSync19,
   rmSync as rmSync12,
   statSync as statSync6,
@@ -136989,13 +137172,13 @@ import {
   existsSync as existsSync18,
   lstatSync as lstatSync2,
   mkdirSync as mkdirSync9,
-  readdirSync as readdirSync16,
+  readdirSync as readdirSync17,
   readFileSync as readFileSync18,
   renameSync as renameSync3,
   rmSync as rmSync11,
   writeFileSync as writeFileSync9
 } from "node:fs";
-import { join as join21, relative as relative2 } from "node:path";
+import { join as join21, relative as relative3 } from "node:path";
 import { promisify as promisify6 } from "node:util";
 
 // src/studio/screens/mustache-lite.ts
@@ -137024,7 +137207,7 @@ function lookup2(stack, name) {
   }
   return void 0;
 }
-var str26 = (v) => v === void 0 || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+var str27 = (v) => v === void 0 || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
 var falsy = (v) => !v || Array.isArray(v) && v.length === 0;
 var TAG = /\{\{(\{|&|#|\^|\/|!|>|=)?\s*([^}]*?)\s*\}?\}\}/g;
 function findClose(tpl, name, from) {
@@ -137070,7 +137253,7 @@ function render(tpl, stack) {
       re.lastIndex = close.end;
       continue;
     }
-    const v = str26(lookup2(stack, name));
+    const v = str27(lookup2(stack, name));
     out += kind === "{" || kind === "&" ? v : escape2(v);
   }
   return out + tpl.slice(at2);
@@ -137110,7 +137293,7 @@ function safeEntries(names5) {
   );
 }
 function dropLinks(dir) {
-  for (const name of readdirSync16(dir)) {
+  for (const name of readdirSync17(dir)) {
     const p = join21(dir, name);
     const st = lstatSync2(p);
     if (st.isSymbolicLink()) rmSync11(p, { force: true });
@@ -137189,7 +137372,7 @@ async function ensureAsset(org, root2, folder, version3) {
   const dir = join21(root2, folder);
   const id2 = s7(version3.Id);
   const type = s7(version3.FileType).toUpperCase();
-  const listed = () => readdirSync16(dir).filter((n2) => /^(page-\d+\.jpg|asset\.(png|jpg|jpeg|gif))$/.test(n2)).sort((a, b) => a.localeCompare(b, void 0, { numeric: true })).map((n2) => `${folder}/${n2}`);
+  const listed = () => readdirSync17(dir).filter((n2) => /^(page-\d+\.jpg|asset\.(png|jpg|jpeg|gif))$/.test(n2)).sort((a, b) => a.localeCompare(b, void 0, { numeric: true })).map((n2) => `${folder}/${n2}`);
   if (existsSync18(join21(dir, ".ok"))) return listed();
   if (type !== "PDF" && !IMAGE_TYPES.has(type)) return [];
   rmSync11(dir, { recursive: true, force: true });
@@ -137358,7 +137541,7 @@ async function loadContentPlayer(org, presentationId, userId) {
       const got = folders[i];
       if (!got) return;
       const page = pageOf(l);
-      const files = slideFiles(readdirSync16(got.dir));
+      const files = slideFiles(readdirSync17(got.dir));
       if (!files.length) {
         notes.push(
           `"${s7(page.Name)}" has no .html file at the top of its ZIP, so the iPad shows no slide for it.`
@@ -137437,7 +137620,7 @@ async function loadContentPlayer(org, presentationId, userId) {
   if (!slides.length && !notes.length)
     notes.push("This presentation has no active pages with content.");
   for (const sl of slides)
-    if (relative2(root2, join21(root2, sl.file)).startsWith("..")) throw new Error("Bad slide path.");
+    if (relative3(root2, join21(root2, sl.file)).startsWith("..")) throw new Error("Bad slide path.");
   return {
     root: root2,
     presentation: {
@@ -137482,7 +137665,7 @@ function draftDir(id2) {
   return privateTmp(CLM_ROOT_NAME, "drafts", id2);
 }
 function draftExists(id2) {
-  return DRAFT_ID.test(id2) && slideFiles(readdirSync17(draftDir(id2))).length > 0;
+  return DRAFT_ID.test(id2) && slideFiles(readdirSync18(draftDir(id2))).length > 0;
 }
 function fileProblems(files) {
   const out = [];
@@ -137523,7 +137706,7 @@ function references(text12) {
   }
   return { local: [...local], external: [...external] };
 }
-var listFiles = (dir, prefix = "") => existsSync19(dir) ? readdirSync17(dir, { withFileTypes: true }).flatMap(
+var listFiles = (dir, prefix = "") => existsSync19(dir) ? readdirSync18(dir, { withFileTypes: true }).flatMap(
   (e) => e.isDirectory() ? prefix ? [] : listFiles(join22(dir, e.name), `${e.name}/`) : e.isFile() ? [`${prefix}${e.name}`] : []
 ) : [];
 function draftFiles(id2) {
@@ -137597,7 +137780,7 @@ function draftPlayer(id2, name) {
   const dir = draftDir(id2);
   const folder = `drafts/${id2}`;
   const pageId = `new:${id2}`;
-  const files = slideFiles(readdirSync17(dir));
+  const files = slideFiles(readdirSync18(dir));
   const slides = files.map((f, index) => {
     const thumb = thumbnailFor(f);
     return {
@@ -137798,7 +137981,7 @@ var fieldValue = (k, v) => {
   if (k === "pinchZoom" || k === "doubleTapZoom" || k === "canEmail" || k === "locked") return !!v;
   return v === "" || v === void 0 ? null : v;
 };
-function planWrites(current2, rows4, to, parts) {
+function planWrites(current2, rows5, to, parts) {
   const plan3 = emptyPlan();
   const has = (p) => parts.includes(p);
   const fields = {};
@@ -137812,26 +137995,26 @@ function planWrites(current2, rows4, to, parts) {
   if (has("pages") && partKey(current2, "pages") !== partKey(to, "pages")) {
     const keep = new Set(to.pages.map((p) => p.pageId));
     for (const p of current2.pages) {
-      const link = rows4.links.get(p.pageId);
+      const link = rows5.links.get(p.pageId);
       if (!keep.has(p.pageId) && link) plan3.deleteLinks.push(link.id);
     }
     to.pages.forEach((p, i) => {
       const order = i + 1;
-      const link = rows4.links.get(p.pageId);
+      const link = rows5.links.get(p.pageId);
       if (!link) plan3.createLinks.push({ PresentationPageId: p.pageId, DisplayOrder: order });
       else if (link.order !== order) plan3.reorderLinks.push({ Id: link.id, DisplayOrder: order });
     });
   }
   if (has("mandatory")) {
     for (const p of to.pages) {
-      const was = rows4.pageState.get(p.pageId);
+      const was = rows5.pageState.get(p.pageId);
       if (was && was.mandatory !== p.mandatory)
         plan3.mandatory.push({ Id: p.pageId, IsMandatory: p.mandatory });
     }
   }
   if (has("products")) {
     for (const p of to.pages) {
-      const was = rows4.pageState.get(p.pageId);
+      const was = rows5.pageState.get(p.pageId);
       if (!was) continue;
       const next = new Set(p.products.map((x) => x.id));
       for (const id2 of next)
@@ -137845,7 +138028,7 @@ function planWrites(current2, rows4, to, parts) {
     const next = new Set(to.topics.map((t) => t.id));
     for (const id2 of next) if (!was.has(id2)) plan3.createTopics.push(id2);
     for (const id2 of was) {
-      const row = rows4.topics.get(id2);
+      const row = rows5.topics.get(id2);
       if (!next.has(id2) && row) plan3.deleteTopics.push(row);
     }
   }
@@ -138039,13 +138222,13 @@ async function loadLibrary(org) {
       org
     );
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    if (MISSING.test(message))
+    const message2 = err instanceof Error ? err.message : String(err);
+    if (MISSING.test(message2))
       return { presentations: [], unavailable: "This org has no Intelligent Content objects." };
     throw err;
   }
-  const rows4 = res.records.slice(0, LIBRARY_LIMIT);
-  const ids = rows4.map((r) => s8(r.Id));
+  const rows5 = res.records.slice(0, LIBRARY_LIMIT);
+  const ids = rows5.map((r) => s8(r.Id));
   const [links, topics, shares] = await Promise.all([
     inChunks2(
       ids,
@@ -138082,7 +138265,7 @@ async function loadLibrary(org) {
     set.add(g.groupId);
     territoriesOf.set(s8(r.ParentId), set);
   }
-  const presentations = rows4.map((r) => ({
+  const presentations = rows5.map((r) => ({
     id: s8(r.Id),
     name: s8(r.Name),
     status: s8(r.Status),
@@ -138109,13 +138292,13 @@ async function loadLibrary(org) {
 }
 async function territoryGroups(ids, org) {
   const groupIds = ids.filter((id2) => id2.startsWith("00G"));
-  const rows4 = await inChunks2(
+  const rows5 = await inChunks2(
     groupIds,
     (l) => `SELECT Id, RelatedId, Type FROM Group WHERE Id IN (${l}) AND Type IN ('Territory', 'TerritoryAndSubordinates')`,
     org
   );
   return new Map(
-    rows4.map((g) => [
+    rows5.map((g) => [
       s8(g.Id),
       {
         groupId: s8(g.Id),
@@ -138245,14 +138428,14 @@ async function readState(org, presentationId, extraPages = []) {
   };
 }
 async function sharedPages(org, presentationId, pageIds) {
-  const rows4 = await inChunks2(
+  const rows5 = await inChunks2(
     pageIds,
     (l) => `SELECT PresentationPageId, Presentation.Name FROM PresentationLinkedPage
        WHERE PresentationPageId IN (${l}) AND PresentationId != '${presentationId}'`,
     org
   );
   const out = {};
-  for (const r of rows4) (out[s8(r.PresentationPageId)] ??= []).push(relName(r, "Presentation"));
+  for (const r of rows5) (out[s8(r.PresentationPageId)] ??= []).push(relName(r, "Presentation"));
   return out;
 }
 async function picklist(object3, field3, org) {
@@ -138265,12 +138448,12 @@ async function picklist(object3, field3, org) {
   }
 }
 async function options(org, presentationId, notes) {
-  const cut = (rows4, what) => {
-    if (rows4.length > OPTION_LIMIT2)
+  const cut = (rows5, what) => {
+    if (rows5.length > OPTION_LIMIT2)
       notes.push(
         `Only the first ${OPTION_LIMIT2.toLocaleString("en-US")} ${what} are offered; search finds them by name.`
       );
-    return rows4.slice(0, OPTION_LIMIT2);
+    return rows5.slice(0, OPTION_LIMIT2);
   };
   const [pages, topics, products, model] = await Promise.all([
     query(
@@ -138321,11 +138504,11 @@ async function options(org, presentationId, notes) {
     ]);
   let territories = [];
   if (model[0]) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT Id, Name, ParentTerritory2Id FROM Territory2 WHERE Territory2ModelId = '${s8(model[0].Id)}' ORDER BY Name LIMIT ${OPTION_LIMIT2 + 1}`,
       org
     ).catch(() => []);
-    const terr = cut(rows4, "territories");
+    const terr = cut(rows5, "territories");
     const groups = await inChunks2(
       terr.map((t) => s8(t.Id)),
       (l) => `SELECT Id, RelatedId, Type FROM Group WHERE RelatedId IN (${l}) AND Type IN ('Territory', 'TerritoryAndSubordinates')`,
@@ -138417,14 +138600,14 @@ async function loadNewOptions(org) {
 async function pageThumbnails(org, pageIds) {
   const ids = pageIds.filter((id2) => ID_PATTERN.test(id2));
   if (!ids.length) return {};
-  const rows4 = await inChunks2(
+  const rows5 = await inChunks2(
     ids,
     (l) => `SELECT Id, Type, PageNumber, ContentDocumentId FROM PresentationPage WHERE Id IN (${l})`,
     org
   );
   const out = {};
-  for (const type of new Set(rows4.map((r) => s8(r.Type)))) {
-    const links = rows4.filter((r) => s8(r.Type) === type).map((r) => ({
+  for (const type of new Set(rows5.map((r) => s8(r.Type)))) {
+    const links = rows5.filter((r) => s8(r.Type) === type).map((r) => ({
       PresentationPageId: s8(r.Id),
       PresentationPage: { PageNumber: r.PageNumber, ContentDocumentId: r.ContentDocumentId }
     }));
@@ -138460,7 +138643,7 @@ async function plan2(fix, org, progress, apply = false) {
     changes: describeChanges(fix.presentationName, fix.from, fix.to),
     warnings: []
   };
-  const blocked2 = (message) => ({ preview: { ...preview, blocked: message } });
+  const blocked2 = (message2) => ({ preview: { ...preview, blocked: message2 } });
   if (!ID_PATTERN.test(fix.presentationId)) return blocked2("Not a presentation Id.");
   const parts = changedParts(fix.from, fix.to);
   if (!parts.length) return blocked2("Nothing to change.");
@@ -138547,11 +138730,11 @@ async function addPageShares(pageIds, groupIds, org) {
   if (!pages.length || !groups.length) return;
   const existing = /* @__PURE__ */ new Set();
   for (const part of chunks7(pages, 200)) {
-    const rows4 = await query(
+    const rows5 = await query(
       `SELECT ParentId, UserOrGroupId FROM PresentationPageShare WHERE ParentId IN (${inList(part)}) AND UserOrGroupId IN (${inList(groups)})`,
       org
     );
-    for (const r of rows4) existing.add(`${s9(r.ParentId)}:${s9(r.UserOrGroupId)}`);
+    for (const r of rows5) existing.add(`${s9(r.ParentId)}:${s9(r.UserOrGroupId)}`);
   }
   const records = pages.flatMap(
     (p) => groups.filter((g) => !existing.has(`${p}:${g}`)).map((g) => ({
@@ -138586,13 +138769,13 @@ async function removePageShares(presentationId, pageIds, groupIds, org) {
       for (const g of groupsOf.get(s9(l.PresentationId)) ?? [])
         stillSees.add(`${s9(l.PresentationPageId)}:${g}`);
   }
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, ParentId, UserOrGroupId FROM PresentationPageShare WHERE ParentId IN (${inList(pages)})
      AND UserOrGroupId IN (${inList(groups)}) AND RowCause IN ('Manual', 'LSC4CEAutoShare')`,
     org
   );
   await remove(
-    rows4.filter((r) => !stillSees.has(`${s9(r.ParentId)}:${s9(r.UserOrGroupId)}`)).map((r) => s9(r.Id)),
+    rows5.filter((r) => !stillSees.has(`${s9(r.ParentId)}:${s9(r.UserOrGroupId)}`)).map((r) => s9(r.Id)),
     org
   );
 }
@@ -138609,9 +138792,9 @@ async function write2(id2, state, to, p, org, progress) {
           p.createTopics.map((t) => ({ TopicId: t, EntityId: id2 })),
           org
         ).catch((err) => {
-          const message = err instanceof Error ? err.message : String(err);
+          const message2 = err instanceof Error ? err.message : String(err);
           throw new Error(
-            /permissions to assign topics/i.test(message) ? "Topics aren't switched on for presentations in this org. In Setup, open Topics for Objects and turn them on for Presentation." : message
+            /permissions to assign topics/i.test(message2) ? "Topics aren't switched on for presentations in this org. In Setup, open Topics for Objects and turn them on for Presentation." : message2
           );
         });
       }
@@ -138715,8 +138898,8 @@ async function applyEditPresentation(fix, org, progress) {
   try {
     await write2(fix.presentationId, state, fix.to, writes, org, progress);
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    return { ok: false, message: `${message} ${await rollBack(fix, org)}` };
+    const message2 = err instanceof Error ? err.message : String(err);
+    return { ok: false, message: `${message2} ${await rollBack(fix, org)}` };
   }
   return {
     ok: true,
@@ -138803,8 +138986,8 @@ async function planCreate(fix, org, progress) {
     changes: describeChanges(to.fields.name.trim() || "New presentation", NOTHING, to, true),
     warnings: []
   };
-  const blocked2 = (message) => ({
-    preview: { ...preview, blocked: message },
+  const blocked2 = (message2) => ({
+    preview: { ...preview, blocked: message2 },
     existing
   });
   if (!to.pages.length) return blocked2("Add at least one page.");
@@ -138981,12 +139164,12 @@ async function applyCreatePresentation(fix, org, progress) {
     const writes = planWrites(state.draft, state.rows, to, ALL_PARTS);
     if (!planIsEmpty(writes)) await write2(presentationId, state, to, writes, org, progress);
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
+    const message2 = err instanceof Error ? err.message : String(err);
     const back = await tearDown(org, presentationId, created, before).then(
       () => "Nothing was left behind.",
       () => "Part of it may be left in the org; look for it in the presentation list."
     );
-    return { ok: false, message: `${message} ${back}` };
+    return { ok: false, message: `${message2} ${back}` };
   }
   const name = fix.draft.fields.name.trim();
   return {
@@ -139029,7 +139212,7 @@ async function tearDown(org, presentationId, created, before, progress) {
   if (!created.pageIds.length && !created.contentDocumentIds.length) return;
   await step(progress, "pages", async () => {
     const pages = created.pageIds.filter((id2) => ID_PATTERN.test(id2));
-    const [links, rows4] = pages.length ? await Promise.all([
+    const [links, rows5] = pages.length ? await Promise.all([
       query(
         `SELECT PresentationPageId FROM PresentationLinkedPage WHERE PresentationPageId IN (${inList(pages)})`,
         org
@@ -139041,7 +139224,7 @@ async function tearDown(org, presentationId, created, before, progress) {
     ]) : [[], []];
     const used2 = new Set(links.map((r) => s10(r.PresentationPageId)));
     const keepDocs = new Set(
-      rows4.filter((r) => used2.has(s10(r.Id))).map((r) => s10(r.ContentDocumentId))
+      rows5.filter((r) => used2.has(s10(r.Id))).map((r) => s10(r.ContentDocumentId))
     );
     await remove(
       pages.filter((id2) => !used2.has(id2)),
@@ -139329,7 +139512,7 @@ async function previewSetProfileAssignments(fix, org, progress) {
   );
   if (!record2) return { ...preview, blocked: `${fix.recordLabel} no longer exists.` };
   const recordId = String(record2.Id);
-  const rows4 = await step(
+  const rows5 = await step(
     progress,
     "read",
     () => query(
@@ -139338,7 +139521,7 @@ async function previewSetProfileAssignments(fix, org, progress) {
       true
     )
   );
-  const ids = [...new Set(rows4.map((r) => String(r.AssignedToId)))];
+  const ids = [...new Set(rows5.map((r) => String(r.AssignedToId)))];
   const names5 = new Map(
     ids.length ? (await query(`SELECT Id, Name FROM Profile WHERE Id IN (${inList(ids)})`, org)).map((p) => [
       String(p.Id),
@@ -139346,7 +139529,7 @@ async function previewSetProfileAssignments(fix, org, progress) {
     ]) : []
   );
   const current2 = new Map(
-    rows4.filter((r) => names5.has(String(r.AssignedToId))).map((r) => {
+    rows5.filter((r) => names5.has(String(r.AssignedToId))).map((r) => {
       const name = names5.get(String(r.AssignedToId));
       return [name.toLowerCase(), { id: String(r.Id), name }];
     })
@@ -139652,7 +139835,7 @@ var sameValue2 = (a, b) => String(a ?? "") === String(b ?? "");
 function isScalar(v) {
   return v === null || ["string", "number", "boolean"].includes(typeof v);
 }
-var str27 = (v) => typeof v === "string" && v.trim() ? v.trim() : void 0;
+var str28 = (v) => typeof v === "string" && v.trim() ? v.trim() : void 0;
 var strings = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string" && !!x.trim()).map((x) => x.trim()) : [];
 async function fixesForToolCall(name, input, org) {
   try {
@@ -139696,12 +139879,12 @@ async function configRecordBy(where3, org) {
 }
 async function profilesOf2(target3, org) {
   if (!MOBILE_CATEGORIES.has(target3.category)) return void 0;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT AssignedToId FROM LifeSciConfigAssignment WHERE LifeSciConfigRecordId = '${target3.id}' AND AssignmentLevel = 'Profile'`,
     org,
     true
   );
-  const ids = [...new Set(rows4.map((r) => String(r.AssignedToId)))];
+  const ids = [...new Set(rows5.map((r) => String(r.AssignedToId)))];
   if (!ids.length) return void 0;
   const names5 = (await query(`SELECT Name FROM Profile WHERE Id IN (${inList(ids)})`, org)).map(
     (p) => String(p.Name)
@@ -139764,7 +139947,7 @@ async function withAffects(target3, fixes, org) {
   return fixes.map((fix) => affects ? { fix, affects } : { fix });
 }
 async function updateAdminSetting(input, org) {
-  const recordId = str27(input.recordId);
+  const recordId = str28(input.recordId);
   if (!recordId) return unsupported("No recordId.");
   assertId(recordId);
   const target3 = await configRecordBy(`Id = '${recordId}'`, org);
@@ -139798,7 +139981,7 @@ async function updateAdminSetting(input, org) {
   return result(await withAffects(target3, fixes, org), `${target3.label} already has these values.`);
 }
 async function dbSchemaTarget(name, org) {
-  const given = str27(name);
+  const given = str28(name);
   if (!given) return unsupported("No DB Schema record name.");
   const fullName = normalizeDbSchemaName(given);
   assertNames(fullName);
@@ -139843,12 +140026,12 @@ async function updateDbSchema(input, org) {
 }
 async function profileFix(target3, add, remove2, org) {
   if (!add.length && !remove2.length) return null;
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT AssignedToId FROM LifeSciConfigAssignment WHERE LifeSciConfigRecordId = '${target3.id}' AND AssignmentLevel = 'Profile'`,
     org,
     true
   );
-  const heldIds = [...new Set(rows4.map((r) => String(r.AssignedToId)))];
+  const heldIds = [...new Set(rows5.map((r) => String(r.AssignedToId)))];
   const held = heldIds.length ? (await query(`SELECT Name FROM Profile WHERE Id IN (${inList(heldIds)})`, org)).map(
     (p) => String(p.Name)
   ) : [];
@@ -139895,7 +140078,7 @@ async function toggleDbSchema(input, org) {
   );
 }
 async function toggleTriggerHandler(input, org) {
-  const developerName = str27(input.handlerName);
+  const developerName = str28(input.handlerName);
   if (!developerName) return unsupported("No handlerName.");
   assertNames(developerName);
   if (typeof input.active !== "boolean") return unsupported("active isn't true or false.");
@@ -139927,7 +140110,7 @@ function result(changes, nothingToDo) {
   return changes.length ? { changes } : { changes: [], note: nothingToDo };
 }
 async function permissionSetAccess(assigning, input, org) {
-  const wanted = str27(input.permissionSetName);
+  const wanted = str28(input.permissionSetName);
   if (!wanted) return unsupported("No permissionSetName.");
   const esc4 = (s11) => s11.replace(/[\\']/g, (c) => `\\${c}`);
   const sets = await query(
@@ -140127,8 +140310,8 @@ async function collectObjectSync(org) {
     queryableObjects(org).catch(() => [])
   ]);
   const duplicates = findDuplicates(records);
-  const rows4 = records.map((r) => toRow2(r, duplicates)).sort((a, b) => a.label.localeCompare(b.label));
-  return { org, rows: rows4, objects };
+  const rows5 = records.map((r) => toRow2(r, duplicates)).sort((a, b) => a.label.localeCompare(b.label));
+  return { org, rows: rows5, objects };
 }
 var MAX_WHERE_LENGTH2 = 4e3;
 var SAMPLE_ID = "'000000000000000AAA'";
@@ -140147,8 +140330,8 @@ function sampleFilter(where3) {
 }
 var worst = (parts) => parts.some((p) => p.state === "fail") ? "fail" : parts.some((p) => p.state === "warn") ? "warn" : parts.every((p) => p.state === "skipped") ? "skipped" : "pass";
 function errorText3(err) {
-  const message = err instanceof Error ? err.message : String(err);
-  const line = message.split(/\r?\n/).find((l) => l.trim() && !/^\s*(SELECT|FROM|WHERE|\^)/i.test(l)) ?? message;
+  const message2 = err instanceof Error ? err.message : String(err);
+  const line = message2.split(/\r?\n/).find((l) => l.trim() && !/^\s*(SELECT|FROM|WHERE|\^)/i.test(l)) ?? message2;
   return line.replace(/^ERROR at Row:\d+:Column:\d+\s*/i, "").trim().slice(0, 400);
 }
 async function checkRecord(r, org) {
@@ -141180,7 +141363,7 @@ init_private_tmp();
 var BUILD_VERSION = 5;
 var MAX_CACHED = 30;
 var cache2 = /* @__PURE__ */ new Map();
-function str28(v) {
+function str29(v) {
   return typeof v === "string" ? v : "";
 }
 function lightningNames(sources2) {
@@ -141215,15 +141398,15 @@ async function baseComponents() {
 async function loadBundles(org, bundles) {
   const valid = bundles.filter((b) => /^\w+$/.test(b));
   if (!valid.length) return [];
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT LightningComponentBundle.DeveloperName, FilePath, Source FROM LightningComponentResource WHERE LightningComponentBundle.DeveloperName IN (${inList(valid)})`,
     org,
     true
   );
-  return rows4.map((r) => ({
-    bundle: str28(r.LightningComponentBundle?.DeveloperName),
-    path: str28(r.FilePath),
-    source: str28(r.Source)
+  return rows5.map((r) => ({
+    bundle: str29(r.LightningComponentBundle?.DeveloperName),
+    path: str29(r.FilePath),
+    source: str29(r.Source)
   }));
 }
 async function loadLabels(org, files) {
@@ -141231,12 +141414,12 @@ async function loadLabels(org, files) {
   for (const f of files)
     for (const m of f.source.matchAll(/["']@salesforce\/label\/c\.(\w+)["']/g)) names5.add(m[1]);
   if (!names5.size) return {};
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Name, Value FROM ExternalString WHERE Name IN (${inList([...names5])})`,
     org,
     true
   ).catch(() => []);
-  return Object.fromEntries(rows4.map((r) => [str28(r.Name), str28(r.Value)]));
+  return Object.fromEntries(rows5.map((r) => [str29(r.Name), str29(r.Value)]));
 }
 function orgFilePath(f) {
   const rel5 = f.path.replace(/^lwc\//, "");
@@ -142185,7 +142368,7 @@ async function personaTerritories(org, persona) {
 
 // src/perf/compiled-schema.ts
 import * as fs20 from "fs";
-import * as os6 from "os";
+import * as os7 from "os";
 import * as path20 from "path";
 import { createHash as createHash6 } from "crypto";
 
@@ -142194,7 +142377,7 @@ init_session();
 init_zip();
 import { createHash as createHash5 } from "crypto";
 import * as fs19 from "fs";
-import * as os5 from "os";
+import * as os6 from "os";
 import * as path19 from "path";
 function chunkBytesForRam(ramGB) {
   return ramGB >= 4 ? 10 * 1024 * 1024 : 2 * 1024 * 1024;
@@ -142322,7 +142505,7 @@ function readMetadataFiles(zipFile) {
 }
 async function downloadMetadata(session, metadataRecordId, opts = {}) {
   const info = await requestMetadataDownload(session, metadataRecordId, opts.signal);
-  const dir = fs19.mkdtempSync(path19.join(os5.tmpdir(), "lsc-sim-md-"));
+  const dir = fs19.mkdtempSync(path19.join(os6.tmpdir(), "lsc-sim-md-"));
   try {
     const dl = await downloadArchive(session, info, dir, opts);
     const files = readMetadataFiles(dl.file);
@@ -142337,7 +142520,7 @@ init_private_tmp();
 function obj9(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str29(v) {
+function str30(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function splitList3(v) {
@@ -142356,7 +142539,7 @@ function tablesFromArchive(files, user, access) {
   const winners = /* @__PURE__ */ new Map();
   const consider2 = (key5, raw, matchedBy) => {
     const e = obj9(raw);
-    const sobject2 = str29(e.SObject) ?? (matchedBy === "profile" ? key5 : key5.replace(/__c$/, ""));
+    const sobject2 = str30(e.SObject) ?? (matchedBy === "profile" ? key5 : key5.replace(/__c$/, ""));
     const lower2 = sobject2.toLowerCase();
     if (excluded.has(lower2) || e.IsActive === false) return;
     if (access && access.governed.has(lower2) && !access.readable.has(lower2)) return;
@@ -142365,10 +142548,10 @@ function tablesFromArchive(files, user, access) {
       if (!sets.some((n2) => assigned.has(n2.toLowerCase()))) return;
     }
     const entry = {
-      developerName: str29(e.DeveloperName) ?? key5,
+      developerName: str30(e.DeveloperName) ?? key5,
       sobject: sobject2,
-      type: str29(e.Type) ?? "",
-      whereSoql: str29(e.WhereSoql) ?? null,
+      type: str30(e.Type) ?? "",
+      whereSoql: str30(e.WhereSoql) ?? null,
       profileIds: /* @__PURE__ */ new Set(),
       profileNames: /* @__PURE__ */ new Set(),
       permissionSets: /* @__PURE__ */ new Set()
@@ -142408,14 +142591,14 @@ async function findProfileArchive(org, profileId) {
   );
   if (!rec.success) throw new Error(`LifeSciMobileMetadataRecord query failed: ${rec.error}`);
   const row = rec.data?.records?.[0];
-  const docId = str29(row?.MetadataDocumentId);
+  const docId = str30(row?.MetadataDocumentId);
   if (!row || !docId) return null;
   const ver = await org.soql(
     `SELECT Id, Checksum, ContentSize FROM ContentVersion WHERE ContentDocumentId = '${soqlString10(docId)}' AND IsLatest = true LIMIT 1`
   );
   if (!ver.success) throw new Error(`ContentVersion query failed: ${ver.error}`);
   const v = ver.data?.records?.[0];
-  const checksum = str29(v?.Checksum);
+  const checksum = str30(v?.Checksum);
   if (!v || !checksum) return null;
   return {
     recordId: row.Id,
@@ -142504,7 +142687,7 @@ async function downloadProfileFiles(session, ref3) {
     versionDataURL: `/services/data/${session.apiVersion}/sobjects/ContentVersion/${ref3.contentVersionId}/VersionData`,
     userSpecificPermissions: {}
   };
-  const dir = fs20.mkdtempSync(path20.join(os6.tmpdir(), "lsc-perf-md-"));
+  const dir = fs20.mkdtempSync(path20.join(os7.tmpdir(), "lsc-perf-md-"));
   try {
     const dl = await downloadArchive(session, info, dir);
     const files = readMetadataFiles(dl.file);
@@ -142651,8 +142834,8 @@ async function profileUsers2(configOrgIn, countOrgIn, userRefs, opts = {}) {
     }
     const { user, tables, schemaSource, schemaNotes, territories, territoryNote } = prep;
     const doneBy = territories.map(() => 0);
-    const step2 = (territory) => `Counting ${tables.length} tables for ${user.username}${territory ? ` in ${territory.name}` : ""}`;
-    opts.onStep?.(step2(territories[0]), {
+    const step3 = (territory) => `Counting ${tables.length} tables for ${user.username}${territory ? ` in ${territory.name}` : ""}`;
+    opts.onStep?.(step3(territories[0]), {
       ...at2,
       tables: { done: 0, total: tables.length * territories.length }
     });
@@ -142663,7 +142846,7 @@ async function profileUsers2(configOrgIn, countOrgIn, userRefs, opts = {}) {
         const slot = territories.indexOf(territory);
         return profileTerritory(countOrg, user, territory, tables, options2, (done) => {
           doneBy[slot] = done;
-          opts.onStep?.(step2(territory), {
+          opts.onStep?.(step3(territory), {
             ...at2,
             tables: {
               done: doneBy.reduce((a, b) => a + b, 0),
@@ -142732,7 +142915,7 @@ async function loadTelemetry(org, describeFields2, filters2) {
   const scopes = await telemetryScopes(org, filters2);
   const days = Math.max(1, Math.floor(filters2.days));
   const base2 = { days, profileName: filters2.profileName };
-  let rows4 = [];
+  let rows5 = [];
   let capped = false;
   if (scopes.length > 0) {
     const first2 = await mapWithConcurrency(
@@ -142740,7 +142923,7 @@ async function loadTelemetry(org, describeFields2, filters2) {
       DEFAULT_PROFILE_OPTIONS.concurrency,
       (scope2) => telemetryRows(org, fields, { ...base2, ...scope2 })
     );
-    rows4 = first2.flat();
+    rows5 = first2.flat();
     capped = first2.some((r) => r.length >= TELEMETRY_ROW_LIMIT);
   }
   let sliceDays;
@@ -142751,7 +142934,7 @@ async function loadTelemetry(org, describeFields2, filters2) {
     const perSlice = Math.max(MIN_SLICE_ROWS, Math.floor(TELEMETRY_ROW_LIMIT / slices));
     const todayStart = Math.floor(Date.now() / DAY_MS3) * DAY_MS3;
     const windowStart = todayStart - days * DAY_MS3;
-    const jobs3 = scopes.flatMap(
+    const jobs4 = scopes.flatMap(
       (scope2) => Array.from({ length: slices }, (_2, i) => ({
         scope: scope2,
         range: {
@@ -142762,14 +142945,14 @@ async function loadTelemetry(org, describeFields2, filters2) {
         }
       }))
     );
-    rows4 = (await mapWithConcurrency(
-      jobs3,
+    rows5 = (await mapWithConcurrency(
+      jobs4,
       DEFAULT_PROFILE_OPTIONS.concurrency,
       (job) => telemetryRows(org, fields, { ...base2, ...job.scope, range: job.range, limit: perSlice })
     )).flat();
   }
   const seen = /* @__PURE__ */ new Set();
-  const samples = rows4.filter((r) => !seen.has(String(r.Id)) && seen.add(String(r.Id))).map((r) => toSyncSample(r)).filter((s11) => s11 !== null).sort((a, b) => a.createdDate < b.createdDate ? 1 : a.createdDate > b.createdDate ? -1 : 0);
+  const samples = rows5.filter((r) => !seen.has(String(r.Id)) && seen.add(String(r.Id))).map((r) => toSyncSample(r)).filter((s11) => s11 !== null).sort((a, b) => a.createdDate < b.createdDate ? 1 : a.createdDate > b.createdDate ? -1 : 0);
   const coverage = {
     mode: capped ? "sampled" : "all",
     limit: TELEMETRY_ROW_LIMIT,
@@ -142871,7 +143054,7 @@ async function runAssessment(profile, orgName, configOrgIn, countOrgIn, describe
   for (const [index, persona] of profile.personas.entries()) {
     const prefix = `${persona.name} (${index + 1}/${profile.personas.length})`;
     const at2 = { persona: index + 1, personas: profile.personas.length };
-    const onStep = options2.onStep && ((step2, progress) => options2.onStep?.(`${prefix}: ${step2}`, { ...at2, ...progress }));
+    const onStep = options2.onStep && ((step3, progress) => options2.onStep?.(`${prefix}: ${step3}`, { ...at2, ...progress }));
     let users = persona.users ?? [];
     let selectError;
     if (persona.select) {
@@ -143178,7 +143361,7 @@ init_session();
 function obj10(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str30(v) {
+function str31(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function isEmptyRecord(v) {
@@ -143258,12 +143441,12 @@ function sobjectFields(sobjects, table) {
   const entry = obj10(sobjects[table]);
   return (Array.isArray(entry.fields) ? entry.fields : []).flatMap((raw) => {
     const f = obj10(raw);
-    const fullName = str30(f.fullName);
+    const fullName = str31(f.fullName);
     if (!fullName) return [];
     return [
       {
         fullName,
-        type: str30(f.type),
+        type: str31(f.type),
         length: typeof f.length === "number" ? f.length : Number(f.length) || void 0,
         dataTranslationEnabled: f.dataTranslationEnabled === true
       }
@@ -143287,12 +143470,12 @@ function buildUserAccessEntities(permissions, assignedPermissionSets) {
     if (name && !entities.includes(name)) entities.push(name);
   };
   const profile = obj10(permissions.profile);
-  add(str30(profile.fullName));
+  add(str31(profile.fullName));
   customPermissionNames(profile).forEach(add);
   const assigned = assignedPermissionSets?.length ? new Set(assignedPermissionSets.map((n2) => n2.toLowerCase())) : void 0;
   for (const raw of Array.isArray(permissions.permissionSets) ? permissions.permissionSets : []) {
     const ps = obj10(raw);
-    const name = str30(ps.fullName);
+    const name = str31(ps.fullName);
     if (assigned && (!name || !assigned.has(name.toLowerCase()))) continue;
     add(name);
     customPermissionNames(ps).forEach(add);
@@ -143322,13 +143505,13 @@ function buildSchema(input) {
   const candidates = [];
   for (const [key5, raw] of Object.entries(files.db)) {
     const e = obj10(raw);
-    const sobject2 = str30(e.SObject) ?? key5;
+    const sobject2 = str31(e.SObject) ?? key5;
     const availKey = lowerAvailable.get(sobject2.toLowerCase());
     if (!availKey || excluded.has(sobject2.toLowerCase())) continue;
     if (e.IsActive === false) continue;
     candidates.push({
       sobject: sobject2,
-      developerName: str30(e.DeveloperName) ?? key5,
+      developerName: str31(e.DeveloperName) ?? key5,
       raw: e,
       fromPermissionSet: false,
       fields: available[availKey] ?? []
@@ -143338,7 +143521,7 @@ function buildSchema(input) {
   const psAvailable = /* @__PURE__ */ new Map();
   for (const raw of Array.isArray(files.permissions.permissionSets) ? files.permissions.permissionSets : []) {
     const ps = obj10(raw);
-    const name = str30(ps.fullName);
+    const name = str31(ps.fullName);
     const af = obj10(ps.availableFields);
     if (!name || Object.keys(af).length === 0) continue;
     const m = {};
@@ -143350,7 +143533,7 @@ function buildSchema(input) {
   let psSkipped = 0;
   for (const [key5, raw] of Object.entries(files.dbPs)) {
     const e = obj10(raw);
-    const sobject2 = str30(e.SObject) ?? key5.replace(/__c$/, "");
+    const sobject2 = str31(e.SObject) ?? key5.replace(/__c$/, "");
     const sets = splitList4(e.PermissionSets).filter(
       (n2) => assigned.size === 0 || assigned.has(n2.toLowerCase())
     );
@@ -143361,7 +143544,7 @@ function buildSchema(input) {
     }
     candidates.push({
       sobject: sobject2,
-      developerName: str30(e.DeveloperName) ?? key5,
+      developerName: str31(e.DeveloperName) ?? key5,
       raw: e,
       fromPermissionSet: true,
       fields: fieldsFromPs
@@ -143396,13 +143579,13 @@ function buildSchema(input) {
       weights.push(fieldWeight(f.type, f.length));
     }
     if (fields.length === 0) continue;
-    const whereSoql = str30(c.raw.WhereSoql);
+    const whereSoql = str31(c.raw.WhereSoql);
     tables.push({
       sobject: c.sobject,
       developerName: c.developerName,
       fields,
       whereSoql,
-      deltaDateField: str30(c.raw.DeltaDateField),
+      deltaDateField: str31(c.raw.DeltaDateField),
       attachmentsSupport: normalizeAttachments(c.raw.AttachmentsSupport),
       userAccessEntities,
       weight: recordWeight(weights, whereSoql),
@@ -143469,18 +143652,18 @@ var ACCESS_CHECKS = [
 function obj11(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function str31(v) {
+function str32(v) {
   return typeof v === "string" && v ? v : void 0;
 }
 function parseTerritory(raw) {
   const o = obj11(raw);
-  const name = str31(o.name);
+  const name = str32(o.name);
   if (!name) return void 0;
   const children2 = Array.isArray(o.children) ? o.children.map(parseTerritory).filter((t) => t !== void 0) : [];
   return {
-    id: str31(o.id),
+    id: str32(o.id),
     name,
-    developerName: str31(o.developerName),
+    developerName: str32(o.developerName),
     level: typeof o.level === "number" ? o.level : void 0,
     children: children2
   };
@@ -143492,27 +143675,27 @@ function parseUserInfo(json2) {
   const metadataEntities = (Array.isArray(o.metadataEntities) ? o.metadataEntities : []).flatMap(
     (raw) => {
       const e = obj11(raw);
-      const id2 = str31(e.id);
-      const name = str31(e.name);
+      const id2 = str32(e.id);
+      const name = str32(e.name);
       if (!id2 || !name) return [];
       return [
         {
           id: id2,
           name,
-          appVersionName: str31(e.appVersionName),
-          appVersionNumber: str31(e.appVersionNumber),
-          status: str31(e.status),
-          updateDueDate: str31(e.updateDueDate)
+          appVersionName: str32(e.appVersionName),
+          appVersionNumber: str32(e.appVersionNumber),
+          status: str32(e.status),
+          updateDueDate: str32(e.updateDueDate)
         }
       ];
     }
   );
-  const permissionSets = (Array.isArray(o.permissionSets) ? o.permissionSets : []).map((p) => typeof p === "string" ? p : str31(obj11(p).name)).filter((n2) => !!n2);
+  const permissionSets = (Array.isArray(o.permissionSets) ? o.permissionSets : []).map((p) => typeof p === "string" ? p : str32(obj11(p).name)).filter((n2) => !!n2);
   const territories = (Array.isArray(o.territoryHierarchy) ? o.territoryHierarchy : []).map(parseTerritory).filter((t) => t !== void 0);
   const user = obj11(o.user);
   const profile = obj11(user.profile);
   return {
-    apiVersion: str31(o.apiVersion),
+    apiVersion: str32(o.apiVersion),
     isOrgInMaintenance: o.isOrgInMaintenance === true,
     syncSettings: obj11(o.syncSettings),
     accessChecks,
@@ -143520,10 +143703,10 @@ function parseUserInfo(json2) {
     permissionSets,
     territories,
     user: {
-      id: str31(user.id) ?? "",
-      name: str31(user.name),
-      profileId: str31(user.profileId) ?? str31(profile.id),
-      profileName: str31(profile.name),
+      id: str32(user.id) ?? "",
+      name: str32(user.name),
+      profileId: str32(user.profileId) ?? str32(profile.id),
+      profileName: str32(profile.name),
       isForcedFullSync: user.isForcedFullSync === true
     },
     mobileAppVersion: o.mobileAppVersion
@@ -143731,8 +143914,8 @@ function startPerfRun(profile, org, deps = defaultDeps, mobileLogins = []) {
   jobs.set(job.jobId, job);
   const querier2 = tracked(deps.querier(org), job);
   runAssessment(profile, org, querier2, querier2, deps.telemetryFields(org), {
-    onStep: (step2, progress) => {
-      job.step = step2;
+    onStep: (step3, progress) => {
+      job.step = step3;
       if (progress) job.progress = progress;
     },
     compiledSchema: withMobileLogins(deps.compiledSchema?.(org, querier2), mobileLogins)
@@ -143787,6 +143970,1128 @@ async function checkPerfPlan(profile, org, deps = defaultDeps) {
 }
 async function perfTerritories(persona, org, deps = defaultDeps) {
   return personaTerritories(deps.querier(org), persona);
+}
+
+// src/studio/compare/job.ts
+init_collect();
+init_cli();
+
+// src/studio/compare/collect.ts
+init_types();
+
+// src/studio/compare/metadata-types.ts
+var METADATA_TYPES = [
+  {
+    type: "CustomObject",
+    folder: "objects",
+    suffix: "object",
+    title: "Objects",
+    scope: "lsc",
+    mode: "sorted",
+    core: true
+  },
+  {
+    type: "Layout",
+    folder: "layouts",
+    suffix: "layout",
+    title: "Page layouts",
+    scope: "lsc",
+    mode: "ordered",
+    ipad: true,
+    core: true
+  },
+  {
+    type: "FlexiPage",
+    folder: "flexipages",
+    suffix: "flexipage",
+    title: "Lightning pages",
+    scope: "lsc",
+    mode: "ordered",
+    ipad: true
+  },
+  {
+    type: "QuickAction",
+    folder: "quickActions",
+    suffix: "quickAction",
+    title: "Quick actions",
+    scope: "lsc",
+    mode: "ordered"
+  },
+  {
+    type: "CustomTab",
+    folder: "tabs",
+    suffix: "tab",
+    title: "Tabs",
+    scope: "lsc",
+    mode: "sorted",
+    ipad: true,
+    core: true
+  },
+  {
+    type: "CustomApplication",
+    folder: "applications",
+    suffix: "app",
+    title: "Apps",
+    scope: "lsc",
+    mode: "ordered",
+    ipad: true,
+    core: true
+  },
+  {
+    type: "Profile",
+    folder: "profiles",
+    suffix: "profile",
+    title: "Profiles",
+    scope: "lsc",
+    mode: "entries",
+    core: true
+  },
+  {
+    type: "PermissionSet",
+    folder: "permissionsets",
+    suffix: "permissionset",
+    title: "Permission sets",
+    scope: "lsc",
+    mode: "entries",
+    core: true
+  },
+  {
+    type: "ApexTrigger",
+    folder: "triggers",
+    suffix: "trigger",
+    title: "Apex triggers",
+    scope: "lsc",
+    mode: "ordered"
+  },
+  { type: "Flow", folder: "flows", suffix: "flow", title: "Flows", scope: "lsc", mode: "ordered" },
+  {
+    type: "ApexClass",
+    folder: "classes",
+    suffix: "cls",
+    title: "Apex classes",
+    scope: "broad",
+    mode: "ordered"
+  },
+  {
+    type: "ApexPage",
+    folder: "pages",
+    suffix: "page",
+    title: "Visualforce pages",
+    scope: "broad",
+    mode: "ordered"
+  },
+  {
+    type: "LightningComponentBundle",
+    folder: "lwc",
+    title: "Lightning web components",
+    scope: "broad",
+    mode: "ordered"
+  },
+  {
+    type: "AuraDefinitionBundle",
+    folder: "aura",
+    title: "Aura components",
+    scope: "broad",
+    mode: "ordered"
+  },
+  {
+    type: "CustomMetadata",
+    folder: "customMetadata",
+    suffix: "md",
+    title: "Custom metadata records",
+    scope: "broad",
+    mode: "sorted"
+  },
+  {
+    type: "CustomLabels",
+    folder: "labels",
+    suffix: "labels",
+    title: "Custom labels",
+    scope: "broad",
+    mode: "sorted"
+  },
+  {
+    type: "CustomPermission",
+    folder: "customPermissions",
+    suffix: "customPermission",
+    title: "Custom permissions",
+    scope: "broad",
+    mode: "sorted"
+  },
+  {
+    type: "GlobalValueSet",
+    folder: "globalValueSets",
+    suffix: "globalValueSet",
+    title: "Global value sets",
+    scope: "broad",
+    mode: "ordered"
+  },
+  {
+    type: "PermissionSetGroup",
+    folder: "permissionsetgroups",
+    suffix: "permissionsetgroup",
+    title: "Permission set groups",
+    scope: "broad",
+    mode: "entries"
+  },
+  {
+    type: "RemoteSiteSetting",
+    folder: "remoteSiteSettings",
+    suffix: "remoteSite",
+    title: "Remote site settings",
+    scope: "broad",
+    mode: "sorted"
+  },
+  {
+    type: "PathAssistant",
+    folder: "pathAssistants",
+    suffix: "pathAssistant",
+    title: "Paths",
+    scope: "broad",
+    mode: "ordered"
+  }
+];
+var OBJECT_CHILDREN = [
+  { tag: "fields", type: "CustomField", title: "Fields", mode: "sorted" },
+  { tag: "validationRules", type: "ValidationRule", title: "Validation rules", mode: "sorted" },
+  { tag: "recordTypes", type: "RecordType", title: "Record types", mode: "sorted", ipad: true },
+  {
+    tag: "compactLayouts",
+    type: "CompactLayout",
+    title: "Compact layouts",
+    mode: "ordered",
+    ipad: true
+  },
+  { tag: "listViews", type: "ListView", title: "List views", mode: "ordered", ipad: true },
+  { tag: "webLinks", type: "WebLink", title: "Buttons and links", mode: "sorted" },
+  { tag: "fieldSets", type: "FieldSet", title: "Field sets", mode: "ordered" },
+  {
+    tag: "businessProcesses",
+    type: "BusinessProcess",
+    title: "Business processes",
+    mode: "ordered"
+  }
+];
+var LABEL_CHILD = { tag: "labels", type: "CustomLabel", title: "Custom labels" };
+function typesFor(scope2) {
+  if (scope2 === "config") return [];
+  return METADATA_TYPES.filter((t) => scope2 === "broad" || t.scope === "lsc");
+}
+var BROAD_LIMIT = 1e4;
+var RETRIEVE_CHUNK = 300;
+var RETRIEVE_CONCURRENCY = 3;
+function memberOfPath(path25) {
+  const [folder, ...rest] = path25.split("/");
+  const def = METADATA_TYPES.find((t) => t.folder === folder);
+  if (!def || !rest.length) return null;
+  if (!def.suffix) return { def, fullName: rest[0] };
+  const file = rest.join("/");
+  if (file.endsWith("-meta.xml")) {
+    return null;
+  }
+  const suffix = `.${def.suffix}`;
+  if (!file.endsWith(suffix)) return null;
+  return { def, fullName: file.slice(0, -suffix.length) };
+}
+var STANDARD_PROFILE_NAMES = {
+  Admin: "System Administrator",
+  Standard: "Standard User",
+  ReadOnly: "Read Only",
+  SolutionManager: "Solution Manager",
+  MarketingProfile: "Marketing User",
+  ContractManager: "Contract Manager",
+  StandardAul: "Standard Platform User"
+};
+function profileDisplayName(fullName) {
+  let name = fullName;
+  try {
+    name = decodeURIComponent(fullName);
+  } catch {
+  }
+  return STANDARD_PROFILE_NAMES[name] ?? name;
+}
+var LSC_PERMSET_RE = /life|lsc|sci|healthcloud|health_cloud/i;
+
+// src/studio/compare/collect.ts
+var LSC_OBJECTS2 = new Set(
+  FEATURES.flatMap((f) => f.objects.map((o) => o.toLowerCase()))
+);
+var HIDDEN_WHEN_MANAGED = /* @__PURE__ */ new Set([
+  "ApexClass",
+  "ApexTrigger",
+  "ApexPage",
+  "LightningComponentBundle",
+  "AuraDefinitionBundle"
+]);
+var installed = (p) => !!p.manageableState && p.manageableState !== "unmanaged" && p.manageableState !== "unknown";
+function selectMembers(scope2, listings, refs) {
+  const defs = typesFor(scope2);
+  const objects = /* @__PURE__ */ new Set([...LSC_OBJECTS2, ...refs.objects]);
+  const seen = /* @__PURE__ */ new Map();
+  for (const p of listings.flat()) {
+    const def = defs.find((d) => d.type === p.type);
+    if (!def || !p.fullName) continue;
+    if (installed(p) && HIDDEN_WHEN_MANAGED.has(p.type)) continue;
+    const key5 = `${p.type}:${p.fullName.toLowerCase()}`;
+    if (!seen.has(key5)) seen.set(key5, { type: p.type, fullName: p.fullName, def });
+  }
+  const all = [...seen.values()];
+  const objectKept = (name) => objects.has(name.toLowerCase()) || scope2 === "broad" && /__c$/i.test(name);
+  const keep = (m) => {
+    switch (m.type) {
+      case "CustomObject":
+        return objectKept(m.fullName);
+      case "Layout":
+        return objectKept(m.fullName.split("-")[0]);
+      case "QuickAction":
+        return !m.fullName.includes(".") || objectKept(m.fullName.split(".")[0]);
+      case "Profile":
+        return scope2 === "broad" || refs.profiles.has(profileDisplayName(m.fullName).toLowerCase());
+      case "PermissionSet":
+        return scope2 === "broad" || refs.permissionSets.has(m.fullName.toLowerCase()) || LSC_PERMSET_RE.test(m.fullName);
+      default:
+        return true;
+    }
+  };
+  const chosen = all.filter(keep).sort((a, b) => a.type.localeCompare(b.type) || a.fullName.localeCompare(b.fullName));
+  const core = chosen.filter((m) => m.def.core).map(({ type, fullName }) => ({ type, fullName }));
+  let rest = chosen.filter((m) => !m.def.core).map(({ type, fullName }) => ({ type, fullName }));
+  let cut = 0;
+  if (scope2 === "broad" && core.length + rest.length > BROAD_LIMIT) {
+    const room = Math.max(0, BROAD_LIMIT - core.length);
+    cut = rest.length - room;
+    rest = rest.slice(0, room);
+  }
+  return { core, rest, cut };
+}
+function keepAfterRead(scope2, type, objects, refs) {
+  if (scope2 !== "lsc") return true;
+  const lsc = (o) => !!o && (LSC_OBJECTS2.has(o.toLowerCase()) || refs.objects.has(o.toLowerCase()));
+  if (type === "FlexiPage") return objects.some((o) => !o || lsc(o));
+  if (type === "ApexTrigger" || type === "Flow") return objects.some(lsc);
+  return true;
+}
+function mergeReferences(...refs) {
+  const out = { profiles: /* @__PURE__ */ new Set(), permissionSets: /* @__PURE__ */ new Set(), objects: /* @__PURE__ */ new Set() };
+  for (const r of refs) {
+    r.profiles.forEach((x) => out.profiles.add(x));
+    r.permissionSets.forEach((x) => out.permissionSets.add(x));
+    r.objects.forEach((x) => out.objects.add(x));
+  }
+  return out;
+}
+var emptySnapshot = (org) => ({
+  exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+  sourceOrg: org,
+  version: SNAPSHOT_VERSION
+});
+function lowerVersion(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return parseFloat(a) <= parseFloat(b) ? a : b;
+}
+
+// src/studio/compare/diff.ts
+var MAX_FIELDS2 = 300;
+var MAX_LINES = 400;
+var ID_RE2 = /\b[a-zA-Z0-9]{5}0(?:[a-zA-Z0-9]{12}|[a-zA-Z0-9]{9})\b/g;
+var looksLikeId = (s11) => /[A-Za-z]/.test(s11) && (s11.match(/[0-9]/g)?.length ?? 0) >= 2;
+function maskIds(text12) {
+  return text12.replace(ID_RE2, (m) => looksLikeId(m) ? "<id>" : m);
+}
+var emptyCounts = () => ({ onlyA: 0, onlyB: 0, differs: 0, same: 0 });
+function diffValues(a, b) {
+  const names5 = [.../* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+  const fields = [];
+  let idsOnly = true;
+  for (const name of names5) {
+    const x = a[name];
+    const y = b[name];
+    if ((x ?? "") === (y ?? "")) continue;
+    if (x === void 0 || y === void 0 || maskIds(x) !== maskIds(y)) idsOnly = false;
+    fields.push({ name, a: x, b: y });
+  }
+  return { fields, idsOnly: fields.length > 0 && idsOnly };
+}
+function compareOne(a, b) {
+  if (a.unread || b.unread) return { status: "notCompared", note: a.unread ?? b.unread };
+  const out = {};
+  let differs = false;
+  let idsOnly = true;
+  if (a.values || b.values) {
+    const { fields, idsOnly: ids } = diffValues(a.values ?? {}, b.values ?? {});
+    if (fields.length) {
+      differs = true;
+      idsOnly &&= ids;
+      out.fields = fields.slice(0, MAX_FIELDS2);
+      if (fields.length > MAX_FIELDS2) out.fieldsCut = fields.length - MAX_FIELDS2;
+    }
+  }
+  if (a.text !== void 0 || b.text !== void 0) {
+    const x = a.text ?? "";
+    const y = b.text ?? "";
+    if (x !== y) {
+      differs = true;
+      if (maskIds(x) !== maskIds(y)) idsOnly = false;
+      const lines2 = lineDiff(x, y);
+      out.lines = lines2.slice(0, MAX_LINES);
+      if (lines2.length > MAX_LINES) out.linesCut = true;
+    }
+  }
+  if ((a.active ?? null) !== (b.active ?? null) && (a.active !== void 0 || b.active !== void 0)) {
+    differs = true;
+    idsOnly = false;
+    out.active = { a: a.active, b: b.active };
+  }
+  if (a.assignments || b.assignments) {
+    const sa = new Set(a.assignments ?? []);
+    const sb = new Set(b.assignments ?? []);
+    const onlyA = [...sa].filter((x) => !sb.has(x)).sort();
+    const onlyB = [...sb].filter((x) => !sa.has(x)).sort();
+    if (onlyA.length || onlyB.length) {
+      differs = true;
+      idsOnly = false;
+      out.assignments = { onlyA, onlyB };
+    }
+  }
+  if (!differs) return { status: "same" };
+  if (idsOnly) {
+    out.idsOnly = true;
+    out.note = "Only record Ids differ. The orgs hold the same records under different Ids, so this is usually fine.";
+  }
+  return { status: "differs", ...out };
+}
+var stamp = (c) => c && (c.modifiedAt || c.modifiedBy) ? { modifiedAt: c.modifiedAt, modifiedBy: c.modifiedBy } : void 0;
+function compareSides(defs, a, b) {
+  const byKey = (side) => new Map(side.items.map((i) => [i.key, i]));
+  const mapA = byKey(a);
+  const mapB = byKey(b);
+  const keys = [.../* @__PURE__ */ new Set([...mapA.keys(), ...mapB.keys()])];
+  const sections2 = /* @__PURE__ */ new Map();
+  for (const d of defs) {
+    const errA = a.errors[d.id];
+    const errB = b.errors[d.id];
+    const error2 = errA && errB ? `Couldn't read either org: ${errA}` : errA ? `Couldn't read org A: ${errA}` : errB ? `Couldn't read org B: ${errB}` : void 0;
+    sections2.set(d.id, { ...d, total: 0, counts: emptyCounts(), ...error2 ? { error: error2 } : {} });
+  }
+  const items = [];
+  const counts2 = emptyCounts();
+  for (const key5 of keys) {
+    const x = mapA.get(key5);
+    const y = mapB.get(key5);
+    const base2 = x ?? y;
+    const section = sections2.get(base2.section);
+    if (!section) continue;
+    let status;
+    let rest = {};
+    if (x && y) ({ status, ...rest } = compareOne(x, y));
+    else if (x) status = b.errors[base2.section] ? "notCompared" : "onlyA";
+    else status = a.errors[base2.section] ? "notCompared" : "onlyB";
+    section.total++;
+    if (status !== "notCompared") {
+      section.counts[status]++;
+      counts2[status]++;
+    }
+    if (status === "same") continue;
+    const featureId = x?.featureId ?? y?.featureId ?? null;
+    items.push({
+      key: key5,
+      group: base2.group,
+      section: base2.section,
+      type: base2.type,
+      name: base2.name,
+      ...base2.label && base2.label !== base2.name ? { label: base2.label } : {},
+      featureId,
+      featureTitle: featureTitle(featureId),
+      status,
+      ...x?.ipad || y?.ipad ? { ipad: true } : {},
+      ...x?.managed || y?.managed ? { managed: true } : {},
+      ...x && !y && x.active !== void 0 ? { active: { a: x.active } } : {},
+      ...y && !x && y.active !== void 0 ? { active: { b: y.active } } : {},
+      ...rest,
+      ...stamp(x) ? { a: stamp(x) } : {},
+      ...stamp(y) ? { b: stamp(y) } : {}
+    });
+  }
+  const order = new Map(defs.map((d, i) => [d.id, i]));
+  items.sort(
+    (p, q2) => (order.get(p.section) ?? 0) - (order.get(q2.section) ?? 0) || p.name.localeCompare(q2.name)
+  );
+  return { sections: [...sections2.values()], items, counts: counts2 };
+}
+
+// src/studio/compare/facts.ts
+var ORG_SECTIONS = [
+  { id: "org:settings", title: "Org settings", group: "org" },
+  { id: "org:packages", title: "Installed packages", group: "org" },
+  { id: "org:psl", title: "Permission set licenses", group: "org" },
+  { id: "org:territory", title: "Territory model", group: "org" }
+];
+var CONFIG_SECTIONS = [
+  { id: "config:TriggerHandler", title: "Trigger handlers", group: "config" },
+  { id: "config:DbSchema", title: "DB Schema (object sync)", group: "config" },
+  { id: "config:actions", title: "Quick and custom actions", group: "config" },
+  { id: "config:UISchema", title: "UI Settings (iPad tabs)", group: "config" },
+  { id: "config:settings", title: "Admin Console settings", group: "config" }
+];
+var str33 = (v) => v === null || v === void 0 ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+var nested3 = (row, path25) => path25.split(".").reduce((v, k) => v && typeof v === "object" ? v[k] : void 0, row);
+function orgFactItems(input) {
+  const out = [];
+  const fact = (section, key5, name, values, extra = {}) => out.push({ key: key5, group: "org", section, type: "Org", name, featureId: null, values, ...extra });
+  if (input.org) {
+    const o = input.org;
+    fact("org:settings", "org:locale", "Locale and language", {
+      "Default locale": str33(o.DefaultLocaleSidKey),
+      Language: str33(o.LanguageLocaleKey),
+      "Time zone": str33(o.TimeZoneSidKey)
+    });
+  }
+  if (input.apiVersion)
+    fact("org:settings", "org:api", "API version", { Version: input.apiVersion });
+  for (const p of input.packages ?? []) {
+    const name = str33(nested3(p, "SubscriberPackage.Name")) || str33(nested3(p, "SubscriberPackage.NamespacePrefix"));
+    const ns3 = str33(nested3(p, "SubscriberPackage.NamespacePrefix"));
+    const v = (k) => str33(nested3(p, `SubscriberPackageVersion.${k}`));
+    const version3 = [v("MajorVersion"), v("MinorVersion"), v("PatchVersion")].filter(Boolean).join(".");
+    fact("org:packages", `pkg:${(ns3 || name).toLowerCase()}`, name, {
+      Version: `${version3}${v("BuildNumber") ? ` (build ${v("BuildNumber")})` : ""}`,
+      ...ns3 ? { Namespace: ns3 } : {}
+    });
+  }
+  for (const l of input.psls ?? []) {
+    const dev = str33(l.DeveloperName);
+    fact(
+      "org:psl",
+      `psl:${dev.toLowerCase()}`,
+      str33(l.MasterLabel) || dev,
+      { Licenses: str33(l.TotalLicenses), Status: str33(l.Status) },
+      /lifesci|lsc|health/i.test(dev) ? { featureId: "territory-users" } : {}
+    );
+  }
+  const active2 = (input.territoryModels ?? []).find((m) => m.State === "Active");
+  if (input.territoryModels) {
+    fact(
+      "org:territory",
+      "territory:active",
+      "Active territory model",
+      {
+        Model: active2 ? str33(active2.DeveloperName) : "(none)",
+        ...active2 ? { Name: str33(active2.Name) } : {}
+      },
+      { featureId: "territory-users" }
+    );
+  }
+  return out;
+}
+function sideInfo(org, row, instanceUrl, apiVersion2) {
+  return {
+    org,
+    // The alias the user picked reads better in "Only in …" than the org's Name, which is often a trial default.
+    label: org,
+    ...row && str33(row.Name) ? { name: str33(row.Name) } : {},
+    ...instanceUrl ? { instanceUrl } : {},
+    ...row?.Id ? { orgId: str33(row.Id) } : {},
+    ...row ? { isSandbox: row.IsSandbox === true, orgType: str33(row.OrganizationType) } : {},
+    ...apiVersion2 ? { apiVersion: apiVersion2 } : {}
+  };
+}
+function configSection(rec) {
+  if (rec.kind === "triggerHandler") return "config:TriggerHandler";
+  if (rec.category === "DbSchema") return "config:DbSchema";
+  if (rec.category === "QuickAction" || rec.category === "CustomAction") return "config:actions";
+  if (rec.category === "UISchema") return "config:UISchema";
+  return "config:settings";
+}
+var assignmentName2 = (a) => `${a.level || "Profile"}: ${a.name}`;
+function configItems2(snapshot5) {
+  const out = [];
+  for (const [key5, rec] of flattenSnapshot(snapshot5)) {
+    const values = {};
+    for (const [k, v] of Object.entries(rec.fields)) values[k] = str33(v);
+    if (rec.kind === "record") values["Org level"] = rec.isOrgLevel ? "Yes" : "No";
+    out.push({
+      key: `config:${key5}`,
+      group: "config",
+      section: configSection(rec),
+      type: rec.kind === "triggerHandler" ? "Trigger handler" : rec.category,
+      name: rec.developerName,
+      ...rec.label ? { label: rec.label } : {},
+      featureId: featureForRecord(rec),
+      ...MOBILE_CATEGORIES.has(rec.category) ? { ipad: true } : {},
+      ...rec.kind === "record" ? { values } : {},
+      ...rec.isActive !== void 0 ? { active: rec.isActive } : {},
+      ...rec.kind === "record" ? { assignments: rec.assignments.map(assignmentName2) } : {}
+    });
+  }
+  return out;
+}
+function configReferences(snapshot5) {
+  const profiles = /* @__PURE__ */ new Set();
+  const permissionSets = /* @__PURE__ */ new Set();
+  const objects = /* @__PURE__ */ new Set();
+  for (const rec of flattenSnapshot(snapshot5).values()) {
+    for (const a of rec.assignments) {
+      if ((a.level || "Profile") === "Profile") profiles.add(a.name.toLowerCase());
+      else if (/permission/i.test(a.level)) permissionSets.add(a.name.toLowerCase());
+    }
+    if (rec.category === "DbSchema" && typeof rec.fields.SObject === "string")
+      objects.add(rec.fields.SObject.toLowerCase());
+  }
+  return { profiles, permissionSets, objects };
+}
+
+// src/studio/compare/normalize.ts
+init_xml2();
+var itemKey = (type, fullName) => `md:${type}:${fullName.toLowerCase()}`;
+var sectionId = (type) => `md:${type}`;
+var CUSTOM_SUFFIXES = /* @__PURE__ */ new Set([
+  "c",
+  "mdt",
+  "e",
+  "x",
+  "b",
+  "r",
+  "s",
+  "kav",
+  "ka",
+  "share",
+  "history",
+  "feed"
+]);
+function isNamespaced(name) {
+  const parts = (name.split(".").pop() ?? name).split("__");
+  if (parts.length >= 3) return true;
+  return parts.length === 2 && !CUSTOM_SUFFIXES.has(parts[1].toLowerCase());
+}
+var ENTRY_ID_TAGS = [
+  "field",
+  "object",
+  "apexClass",
+  "apexPage",
+  "application",
+  "tab",
+  "layout",
+  "recordType",
+  "flow",
+  "customPermission",
+  "customMetadataType",
+  "customSettings",
+  "externalDataSource",
+  "permissionSets",
+  "mutingPermissionSets",
+  "name"
+];
+function canonical(node, mode) {
+  if (mode === "ordered" || !node.children.length) return serializeNode(node);
+  const children2 = node.children.map((c) => ({ c, text: serializeNode(c) })).sort((a, b) => a.c.tag.localeCompare(b.c.tag) || a.text.localeCompare(b.text)).map((x) => x.c);
+  return serializeNode({ ...node, children: children2 });
+}
+function permissionEntries(root2) {
+  const out = {};
+  for (const c of root2.children) {
+    if (!c.children.length) {
+      out[c.tag] = childTextOf(c);
+      continue;
+    }
+    const ids = ENTRY_ID_TAGS.map((t) => childText(c, t)).filter((v) => !!v);
+    const id2 = c.tag === "layoutAssignments" ? ids.join(" \xB7 ") : ids[0] ?? "";
+    const settings = c.children.filter(
+      (x) => !(x.text !== void 0 && ids.includes(childTextOf(x)) && ENTRY_ID_TAGS.includes(x.tag))
+    ).map((x) => `${x.tag}: ${x.children.length ? serializeNode(x).trim() : childTextOf(x)}`).sort().join(", ");
+    let key5 = `${c.tag} ${id2}`.trim();
+    while (key5 in out) key5 += " \xB7";
+    out[key5] = settings || "(set)";
+  }
+  return out;
+}
+function childTextOf(node) {
+  return childText({ tag: "", children: [node] }, node.tag) ?? "";
+}
+function stampOf(p) {
+  if (!p) return {};
+  return {
+    ...p.lastModifiedDate && !p.lastModifiedDate.startsWith("1970") ? { modifiedAt: p.lastModifiedDate } : {},
+    ...p.lastModifiedByName ? { modifiedBy: p.lastModifiedByName } : {},
+    ...p.manageableState && p.manageableState !== "unmanaged" ? { managed: true } : {}
+  };
+}
+function objectOf(def, fullName, root2, code) {
+  switch (def.type) {
+    case "CustomObject":
+      return fullName;
+    case "Layout":
+      return fullName.split("-")[0];
+    case "QuickAction":
+      return fullName.includes(".") ? fullName.split(".")[0] : null;
+    case "FlexiPage":
+      return root2 ? childText(root2, "sobjectType") ?? null : null;
+    case "Flow": {
+      const start = root2?.children.find((c) => c.tag === "start");
+      return start ? childText(start, "object") ?? null : null;
+    }
+    case "ApexTrigger":
+      return code?.match(/\btrigger\s+\w+\s+on\s+(\w+)/i)?.[1] ?? null;
+    default:
+      return null;
+  }
+}
+var listingKey = (type, fullName) => `${type}:${fullName}`.toLowerCase();
+function normalizeFiles({ files, listing }) {
+  const out = [];
+  const bundles = /* @__PURE__ */ new Map();
+  for (const [path25, buf] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
+    const m = memberOfPath(path25);
+    if (!m) continue;
+    const { def, fullName } = m;
+    const text12 = buf.toString("utf8");
+    if (!def.suffix) {
+      const key5 = `${def.type}:${fullName}`;
+      const b = bundles.get(key5) ?? { def, parts: [] };
+      b.parts.push(`// ${path25.split("/").slice(2).join("/")}
+${text12.replace(/\r\n/g, "\n")}`);
+      bundles.set(key5, b);
+      continue;
+    }
+    const props = listing.get(listingKey(def.type, fullName));
+    const base2 = {
+      group: "metadata",
+      section: sectionId(def.type),
+      type: def.type,
+      ...def.ipad ? { ipad: true } : {},
+      ...stampOf(props)
+    };
+    if (def.type === "ApexClass" || def.type === "ApexTrigger" || def.type === "ApexPage") {
+      const object4 = objectOf(def, fullName, void 0, text12);
+      out.push({
+        ...base2,
+        key: itemKey(def.type, fullName),
+        name: fullName,
+        featureId: featureForObject(object4),
+        object: object4,
+        text: text12.replace(/\r\n/g, "\n")
+      });
+      continue;
+    }
+    let root2;
+    try {
+      root2 = parseXml2(text12);
+    } catch (err) {
+      out.push({
+        ...base2,
+        key: itemKey(def.type, fullName),
+        name: fullName,
+        featureId: null,
+        unread: `The file didn't parse: ${err instanceof Error ? err.message : String(err)}`
+      });
+      continue;
+    }
+    if (def.type === "CustomObject") {
+      out.push(...splitObject(fullName, root2, base2, listing));
+      continue;
+    }
+    if (def.type === "CustomLabels") {
+      for (const label3 of root2.children.filter((c) => c.tag === LABEL_CHILD.tag)) {
+        const name2 = childText(label3, "fullName") ?? "";
+        out.push({
+          ...base2,
+          ...stampOf(listing.get(listingKey(LABEL_CHILD.type, name2))),
+          section: sectionId(LABEL_CHILD.type),
+          type: LABEL_CHILD.type,
+          key: itemKey(LABEL_CHILD.type, name2),
+          name: name2,
+          featureId: null,
+          text: canonical(label3, "sorted")
+        });
+      }
+      continue;
+    }
+    const object3 = objectOf(def, fullName, root2);
+    const label2 = childText(root2, "label") ?? childText(root2, "masterLabel");
+    const name = def.type === "Profile" ? profileDisplayName(fullName) : fullName;
+    out.push({
+      ...base2,
+      key: itemKey(def.type, fullName),
+      name,
+      ...label2 && label2 !== name ? { label: label2 } : {},
+      featureId: featureForObject(object3),
+      object: object3,
+      ...def.mode === "entries" ? { values: permissionEntries(root2) } : { text: canonical(root2, def.mode) },
+      ...def.type === "Flow" ? flowActive(root2) : {}
+    });
+  }
+  for (const [key5, b] of bundles) {
+    const fullName = key5.slice(key5.indexOf(":") + 1);
+    out.push({
+      group: "metadata",
+      section: sectionId(b.def.type),
+      type: b.def.type,
+      ...stampOf(listing.get(listingKey(b.def.type, fullName))),
+      key: itemKey(b.def.type, fullName),
+      name: fullName,
+      featureId: null,
+      text: b.parts.join("\n")
+    });
+  }
+  return out;
+}
+function flowActive(root2) {
+  const status = childText(root2, "status");
+  return status ? { active: status === "Active" } : {};
+}
+function splitObject(object3, root2, base2, listing) {
+  const featureId = featureForObject(object3);
+  const out = [];
+  const rest = [];
+  for (const c of root2.children) {
+    const child = OBJECT_CHILDREN.find((x) => x.tag === c.tag);
+    if (!child) {
+      rest.push(c);
+      continue;
+    }
+    const childName = childText(c, "fullName") ?? "";
+    const fullName = `${object3}.${childName}`;
+    const props = listing.get(listingKey(child.type, fullName));
+    out.push({
+      group: "metadata",
+      section: sectionId(child.type),
+      type: child.type,
+      ...child.ipad ? { ipad: true } : {},
+      ...stampOf(props),
+      ...isNamespaced(childName) ? { managed: true } : {},
+      key: itemKey(child.type, fullName),
+      name: fullName,
+      featureId,
+      object: object3,
+      text: canonical(c, child.mode),
+      ...c.tag === "validationRules" || c.tag === "recordTypes" ? { active: childText(c, "active") === "true" } : {}
+    });
+  }
+  out.unshift({
+    ...base2,
+    ...isNamespaced(object3) ? { managed: true } : {},
+    key: itemKey("CustomObject", object3),
+    name: object3,
+    featureId,
+    object: object3,
+    text: canonical({ ...root2, children: rest }, "sorted")
+  });
+  return out;
+}
+
+// src/studio/compare/job.ts
+var defaultDeps2 = {
+  soql: (q2, org) => runSoqlQuery(q2, org),
+  tooling: (q2, org) => runToolingQuery(q2, org),
+  config: (org) => collectConfig(org, void 0, { strict: true }),
+  apiInfo: (org) => orgApiVersionDetails(org),
+  list: (types3, org, v) => listMetadataComponents(types3, org, v),
+  retrieve: (members, org, options2) => retrievePackage(members, org, { ...options2, timeoutMs: 9e5 })
+};
+var MAX_FINISHED_JOBS2 = 5;
+var jobs2 = /* @__PURE__ */ new Map();
+var CancelledError2 = class extends Error {
+  constructor() {
+    super("Compare cancelled");
+  }
+};
+var message = (err) => err instanceof Error ? err.message : String(err);
+function snapshot3(job) {
+  const { cancelled: _c, steps, ...rest } = job;
+  return { ...rest, steps: steps.map((s11) => ({ ...s11 })) };
+}
+function pruneFinished2() {
+  const finished = [...jobs2.values()].filter((j) => j.state !== "running");
+  for (const job of finished.slice(0, Math.max(0, finished.length - MAX_FINISHED_JOBS2)))
+    jobs2.delete(job.jobId);
+}
+function planSteps(scope2) {
+  const per = (side) => [
+    { id: `${side}:facts`, side, label: "Org facts", state: "waiting" },
+    { id: `${side}:config`, side, label: "LSC configuration", state: "waiting" },
+    ...scope2 === "config" ? [] : [
+      { id: `${side}:list`, side, label: "Metadata list", state: "waiting" },
+      { id: `${side}:retrieve`, side, label: "Metadata retrieve", state: "waiting" }
+    ]
+  ];
+  return [
+    ...per("a"),
+    ...per("b"),
+    { id: "both:compare", side: "both", label: "Comparing", state: "waiting" }
+  ];
+}
+function startCompare(org, otherOrg, scope2, deps = defaultDeps2) {
+  if (!otherOrg || otherOrg.toLowerCase() === org.toLowerCase())
+    throw new Error("Pick a different org to compare with.");
+  if ([...jobs2.values()].some((j) => j.state === "running" && j.org === org))
+    throw new Error("A compare is already running for this org.");
+  const job = {
+    jobId: `cmp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    org,
+    otherOrg,
+    scope: scope2,
+    state: "running",
+    startedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    steps: planSteps(scope2),
+    cancelled: false
+  };
+  jobs2.set(job.jobId, job);
+  runCompare(job, deps).then((result2) => {
+    if (job.cancelled) job.state = "cancelled";
+    else {
+      job.state = "done";
+      job.result = result2;
+    }
+  }).catch((err) => {
+    job.state = job.cancelled ? "cancelled" : "failed";
+    if (!job.cancelled) job.error = message(err);
+    for (const s11 of job.steps)
+      if (s11.state === "running") s11.state = job.cancelled ? "waiting" : "failed";
+  }).finally(() => {
+    job.finishedAt = (/* @__PURE__ */ new Date()).toISOString();
+    pruneFinished2();
+  });
+  return snapshot3(job);
+}
+function compareStatus(jobId) {
+  const job = jobs2.get(jobId);
+  if (!job) throw new Error("This compare is no longer available (the engine may have restarted).");
+  return snapshot3(job);
+}
+function activeCompare(org) {
+  const job = [...jobs2.values()].find((j) => j.state === "running" && j.org === org);
+  return job ? snapshot3(job) : null;
+}
+function cancelCompare(jobId) {
+  const job = jobs2.get(jobId);
+  if (!job) throw new Error("This compare is no longer available.");
+  if (job.state === "running") job.cancelled = true;
+  return snapshot3(job);
+}
+async function step2(job, id2, fn) {
+  if (job.cancelled) throw new CancelledError2();
+  const s11 = job.steps.find((x) => x.id === id2);
+  s11.state = "running";
+  try {
+    const out = await fn((detail) => s11.detail = detail);
+    if (job.cancelled) throw new CancelledError2();
+    s11.state = "done";
+    return out;
+  } catch (err) {
+    if (err instanceof CancelledError2) throw err;
+    s11.state = "failed";
+    s11.detail = message(err);
+    throw err;
+  }
+}
+async function soft(fn) {
+  try {
+    return { ok: true, value: await fn() };
+  } catch (err) {
+    if (err instanceof CancelledError2) throw err;
+    return { ok: false, error: message(err) };
+  }
+}
+var rows3 = (r) => {
+  if (!r.success) throw new Error(r.error ?? "Query failed");
+  return r.data?.records ?? [];
+};
+async function readBase(job, side, org, deps) {
+  const read2 = { items: [], errors: {} };
+  let info = { org, label: org };
+  let version3;
+  await step2(job, `${side}:facts`, async () => {
+    const [orgRow, api, packages, psls, models] = await Promise.all([
+      soft(
+        async () => rows3(
+          await deps.soql(
+            "SELECT Id, Name, OrganizationType, IsSandbox, InstanceName, TrialExpirationDate, DefaultLocaleSidKey, LanguageLocaleKey, TimeZoneSidKey FROM Organization LIMIT 1",
+            org
+          )
+        )[0]
+      ),
+      soft(() => deps.apiInfo(org)),
+      soft(
+        async () => rows3(
+          await deps.tooling(
+            "SELECT SubscriberPackage.Name, SubscriberPackage.NamespacePrefix, SubscriberPackageVersion.MajorVersion, SubscriberPackageVersion.MinorVersion, SubscriberPackageVersion.PatchVersion, SubscriberPackageVersion.BuildNumber FROM InstalledSubscriberPackage",
+            org
+          )
+        )
+      ),
+      soft(
+        async () => rows3(
+          await deps.soql(
+            "SELECT DeveloperName, MasterLabel, TotalLicenses, Status FROM PermissionSetLicense",
+            org
+          )
+        )
+      ),
+      soft(
+        async () => rows3(await deps.soql("SELECT DeveloperName, Name, State FROM Territory2Model", org))
+      )
+    ]);
+    if (!orgRow.ok) throw new Error(`Couldn't read ${org}: ${orgRow.error}`);
+    version3 = api.ok ? api.value.version : void 0;
+    info = sideInfo(
+      org,
+      orgRow.value,
+      api.ok ? api.value.instanceUrl ?? void 0 : void 0,
+      version3
+    );
+    if (!packages.ok) read2.errors["org:packages"] = packages.error;
+    if (!psls.ok) read2.errors["org:psl"] = psls.error;
+    read2.items.push(
+      ...orgFactItems({
+        org: orgRow.value,
+        apiVersion: version3,
+        packages: packages.ok ? packages.value : void 0,
+        psls: psls.ok ? psls.value : void 0,
+        territoryModels: models.ok ? models.value : []
+      })
+    );
+  });
+  let config2 = emptySnapshot(org);
+  await step2(job, `${side}:config`, async (detail) => {
+    const got = await soft(() => deps.config(org));
+    if (got.ok) {
+      config2 = got.value;
+      const items = configItems2(config2);
+      read2.items.push(...items);
+      detail(`${items.length} records`);
+    } else {
+      for (const s11 of CONFIG_SECTIONS) read2.errors[s11.id] = got.error;
+      detail("Couldn't read the Admin Console");
+    }
+  });
+  return { side, org, info, read: read2, config: config2, version: version3 };
+}
+async function readMetadata(job, base2, listing, members, version3, deps) {
+  const { side, org, read: read2 } = base2;
+  if (!listing.length && Object.keys(read2.errors).some((k) => k.startsWith("md:"))) {
+    const s11 = job.steps.find((x) => x.id === `${side}:retrieve`);
+    if (s11) {
+      s11.state = "failed";
+      s11.detail = "Skipped: the metadata list couldn't be read";
+    }
+    return;
+  }
+  await step2(job, `${side}:retrieve`, async (detail) => {
+    const chunks8 = [];
+    if (members.core.length) chunks8.push(members.core);
+    for (let i = 0; i < members.rest.length; i += RETRIEVE_CHUNK)
+      chunks8.push(members.rest.slice(i, i + RETRIEVE_CHUNK));
+    const files = /* @__PURE__ */ new Map();
+    let failed2;
+    let done = 0;
+    const show2 = () => detail(
+      chunks8.length > 1 ? `${done} of ${chunks8.length} parts` : `${chunks8[0]?.length ?? 0} components`
+    );
+    show2();
+    let next = 0;
+    const worker = async () => {
+      while (next < chunks8.length) {
+        const chunk2 = chunks8[next++];
+        if (job.cancelled) throw new CancelledError2();
+        const r = await deps.retrieve(chunk2, org, { apiVersion: version3 });
+        if (!r.success || !r.data) {
+          failed2 = r.error ?? "Retrieve failed";
+          for (const t of new Set(chunk2.map((m) => m.type))) markTypeError(read2, t, failed2);
+        } else for (const [k, v] of r.data) files.set(k, v);
+        done++;
+        show2();
+      }
+    };
+    await Promise.all(
+      Array.from({ length: Math.min(RETRIEVE_CONCURRENCY, chunks8.length) }, worker)
+    );
+    const byKey = new Map(listing.map((p) => [listingKey(p.type, p.fullName), p]));
+    read2.items.push(...normalizeFiles({ files, listing: byKey }));
+    detail(failed2 ? "Some components couldn't be read" : `${files.size} files`);
+  });
+}
+function markTypeError(read2, type, error2) {
+  read2.errors[sectionId(type)] = error2;
+  if (type === "CustomObject")
+    for (const c of OBJECT_CHILDREN) read2.errors[sectionId(c.type)] = error2;
+  if (type === "CustomLabels") read2.errors[sectionId(LABEL_CHILD.type)] = error2;
+}
+function sectionDefs(scope2) {
+  const md = [];
+  for (const t of typesFor(scope2)) {
+    if (t.type === "CustomLabels") {
+      md.push({ id: sectionId(LABEL_CHILD.type), title: LABEL_CHILD.title, group: "metadata" });
+      continue;
+    }
+    md.push({ id: sectionId(t.type), title: t.title, group: "metadata" });
+    if (t.type === "CustomObject")
+      for (const c of OBJECT_CHILDREN)
+        md.push({ id: sectionId(c.type), title: c.title, group: "metadata" });
+  }
+  const profiles = md.find((d) => d.id === sectionId("Profile"));
+  if (profiles)
+    profiles.note = "Profiles are compared for the objects, layouts, tabs and apps read here, not every permission they hold.";
+  return [...ORG_SECTIONS, ...CONFIG_SECTIONS, ...md];
+}
+async function runCompare(job, deps) {
+  const { scope: scope2 } = job;
+  const [a, b] = await Promise.all([
+    readBase(job, "a", job.org, deps),
+    readBase(job, "b", job.otherOrg, deps)
+  ]);
+  const notes = [];
+  if (scope2 !== "config") {
+    const version3 = lowerVersion(a.version, b.version);
+    if (a.version && b.version && a.version !== b.version)
+      notes.push(
+        `The orgs are on different API versions (${a.version} and ${b.version}); both were read at ${version3}.`
+      );
+    const types3 = typesFor(scope2).map((t) => t.type);
+    const list2 = async (side) => {
+      try {
+        return await step2(job, `${side.side}:list`, async (detail) => {
+          const r = await deps.list(types3, side.org, version3);
+          if (!r.success) throw new Error(r.error ?? "Couldn't list metadata");
+          detail(`${r.data?.length ?? 0} components`);
+          return r.data ?? [];
+        });
+      } catch (err) {
+        if (err instanceof CancelledError2) throw err;
+        for (const t of types3) markTypeError(side.read, t, message(err));
+        return [];
+      }
+    };
+    const [listA, listB] = await Promise.all([list2(a), list2(b)]);
+    const refs = mergeReferences(configReferences(a.config), configReferences(b.config));
+    const members = selectMembers(scope2, [listA, listB], refs);
+    if (members.cut)
+      notes.push(
+        `Broad scope reads at most 10,000 components a side; ${members.cut.toLocaleString("en-US")} were left out.`
+      );
+    await Promise.all([
+      readMetadata(job, a, listA, members, version3, deps),
+      readMetadata(job, b, listB, members, version3, deps)
+    ]);
+    const objectsOf = /* @__PURE__ */ new Map();
+    for (const i of [...a.read.items, ...b.read.items])
+      if (i.group === "metadata") objectsOf.set(i.key, [...objectsOf.get(i.key) ?? [], i.object]);
+    const keep = (i) => i.group !== "metadata" || keepAfterRead(scope2, i.type, objectsOf.get(i.key) ?? [], refs);
+    a.read.items = a.read.items.filter(keep);
+    b.read.items = b.read.items.filter(keep);
+  }
+  return step2(job, "both:compare", async () => {
+    const { sections: sections2, items, counts: counts2 } = compareSides(sectionDefs(scope2), a.read, b.read);
+    return {
+      a: a.info,
+      b: b.info,
+      scope: scope2,
+      generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      sections: sections2,
+      items,
+      counts: counts2,
+      notes
+    };
+  });
 }
 
 // src/perf/device/network.ts
@@ -143914,7 +145219,7 @@ var lower = (r) => {
   for (const [k, v] of Object.entries(r)) out[k.toLowerCase()] = v;
   return out;
 };
-var str32 = (v) => typeof v === "string" && v ? v : void 0;
+var str34 = (v) => typeof v === "string" && v ? v : void 0;
 var num4 = (v) => typeof v === "number" && Number.isFinite(v) ? v : typeof v === "string" ? Number(v) || 0 : 0;
 var ContentCollector = class {
   constructor(want, tables, maxRows = DEFAULT_MAX_COLLECTED_ROWS) {
@@ -143944,7 +145249,7 @@ var ContentCollector = class {
     const { attachments, clm } = this.want;
     if (attachments && table.attachmentsSupport === "background" && name !== "presentationpage") {
       for (const r of records) {
-        const id2 = str32(r.Id) ?? str32(lower(r).id);
+        const id2 = str34(r.Id) ?? str34(lower(r).id);
         if (id2 && id2.length >= 3) this.prefixes.add(id2.slice(0, 3));
       }
     }
@@ -143953,16 +145258,16 @@ var ContentCollector = class {
         if (!attachments) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str32(r.id);
-          const parentId = str32(r.parentid);
+          const id2 = str34(r.id);
+          const parentId = str34(r.parentid);
           if (!id2 || !parentId || !this.room("Attachment", this.attachmentRows.length)) continue;
-          const body = str32(r.body);
+          const body = str34(r.body);
           this.attachmentRows.push({
             id: id2,
             parentId,
             body: body && body.length <= MAX_BODY_URL ? body : void 0,
             size: num4(r.bodylength),
-            name: str32(r.name) ?? id2
+            name: str34(r.name) ?? id2
           });
         }
         return;
@@ -143970,8 +145275,8 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const docId = str32(r.contentdocumentid);
-          const linkedId = str32(r.linkedentityid);
+          const docId = str34(r.contentdocumentid);
+          const linkedId = str34(r.linkedentityid);
           if (docId && linkedId && this.room("ContentDocumentLink", this.cdls.length))
             this.cdls.push({ docId, linkedId });
         }
@@ -143980,12 +145285,12 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str32(r.id);
+          const id2 = str34(r.id);
           if (id2 && (this.docs.has(id2) || this.room("ContentDocument", this.docs.size)))
             this.docs.set(id2, {
               id: id2,
-              latestVersionId: str32(r.latestpublishedversionid),
-              fileType: str32(r.filetype)
+              latestVersionId: str34(r.latestpublishedversionid),
+              fileType: str34(r.filetype)
             });
         }
         return;
@@ -143993,17 +145298,17 @@ var ContentCollector = class {
         if (!attachments && !clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str32(r.id);
+          const id2 = str34(r.id);
           if (!id2 || !(this.versions.has(id2) || this.room("ContentVersion", this.versions.size)))
             continue;
-          const url = str32(r.versiondataurl) ?? (typeof r.versiondata === "string" && r.versiondata.startsWith("/") ? r.versiondata : void 0);
+          const url = str34(r.versiondataurl) ?? (typeof r.versiondata === "string" && r.versiondata.startsWith("/") ? r.versiondata : void 0);
           this.versions.set(id2, {
             id: id2,
-            docId: str32(r.contentdocumentid),
+            docId: str34(r.contentdocumentid),
             url,
             size: num4(r.contentsize),
-            checksum: str32(r.checksum)?.toLowerCase(),
-            title: str32(r.title),
+            checksum: str34(r.checksum)?.toLowerCase(),
+            title: str34(r.title),
             isLatest: r.islatest !== false
           });
         }
@@ -144012,15 +145317,15 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str32(r.id);
+          const id2 = str34(r.id);
           if (id2 && this.room("Presentation", this.presentations.length)) {
             this.presentations.push({
               id: id2,
-              name: str32(r.name) ?? id2,
-              type: (str32(r.type) ?? "").toUpperCase(),
-              status: str32(r.status),
-              activation: str32(r.activationdate),
-              deactivation: str32(r.deactivationdate),
+              name: str34(r.name) ?? id2,
+              type: (str34(r.type) ?? "").toUpperCase(),
+              status: str34(r.status),
+              activation: str34(r.activationdate),
+              deactivation: str34(r.deactivationdate),
               isCustom: r.iscustom === true
             });
           }
@@ -144030,8 +145335,8 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const presentationId = str32(r.presentationid);
-          const pageId = str32(r.presentationpageid);
+          const presentationId = str34(r.presentationid);
+          const pageId = str34(r.presentationpageid);
           if (presentationId && pageId && this.room("PresentationLinkedPage", this.links.length))
             this.links.push({ presentationId, pageId, order: num4(r.displayorder) });
         }
@@ -144040,13 +145345,13 @@ var ContentCollector = class {
         if (!clm) return;
         for (const raw of records) {
           const r = lower(raw);
-          const id2 = str32(r.id);
+          const id2 = str34(r.id);
           if (id2 && (this.pages.has(id2) || this.room("PresentationPage", this.pages.size)))
             this.pages.set(id2, {
               id: id2,
-              name: str32(r.name) ?? id2,
-              type: str32(r.type) ?? "",
-              status: str32(r.status)
+              name: str34(r.name) ?? id2,
+              type: str34(r.type) ?? "",
+              status: str34(r.status)
             });
         }
         return;
@@ -144239,9 +145544,9 @@ var KindRun = class {
       }
     }
   }
-  fail(message) {
+  fail(message2) {
     this.result.failures++;
-    if (this.errorSet.size < MAX_ERRORS) this.errorSet.add(message.slice(0, 200));
+    if (this.errorSet.size < MAX_ERRORS) this.errorSet.add(message2.slice(0, 200));
   }
   noteLargest(stat) {
     const l = this.result.largest;
@@ -144939,8 +146244,8 @@ var TableRunner = class {
         if (!await this.followNext(next)) return false;
         continue;
       }
-      const step2 = records.length;
-      for (let off = step2; off < totalSize; off += step2)
+      const step3 = records.length;
+      for (let off = step3; off < totalSize; off += step3)
         pageUrls.push(`${session.apiVersion}/query/${locator}-${off}`);
     }
     if (pageUrls.length === 0) return true;
@@ -145167,7 +146472,7 @@ var DeltaRun = class {
   }
   // ----- HTTP -----
   /** One counted request through the session; the time and bytes are shared between `rows`. */
-  async post(kind, path25, body, rows4) {
+  async post(kind, path25, body, rows5) {
     const scope2 = timeoutScope(this.o.signal, (this.o.requestTimeoutSeconds ?? 300) * 1e3);
     const payload = JSON.stringify(body);
     const url = connectPath(this.o.session, path25);
@@ -145187,8 +146492,8 @@ var DeltaRun = class {
       const received = res.wireBytes ?? res.body.length;
       this.bytes += received;
       this.uploadBytes += prepareRequestBody({ url, body: payload, gzip: true }).body?.length ?? 0;
-      for (const row of rows4) {
-        row.bytes += received / rows4.length;
+      for (const row of rows5) {
+        row.bytes += received / rows5.length;
         if (kind === "visibility") {
           row.visibilityRequests++;
           row.visibilitySeconds += seconds;
@@ -145202,11 +146507,11 @@ var DeltaRun = class {
       scope2.dispose();
     }
   }
-  fail(rows4, e) {
-    const message = this.aborted ? "cancelled" : e instanceof Error ? e.message : String(e);
-    for (const row of rows4) {
-      if (this.aborted) row.truncated ??= message;
-      else row.error ??= message;
+  fail(rows5, e) {
+    const message2 = this.aborted ? "cancelled" : e instanceof Error ? e.message : String(e);
+    for (const row of rows5) {
+      if (this.aborted) row.truncated ??= message2;
+      else row.error ??= message2;
     }
   }
   // ----- tags and requests -----
@@ -145352,14 +146657,14 @@ var DeltaRun = class {
       }
       carry = [];
       if (objects.length === 0) continue;
-      const rows4 = sent.map((s11) => s11.item.row);
+      const rows5 = sent.map((s11) => s11.item.row);
       let results;
       try {
         results = parseVisibility(
-          await this.post("visibility", VISIBILITY_PATH, { objects }, rows4)
+          await this.post("visibility", VISIBILITY_PATH, { objects }, rows5)
         );
       } catch (e) {
-        this.fail(rows4, e);
+        this.fail(rows5, e);
         continue;
       }
       for (const s11 of sent) {
@@ -145492,12 +146797,12 @@ var DeltaRun = class {
       row.seconds = row.visibilitySeconds + row.fetchSeconds;
       row.bytes = Math.round(row.bytes);
     }
-    const rows4 = this.all.map((i) => i.row);
-    const sum = (f) => rows4.reduce((s11, r) => s11 + f(r), 0);
+    const rows5 = this.all.map((i) => i.row);
+    const sum = (f) => rows5.reduce((s11, r) => s11 + f(r), 0);
     const totals = {
-      tablesChecked: rows4.filter((r) => !r.skipped && !r.error).length,
-      tablesSkipped: rows4.filter((r) => r.skipped).length,
-      tablesFailed: rows4.filter((r) => r.error).length,
+      tablesChecked: rows5.filter((r) => !r.skipped && !r.error).length,
+      tablesSkipped: rows5.filter((r) => r.skipped).length,
+      tablesFailed: rows5.filter((r) => r.error).length,
       localIds: sum((r) => r.localIds),
       toDownload: sum((r) => r.toDownload),
       toDelete: sum((r) => r.toDelete),
@@ -145520,13 +146825,13 @@ var DeltaRun = class {
       ...this.notes
     ];
     if (this.aborted) notes.push("The delta simulation was cancelled.");
-    if (rows4.some((r) => r.error))
+    if (rows5.some((r) => r.error))
       notes.push("A failed request fails that table only here; the app would fail the whole sync.");
     return {
       sinceHours: this.o.sinceHours,
       rangeStart: this.rangeStart,
       rangeEnd: this.rangeEnd,
-      tables: rows4,
+      tables: rows5,
       totals,
       notes
     };
@@ -145690,7 +146995,7 @@ async function simulateInitialSync(opts) {
       requestTimeoutSeconds: opts.tableTimeoutSeconds,
       signal: opts.signal,
       now,
-      onStep: (step2) => opts.onStep?.(step2)
+      onStep: (step3) => opts.onStep?.(step3)
     });
   } else if (idStore) {
     notes.push("Delta sync was not simulated because the run was cancelled.");
@@ -145708,7 +147013,7 @@ async function simulateInitialSync(opts) {
       maxSeconds: opts.content.maxSeconds ?? opts.maxSeconds,
       signal: opts.signal,
       now,
-      onStep: (step2) => opts.onStep?.(step2)
+      onStep: (step3) => opts.onStep?.(step3)
     });
     content.notes.unshift(...CONTENT_NOTES);
   }
@@ -145855,25 +147160,25 @@ The tables below show each table's median seconds across runs.
 }
 
 // src/studio/simulate.ts
-var defaultDeps2 = { simulate: simulateInitialSync };
-var MAX_FINISHED_JOBS2 = 10;
-var jobs2 = /* @__PURE__ */ new Map();
-function snapshot3(job) {
+var defaultDeps3 = { simulate: simulateInitialSync };
+var MAX_FINISHED_JOBS3 = 10;
+var jobs3 = /* @__PURE__ */ new Map();
+function snapshot4(job) {
   const { controller: _controller, tables, ...status } = job;
   return tables ? { ...status, tables: { ...tables } } : { ...status };
 }
-function pruneFinished2() {
-  const finished = [...jobs2.values()].filter((j) => j.state !== "running");
-  for (const job of finished.slice(0, Math.max(0, finished.length - MAX_FINISHED_JOBS2)))
-    jobs2.delete(job.jobId);
+function pruneFinished3() {
+  const finished = [...jobs3.values()].filter((j) => j.state !== "running");
+  for (const job of finished.slice(0, Math.max(0, finished.length - MAX_FINISHED_JOBS3)))
+    jobs3.delete(job.jobId);
 }
-function startSimulation(connection, options2 = {}, deps = defaultDeps2) {
+function startSimulation(connection, options2 = {}, deps = defaultDeps3) {
   const login = typeof connection === "string" ? void 0 : connection;
   const name = (login ? login.username : connection).trim();
   if (!name) throw new Error("Choose the sf CLI connection to run the simulation as.");
   resolveNetwork(options2.network);
   const session = login ? createTokenSession(login) : void 0;
-  if ([...jobs2.values()].some((j) => j.state === "running")) {
+  if ([...jobs3.values()].some((j) => j.state === "running")) {
     throw new Error("A first-sync simulation is already in progress.");
   }
   const job = {
@@ -145884,7 +147189,7 @@ function startSimulation(connection, options2 = {}, deps = defaultDeps2) {
     step: "Connecting",
     controller: new AbortController()
   };
-  jobs2.set(job.jobId, job);
+  jobs3.set(job.jobId, job);
   const { runs: runsOption, content: contentOption, ...simOptions } = options2;
   const requested = clampRuns(runsOption);
   const completed = [];
@@ -145904,9 +147209,9 @@ function startSimulation(connection, options2 = {}, deps = defaultDeps2) {
           // The same session for every run, so a mobile login's token is read once.
           ...session ? { session } : {},
           signal: job.controller.signal,
-          onStep: (step2, tables) => {
+          onStep: (step3, tables) => {
             if (job.controller.signal.aborted) return;
-            job.step = `${prefix}${step2}`;
+            job.step = `${prefix}${step3}`;
             if (tables) job.tables = tables;
           }
         });
@@ -145914,9 +147219,9 @@ function startSimulation(connection, options2 = {}, deps = defaultDeps2) {
         else completed.push(result2);
       } catch (err) {
         if (completed.length === 0 || job.controller.signal.aborted) throw err;
-        const message = err instanceof Error ? err.message : String(err);
+        const message2 = err instanceof Error ? err.message : String(err);
         extraNotes.push(
-          `Run ${i} of ${requested} failed (${message}); the result covers the runs before it.`
+          `Run ${i} of ${requested} failed (${message2}); the result covers the runs before it.`
         );
         break;
       }
@@ -145939,28 +147244,28 @@ function startSimulation(connection, options2 = {}, deps = defaultDeps2) {
   }).finally(() => {
     job.finishedAt = (/* @__PURE__ */ new Date()).toISOString();
     job.step = job.state === "done" ? "Finished" : job.state === "cancelled" ? "Cancelled" : "Failed";
-    pruneFinished2();
+    pruneFinished3();
   });
-  return snapshot3(job);
+  return snapshot4(job);
 }
 function simulationStatus(jobId) {
-  const job = jobs2.get(jobId);
+  const job = jobs3.get(jobId);
   if (!job)
     throw new Error("This simulation is no longer available (the engine may have restarted).");
-  return snapshot3(job);
+  return snapshot4(job);
 }
 function activeSimulation() {
-  const job = [...jobs2.values()].find((j) => j.state === "running");
-  return job ? snapshot3(job) : null;
+  const job = [...jobs3.values()].find((j) => j.state === "running");
+  return job ? snapshot4(job) : null;
 }
 function cancelSimulation(jobId) {
-  const job = jobs2.get(jobId);
+  const job = jobs3.get(jobId);
   if (!job) throw new Error("This simulation is no longer available.");
   if (job.state === "running") {
     job.controller.abort();
     job.step = "Cancelling\u2026";
   }
-  return snapshot3(job);
+  return snapshot4(job);
 }
 
 // src/tools/perf-simulate.ts
@@ -145999,18 +147304,18 @@ function renderDelta(d, topTables) {
   out += `**To download:** ${t.toDownload.toLocaleString("en-US")}, **fetched:** ${t.recordsFetched.toLocaleString("en-US")}, **to delete (informational):** ${t.toDelete.toLocaleString("en-US")}, **response size:** ${mb(t.bytes)}, across ${t.tablesChecked} tables (${t.tablesSkipped} skipped, ${t.tablesFailed} failed)
 
 `;
-  const rows4 = d.tables.filter((x) => !x.skipped).sort((a, b) => b.seconds - a.seconds || b.toDownload - a.toDownload);
+  const rows5 = d.tables.filter((x) => !x.skipped).sort((a, b) => b.seconds - a.seconds || b.toDownload - a.toDownload);
   out += `| Table | Local ids | Visibility requests | To download | To delete | Fetched | Fetch requests | MB | Seconds | Note |
 |---|---|---|---|---|---|---|---|---|---|
 `;
-  for (const x of rows4.slice(0, topTables)) {
+  for (const x of rows5.slice(0, topTables)) {
     const note = x.error ? `error: ${x.error}` : x.truncated ?? "";
     out += `| ${x.sobject} | ${x.localIds.toLocaleString("en-US")} | ${x.visibilityRequests} | ${x.toDownload.toLocaleString("en-US")} | ${x.toDelete.toLocaleString("en-US")} | ${x.recordsFetched.toLocaleString("en-US")} | ${x.fetchRequests} | ${(x.bytes / (1024 * 1024)).toFixed(2)} | ${x.seconds.toFixed(1)} | ${cell(note)} |
 `;
   }
-  if (rows4.length > topTables)
+  if (rows5.length > topTables)
     out += `
-${rows4.length - topTables} more table(s) in the JSON output.
+${rows5.length - topTables} more table(s) in the JSON output.
 `;
   const skipped = d.tables.filter((x) => x.skipped);
   if (skipped.length > 0) {
@@ -146600,7 +147905,7 @@ function schemaRisks(entries2, attachmentRecords2 = /* @__PURE__ */ new Set()) {
 var syncOverviewInput = {
   days: external_exports.number().int().min(1).max(365).optional()
 };
-var defaultDeps3 = {
+var defaultDeps4 = {
   querier: (org) => ({
     soql: (q2, options2) => runSoqlQuery(q2, org, options2),
     tooling: (q2) => runToolingQuery(q2, org)
@@ -146615,7 +147920,7 @@ var MAX_AT_RISK = 25;
 var soqlString11 = (v) => v.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 var inList4 = (values) => values.map((v) => `'${soqlString11(v)}'`).join(",");
 var idKey2 = (id2) => id2.slice(0, 15);
-async function rows3(org, soql6) {
+async function rows4(org, soql6) {
   const result2 = await org.soql(soql6);
   if (!result2.success) throw new Error(result2.error || "Query failed");
   return result2.data?.records ?? [];
@@ -146644,11 +147949,11 @@ async function loadAggregates(org, fields, days) {
     count: Number(r.c ?? r.expr0 ?? 0)
   });
   try {
-    const all = await rows3(org, select);
+    const all = await rows4(org, select);
     if (status || !has("IsDownloadCompleted") || !has("DownloadStart")) {
       return all.map((r) => toAgg(r, String(r.st ?? "")));
     }
-    const reached = await rows3(
+    const reached = await rows4(
       org,
       `SELECT DAY_ONLY(CreatedDate) d, IsDownloadCompleted ok, COUNT(Id) c FROM DeviceSyncSummary WHERE ${where3.join(" AND ")} AND DownloadStart != null GROUP BY DAY_ONLY(CreatedDate), IsDownloadCompleted`
     );
@@ -146668,7 +147973,7 @@ async function loadAggregates(org, fields, days) {
 }
 async function joinUsers(org, ranked) {
   if (ranked.length === 0) return [];
-  const users = await rows3(
+  const users = await rows4(
     org,
     `SELECT Id, Username, Name, Profile.Name FROM User WHERE Username IN (${inList4(ranked.map((u) => u.username))})`
   );
@@ -146676,7 +147981,7 @@ async function joinUsers(org, ranked) {
   const ids = users.map((u) => String(u.Id));
   const counts2 = /* @__PURE__ */ new Map();
   if (ids.length) {
-    const grouped = await rows3(
+    const grouped = await rows4(
       org,
       `SELECT UserId, COUNT(Id) cnt FROM UserTerritory2Association WHERE UserId IN (${inList4(ids)}) AND Territory2.Territory2Model.State = 'Active' GROUP BY UserId`
     );
@@ -146728,7 +148033,7 @@ async function loadSchemaRisks(org, notes) {
     return [];
   }
 }
-async function syncOverview(org, input, deps = defaultDeps3) {
+async function syncOverview(org, input, deps = defaultDeps4) {
   const days = input.days ?? DEFAULT_TELEMETRY_DAYS;
   const querier2 = deps.querier(org);
   const notes = [];
@@ -146835,7 +148140,7 @@ function startProgress(userId) {
   progressRuns.set(userId, p);
   return p;
 }
-var defaultDeps4 = {
+var defaultDeps5 = {
   querier: (org) => ({
     soql: (q2, options2) => runSoqlQuery(q2, org, options2),
     tooling: (q2) => runToolingQuery(q2, org)
@@ -146855,10 +148160,10 @@ async function loadSchemaRecords(org, querier2) {
   );
   const categoryId = cat.success ? cat.data?.records?.[0]?.Id : void 0;
   if (categoryId) {
-    const rows4 = await querier2.tooling(
+    const rows5 = await querier2.tooling(
       `SELECT Id, DeveloperName FROM LifeSciConfigRecord WHERE LifeSciConfigCategoryId = '${categoryId}'`
     );
-    for (const r of rows4.success ? rows4.data?.records ?? [] : [])
+    for (const r of rows5.success ? rows5.data?.records ?? [] : [])
       ids.set(String(r.DeveloperName), String(r.Id));
   }
   return records.map((r) => ({
@@ -146936,7 +148241,7 @@ function toSyncTerritory(vol, records, user) {
     tables
   };
 }
-async function syncUserDetail(org, input, deps = defaultDeps4) {
+async function syncUserDetail(org, input, deps = defaultDeps5) {
   const progress = startProgress(input.userId);
   try {
     const detail = await syncUserDetailInner(org, input, deps, progress);
@@ -147312,7 +148617,7 @@ var syncImpactInput = {
 };
 var PROFILE_CONCURRENCY = 3;
 var MAX_PROFILES = 5;
-var defaultDeps5 = {
+var defaultDeps6 = {
   querier: (org) => ({
     soql: (q2, options2) => runSoqlQuery(q2, org, options2),
     tooling: (q2) => runToolingQuery(q2, org)
@@ -147326,7 +148631,7 @@ async function profileNamesById(org, ids) {
   if (!res.success) return [];
   return (res.data?.records ?? []).map((r) => String(r.Name));
 }
-async function syncImpact(orgName, input, deps = defaultDeps5) {
+async function syncImpact(orgName, input, deps = defaultDeps6) {
   const raw = deps.querier(orgName);
   let queries = 0;
   const org = memoizeQuerier({
@@ -147647,15 +148952,15 @@ A persona is a type of rep (for example, a field rep) tested with representative
 `;
   }
   for (const p of a.personas) {
-    const rows4 = p.evaluations.filter((e) => e.status !== "no-threshold");
-    if (!rows4.length) continue;
+    const rows5 = p.evaluations.filter((e) => e.status !== "no-threshold");
+    if (!rows5.length) continue;
     out += `
 ### ${p.persona.name}
 
 | Measure | Result | Target | Limit | Outcome |
 |---|---|---|---|---|
 `;
-    for (const e of rows4) {
+    for (const e of rows5) {
       const value4 = e.value === void 0 ? "\u2014" : plainValue(e.metric, e.value);
       const t = e.threshold;
       out += `| ${cell2(metricLabel(e.metric))} | ${value4} | ${t?.warn === void 0 ? "\u2014" : plainValue(e.metric, t.warn)} | ${t?.fail === void 0 ? "\u2014" : plainValue(e.metric, t.fail)} | ${STATUS_WORD[e.status]} |
@@ -147709,7 +149014,7 @@ Slowest tables for ${s11.user.username}: ${slow.map((t) => `${t.sobject} (${plai
 }
 function changesSection(now, base2) {
   const byName = new Map(base2.personas.map((p) => [p.persona.name.trim().toLowerCase(), p]));
-  const rows4 = [];
+  const rows5 = [];
   for (const p of now.personas) {
     const before = byName.get(p.persona.name.trim().toLowerCase());
     if (!before) continue;
@@ -147719,7 +149024,7 @@ function changesSection(now, base2) {
       const diff = e.value - old.value;
       const change2 = diff === 0 ? "no change" : `${diff > 0 ? "worse by" : "better by"} ${plainValue(e.metric, Math.abs(diff))}`;
       const outcome = old.status === e.status ? STATUS_WORD[e.status] : `${STATUS_WORD[old.status]} to ${STATUS_WORD[e.status]}`;
-      rows4.push(
+      rows5.push(
         `| ${cell2(p.persona.name)} | ${cell2(metricLabel(e.metric))} | ${plainValue(e.metric, old.value)} | ${plainValue(e.metric, e.value)} | ${change2} | ${outcome} |`
       );
     }
@@ -147729,12 +149034,12 @@ function changesSection(now, base2) {
 Compared with the run of ${base2.generatedAt}.
 
 `;
-  if (!rows4.length)
+  if (!rows5.length)
     return out + `No measure appears in both runs, so there is nothing to compare.
 `;
   out += `| Persona | Measure | Baseline | Now | Change | Outcome |
 |---|---|---|---|---|---|
-${rows4.join("\n")}
+${rows5.join("\n")}
 `;
   return out;
 }
@@ -148067,12 +149372,12 @@ async function retrieveAll(items, recordTypes, org) {
 }
 async function lookupValidationRules(ids, org) {
   if (ids.length === 0) return [];
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT Id, ValidationName, NamespacePrefix, EntityDefinition.QualifiedApiName FROM ValidationRule WHERE Id IN (${inList(ids)})`,
     org,
     true
   );
-  return rows4.map((r) => ({
+  return rows5.map((r) => ({
     type: "ValidationRule",
     fullName: `${r.EntityDefinition?.QualifiedApiName}.${ns2(r.NamespacePrefix)}${r.ValidationName}`
   }));
@@ -148084,11 +149389,11 @@ async function layoutRecordTypes(items, org) {
     ...new Set(items.filter((i) => i.type === "Layout").map((i) => layoutObject4(i.fullName)))
   ];
   if (objects.length === 0) return [];
-  const rows4 = await query(
+  const rows5 = await query(
     `SELECT SobjectType, DeveloperName, NamespacePrefix FROM RecordType WHERE SobjectType IN (${inList(objects)})`,
     org
   );
-  return rows4.map((r) => `${r.SobjectType}.${ns2(r.NamespacePrefix)}${r.DeveloperName}`);
+  return rows5.map((r) => `${r.SobjectType}.${ns2(r.NamespacePrefix)}${r.DeveloperName}`);
 }
 async function exportSource(input, org) {
   const folder = path22.resolve(input.folder);
@@ -148787,8 +150092,8 @@ function lintJs(input, f, parent, service, add) {
       "Keep state in class fields."
     ]
   ];
-  for (const [re, rule, message, fix] of unsafe)
-    if (re.test(js2)) add({ severity: "warning", rule, path: f.path, line: at2(re), message, fix });
+  for (const [re, rule, message2, fix] of unsafe)
+    if (re.test(js2)) add({ severity: "warning", rule, path: f.path, line: at2(re), message: message2, fix });
   if (/@salesforce\/apex\//.test(js2)) {
     add({
       severity: "warning",
@@ -149010,8 +150315,8 @@ function appPath(id2, files) {
   if (m) return `lwc/${m[1]}/${m[2]}`;
   return files.find((f) => id2.endsWith(f.path))?.path;
 }
-function cleanMessage(message) {
-  return message.replace(/[^\s'"(]*[\\/]org[\\/]c[\\/]([^\\/\s'")]+)[\\/]([^\\/\s'")]+)/g, "lwc/$1/$2").replace(/[^\s'"(]*lsc-studio-lwc[^\s'")]*/g, "the build").replace(/^\[plugin [^\]]+\]\s*/, "").trim();
+function cleanMessage(message2) {
+  return message2.replace(/[^\s'"(]*[\\/]org[\\/]c[\\/]([^\\/\s'")]+)[\\/]([^\\/\s'")]+)/g, "lwc/$1/$2").replace(/[^\s'"(]*lsc-studio-lwc[^\s'")]*/g, "the build").replace(/^\[plugin [^\]]+\]\s*/, "").trim();
 }
 function compileIssue(err, files) {
   const e = err ?? {};
@@ -149019,12 +150324,12 @@ function compileIssue(err, files) {
   const path25 = appPath(e.loc?.file ?? e.id ?? e.filename, files);
   const fromMessage = /\((\d+):\d+\)/.exec(raw)?.[1];
   const line = e.loc?.line ?? e.location?.line ?? e.line ?? (fromMessage ? Number(fromMessage) : void 0);
-  let message = cleanMessage(raw);
+  let message2 = cleanMessage(raw);
   let fix = "Fix the error at that line; the message says what the compiler expected.";
   const unresolved = /Could not resolve ["']?([^"'\s]+)["']?/.exec(raw) ?? /Failed to resolve (?:import|entry)[^"']*["']([^"']+)["']/.exec(raw);
   if (e.code === "UNRESOLVED_IMPORT" || unresolved) {
     const mod = unresolved?.[1] ?? "an import";
-    message = `The import "${mod}" can't be resolved.`;
+    message2 = `The import "${mod}" can't be resolved.`;
     fix = mod.startsWith("c/") ? `Provide a bundle named ${mod.slice(2)} (lwc/${mod.slice(2)}/${mod.slice(2)}.js, .html, .js-meta.xml) or remove the import.` : `"${mod}" isn't a module available to LSC apps; use only lightning/* base modules and @salesforce/* imports the guide lists.`;
   } else if (/LWC1\d{3}/.test(raw) && /key/i.test(raw)) {
     fix = "Add a unique key={\u2026} to the element inside the for:each template.";
@@ -149034,7 +150339,7 @@ function compileIssue(err, files) {
   return {
     severity: "error",
     rule: "compile",
-    message,
+    message: message2,
     ...path25 ? { path: path25 } : {},
     ...line ? { line } : {},
     fix
@@ -149174,7 +150479,7 @@ function errorMessage5(data2, fallback) {
 
 // src/studio/apps/describe.ts
 var MAX_DESCRIBE_OBJECTS = 8;
-var MAX_FIELDS2 = 120;
+var MAX_FIELDS3 = 120;
 var MAX_CHILDREN = 30;
 var MAX_PICKLIST = 25;
 var COUNT_TIMEOUT_MS = 4e3;
@@ -149204,7 +150509,7 @@ function pickFields(fields) {
   const rank = (f) => f.name === "Id" ? 0 : f.nameField ? 1 : f.nillable === false && !f.name.endsWith("Id") ? 2 : f.custom || f.name.endsWith("__c") ? 3 : 4;
   const kept = fields.filter(
     (f) => !f.deprecatedAndHidden && !SYSTEM.has(f.name) && f.type !== "address" && f.type !== "location" && !/^(base64|encryptedstring)$/.test(f.type)
-  ).map((f, i) => ({ f, i })).sort((a, b) => rank(a.f) - rank(b.f) || a.i - b.i).slice(0, MAX_FIELDS2);
+  ).map((f, i) => ({ f, i })).sort((a, b) => rank(a.f) - rank(b.f) || a.i - b.i).slice(0, MAX_FIELDS3);
   return kept.map(({ f }) => {
     const picklist2 = f.picklistValues?.filter((p) => p.active !== false).map((p) => p.value).slice(0, MAX_PICKLIST);
     return {
@@ -149376,7 +150681,7 @@ async function sampleRecords(soql6, org, as) {
 // src/studio/apps/org-apps.ts
 init_inline_lwc();
 init_helpers2();
-var str33 = (v) => typeof v === "string" ? v : "";
+var str35 = (v) => typeof v === "string" ? v : "";
 function targetOf(targets, name = APP_PREFIX) {
   const prefixed = name.startsWith(APP_PREFIX);
   if (targets.includes("lightning__HomePage")) return "home";
@@ -149387,15 +150692,15 @@ function targetOf(targets, name = APP_PREFIX) {
 }
 var NAME_RE = new RegExp(`^(${APP_PREFIX}|${QUICK_ACTION_PREFIX})\\w+$`);
 async function quickActionObjects(org) {
-  const rows4 = await query(
+  const rows5 = await query(
     "SELECT DeveloperName, EntityDefinition.QualifiedApiName FROM QuickActionDefinition WHERE Type = 'LightningWebComponent' AND DeveloperName LIKE 'lscMobile%'",
     org,
     true
   ).catch(() => []);
   const out = /* @__PURE__ */ new Map();
-  for (const r of rows4) {
-    const object3 = str33(r.EntityDefinition?.QualifiedApiName);
-    const action = str33(r.DeveloperName);
+  for (const r of rows5) {
+    const object3 = str35(r.EntityDefinition?.QualifiedApiName);
+    const action = str35(r.DeveloperName);
     if (object3 && action) out.set(action, [...out.get(action) ?? [], object3]);
   }
   return out;
@@ -149416,23 +150721,23 @@ async function listOrgApps(org) {
   ]);
   const targets = /* @__PURE__ */ new Map();
   for (const m of metas) {
-    const name = str33(m.LightningComponentBundle?.DeveloperName);
-    const meta = parseMeta(str33(m.Source));
+    const name = str35(m.LightningComponentBundle?.DeveloperName);
+    const meta = parseMeta(str35(m.Source));
     if (name && meta.ok) targets.set(name, meta.targets);
   }
-  return bundles.filter((b) => !str33(b.NamespacePrefix) && NAME_RE.test(str33(b.DeveloperName))).map((b) => {
-    const name = str33(b.DeveloperName);
+  return bundles.filter((b) => !str35(b.NamespacePrefix) && NAME_RE.test(str35(b.DeveloperName))).map((b) => {
+    const name = str35(b.DeveloperName);
     const target3 = targetOf(targets.get(name) ?? [], name);
     const objects = actions.get(name);
-    const modifiedBy2 = str33(b.LastModifiedBy?.Name);
+    const modifiedBy2 = str35(b.LastModifiedBy?.Name);
     return {
       name,
-      label: str33(b.MasterLabel) || name.replace(/^lscMobile[A-Za-z]+_/, ""),
+      label: str35(b.MasterLabel) || name.replace(/^lscMobile[A-Za-z]+_/, ""),
       target: target3,
       ...objects?.length ? { objectApiNames: objects } : {},
-      ...str33(b.LastModifiedDate) ? { lastModifiedDate: str33(b.LastModifiedDate) } : {},
+      ...str35(b.LastModifiedDate) ? { lastModifiedDate: str35(b.LastModifiedDate) } : {},
       ...modifiedBy2 ? { lastModifiedBy: modifiedBy2 } : {},
-      ...str33(b.Description) ? { description: str33(b.Description) } : {}
+      ...str35(b.Description) ? { description: str35(b.Description) } : {}
     };
   }).sort((a, b) => (b.lastModifiedDate ?? "").localeCompare(a.lastModifiedDate ?? ""));
 }
@@ -149463,7 +150768,7 @@ async function appSource(name, org) {
 }
 
 // src/studio/apps/starters.ts
-import { readFileSync as readFileSync23, readdirSync as readdirSync19 } from "node:fs";
+import { readFileSync as readFileSync23, readdirSync as readdirSync20 } from "node:fs";
 import { dirname as dirname13, join as join26 } from "node:path";
 import { fileURLToPath as fileURLToPath5 } from "node:url";
 var STARTERS_DIR = join26(
@@ -149474,7 +150779,7 @@ var STARTERS_DIR = join26(
   "knowledge",
   "app-starters"
 );
-var ID_RE2 = /^[a-z0-9-]{1,60}$/;
+var ID_RE3 = /^[a-z0-9-]{1,60}$/;
 function readManifest(dir) {
   const data2 = JSON.parse(readFileSync23(join26(dir, "manifest.json"), "utf8"));
   return data2.starters ?? [];
@@ -149482,7 +150787,7 @@ function readManifest(dir) {
 function readFiles(dir, entry) {
   const files = [];
   for (const bundle of entry.bundles) {
-    for (const file of readdirSync19(join26(dir, entry.id, "lwc", bundle)).sort()) {
+    for (const file of readdirSync20(join26(dir, entry.id, "lwc", bundle)).sort()) {
       files.push({
         bundle,
         path: `lwc/${bundle}/${file}`,
@@ -149516,7 +150821,7 @@ function listStarters(dir = STARTERS_DIR) {
   return readManifest(dir).map((e) => describeStarter(e, readFiles(dir, e)));
 }
 function starterSource(id2, dir = STARTERS_DIR) {
-  if (!ID_RE2.test(id2)) throw new Error(`Not a starter id: ${id2}`);
+  if (!ID_RE3.test(id2)) throw new Error(`Not a starter id: ${id2}`);
   const entry = readManifest(dir).find((e) => e.id === id2);
   if (!entry) throw new Error(`There's no starter app named ${id2}.`);
   const files = readFiles(dir, entry);
@@ -149732,7 +151037,7 @@ async function deployApp(input, org) {
 // src/studio/apps/plan.ts
 init_helpers2();
 var soql5 = (v) => `'${v.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
-var names3 = (rows4, field3) => new Set(rows4.map((r) => String(r[field3] ?? "")));
+var names3 = (rows5, field3) => new Set(rows5.map((r) => String(r[field3] ?? "")));
 async function existingOf(components, org, notes) {
   const ofType = (type) => components.filter((c) => c.startsWith(`${type}:`)).map((c) => c.slice(type.length + 1));
   const found = [];
@@ -149750,13 +151055,13 @@ async function existingOf(components, org, notes) {
     const wanted = ofType("QuickAction");
     if (!wanted.length) return;
     try {
-      const rows4 = await query(
+      const rows5 = await query(
         `SELECT DeveloperName, EntityDefinition.QualifiedApiName FROM QuickActionDefinition WHERE DeveloperName IN (${wanted.map((n2) => soql5(n2.split(".").pop() ?? n2)).join(", ")})`,
         org,
         true
       );
       const have = new Set(
-        rows4.map(
+        rows5.map(
           (r) => `${String(r.EntityDefinition?.QualifiedApiName ?? "")}.${String(r.DeveloperName ?? "")}`
         )
       );
@@ -149810,7 +151115,7 @@ async function planDeploy(input, org) {
 
 // src/studio/apps/tab-options.ts
 init_helpers2();
-var STANDARD_PROFILE_NAMES = {
+var STANDARD_PROFILE_NAMES2 = {
   "System Administrator": "Admin",
   "Standard User": "Standard",
   "Read Only": "ReadOnly",
@@ -149819,7 +151124,7 @@ var STANDARD_PROFILE_NAMES = {
   "Solution Manager": "SolutionManager",
   "Standard Platform User": "StandardAul"
 };
-var profileMetadataName = (label2) => STANDARD_PROFILE_NAMES[label2] ?? label2;
+var profileMetadataName = (label2) => STANDARD_PROFILE_NAMES2[label2] ?? label2;
 var count2 = (r) => Number(r.cnt ?? r.expr0 ?? 0);
 async function tabOptions2(org) {
   const [all, lsc, apps] = await Promise.all([
@@ -150237,12 +151542,12 @@ async function readChildren2(reader, object3, links, notes) {
   const { fields } = pickFields2(info);
   const list2 = link.ids.map(sqlString).join(", ");
   try {
-    const rows4 = await reader.query(
+    const rows5 = await reader.query(
       `SELECT ${fields.join(", ")} FROM ${object3} WHERE ${link.field} IN (${list2}) LIMIT ${CHILD_CAP + 1}`
     );
-    if (rows4.length > CHILD_CAP)
+    if (rows5.length > CHILD_CAP)
       notes.push(`${object3}: only the first ${CHILD_CAP} rows are in the visit's context data.`);
-    return rows4.slice(0, CHILD_CAP).map(plainRow);
+    return rows5.slice(0, CHILD_CAP).map(plainRow);
   } catch (e) {
     notes.push(
       `${object3} couldn't be read (${e instanceof Error ? e.message : String(e)}); it's left out of the visit's context data.`
@@ -150263,20 +151568,20 @@ async function buildVisitContext(reader, platform, header, recordObject, linkFie
   ];
   let details = [];
   for (const object3 of VISIT_CHILDREN) {
-    const rows4 = await readChildren2(reader, object3, links, notes);
-    ctx[key5(object3)] = rows4;
-    if (object3 === "ProviderVisitProdDetailing") details = rows4;
+    const rows5 = await readChildren2(reader, object3, links, notes);
+    ctx[key5(object3)] = rows5;
+    if (object3 === "ProviderVisitProdDetailing") details = rows5;
   }
   const detailIds = details.map((d) => String(d.Id));
   for (const object3 of DETAIL_CHILDREN) {
-    const rows4 = await readChildren2(
+    const rows5 = await readChildren2(
       reader,
       object3,
       [{ field: "ProviderVisitProductDtlId", ids: detailIds }],
       notes
     );
     for (const d of details)
-      d[key5(object3)] = rows4.filter((r) => r.ProviderVisitProductDtlId === d.Id);
+      d[key5(object3)] = rows5.filter((r) => r.ProviderVisitProductDtlId === d.Id);
   }
   if (visitId) {
     ctx[web ? "PresentationForum.ForumReferenceId" : "PresentationForum"] = await readChildren2(
@@ -150895,10 +152200,10 @@ async function runScript(input) {
     if (m) return m;
     m = /* @__PURE__ */ new Map();
     try {
-      const rows4 = await input.reader.query(
+      const rows5 = await input.reader.query(
         `SELECT Id, Name FROM RecordType WHERE SobjectType = '${entity}'`
       );
-      for (const r of rows4) m.set(String(r.Id), String(r.Name));
+      for (const r of rows5) m.set(String(r.Id), String(r.Name));
     } catch {
     }
     rtCache.set(entity, m);
@@ -150955,10 +152260,10 @@ async function runScript(input) {
       soql6 = `SELECT ${fields.join(", ")} FROM ${entity}`;
       if (where3) soql6 += ` WHERE ${where3}`;
       if (!/\blimit\s+\d+/i.test(where3)) soql6 += ` LIMIT ${RUN_LIMITS.rowsPerQuery + 1}`;
-      const rows4 = await input.reader.query(soql6);
-      let used2 = rows4;
-      if (rows4.length > RUN_LIMITS.rowsPerQuery) {
-        used2 = rows4.slice(0, RUN_LIMITS.rowsPerQuery);
+      const rows5 = await input.reader.query(soql6);
+      let used2 = rows5;
+      if (rows5.length > RUN_LIMITS.rowsPerQuery) {
+        used2 = rows5.slice(0, RUN_LIMITS.rowsPerQuery);
         addNote(
           `${entity}: the query matched more than ${RUN_LIMITS.rowsPerQuery} rows; the simulation keeps the first ${RUN_LIMITS.rowsPerQuery}.`
         );
@@ -151283,7 +152588,7 @@ function createOrgReader(org) {
       namespace ??= query(
         "SELECT NamespacePrefix FROM PackageLicense WHERE NamespacePrefix = 'lsc4ce'",
         org
-      ).then((rows4) => rows4.length ? "lsc4ce" : null).catch(() => null);
+      ).then((rows5) => rows5.length ? "lsc4ce" : null).catch(() => null);
       return namespace;
     },
     async user(userId) {
@@ -151298,23 +152603,23 @@ function createOrgReader(org) {
         if (!username) return null;
         where3 = `Username = ${sqlString(username)}`;
       }
-      const rows4 = await query(`SELECT ${fields.join(", ")} FROM User WHERE ${where3} LIMIT 1`, org);
-      return rows4[0] ? plainRow(rows4[0]) : null;
+      const rows5 = await query(`SELECT ${fields.join(", ")} FROM User WHERE ${where3} LIMIT 1`, org);
+      return rows5[0] ? plainRow(rows5[0]) : null;
     }
   };
 }
 
 // src/studio/scripts/runner/records.ts
 var LIMIT = 25;
-var str34 = (v) => typeof v === "string" && v ? v : null;
+var str36 = (v) => typeof v === "string" && v ? v : null;
 async function names4(reader, object3, ids) {
   const out = /* @__PURE__ */ new Map();
   if (!ids.length) return out;
   try {
-    const rows4 = await reader.query(
+    const rows5 = await reader.query(
       `SELECT Id, Name FROM ${object3} WHERE Id IN (${[...new Set(ids)].map(sqlString).join(", ")})`
     );
-    for (const r of rows4) out.set(String(r.Id), String(r.Name ?? ""));
+    for (const r of rows5) out.set(String(r.Id), String(r.Name ?? ""));
   } catch {
   }
   return out;
@@ -151330,10 +152635,10 @@ async function visitCounts(reader, ids) {
   await Promise.all(
     sources2.map(async ([object3, label2]) => {
       try {
-        const rows4 = await reader.query(
+        const rows5 = await reader.query(
           `SELECT ProviderVisitId, COUNT(Id) c FROM ${object3} WHERE ProviderVisitId IN (${list2}) GROUP BY ProviderVisitId`
         );
-        for (const r of rows4) {
+        for (const r of rows5) {
           const id2 = String(r.ProviderVisitId);
           if (!out.has(id2)) out.set(id2, /* @__PURE__ */ new Map());
           out.get(id2).set(`${object3}|${label2}`, Number(r.c));
@@ -151346,10 +152651,10 @@ async function visitCounts(reader, ids) {
 }
 async function accountMatches(reader, search) {
   try {
-    const rows4 = await reader.query(
+    const rows5 = await reader.query(
       `SELECT Id FROM Account WHERE Name LIKE ${sqlString(`%${search}%`)} LIMIT 200`
     );
-    return rows4.map((r) => String(r.Id));
+    return rows5.map((r) => String(r.Id));
   } catch {
     return [];
   }
@@ -151395,35 +152700,35 @@ async function listScriptTestRecords(req, reader) {
     filters2.push(`(${parts.join(" OR ")})`);
   }
   const order = has("PlannedStartTime") ? "PlannedStartTime DESC NULLS LAST" : "LastModifiedDate DESC";
-  const rows4 = await reader.query(
+  const rows5 = await reader.query(
     `SELECT ${wanted.join(", ")} FROM ${objectName}${filters2.length ? ` WHERE ${filters2.join(" AND ")}` : ""} ORDER BY ${order} LIMIT ${LIMIT}`
   );
   const accounts = has("AccountId") ? await names4(
     reader,
     "Account",
-    rows4.map((r) => str34(r.AccountId)).filter((x) => !!x)
+    rows5.map((r) => str36(r.AccountId)).filter((x) => !!x)
   ) : /* @__PURE__ */ new Map();
-  const counts2 = objectName === "ProviderVisit" && rows4.length ? await visitCounts(
+  const counts2 = objectName === "ProviderVisit" && rows5.length ? await visitCounts(
     reader,
-    rows4.map((r) => String(r.Id))
+    rows5.map((r) => String(r.Id))
   ) : /* @__PURE__ */ new Map();
-  const records = rows4.map((r) => {
+  const records = rows5.map((r) => {
     const id2 = String(r.Id);
     const c = counts2.get(id2);
     return {
       id: id2,
       objectName,
-      name: str34(r.Name) ?? id2,
-      accountName: str34(r.AccountId) ? accounts.get(String(r.AccountId)) ?? null : null,
-      date: str34(r.PlannedStartTime),
-      status: str34(r.Status),
+      name: str36(r.Name) ?? id2,
+      accountName: str36(r.AccountId) ? accounts.get(String(r.AccountId)) ?? null : null,
+      date: str36(r.PlannedStartTime),
+      status: str36(r.Status),
       children: c ? [...c.entries()].map(([k, count3]) => {
         const [object3, label2] = k.split("|");
         return { object: object3, label: label2, count: count3 };
       }) : []
     };
   });
-  if (rows4.length === LIMIT)
+  if (rows5.length === LIMIT)
     notes.push(
       `Showing the ${LIMIT} most recent. Search by account or record name to find others.`
     );
@@ -151438,11 +152743,11 @@ async function loadRecord(reader, object3, where3, notes) {
     return null;
   }
   const { fields } = pickFields2(info);
-  const rows4 = await reader.query(
+  const rows5 = await reader.query(
     `SELECT ${fields.join(", ")} FROM ${object3} WHERE ${where3} LIMIT 1`
   );
-  if (!rows4[0]) return null;
-  const row = plainRow(rows4[0]);
+  if (!rows5[0]) return null;
+  const row = plainRow(rows5[0]);
   let rt = null;
   if (typeof row.RecordTypeId === "string") {
     try {
@@ -151456,14 +152761,14 @@ async function loadRecord(reader, object3, where3, notes) {
   }
   return { object: object3, fields: row, rt, linkField: object3 === "Visit" ? "VisitId" : "ProviderVisitId" };
 }
-function failed(message, notes, started) {
+function failed(message2, notes, started) {
   return {
     ok: false,
     results: [],
     outcome: "none",
     logs: [],
     queries: [],
-    error: { message },
+    error: { message: message2 },
     contract: [],
     durationMs: Date.now() - started,
     notes
@@ -153352,6 +154657,61 @@ function registerPerfTools(server2) {
     async ({ jobId }) => {
       try {
         return json(cancelPerfRun(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server2.tool(
+    "studio_compare_start",
+    "LSC Studio (GUI data): start comparing the connected org (A) with another sf CLI org (B) as a background job \u2014 org facts, LSC configuration (Admin Console, DB Schema, actions, trigger handlers) and, unless scope is config, metadata (lsc: the objects, layouts, pages, actions, tabs, apps, profiles, permission sets, triggers and flows LSC uses; broad: also custom objects, Apex, components, custom metadata, labels and more). Read-only against both orgs. Returns JSON status; poll with studio_compare_status.",
+    {
+      otherOrg: external_exports.string().min(1).max(255).regex(/^[\w.@+-]+$/, "An sf CLI alias or username").describe("Alias or username of org B, logged in with the sf CLI"),
+      scope: external_exports.enum(["config", "lsc", "broad"]).default("lsc")
+    },
+    async ({ otherOrg, scope: scope2 }) => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(startCompare(connection.targetOrg, otherOrg, scope2));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server2.tool(
+    "studio_compare_status",
+    "LSC Studio (GUI data): progress of a compare started by studio_compare_start (steps per org), with the differences once done. Returns JSON.",
+    { jobId: external_exports.string().max(64) },
+    async ({ jobId }) => {
+      try {
+        return json(compareStatus(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server2.tool(
+    "studio_compare_active",
+    "LSC Studio (GUI data): the compare running for the connected org, if any, so the GUI can reattach to it. Returns JSON { job } (null when nothing is running).",
+    {},
+    async () => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      return json({ job: activeCompare(connection.targetOrg) });
+    }
+  );
+  server2.tool(
+    "studio_compare_cancel",
+    "LSC Studio (GUI data): stop a running compare; reads in flight finish, no new ones start. Returns JSON status.",
+    { jobId: external_exports.string().max(64) },
+    async ({ jobId }) => {
+      try {
+        return json(cancelCompare(jobId));
       } catch (err) {
         return jsonError(err instanceof Error ? err.message : String(err));
       }
