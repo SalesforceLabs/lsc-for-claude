@@ -19,19 +19,39 @@ function oneLine(text: string): string {
 }
 
 /** Top-level sections of CLAUDE.md written for the app's developers, not for the chat model. */
-const DEV_SECTIONS = [/— Electron App$/, /^Architecture$/, /^Project Structure$/, /^Installation & Usage$/, /^Development Guidelines$/, /^Resources$/];
+const DEV_SECTIONS = [
+  /— Electron App$/,
+  /^Architecture$/,
+  /^Project Structure$/,
+  /^Installation & Usage$/,
+  /^Development Guidelines$/,
+  /^Resources$/,
+];
 /** Sections kept even though they match DEV_SECTIONS. */
 const KEEP_SECTIONS = [/^Diagram Output/];
-/** Subsections describing tools the chat model can't call (Studio's, which the engine refuses). */
-const HIDDEN_SUBSECTIONS = [/^LSC Studio Tools/];
+/**
+ * Subsections the chat model has no use for: Studio's tools (hidden from it and refused; naming them led it
+ * to try), the Skills and Commands tables (the prompt lists both from their frontmatter), and the plugin's
+ * agents, MCP resources and prompts, which chat can't use.
+ */
+const HIDDEN_SUBSECTIONS = [
+  /^LSC Studio Tools/,
+  /^Skills \(/,
+  /^Commands \(/,
+  /^Agents \(/,
+  /^Resources$/,
+  /^Prompts$/,
+];
+/** Org Selection's rules for Claude Code; a chat session's org is fixed. Rule 4 holds in chat too. */
+const CLAUDE_CODE_ORG_LINES = [/^When connecting to a Salesforce org/, /^[123]\. \*\*/];
 
 /**
- * CLAUDE.md as the chat model should see it: without the developer notes and without the Studio tool
- * table, which named tools the model then tried to call (they're hidden from it and refused).
+ * CLAUDE.md as the chat model should see it: without the developer notes and the sections above.
  */
 export function chatInstructions(md: string): string {
   const out: string[] = [];
   let dropLevel = 0; // heading level of the section being dropped; 0 = keeping
+  let orgSelection = false;
   for (const line of md.split("\n")) {
     const h = /^(#{1,6})\s+(.*)$/.exec(line);
     if (h) {
@@ -39,13 +59,28 @@ export function chatInstructions(md: string): string {
       const title = h[2].trim();
       if (dropLevel && level <= dropLevel) dropLevel = 0;
       if (!dropLevel) {
-        const dev = level === 2 && DEV_SECTIONS.some((r) => r.test(title)) && !KEEP_SECTIONS.some((r) => r.test(title));
+        const dev =
+          level === 2 &&
+          DEV_SECTIONS.some((r) => r.test(title)) &&
+          !KEEP_SECTIONS.some((r) => r.test(title));
         if (dev || HIDDEN_SUBSECTIONS.some((r) => r.test(title))) dropLevel = level;
       }
+      if (level === 2) orgSelection = /^Org Selection/.test(title);
     }
-    if (!dropLevel) out.push(line);
+    if (dropLevel) continue;
+    if (orgSelection) {
+      if (CLAUDE_CODE_ORG_LINES.some((r) => r.test(line))) continue;
+      out.push(
+        line
+          .replace(" (see above)", "")
+          .replace(" The rules below apply to Claude Code.", "")
+          .replace(/^4\. /, "")
+      );
+      continue;
+    }
+    out.push(line);
   }
-  return out.join("\n");
+  return out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
 /**
@@ -79,7 +114,7 @@ export class PromptBuilder {
       "Tools whose names start with `studio_` belong to the app's Studio screens and are not available in chat; never call one. Use the org tools instead (for presentations: `run_soql` on `Presentation`, then `distribute_presentation` / `assign_presentation_content`)."
     );
     parts.push(
-      "The user doesn't see raw tool results, only the step rows. When you say \"here are…\", put the items in your reply (a short list or table)."
+      'The user doesn\'t see raw tool results, only the step rows. When you say "here are…", put the items in your reply (a short list or table).'
     );
     parts.push(
       "When the user has to pick from things you found (which presentation, territory, profile, user, record) or answer a short either/or question, call `ask_user` with the options instead of listing them and asking in text; keep your text to what you found, and ask one question at a time. Over 12 candidates, ask something that narrows them first."
@@ -120,13 +155,19 @@ export class PromptBuilder {
 
   /** The `read_skill` tool, its names limited to the skills and commands there are. */
   readSkillTool(): ToolDefinition {
-    const names = [...this.getSkillIndex().map((s) => s.name), ...this.getCommandList().map((c) => `/lsc:${c.name}`)];
+    const names = [
+      ...this.getSkillIndex().map((s) => s.name),
+      ...this.getCommandList().map((c) => `/lsc:${c.name}`),
+    ];
     return {
       name: READ_SKILL_TOOL,
-      description: "Read one of the skills (or slash commands) listed in the system prompt: its full guidance, which you then follow.",
+      description:
+        "Read one of the skills (or slash commands) listed in the system prompt: its full guidance, which you then follow.",
       input_schema: {
         type: "object",
-        properties: { name: { type: "string", enum: names, description: "A skill name, or /lsc:<command>" } },
+        properties: {
+          name: { type: "string", enum: names, description: "A skill name, or /lsc:<command>" },
+        },
         required: ["name"],
       },
     };
@@ -158,9 +199,7 @@ export class PromptBuilder {
         if (!fs.existsSync(skillFile)) return null;
         const content = fs.readFileSync(skillFile, "utf-8");
         // Extract description from YAML frontmatter
-        const match = content.match(
-          /^---\n[\s\S]*?description:\s*["']?(.+?)["']?\n[\s\S]*?---/
-        );
+        const match = content.match(/^---\n[\s\S]*?description:\s*["']?(.+?)["']?\n[\s\S]*?---/);
         return {
           name: e.name,
           description: match?.[1] ?? e.name,
@@ -179,9 +218,7 @@ export class PromptBuilder {
       .sort();
     return files.map((f) => {
       const content = fs.readFileSync(path.join(cmdsDir, f), "utf-8");
-      const match = content.match(
-        /^---\n[\s\S]*?description:\s*["']?(.+?)["']?\n[\s\S]*?---/
-      );
+      const match = content.match(/^---\n[\s\S]*?description:\s*["']?(.+?)["']?\n[\s\S]*?---/);
       const name = f.replace(".md", "");
       return {
         name,

@@ -97,6 +97,15 @@ the limit (help is served live).
 
 ### 3. Remove repeats from the system prompt (eval-gated)
 
+**Done, smaller than planned.** `chatInstructions` now also drops the Skills, Commands and Agents tables,
+the MCP Resources and Prompts tables, and Org Selection rules 1–3 (rule 4 stays). The prompt goes from
+57.4k to 48.3k characters (about 2.3k tokens). The tool tables stay: they hold the CRITICAL / NEVER rules
+and CORRECT / WRONG names, and a test checks every one of those lines still reaches the model. Trimming
+rows that repeat a tool's description would save a few thousand more tokens, but with the prompt cached
+(read at 0.1×) that isn't worth the risk. Eval on 7 cases that lean on these rules: 7/7 after fixing two
+scorer patterns that failed correct replies (one said "can't … only runs in the web app"; one named the
+wrong DB Schema field names as names to avoid), 288k total.
+
 In `chatInstructions` (keep CLAUDE.md as it is for developers):
 - Drop the `Skills` and `Commands` tables (the generated lists already cover them).
 - In `MCP Server Tools`, drop table rows that repeat a tool's own description. Keep every

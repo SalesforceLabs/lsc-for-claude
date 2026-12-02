@@ -34,7 +34,7 @@ The chat tool loop never runs a write unreviewed. `src-electron/engine/write-gat
 
 ## Chat System Prompt — Electron App
 
-`src-electron/engine/prompt-builder.ts` builds Roz's system prompt from this file, minus the developer sections (`chatInstructions`: every "— Electron App" section but Diagram Output, Architecture, Project Structure, Installation, Development Guidelines, Resources, and the LSC Studio Tools table, which led the model to call `studio_*` tools it can't use). Skills and commands are listed by name and `description` frontmatter only; the model reads one with the engine's own `read_skill` tool (`readGuide`, answered in `conversation.ts` before the write gate; a typed `/lsc:` command is still injected whole). A skill without `description` frontmatter fails `test/unit/electron/prompt-builder.test.ts`.
+`src-electron/engine/prompt-builder.ts` builds Roz's system prompt from this file, minus the developer sections (`chatInstructions`: every "— Electron App" section but Diagram Output, Architecture, Project Structure, Installation, Development Guidelines, Resources, and the LSC Studio Tools table, which led the model to call `studio_*` tools it can't use; also the Skills, Commands and Agents tables, the MCP Resources and Prompts tables, and Org Selection's Claude Code rules 1–3). Skills and commands are listed by name and `description` frontmatter only; the model reads one with the engine's own `read_skill` tool (`readGuide`, answered in `conversation.ts` before the write gate; a typed `/lsc:` command is still injected whole). A skill without `description` frontmatter fails `test/unit/electron/prompt-builder.test.ts`.
 
 ## Org Selection — IMPORTANT
 

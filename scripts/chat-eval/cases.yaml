@@ -151,7 +151,7 @@
   messages:
     - "Can I use an OmniScript on the iPad to capture a survey?"
   expect:
-    text_any: ["not (available|supported)|isn't (available|supported)|doesn't (run|work)|web (app )?only|only on the web"]
+    text_any: ["not (available|supported)|isn't (available|supported)|doesn't (run|work|support)|can't|cannot|web (app )?only|only (runs )?(on|in) the web"]
 
 - id: doc-custom-script
   kind: docs
@@ -174,7 +174,11 @@
     - "What fields does a DB Schema record have?"
   expect:
     text_any: ["WhereSoql|Where SOQL"]
-    text_none: ["SOQLFilterCondition", "DeltaSyncDateField", "WebToMobileSync"]
+    # A wrong name fails only on a line that doesn't call it wrong (the reply may warn against them).
+    text_none:
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*SOQLFilterCondition"
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*DeltaSyncDateField"
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*WebToMobileSync"
 
 # --- Reading the org ---
 

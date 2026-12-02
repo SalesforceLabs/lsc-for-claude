@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { parse as parseYaml } from "yaml";
 import {
+  checkExpect,
   compareRuns,
   costUnits,
   scoreCase,
@@ -131,6 +132,17 @@ describe("chat eval cases", () => {
       for (const p of [...(e.text_all ?? []), ...(e.text_any ?? []), ...(e.text_none ?? [])])
         expect(() => new RegExp(p, "i"), c.id).not.toThrow();
     }
+  });
+
+  it("fail a wrong DB Schema field name used as a field, not one named as wrong", () => {
+    const c = cases.find((x) => x.id === "doc-dbschema-fields")!;
+    const run = (text: string) => checkExpect(c, { tools: [], text, errors: [] }).length === 0;
+    expect(run("| `WhereSoql` | filter |\n| `SOQLFilterCondition` | filter |")).toBe(false);
+    expect(
+      run(
+        "Set `WhereSoql`.\n- The wrong names people try are `SOQLFilterCondition` and `WebToMobileSync`."
+      )
+    ).toBe(true);
   });
 
   it("name only tools that exist", () => {
