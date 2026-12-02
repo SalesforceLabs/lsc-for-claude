@@ -1,6 +1,6 @@
 ---
 name: lsc-custom-scripts
-description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, or a visit script that passes institution accounts.
+description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, a visit script that passes institution accounts, or Visit Save and Submit hanging on a spinner in Safari and Chrome on iPadOS 27.
 ---
 
 ## How to Answer Custom Script Questions
@@ -17,8 +17,13 @@ description: Guides Life Sciences Cloud (LSC) Custom Script configuration for va
 | Mobile cache status | `check_mobile_cache_status()` |
 | Visit configuration (related) | `check_visit_config()` |
 | Visit validation passes for institutions, or does not run on Save | `search_lsc_knowledge({ query: "Visit Action Validation institution guard Save" })` then follow **Institution script guard** below. |
+| Visit Save or Submit hangs on a spinner in Safari or Chrome on iPadOS 27, and the same save works on iPadOS 26 | `search_lsc_knowledge({ query: "async Visit validation script Lightning Web Security iPadOS 27" })` then follow **Save spinner on iPadOS 27** below. Read the script for `async` before asking for a HAR or which form is open. |
 
 Always preserve the citation block (lines starting with > 📖, > 🔗, > 📂) from the tool response verbatim in your answer.
+
+## Save spinner on iPadOS 27
+
+Load `knowledge/modules/visit-management/support-engineering-visit-submit-async-lws.md`. Finish only when the reply states every fact under **Required answer**. Save and Submit hang in Safari and Chrome on iPadOS 27.0.1 because Lightning Web Security leaves an `async` promise in the custom validation script unsettled, so submit never fires. The same save works on iPadOS 26.6.1. Remove `async`. Do not stop at a HAR or at which visit form is open.
 
 ## Institution script guard
 
@@ -100,7 +105,7 @@ The same `CodeText` script runs in two completely different JavaScript engines d
 
 ## Confirmed Working IIFE Pattern (Visit Action Validation)
 
-All Visit Action Validation scripts must follow this pattern. **Do not deviate.**
+All Visit Action Validation scripts must follow this pattern. **Do not deviate.** On iPadOS 27 this `async` pattern hangs Save and Submit in Safari and Chrome. See **Save spinner on iPadOS 27** and remove `async` for that browser. Desktop and iPadOS 26 still use the pattern below.
 
 ```javascript
 (() => {
@@ -378,6 +383,8 @@ When helping users write or debug custom scripts, **always warn about these**:
 
 17. **AccountId not in contextData on mobile.** On web, `contextData.ProviderVisit.AccountId` works. On mobile, `ProviderVisit` doesn't exist in the context. Fall back to `record.stringValue('AccountId')`.
 
+18. **`async` hangs Save and Submit on iPadOS 27.** In Safari and Chrome on iPadOS 27.0.1, Lightning Web Security leaves a sandboxed `async` promise in the custom validation script unsettled, so submit never fires and the spinner stays up. The same script finishes on iPadOS 26.6.1. Remove `async`. Do not stop at a console or HAR capture, or at Visit Engagement versus Log a Visit. This is the browser, not the native iPad app.
+
 ---
 
 ## Configuration Mode
@@ -430,7 +437,7 @@ After any LWC deployment, the user **must** click Refresh in Admin Console > Wor
 
 If the user wants to create a new validation script:
 1. Ask what they want to validate
-2. Help decide sync vs async (does the data need `db.query`?)
+2. Help decide sync vs async (does the data need `db.query`?). If Save or Submit already hangs in Safari or Chrome on iPadOS 27, the script must not be `async`.
 3. Generate the script using the confirmed IIFE pattern above
 4. Include `env.log()` calls for debugging
 5. Remind them about all gotchas (no JSDoc before IIFE, unwrapProxy, etc.)

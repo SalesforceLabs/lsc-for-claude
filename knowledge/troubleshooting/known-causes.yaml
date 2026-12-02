@@ -1897,6 +1897,61 @@ causes:
       - "Select that Brand on web and on the mobile app and record both results."
       - "Do not add the parent to the territory, and do not change product dates, field-level security, or the metadata cache for this case."
 
+  - id: visit-share-not-calendar
+    title: Visit record sharing does not control Calendar visibility
+    module: visits
+    by_design: true
+    symptoms:
+      - "A shared Visit is on the Activity Timeline and absent from Calendar"
+      - "Visit record sharing does not place another rep's Visit on Calendar"
+      - "VisitChangedEventShareHandler shares the Visit for the Activity Timeline"
+      - "A Visit from another territory is absent from the main Calendar after it was shared"
+      - "Mirror Territory or Visit Colleague is required before a Visit from another territory appears on Calendar"
+    keywords:
+      [
+        VisitChangedEventShareHandler,
+        Activity Timeline,
+        Visit Colleague,
+        Mirror Territory,
+        "Show Colleague's Visits in Calendar Grid",
+      ]
+    cause: |
+      VisitChangedEventShareHandler shares a Visit from Account and Territory
+      sharing so it can appear on the Activity Timeline. Record-level sharing
+      does not put that Visit on Calendar, and the handler does not override
+      Calendar's territory filter. A shared Visit may appear when its
+      Territory is the user's selected territory and the other Calendar
+      filters pass. A Visit in a different territory appears through Visit
+      Colleague or Mirror Territory. Show Colleague's Visits in Calendar
+      Grid applies only when the user is a Visit Colleague.
+    fix:
+      - "Confirm the Visit is shared and visible on the Activity Timeline. That is what the handler provides."
+      - "Compare the Visit's Territory with the territory selected on Calendar."
+      - "For a different territory, use Visit Colleague or Mirror Territory. Do not change the share handler."
+      - "Apply Show Colleague's Visits in Calendar Grid only after the user is a Visit Colleague."
+    no_check_reason: "The selected Calendar territory, the other Calendar filters, and whether the user is a Visit Colleague come from the rep's session, not from a share row."
+
+  - id: visit-quick-action-product-messages-layout
+    title: Account quick action Visit layout omits Product Messages
+    module: visits
+    symptoms:
+      - "Product Detail Messages are not displayed on the Visit layout when the Visit is created from the Account quick action"
+      - "Product messages show on a Visit created elsewhere and are missing when the Visit is created from the Account"
+      - "Account quick action Visit record type layout has no Product Messages related list"
+      - "web Visit from an Account action is missing product detail messages"
+    keywords: [ProviderVisitDtlProductMsg, Product Messages, page layout, record type, Account quick action]
+    cause: |
+      The Account quick action creates the Visit with a record type whose
+      page layout has no Product Messages related list
+      (ProviderVisitDtlProductMsg). Web draws that layout, so Product Detail
+      Messages are not displayed. The message rows and the product-message
+      cache are not the gap.
+    fix:
+      - "Read the record type on a Visit created from the Account quick action."
+      - "Open the page layout assigned to that record type and confirm the Product Messages related list is absent."
+      - "Add the related list to that layout, or assign the record type a layout that already has it."
+    no_check_reason: "Which record type the Account quick action sets, and which page layout that record type uses, depend on the action and the profile assignment."
+
   - id: topics-not-enabled
     title: Topics aren't enabled on Presentation
     module: intelligent-content
@@ -2009,6 +2064,28 @@ causes:
     fix:
       - "Open the script in Studio's Custom scripts editor; its checks flag these patterns."
       - "Run it with Test as iPad against a real record."
+
+  - id: visit-submit-async-lws-ipados27
+    title: Async Visit validation script hangs under LWS on iPadOS 27
+    module: custom-scripts
+    symptoms:
+      - "Visit Save and Submit hang on a loading spinner in Safari and Chrome on iPadOS 27"
+      - "Visit creation spinner never finishes on iPadOS 27 and the same save works on iPadOS 26"
+      - "a sandboxed async promise in the Visit validation script never settles so submit never fires"
+      - "removing async from the custom validation script lets Visit submit finish on iPadOS 27"
+    keywords: [Lightning Web Security, WebKit, iPadOS, LifeScienceCustomScript, async]
+    cause: |
+      On iPadOS 27, Safari and Chrome both use WebKit 27. Lightning Web
+      Security sandboxes the custom validation script. An async promise in
+      that script never settles, so submit never fires and the loading
+      spinner stays up. The same Save and Submit finish on iPadOS 26. Org
+      data and configuration are not the difference. The native iPad app
+      runs the script in JavaScriptCore, not in this WebKit sandbox.
+    fix:
+      - "Open the Visit Action Validation script and confirm it is async."
+      - "Remove async from the script so the promise is not left unsettled."
+      - "Do not change org data, and do not stop at a HAR or at which visit form is open."
+    no_check_reason: "The hang depends on iPadOS 27 in the browser and on async in that script's text, which a record query cannot separate from scripts that are async on purpose."
 
   - id: sync-direction-timing
     title: Server-side changes reach the iPad on the next sync

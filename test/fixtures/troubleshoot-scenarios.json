@@ -422,6 +422,30 @@
       "expect": ["unaligned-parent-therapeutic-area"]
     },
     {
+      "says": "A shared Visit is on the Activity Timeline and absent from Calendar",
+      "expect": ["visit-share-not-calendar"]
+    },
+    {
+      "says": "Another rep can open a shared Visit but it never shows on their Calendar",
+      "expect": ["visit-share-not-calendar"]
+    },
+    {
+      "says": "Visit Save and Submit hang on a loading spinner in Safari and Chrome on iPadOS 27",
+      "expect": ["visit-submit-async-lws-ipados27"]
+    },
+    {
+      "says": "Saving a new visit spins forever in Chrome on iPadOS 27 and the same save works on iPadOS 26",
+      "expect": ["visit-submit-async-lws-ipados27"]
+    },
+    {
+      "says": "Product Detail Messages are not displayed on the Visit layout when the Visit is created from the Account quick action",
+      "expect": ["visit-quick-action-product-messages-layout"]
+    },
+    {
+      "says": "Product detail messages are missing on the web when the visit comes from the account quick action",
+      "expect": ["visit-quick-action-product-messages-layout"]
+    },
+    {
       "says": "The price waterfall popover opens but is empty",
       "expect": ["om-waterfall-status-mismatch"]
     },
