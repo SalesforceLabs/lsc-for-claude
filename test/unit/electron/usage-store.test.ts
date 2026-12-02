@@ -8,7 +8,9 @@ import {
   usageRow,
 } from "../../../src-electron/engine/usage-store.js";
 
-describe("usage store", () => {
+// The Release workflow installs with --ignore-scripts, so better-sqlite3 has no native build there; it
+// sets LSC_NO_NATIVE_SQLITE. Anywhere else a missing native build fails this test.
+describe.skipIf(process.env.LSC_NO_NATIVE_SQLITE === "1")("usage store", () => {
   it("saves a row per request and sums a run", () => {
     const db = new Database(":memory:");
     ensureUsageTable(db);
