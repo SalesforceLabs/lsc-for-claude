@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useLayoutEffect, useState, useCallback, useMemo } from "react";
 import Markdown, { type Components } from "react-markdown";
+import { guideBlocks, guidePages } from "../guide-pages";
 import remarkGfm from "remark-gfm";
 import { isExternalUrl, isInlineImage, markdownUrl } from "../safe-url";
 import {
@@ -579,13 +580,28 @@ function MermaidViewerPanel({ chart, onClose }: { chart: string; onClose: () => 
   );
 }
 
+/** Links in a guide section open in the browser, never in the app window. */
+const guideLinks: Components = {
+  a: ({ href, children }) =>
+    isExternalUrl(href) ? (
+      <a className="doc-link" href={href} onClick={(e) => { e.preventDefault(); window.lscApi.openExternal(href); }}>
+        {children}
+      </a>
+    ) : (
+      <span>{children}</span>
+    ),
+};
+
 /** Side panel viewer for documents — renders PDFs natively or markdown content */
+/** The doc panel's Help article session (main's DOC_HELP_PARTITION in src-electron/help-article.ts). */
+const DOC_HELP_PARTITION = "doc-help";
+
 function DocViewerPanel({
   title, content, path, onClose,
-  guideSlug, guideTitle, pdfFileName, pdfPath, page, startPage, endPage,
+  guideSlug, sectionSlug, guideTitle, pdfFileName, pdfPath, page, startPage, endPage,
 }: {
   title: string; content: string; path: string; onClose: () => void;
-  guideSlug?: string; guideTitle?: string; pdfFileName?: string; pdfPath?: string;
+  guideSlug?: string; sectionSlug?: string; guideTitle?: string; pdfFileName?: string; pdfPath?: string;
   page?: number; startPage?: number; endPage?: number;
 }) {
   const [panelWidth, setPanelWidth] = useState<number | null>(null);
@@ -619,7 +635,52 @@ function DocViewerPanel({
 
   const isGuide = !!guideSlug;
   const hasPdf = !!pdfPath;
-  const isMarkdown = path.endsWith(".md") && !hasPdf;
+  const isMarkdown = (path.endsWith(".md") || isGuide) && !hasPdf;
+  const pages = useMemo(() => (isGuide && !hasPdf ? guidePages(content, startPage) : null), [isGuide, hasPdf, content, startPage]);
+
+  // Without the PDF, a guide citation shows its Salesforce Help article; the guide's text is the fallback
+  // (no article found, offline, or the page won't load).
+  const [help, setHelp] = useState<{ state: "finding" } | { state: "found"; url: string } | { state: "none" }>(
+    { state: "none" },
+  );
+  const [showText, setShowText] = useState(false);
+  useEffect(() => {
+    if (!isGuide || hasPdf || !guideSlug || !sectionSlug) {
+      setHelp({ state: "none" });
+      return;
+    }
+    let live = true;
+    setHelp({ state: "finding" });
+    setShowText(false);
+    window.lscApi
+      .guideHelpUrl(guideSlug, sectionSlug, page || startPage || 1)
+      .then((r) => live && setHelp(r.ok && r.url ? { state: "found", url: r.url } : { state: "none" }))
+      .catch(() => live && setHelp({ state: "none" }));
+    return () => {
+      live = false;
+    };
+  }, [isGuide, hasPdf, guideSlug, sectionSlug, page, startPage]);
+  const helpUrl = help.state === "found" ? help.url : "";
+  const showHelp = !!helpUrl && !showText;
+  const helpView = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const view = helpView.current;
+    if (!view || !showHelp) return;
+    const failed = (e: Event) => {
+      const { errorCode, isMainFrame } = e as Event & { errorCode: number; isMainFrame: boolean };
+      // -3 is a navigation the guard stopped (a link opened in the browser instead).
+      if (isMainFrame && errorCode !== -3) setHelp({ state: "none" });
+    };
+    view.addEventListener("did-fail-load", failed);
+    return () => view.removeEventListener("did-fail-load", failed);
+  }, [showHelp, helpUrl]);
+
+  // Without the PDF, a guide section opens at the cited page.
+  useEffect(() => {
+    if (!pages || !page) return;
+    const el = bodyRef.current?.querySelector(`[data-page="${page}"]`);
+    if (el instanceof HTMLElement) el.scrollIntoView({ block: "start" });
+  }, [pages, page, showText, help.state]);
 
   // Build a file:// URL for the webview — Chromium's native PDF viewer handles #page=N
   const pdfFileUrl = hasPdf ? `file://${pdfPath}#page=${page || startPage || 1}` : "";
@@ -633,6 +694,21 @@ function DocViewerPanel({
           <span className="doc-panel-title">{title}</span>
         </div>
         <div className="doc-panel-actions">
+          {helpUrl && (
+            <button className="studio-btn sm" onClick={() => setShowText((v) => !v)}>
+              {showText ? "Help article" : "Guide text"}
+            </button>
+          )}
+          {helpUrl && (
+            <button
+              className="ui-icon-btn"
+              title="Open in browser"
+              aria-label="Open in browser"
+              onClick={() => window.lscApi.openExternal(helpUrl)}
+            >
+              <ExternalLink size={16} strokeWidth={1.9} aria-hidden="true" />
+            </button>
+          )}
           {isGuide && pdfFileName && (
             <button
               className="studio-btn sm"
@@ -651,7 +727,9 @@ function DocViewerPanel({
       <div className="doc-panel-meta">
         {isGuide ? (
           <span className="doc-panel-guide">
-            {guideTitle}{startPage && endPage ? ` — pages ${startPage}–${endPage}` : ""}
+            {showHelp
+              ? helpUrl.includes("//developer.") ? "Salesforce Developers" : "Salesforce Help"
+              : `${guideTitle}${hasPdf && startPage && endPage ? ` — pages ${startPage}–${endPage}` : ""}`}
           </span>
         ) : (
           path
@@ -668,9 +746,40 @@ function DocViewerPanel({
             plugins="true"
           />
         </div>
+      ) : help.state === "finding" ? (
+        <div className="doc-panel-body doc-panel-finding">
+          <Spinner size={12} /> Finding the Help article…
+        </div>
+      ) : showHelp ? (
+        <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
+          {isResizing && <div style={{ position: "absolute", inset: 0, zIndex: 10 }} />}
+          <webview
+            key={helpUrl}
+            ref={helpView}
+            className="doc-panel-pdf-iframe"
+            src={helpUrl}
+            partition={DOC_HELP_PARTITION}
+          />
+        </div>
       ) : (
         <div className="doc-panel-body" ref={bodyRef}>
-          {isMarkdown ? (
+          {pages ? (
+            <div className="message-content">
+              {pages.map((p, i) => (
+                <div key={i} data-page={p.page}>
+                  {guideBlocks(p.text).map((b, j) =>
+                    b.kind === "layout" ? (
+                      <pre key={j} className="doc-panel-layout">{b.text}</pre>
+                    ) : (
+                      <Markdown key={j} remarkPlugins={[remarkGfm]} urlTransform={markdownUrl} components={guideLinks}>
+                        {b.text}
+                      </Markdown>
+                    ),
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : isMarkdown ? (
             <div className="message-content">
               {/* No raw HTML: the guides' HTML is examples (email templates, <style> blocks) and shows as text. */}
               <Markdown remarkPlugins={[remarkGfm]} urlTransform={markdownUrl}>
@@ -849,6 +958,7 @@ export default function ChatView({
     content: string;
     path: string;
     guideSlug?: string;
+    sectionSlug?: string;
     guideTitle?: string;
     pdfFileName?: string;
     pdfPath?: string;
@@ -936,6 +1046,7 @@ export default function ChatView({
         content: result.content || "",
         path: `${result.guideTitle} — pages ${result.startPage}–${result.endPage}`,
         guideSlug: result.guideSlug,
+        sectionSlug: result.sectionSlug || sectionSlug,
         guideTitle: result.guideTitle,
         pdfFileName: result.pdfFileName,
         pdfPath: result.pdfPath,
@@ -1531,6 +1642,7 @@ export default function ChatView({
           content={docPanel.content}
           path={docPanel.path}
           guideSlug={docPanel.guideSlug}
+          sectionSlug={docPanel.sectionSlug}
           guideTitle={docPanel.guideTitle}
           pdfFileName={docPanel.pdfFileName}
           pdfPath={docPanel.pdfPath}

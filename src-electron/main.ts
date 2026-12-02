@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { registerIpcHandlers } from "./ipc/handlers.js";
 import { STUDIO_BROWSER_PARTITION } from "./studio-browser.js";
+import { DOC_HELP_PARTITION, isDocsUrl } from "./help-article.js";
 import { applyAppIcon } from "./app-icon.js";
 import { applyTheme, watchSystemTheme, windowBackground } from "./theme.js";
 import { loadSettings } from "./settings.js";
@@ -154,8 +155,9 @@ function createWindow(): void {
     if (!/^(lsc-frame:|about:)/.test(event.url)) event.preventDefault();
   });
 
-  // <webview> guests never get Node or a preload. Only two kinds are attached: Studio's preview browser,
-  // held to its own session and https pages, and the doc panel's PDF viewer, held to the app's own PDFs.
+  // <webview> guests never get Node or a preload. Only three kinds are attached: Studio's preview browser,
+  // held to its own session and https pages, the doc panel's PDF viewer, held to the app's own PDFs, and the
+  // doc panel's Help article, held to the Salesforce docs sites.
   // Popups are refused rather than opened in the system browser.
   mainWindow.webContents.on("will-attach-webview", (event, webPreferences, params) => {
     delete webPreferences.preload;
@@ -168,6 +170,10 @@ function createWindow(): void {
       previewPartitions.add(params.partition);
       webPreferences.sandbox = true;
       if (src && src !== "about:blank" && !src.startsWith("https:")) event.preventDefault();
+    } else if (params.partition === DOC_HELP_PARTITION) {
+      // The doc panel's Help article: in-memory session, Salesforce docs pages only.
+      webPreferences.sandbox = true;
+      if (!isDocsUrl(src)) event.preventDefault();
     } else if (params.partition || !isDocumentationPdf(src)) {
       event.preventDefault();
     }
@@ -180,6 +186,21 @@ function createWindow(): void {
       });
       guest.on("will-redirect", (e, url) => {
         if (!url.startsWith("https:")) e.preventDefault();
+      });
+    } else if (guest.session === session.fromPartition(DOC_HELP_PARTITION)) {
+      // Help articles stay on the docs sites; any other link opens in the browser.
+      const keep = (e: Electron.Event, url: string) => {
+        if (isDocsUrl(url)) return;
+        e.preventDefault();
+        openExternalSafely(url);
+      };
+      guest.on("will-navigate", keep);
+      guest.on("will-redirect", (e, url) => {
+        if (!isDocsUrl(url)) e.preventDefault();
+      });
+      guest.setWindowOpenHandler(({ url }) => {
+        openExternalSafely(url);
+        return { action: "deny" };
       });
     } else {
       // The PDF viewer stays on its PDF.

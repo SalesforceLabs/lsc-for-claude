@@ -13,7 +13,7 @@
     },
     {
       "slug": "1244",
-      "title": "1244",
+      "title": "Set Up Customer Engagement",
       "startPage": 4,
       "endPage": 8,
       "file": "002-1244.md"
@@ -30,14 +30,14 @@
       "title": "Set Up LSC for Customer Engagement Basics",
       "startPage": 10,
       "endPage": 26,
-      "file": "004-set-up-life-sciences-cloud-for-customer-engagement-basics.md"
+      "file": "004-set-up-lsc-for-customer-engagement-basics.md"
     },
     {
       "slug": "set-up-the-life-sciences-cloud-mobile-app",
       "title": "Set Up the LSC Mobile App",
       "startPage": 27,
       "endPage": 58,
-      "file": "005-set-up-the-life-sciences-cloud-mobile-app.md"
+      "file": "005-set-up-the-lsc-mobile-app.md"
     },
     {
       "slug": "set-up-account-management-features",
@@ -100,7 +100,7 @@
       "title": "Use LSC for Customer Engagement Features",
       "startPage": 644,
       "endPage": 717,
-      "file": "014-use-life-sciences-cloud-for-customer-engagement-features.md"
+      "file": "014-use-lsc-for-customer-engagement-features.md"
     },
     {
       "slug": "leverage-customer-engagement-best-practices",
@@ -114,7 +114,7 @@
       "title": "LSC for Customer Engagement Patch Releases",
       "startPage": 734,
       "endPage": 768,
-      "file": "016-life-sciences-cloud-for-customer-engagement-patch-releases.md"
+      "file": "016-lsc-for-customer-engagement-patch-releases.md"
     },
     {
       "slug": "get-started-with-clinical-engagement",
@@ -198,7 +198,7 @@
       "title": "Set Up Patient Support Programs Analytics for LSC",
       "startPage": 1064,
       "endPage": 1074,
-      "file": "028-set-up-patient-support-programs-analytics-for-life-sciences-cloud.md"
+      "file": "028-set-up-patient-support-programs-analytics-for-lsc.md"
     },
     {
       "slug": "description",
@@ -212,7 +212,7 @@
       "title": "Set Up Patient Support Programs Analytics for LSC",
       "startPage": 1076,
       "endPage": 1082,
-      "file": "030-set-up-patient-support-programs-analytics-for-life-sciences-cloud-2.md"
+      "file": "030-set-up-patient-support-programs-analytics-for-lsc-2.md"
     },
     {
       "slug": "set-up-pharmacy-benefits-verification",
@@ -296,14 +296,14 @@
       "title": "Product Catalog Management in LSC",
       "startPage": 1257,
       "endPage": 1258,
-      "file": "042-product-catalog-management-in-life-sciences-cloud.md"
+      "file": "042-product-catalog-management-in-lsc.md"
     },
     {
       "slug": "view-events-using-enhanced-timeline-in-life-sciences-cloud",
       "title": "View Events Using Enhanced Timeline in LSC",
       "startPage": 1259,
       "endPage": 1263,
-      "file": "043-view-events-using-enhanced-timeline-in-life-sciences-cloud.md"
+      "file": "043-view-events-using-enhanced-timeline-in-lsc.md"
     }
   ]
 }

@@ -3024,6 +3024,28 @@ body {
   font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
 }
 
+/* Guide text the PDF lined up in columns (tables, option lists): kept as is, scrolled sideways. */
+.doc-panel-finding {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+.doc-panel-layout {
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre;
+  overflow-x: auto;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--bg-inset);
+  border-radius: 6px;
+}
+
 .doc-panel-guide {
   color: var(--text-muted);
   font-style: italic;

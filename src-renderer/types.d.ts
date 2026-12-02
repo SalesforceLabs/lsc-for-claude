@@ -681,6 +681,11 @@ interface LscApi {
     endPage?: number;
     error?: string;
   }>;
+  guideHelpUrl(
+    guideSlug: string,
+    sectionSlug: string,
+    page: number
+  ): Promise<{ ok: boolean; url?: string | null; error?: string }>;
   openPdfAtPage(pdfFileName: string, page: number): Promise<{ ok: boolean; error?: string }>;
   openPdfWindow(pdfFileName: string, page: number): Promise<{ ok: boolean; error?: string }>;
 

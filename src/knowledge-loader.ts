@@ -47,6 +47,8 @@ export interface SearchResult {
   startPage?: number;
   endPage?: number;
   matchPage?: number;
+  /** For a guide section, the article heading nearest the match page. */
+  matchHeading?: string | null;
   pdfFileName?: string;
   /** Match strength from `matchText`; results are sorted by it. */
   score?: number;
@@ -219,6 +221,7 @@ export function searchKnowledge(query: string): SearchResult[] {
       startPage: gr.startPage,
       endPage: gr.endPage,
       matchPage: gr.matchPage,
+      matchHeading: gr.matchHeading,
       pdfFileName: gr.pdfFileName,
       score: gr.score,
     });

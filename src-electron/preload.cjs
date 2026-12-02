@@ -357,6 +357,8 @@ contextBridge.exposeInMainWorld("lscApi", {
   // Guide section reading
   readGuideSection: (guideSlug, sectionSlug) =>
     ipcRenderer.invoke("file:read-guide-section", guideSlug, sectionSlug),
+  guideHelpUrl: (guideSlug, sectionSlug, page) =>
+    ipcRenderer.invoke("guide:help-url", guideSlug, sectionSlug, page),
   openPdfAtPage: (pdfFileName, page) =>
     ipcRenderer.invoke("file:open-pdf-at-page", pdfFileName, page),
   openPdfWindow: (pdfFileName, page) =>

@@ -126,6 +126,7 @@ import { registerAppBuilderHandlers } from "./app-builder.js";
 import { registerContentDraftHandlers } from "./content-drafts.js";
 import { pickBuilderModel } from "../engine/app-builder.js";
 import { openInPreviewBrowser, type BrowserAuth } from "../studio-browser.js";
+import { findHelpArticle } from "../help-article.js";
 import {
   adoptUnassigned,
   listPerfPlans,
@@ -1617,14 +1618,16 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
 
         // Build both a lsc-local:// URL and the absolute file path for the PDF
         const pdfUrl = `lsc-local://file/documentation/${encodeURIComponent(manifest.pdfFileName)}`;
-        const pdfPath = documentationPdfPath(manifest.pdfFileName) ?? "";
+        // The PDFs aren't checked in; without one the panel shows the section's text.
+        const found = documentationPdfPath(manifest.pdfFileName);
+        const pdfPath = found && existsSync(found) ? found : "";
 
         return {
           ok: true,
           content,
           guideTitle: manifest.guideTitle,
           guideSlug: manifest.guideSlug,
-          pdfFileName: manifest.pdfFileName,
+          pdfFileName: pdfPath ? manifest.pdfFileName : "",
           pdfUrl,
           pdfPath,
           sectionTitle: section.title,
@@ -1632,6 +1635,35 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
           startPage: section.startPage,
           endPage: section.endPage,
         };
+      } catch (error) {
+        return { ok: false, error: error instanceof Error ? error.message : String(error) };
+      }
+    }
+  );
+
+  // The Help article behind a guide citation, for the doc panel to show inline (null: none found).
+  ipcMain.handle(
+    "guide:help-url",
+    async (_event, guideSlug: string, sectionSlug: string, page: number) => {
+      try {
+        const { readFileSync, existsSync } = await import("fs");
+        const guidesDir = guideDirPath(guideSlug);
+        const manifestPath = guidesDir ? path.join(guidesDir, "_manifest.json") : "";
+        if (!guidesDir || !existsSync(manifestPath)) return { ok: false, error: "Guide not found" };
+        const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
+        const section = manifest.sections?.find((s: { slug: string }) => s.slug === sectionSlug);
+        const sectionPath = section ? path.join(guidesDir, String(section.file)) : "";
+        if (!section || !appDocumentPath(sectionPath) || !existsSync(sectionPath)) {
+          return { ok: false, error: "Section not found" };
+        }
+        const url = await findHelpArticle((u, init) => net.fetch(u, init), {
+          guideSlug: String(manifest.guideSlug ?? guideSlug),
+          sectionTitle: String(section.title),
+          content: readFileSync(sectionPath, "utf-8"),
+          startPage: Number(section.startPage) || 1,
+          page: Number(page) || Number(section.startPage) || 1,
+        });
+        return { ok: true, url };
       } catch (error) {
         return { ok: false, error: error instanceof Error ? error.message : String(error) };
       }
