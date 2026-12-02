@@ -119,6 +119,15 @@ In `chatInstructions` (keep CLAUDE.md as it is for developers):
 
 ### 4. Use a small model for side calls (eval-gated)
 
+**Skipped after measuring** (`scripts/chat-eval/picker-compare.ts`, Sonnet 5.5 vs Haiku 5.5 via the gateway,
+20 known-cause symptoms plus the 7 eval diagnosis messages). Both found the cause on 20/20 stored symptoms
+and agreed on the first pick for those, but stored symptoms are what word matching already finds. On
+"visits vanish after the next sync" Haiku put `dbschema-no-providervisit` first where Sonnet found the
+one-way sync cause the eval expects. Haiku wasn't faster either (median 2.2 s vs 1.4 s), and wrote twice the
+output. A picker call costs about 1.4k input-token equivalents with its prompt cached, against 40–100k for a
+diagnosis message, so a cheaper model saves at most a couple of percent. Rerun the script when a new small
+model comes out.
+
 - Run `pickCauses` on a small model (Haiku 5.5) when the connection lists one, else on the session model.
   Add a `sideModel` to the connection: picked from `listModels`, can be overridden in Settings.
 - Score it on the known-causes corpus (the symptoms in `knowledge/troubleshooting/known-causes.yaml` and the
