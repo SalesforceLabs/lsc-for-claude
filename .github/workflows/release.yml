@@ -41,6 +41,9 @@ jobs:
         run: npm run build
 
       - name: Run tests
+        # better-sqlite3 has no native build here (--ignore-scripts above); its one test skips.
+        env:
+          LSC_NO_NATIVE_SQLITE: "1"
         run: npx vitest run
 
       - name: Import signing certificate
