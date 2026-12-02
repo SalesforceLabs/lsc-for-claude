@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `161`;
+exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `162`;
 
 exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
 [
@@ -87,6 +87,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "studio_app_tab_options",
   "studio_compare_active",
   "studio_compare_cancel",
+  "studio_compare_fixes",
   "studio_compare_start",
   "studio_compare_status",
   "studio_component_catalog",
@@ -2091,6 +2092,27 @@ exports[`tool-schemas > tool schema snapshot > should match the snapshot of all 
     "name": "studio_compare_cancel",
     "params": {
       "jobId": {
+        "optional": false,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "studio_compare_fixes",
+    "params": {
+      "aLabel": {
+        "optional": true,
+        "type": "ZodString",
+      },
+      "bLabel": {
+        "optional": true,
+        "type": "ZodString",
+      },
+      "keys": {
+        "optional": false,
+        "type": "ZodArray",
+      },
+      "otherOrg": {
         "optional": false,
         "type": "ZodString",
       },

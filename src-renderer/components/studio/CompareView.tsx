@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronRight, Download, GitCompareArrows, Search, Sparkles, Square } from "lucide-react";
+import {
+  ChevronRight,
+  Copy,
+  Download,
+  GitCompareArrows,
+  Search,
+  Sparkles,
+  Square,
+} from "lucide-react";
 import type {
   CompareItem,
   CompareJobStatus,
@@ -14,9 +22,12 @@ import {
   activeText,
   askPrompt,
   differences,
+  entriesFor,
   exportName,
   filterItems,
   groupBySection,
+  groupSummary,
+  groupTitle,
   rowSummary,
   comparedAgo,
   SECTION_PREVIEW,
@@ -30,20 +41,42 @@ import {
   summaryText,
   toMarkdown,
   type CompareFilter,
+  type ObjectGroup,
+  type SectionEntry,
   type StatusFilter,
 } from "./compare-logic";
 import { useOrgs } from "../../hooks/useOrgs";
-import { orgKey } from "../../orgs";
+import { matchesOrg, orgKey } from "../../orgs";
 import Segmented from "../ui/Segmented";
 import Spinner from "../ui/Spinner";
 import StatusIcon from "../ui/StatusIcon";
 import StateView from "../ui/StateView";
 import { Limited } from "../ui/Limited";
+import CompareCopyDialog from "./CompareCopy";
+import {
+  METADATA_HINT,
+  copyKeys,
+  isCopyable,
+  isMetadataRow,
+  selectionText,
+} from "./compare-copy-logic";
 import "./readiness.css";
 import "./compare.css";
 
 export interface CompareViewProps {
   onAskClaude: (prompt: string) => void;
+  /** After Copy to B: B (a username) is about to be selected; open its tray for review. */
+  onReviewOrg?: (username: string) => void;
+}
+
+/** Copy A → B: what the page hands the result and its rows. */
+interface CopyControls {
+  /** False when B isn't a connection that can be queued into (logged out). */
+  enabled: boolean;
+  picked: Set<string>;
+  pick: (key: string) => void;
+  clear: () => void;
+  start: (keys: string[]) => void;
 }
 
 type Called<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -69,8 +102,8 @@ const otherKey = (org: string) => `roz.compare.other.${org.toLowerCase()}`;
 const SCOPES: CompareScope[] = ["config", "lsc", "broad"];
 
 /** Compare orgs: what differs between the selected org and another connection. Read-only against both. */
-export default function CompareView({ onAskClaude }: CompareViewProps) {
-  const { orgs, current } = useOrgs();
+export default function CompareView({ onAskClaude, onReviewOrg }: CompareViewProps) {
+  const { orgs, current, select } = useOrgs();
   const self = current ? current.username.toLowerCase() : "";
   const others = useMemo(
     () =>
@@ -94,6 +127,9 @@ export default function CompareView({ onAskClaude }: CompareViewProps) {
   const [filter, setFilter] = useState<CompareFilter>(DEFAULT_FILTER);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [exportNote, setExportNote] = useState<string | null>(null);
+  // Copy to B: the rows picked, and the rows in the open confirm.
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [copying, setCopying] = useState<string[] | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Org switch: that org's last compare, its remembered org B, and any compare still running for it.
@@ -101,6 +137,8 @@ export default function CompareView({ onAskClaude }: CompareViewProps) {
     setJob(self ? (lastJob.get(self) ?? null) : null);
     setFilter(DEFAULT_FILTER);
     setOpen(new Set());
+    setPicked(new Set());
+    setCopying(null);
     setStartError(null);
     setPollError(null);
     setOther(self ? (localStorage.getItem(otherKey(self)) ?? "") : "");
@@ -190,6 +228,23 @@ export default function CompareView({ onAskClaude }: CompareViewProps) {
 
   const result = job?.state === "done" ? job.result : undefined;
   const items = useMemo(() => (result ? filterItems(result.items, filter) : []), [result, filter]);
+  // A new result starts with nothing picked.
+  useEffect(() => setPicked(new Set()), [result?.generatedAt]);
+  // Copy goes to B's tray, which is keyed by B's username, so B must be a known connection.
+  const bOrg = result ? orgs.find((o) => matchesOrg(o, result.b.org)) : undefined;
+  const pick = (key: string) =>
+    setPicked((s) => {
+      const next = new Set(s);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  const reviewInB = async () => {
+    if (!bOrg) return;
+    setCopying(null);
+    onReviewOrg?.(bOrg.username);
+    await select(orgKey(bOrg));
+  };
 
   const exportReport = useCallback(async () => {
     if (!result) return;
@@ -348,12 +403,29 @@ export default function CompareView({ onAskClaude }: CompareViewProps) {
               open={open}
               toggle={toggle}
               onAsk={(item) => onAskClaude(askPrompt(item, result))}
+              copy={{
+                enabled: !!bOrg,
+                picked,
+                pick,
+                clear: () => setPicked(new Set()),
+                start: setCopying,
+              }}
               onExport={exportReport}
               exportNote={exportNote}
             />
           )}
         </main>
       </div>
+      {result && bOrg && copying && (
+        <CompareCopyDialog
+          result={result}
+          keys={copying}
+          bUsername={bOrg.username.toLowerCase()}
+          production={bOrg.kind === "production"}
+          onClose={() => setCopying(null)}
+          onReviewInB={reviewInB}
+        />
+      )}
     </div>
   );
 }
@@ -467,6 +539,7 @@ function ResultPage({
   open,
   toggle,
   onAsk,
+  copy,
   onExport,
   exportNote,
 }: {
@@ -477,6 +550,7 @@ function ResultPage({
   open: Set<string>;
   toggle: (key: string) => void;
   onAsk: (item: CompareItem) => void;
+  copy: CopyControls;
   onExport: () => void;
   exportNote: string | null;
 }) {
@@ -486,8 +560,9 @@ function ResultPage({
   const errors = sectionErrors(result);
   const hiddenIds = filter.hideIdsOnly ? result.items.filter((i) => i.idsOnly).length : 0;
   // In Everything, a long section shows its first rows; "Show all" opens it on its own.
-  const folded = (list: CompareItem[]) =>
-    filter.section === null && list.length > SECTION_PREVIEW + 2;
+  const folded = (list: unknown[]) => filter.section === null && list.length > SECTION_PREVIEW + 2;
+  // A search shows the groups holding a match open.
+  const searching = filter.search.trim() !== "";
   const top = useRef<HTMLDivElement>(null);
   const showSection = (id: string) => {
     setFilter((f) => ({ ...f, section: id }));
@@ -653,38 +728,110 @@ function ResultPage({
               )}
             </div>
             {g.section.note && <p className="cmp-muted">{g.section.note}</p>}
-            <ul className="cmp-rows">
-              <Limited
-                as="li"
-                items={folded(g.items) ? g.items.slice(0, SECTION_PREVIEW) : g.items}
-                render={(item) => (
-                  <ItemRow
-                    key={item.key}
-                    item={item}
-                    a={a.label}
-                    b={b.label}
-                    open={open.has(item.key)}
-                    onToggle={() => toggle(item.key)}
-                    onAsk={() => onAsk(item)}
+            {(() => {
+              const entries = entriesFor(g.section, g.items);
+              const shown = folded(entries) ? entries.slice(0, SECTION_PREVIEW) : entries;
+              const renderItem = (item: CompareItem) => (
+                <ItemRow
+                  key={item.key}
+                  item={item}
+                  a={a.label}
+                  b={b.label}
+                  open={open.has(item.key)}
+                  onToggle={() => toggle(item.key)}
+                  onAsk={() => onAsk(item)}
+                  copy={copy}
+                />
+              );
+              return (
+                <ul className="cmp-rows">
+                  <Limited
+                    as="li"
+                    items={shown}
+                    render={(entry: SectionEntry) =>
+                      entry.kind === "item" ? (
+                        renderItem(entry.item)
+                      ) : (
+                        <ObjectRow
+                          key={entry.key}
+                          group={entry}
+                          a={a.label}
+                          b={b.label}
+                          open={searching || open.has(entry.key)}
+                          onToggle={() => toggle(entry.key)}
+                          renderItem={renderItem}
+                        />
+                      )
+                    }
                   />
-                )}
-              />
-              {folded(g.items) && (
-                <li className="ui-show-more">
-                  <button
-                    type="button"
-                    className="studio-link-btn"
-                    onClick={() => showSection(g.section.id)}
-                  >
-                    Show all {g.items.length.toLocaleString("en-US")} in {g.section.title}
-                  </button>
-                </li>
-              )}
-            </ul>
+                  {folded(entries) && (
+                    <li className="ui-show-more">
+                      <button
+                        type="button"
+                        className="studio-link-btn"
+                        onClick={() => showSection(g.section.id)}
+                      >
+                        Show all {g.items.length.toLocaleString("en-US")} in {g.section.title}
+                      </button>
+                    </li>
+                  )}
+                </ul>
+              );
+            })()}
           </section>
         ))
       )}
+      {copy.enabled && copy.picked.size > 0 && (
+        <div className="cmp-selbar" role="region" aria-label={`Copy to ${result.b.label}`}>
+          <span className="cmp-selbar-text">{selectionText(copy.picked.size)}</span>
+          <button className="studio-btn sm ghost" onClick={copy.clear}>
+            Clear
+          </button>
+          <button
+            className="studio-btn sm primary"
+            onClick={() => copy.start(copyKeys(result.items, copy.picked))}
+          >
+            <Copy size={14} strokeWidth={1.75} aria-hidden="true" /> Copy to {result.b.label}…
+          </button>
+        </div>
+      )}
     </div>
+  );
+}
+
+function ObjectRow({
+  group,
+  a,
+  b,
+  open,
+  onToggle,
+  renderItem,
+}: {
+  group: ObjectGroup;
+  a: string;
+  b: string;
+  open: boolean;
+  onToggle: () => void;
+  renderItem: (item: CompareItem) => React.ReactNode;
+}) {
+  const summary = groupSummary(group.counts, a, b);
+  return (
+    <li className={`cmp-item cmp-object${open ? " open" : ""}`}>
+      <button className="cmp-row" onClick={onToggle} aria-expanded={open}>
+        <ChevronRight size={14} strokeWidth={1.75} className="cmp-chevron" aria-hidden="true" />
+        <span className="cmp-row-name" title={groupTitle(group)}>
+          {group.object}
+          <span className="cmp-row-label">
+            {" "}
+            · {group.items.length.toLocaleString("en-US")} differences
+          </span>
+        </span>
+        <span className="cmp-row-summary" title={summary}>
+          {summary}
+        </span>
+      </button>
+      {open && <ul className="cmp-rows cmp-object-rows">{group.items.map(renderItem)}</ul>}
+    </li>
   );
 }
 
@@ -695,6 +842,7 @@ function ItemRow({
   open,
   onToggle,
   onAsk,
+  copy,
 }: {
   item: CompareItem;
   a: string;
@@ -702,8 +850,11 @@ function ItemRow({
   open: boolean;
   onToggle: () => void;
   onAsk: () => void;
+  copy: CopyControls;
 }) {
   const tone = statusTone(item.status);
+  const pickable = copy.enabled && isCopyable(item);
+  const isPicked = copy.picked.has(item.key);
   const active = activeText(item.active, a, b);
   const summary = open ? "" : rowSummary(item);
   const stamps = [
@@ -711,7 +862,18 @@ function ItemRow({
     { tag: "B", text: stampText(item.b) },
   ].filter((s) => s.text);
   return (
-    <li className={`cmp-item${open ? " open" : ""}`}>
+    <li
+      className={`cmp-item${open ? " open" : ""}${pickable ? " pickable" : ""}${isPicked ? " picked" : ""}`}
+    >
+      {pickable && (
+        <input
+          type="checkbox"
+          className="cmp-pick"
+          checked={isPicked}
+          onChange={() => copy.pick(item.key)}
+          aria-label={`Select ${item.name} to copy to ${b}`}
+        />
+      )}
       <button className="cmp-row" onClick={onToggle} aria-expanded={open}>
         <ChevronRight size={14} strokeWidth={1.75} className="cmp-chevron" aria-hidden="true" />
         <span
@@ -800,6 +962,12 @@ function ItemRow({
                 {s.tag}: {s.text}
               </span>
             ))}
+            {pickable && (
+              <button className="studio-btn sm" onClick={() => copy.start([item.key])}>
+                <Copy size={14} strokeWidth={1.75} aria-hidden="true" /> Copy to {b}
+              </button>
+            )}
+            {isMetadataRow(item) && <span className="cmp-copy-hint">{METADATA_HINT}</span>}
             <button className="studio-btn sm" onClick={onAsk}>
               <Sparkles size={14} strokeWidth={1.75} aria-hidden="true" /> Ask Roz
             </button>

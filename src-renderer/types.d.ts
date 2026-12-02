@@ -334,6 +334,11 @@ interface LscApi {
   studioCompareStatus(jobId: string): Promise<StudioResponse>;
   studioCompareCancel(jobId: string): Promise<StudioResponse>;
   studioCompareActive(): Promise<StudioResponse>;
+  studioCompareFixes(
+    otherOrg: string,
+    keys: string[],
+    labels?: { a?: string; b?: string }
+  ): Promise<StudioResponse>;
   /** The last finished compare for an org (as org A), saved on disk; null when none. */
   compareResultGet(org: string): Promise<unknown>;
   compareResultSave(org: string, job: unknown): Promise<{ ok: boolean; error?: string }>;
@@ -486,7 +491,9 @@ interface LscApi {
    * Roles by lowercased username, and each org's kind from its own Organization record by 15-character
    * org Id, sent as background checks finish.
    */
-  onSfOrgRoles(callback: (update: { roles: Record<string, OrgRole>; kinds: Record<string, OrgKind> }) => void): () => void;
+  onSfOrgRoles(
+    callback: (update: { roles: Record<string, OrgRole>; kinds: Record<string, OrgKind> }) => void
+  ): () => void;
   /** Select the org for Studio, Library and new sessions; returns the key it was stored as. */
   setSfOrg(org: string): Promise<{ ok: boolean; org: string }>;
   /** Called with the new org whenever Settings or the status bar switches it; returns an unsubscribe function. */

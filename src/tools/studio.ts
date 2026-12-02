@@ -77,6 +77,7 @@ import {
   compareStatus,
   startCompare,
 } from "../studio/compare/job.js";
+import { compareFixes } from "../studio/compare/copy-read.js";
 import { nfrProfileSchema, parseNfrProfile } from "../perf/nfr.js";
 import { renderAssessment, type AssessmentResult } from "../perf/assessment.js";
 import {
@@ -2242,6 +2243,47 @@ function registerPerfTools(server: McpServer) {
     async ({ jobId }) => {
       try {
         return json(cancelCompare(jobId));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  server.tool(
+    "studio_compare_fixes",
+    "LSC Studio (GUI data, read-only): the Studio changes that make org B's Admin Console configuration match the connected org (A) for the given compare items (keys like config:record:<DeveloperName>, from a compare result's items). Reads both orgs now (B's current values become each change's `from`), writes nothing. Differing field values, the Active switch (trigger handlers too) and missing profile assignments become changes; a record only in A becomes a new inactive-then-activated record; what only B has is never deleted, and anything left out is listed in `skipped` with why (profiles B lacks, permission set assignments, fields B has no value for). Returns JSON { changes: [{ key, fix, affects? }], skipped: [{ key, name, why }], notes: [{ key, name, text }], target, generatedAt }; the app queues the changes into B's tray.",
+    {
+      otherOrg: z
+        .string()
+        .min(1)
+        .max(255)
+        .regex(/^[\w.@+-]+$/, "An sf CLI alias or username")
+        .describe("Alias or username of org B, logged in with the sf CLI"),
+      keys: z
+        .array(z.string().min(1).max(300))
+        .min(1)
+        .max(200)
+        .describe("Compare item keys to copy, e.g. config:record:DbSchema_Account"),
+      aLabel: z
+        .string()
+        .max(120)
+        .optional()
+        .describe("Org A's name as the page shows it, for the reasons"),
+      bLabel: z
+        .string()
+        .max(120)
+        .optional()
+        .describe("Org B's name as the page shows it, for the reasons"),
+    },
+    async ({ otherOrg, keys, aLabel, bLabel }) => {
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(
+          await compareFixes(connection.targetOrg, otherOrg, keys, { a: aLabel, b: bLabel })
+        );
       } catch (err) {
         return jsonError(err instanceof Error ? err.message : String(err));
       }
