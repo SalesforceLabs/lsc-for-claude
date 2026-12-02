@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   OpenAIProvider,
   OpenAIStreamAssembler,
+  openAIUsage,
   toOpenAIMessages,
   toOpenAITools,
 } from "../../../src-electron/llm/openai.js";
@@ -192,5 +193,29 @@ describe("OpenAIProvider", () => {
   it("explains a 404 with a /v1 hint", async () => {
     const { p } = provider([{ status: 404, text: "" }]);
     await expect(p.probe("gpt-5")).rejects.toThrow(/Nothing answered at .*\/chat\/completions.*end in \/v1/);
+  });
+});
+
+describe("OpenAI usage", () => {
+  it("counts cached prompt tokens apart and keeps usage sent after the last choice", () => {
+    const a = new OpenAIStreamAssembler();
+    a.push({ choices: [{ delta: { content: "Hi" } }] });
+    a.push({
+      choices: [],
+      usage: { prompt_tokens: 30000, completion_tokens: 20, prompt_tokens_details: { cached_tokens: 28000 } },
+    });
+    expect(a.finish().usage).toEqual({ inputTokens: 2000, outputTokens: 20, cacheReadTokens: 28000, cacheWriteTokens: 0 });
+  });
+
+  it("has no usage when the server sends none", () => {
+    const a = new OpenAIStreamAssembler();
+    a.push({ choices: [{ delta: { content: "Hi" } }] });
+    a.push({ choices: [], usage: null });
+    expect(a.finish().usage).toBeUndefined();
+    expect(openAIUsage({ completion_tokens: 3 })).toBeUndefined();
+  });
+
+  it("joins a system prompt in parts into one system message", () => {
+    expect(toOpenAIMessages(["shared", "org"], [])).toEqual([{ role: "system", content: "shared\n\norg" }]);
   });
 });

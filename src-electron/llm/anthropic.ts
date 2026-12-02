@@ -5,6 +5,8 @@ import {
   LLMProviderConfig,
   StreamChunk,
   ContentBlock,
+  SystemPrompt,
+  Usage,
 } from "./provider.js";
 import { isAuthError } from "./errors.js";
 import { FIRST_RESPONSE_TIMEOUT_MS, apiFetch, HttpOptions, sseData } from "./http.js";
@@ -59,7 +61,7 @@ export class AnthropicProvider implements LLMProvider {
   }
 
   async chat(
-    systemPrompt: string,
+    systemPrompt: SystemPrompt,
     messages: Message[],
     tools: ToolDefinition[],
     config?: LLMProviderConfig,
@@ -71,7 +73,10 @@ export class AnthropicProvider implements LLMProvider {
     const body: Record<string, unknown> = {
       model,
       max_tokens: maxTokens,
-      system: systemPrompt,
+      system:
+        typeof systemPrompt === "string"
+          ? systemPrompt
+          : systemPrompt.filter(Boolean).map((text) => ({ type: "text", text })),
       messages: messages.map((m) => ({
         role: m.role === "system" ? "user" : m.role,
         content: m.content,
@@ -120,13 +125,23 @@ export class AnthropicProvider implements LLMProvider {
 
 const EPHEMERAL = { type: "ephemeral" };
 
+/** At most 4 breakpoints in a request: the last tool, the last message, and up to 2 in the system prompt. */
+const MAX_SYSTEM_BREAKPOINTS = 2;
+
 /**
  * Mark the end of the system prompt, of the tools and of the conversation so far as cache
  * breakpoints (at most 4 are allowed), so a later round of the same turn reads them from cache.
+ * A system prompt sent as several blocks gets a breakpoint after each block but the last (the
+ * last message's breakpoint covers that one), so a shared first block is cached on its own and
+ * reused by requests whose later blocks differ.
  */
 export function addCacheBreakpoints(body: Record<string, unknown>): void {
   if (typeof body.system === "string" && body.system) {
     body.system = [{ type: "text", text: body.system, cache_control: EPHEMERAL }];
+  } else if (Array.isArray(body.system) && body.system.length) {
+    const system = body.system as Array<Record<string, unknown>>;
+    const marked = system.length === 1 ? 1 : Math.min(system.length - 1, MAX_SYSTEM_BREAKPOINTS);
+    body.system = system.map((block, i) => (i < marked ? { ...block, cache_control: EPHEMERAL } : block));
   }
   const tools = body.tools as Array<Record<string, unknown>> | undefined;
   if (tools?.length)
@@ -163,6 +178,7 @@ async function processAnthropicStream(
   let currentToolName = "";
   let currentToolInput = "";
   let currentText = "";
+  let usage: Usage | undefined;
 
   for await (const data of sseData(res)) {
     if (data === "[DONE]") continue;
@@ -176,13 +192,11 @@ async function processAnthropicStream(
 
     const eventType = event.type as string;
 
-    if (
-      process.env.LSC_LLM_DEBUG &&
-      (eventType === "message_start" || eventType === "message_delta")
-    ) {
-      const usage = ((event.message as Record<string, unknown> | undefined)?.usage ??
-        event.usage) as Record<string, number> | undefined;
-      console.log(`[anthropic] ${eventType} usage`, JSON.stringify(usage));
+    if (eventType === "message_start" || eventType === "message_delta") {
+      const reported = ((event.message as Record<string, unknown> | undefined)?.usage ??
+        event.usage) as Record<string, unknown> | undefined;
+      if (process.env.LSC_LLM_DEBUG) console.log(`[anthropic] ${eventType} usage`, JSON.stringify(reported));
+      usage = mergeAnthropicUsage(usage, reported);
     }
 
     if (eventType === "content_block_start") {
@@ -245,5 +259,33 @@ async function processAnthropicStream(
     contentBlocks.push({ type: "text", text: currentText });
   }
 
-  return { role: "assistant", content: contentBlocks };
+  return usage
+    ? { role: "assistant", content: contentBlocks, usage }
+    : { role: "assistant", content: contentBlocks };
+}
+
+const tokenCount = (value: unknown): number | undefined =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined;
+
+/**
+ * Usage from a `message_start` (input, cache and the first output count) or `message_delta`
+ * (the running output count; some gateways repeat the input counts there, some as 0) folded into
+ * what the stream reported before. Every count is cumulative, so the larger one wins.
+ */
+export function mergeAnthropicUsage(
+  previous: Usage | undefined,
+  reported: Record<string, unknown> | undefined
+): Usage | undefined {
+  if (!reported || typeof reported !== "object") return previous;
+  const input = tokenCount(reported.input_tokens);
+  const output = tokenCount(reported.output_tokens);
+  const read = tokenCount(reported.cache_read_input_tokens);
+  const write = tokenCount(reported.cache_creation_input_tokens);
+  if (input === undefined && output === undefined && read === undefined && write === undefined) return previous;
+  return {
+    inputTokens: Math.max(input ?? 0, previous?.inputTokens ?? 0),
+    outputTokens: Math.max(output ?? 0, previous?.outputTokens ?? 0),
+    cacheReadTokens: Math.max(read ?? 0, previous?.cacheReadTokens ?? 0),
+    cacheWriteTokens: Math.max(write ?? 0, previous?.cacheWriteTokens ?? 0),
+  };
 }

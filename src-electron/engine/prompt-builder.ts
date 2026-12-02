@@ -146,7 +146,11 @@ export class PromptBuilder {
     const skillsDir = path.join(this.projectDir, "skills");
     if (!fs.existsSync(skillsDir)) return [];
 
-    const entries = fs.readdirSync(skillsDir, { withFileTypes: true });
+    // Sorted: the list is in the system prompt and the `read_skill` enum, both cached prefixes that
+    // must be byte-for-byte the same on every request.
+    const entries = fs
+      .readdirSync(skillsDir, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     return entries
       .filter((e) => e.isDirectory())
       .map((e) => {
@@ -169,7 +173,10 @@ export class PromptBuilder {
     const cmdsDir = path.join(this.projectDir, "commands");
     if (!fs.existsSync(cmdsDir)) return [];
 
-    const files = fs.readdirSync(cmdsDir).filter((f) => f.endsWith(".md"));
+    const files = fs
+      .readdirSync(cmdsDir)
+      .filter((f) => f.endsWith(".md"))
+      .sort();
     return files.map((f) => {
       const content = fs.readFileSync(path.join(cmdsDir, f), "utf-8");
       const match = content.match(

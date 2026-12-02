@@ -3,6 +3,8 @@ import path from "path";
 import fs from "fs";
 import { app } from "electron";
 import type { OrgRef } from "../orgs.js";
+import type { RoundUsage } from "./conversation.js";
+import { ensureUsageTable, insertUsage, usageRow } from "./usage-store.js";
 
 export interface Conversation {
   id: string;
@@ -65,6 +67,7 @@ export function getDb(): Database.Database {
   addColumn(db, "conversations", "pinned INTEGER NOT NULL DEFAULT 0");
   for (const column of ORG_COLUMNS) addColumn(db, "conversations", `${column} TEXT`);
   db.exec("CREATE INDEX IF NOT EXISTS idx_conversations_org ON conversations(org_username COLLATE NOCASE)");
+  ensureUsageTable(db);
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS library_items (
@@ -243,7 +246,17 @@ export function updateConversationTitle(id: string, title: string): void {
 export function deleteConversation(id: string): void {
   const d = getDb();
   d.prepare("DELETE FROM messages WHERE conversation_id = ?").run(id);
+  d.prepare("DELETE FROM llm_usage WHERE conversation_id = ?").run(id);
   d.prepare("DELETE FROM conversations WHERE id = ?").run(id);
+}
+
+/** Save one model request's tokens and time; a failure is logged, never thrown into the run. */
+export function recordUsage(conversationId: string, runId: string, round: RoundUsage): void {
+  try {
+    insertUsage(getDb(), usageRow(conversationId, runId, round));
+  } catch (error) {
+    console.warn("[usage] could not save:", error instanceof Error ? error.message : error);
+  }
 }
 
 export function touchConversation(id: string): void {

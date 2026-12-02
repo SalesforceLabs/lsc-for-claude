@@ -62,4 +62,12 @@ describe("skills on demand", () => {
     expect(names).toContain("lsc-visit-management");
     expect(names).toContain("/lsc:health-check");
   });
+
+  it("builds the same prompt and tool every time, in name order (they're a cached prefix)", () => {
+    const again = new PromptBuilder(root);
+    expect(again.buildSystemPrompt()).toBe(prompt);
+    expect(JSON.stringify(again.readSkillTool())).toBe(JSON.stringify(pb.readSkillTool()));
+    const names = pb.getSkillIndex().map((s) => s.name);
+    expect(names).toEqual([...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
+  });
 });

@@ -5,6 +5,9 @@ import {
   LLMProviderConfig,
   StreamChunk,
   ContentBlock,
+  SystemPrompt,
+  Usage,
+  systemText,
 } from "./provider.js";
 import { isAuthError } from "./errors.js";
 import { FIRST_RESPONSE_TIMEOUT_MS, apiFetch, HttpOptions, sseData } from "./http.js";
@@ -29,8 +32,9 @@ export type OpenAIMessage =
  * The engine's Anthropic-shaped history as Chat Completions messages: tool_use blocks
  * become the assistant's `tool_calls`, and each tool_result its own `tool` message.
  */
-export function toOpenAIMessages(systemPrompt: string, messages: Message[]): OpenAIMessage[] {
+export function toOpenAIMessages(system: SystemPrompt, messages: Message[]): OpenAIMessage[] {
   const out: OpenAIMessage[] = [];
+  const systemPrompt = systemText(system);
   if (systemPrompt) out.push({ role: "system", content: systemPrompt });
 
   for (const message of messages) {
@@ -108,12 +112,31 @@ interface StreamEvent {
     };
   }>;
   error?: { message?: string } | string;
+  /** Sent by servers that report usage on a stream (OpenAI with include_usage, many gateways). */
+  usage?: {
+    prompt_tokens?: number;
+    completion_tokens?: number;
+    prompt_tokens_details?: { cached_tokens?: number } | null;
+  } | null;
+}
+
+/** Chat Completions usage in the engine's terms: cached prompt tokens counted apart from the rest. */
+export function openAIUsage(reported: StreamEvent["usage"]): Usage | undefined {
+  if (!reported || typeof reported.prompt_tokens !== "number") return undefined;
+  const cached = reported.prompt_tokens_details?.cached_tokens ?? 0;
+  return {
+    inputTokens: Math.max(0, reported.prompt_tokens - cached),
+    outputTokens: reported.completion_tokens ?? 0,
+    cacheReadTokens: cached,
+    cacheWriteTokens: 0,
+  };
 }
 
 /** Builds the assistant message from Chat Completions stream events, reporting chunks as they arrive. */
 export class OpenAIStreamAssembler {
   private text = "";
   private calls = new Map<number, { id: string; name: string; args: string; started: boolean }>();
+  private usage: Usage | undefined;
 
   constructor(private onChunk?: (chunk: StreamChunk) => void) {}
 
@@ -124,6 +147,7 @@ export class OpenAIStreamAssembler {
       this.onChunk?.({ type: "error", error: message });
       throw new Error(message);
     }
+    this.usage = openAIUsage(event.usage) ?? this.usage;
     const delta = event.choices?.[0]?.delta;
     if (!delta) return;
     if (delta.content) {
@@ -165,7 +189,7 @@ export class OpenAIStreamAssembler {
       this.onChunk?.({ type: "tool_use_end", id: call.id });
     }
     this.onChunk?.({ type: "message_stop" });
-    return { role: "assistant", content };
+    return this.usage ? { role: "assistant", content, usage: this.usage } : { role: "assistant", content };
   }
 }
 
@@ -225,7 +249,7 @@ export class OpenAIProvider implements LLMProvider {
   }
 
   async chat(
-    systemPrompt: string,
+    systemPrompt: SystemPrompt,
     messages: Message[],
     tools: ToolDefinition[],
     config?: LLMProviderConfig,

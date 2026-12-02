@@ -1,6 +1,28 @@
 export interface Message {
   role: "user" | "assistant" | "system";
   content: string | ContentBlock[];
+  /** Tokens the request that produced this reply used, when the endpoint reported them (replies only). */
+  usage?: Usage;
+}
+
+/** Tokens one model request used. `inputTokens` excludes what was read from or written to the cache. */
+export interface Usage {
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+}
+
+/**
+ * The system prompt: one string, or parts sent as separate blocks. With `cache` each part but the
+ * last ends a cached prefix, so a part that is the same for every session (the shared prompt) is
+ * reused when a later one (the session's org) differs.
+ */
+export type SystemPrompt = string | string[];
+
+/** The system prompt as one string, for endpoints that take only one. */
+export function systemText(system: SystemPrompt): string {
+  return typeof system === "string" ? system : system.filter(Boolean).join("\n\n");
 }
 
 export interface ContentBlock {
@@ -46,7 +68,7 @@ export interface LLMProvider {
   id: string;
   name: string;
   chat(
-    systemPrompt: string,
+    systemPrompt: SystemPrompt,
     messages: Message[],
     tools: ToolDefinition[],
     config?: LLMProviderConfig,

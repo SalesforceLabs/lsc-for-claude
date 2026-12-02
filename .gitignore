@@ -155,3 +155,6 @@ tmp*/
 # Local editor settings and scratch scripts
 .vscode/
 .tmp-*
+
+# Chat eval output (scripts/chat-eval/run.ts)
+scripts/chat-eval/results/
