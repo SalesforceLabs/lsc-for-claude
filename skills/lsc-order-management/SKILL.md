@@ -9,7 +9,7 @@ description: Guides Order Management (quoted orders) and Store Check setup and t
 
 | User asks about... | Call this tool |
 |---------------------|---------------|
-| Setup, pricing, locking, rep flow, Store Check | `search_lsc_knowledge({ query: "<topic> order management" })`, then `get_lsc_module_docs({ module: "order-management" })` for the full docs |
+| Setup, pricing, locking, rep flow, Store Check | `search_lsc_knowledge({ query: "<topic> order management" })`, then `get_lsc_module_docs({ module: "order-management" })` for its contents and `file` / `section` to read one part |
 | Official wording (Help) | `get_lsc_help_doc` / the `lsc-docs-researcher` agent |
 | Check an org's setup | `check_om_config()` (read-only; lists what it can't check and why) |
 | An error or symptom | `diagnose_lsc_issue({ symptom: "<error text>" })` (known causes `om-*`, `sc-*`) |

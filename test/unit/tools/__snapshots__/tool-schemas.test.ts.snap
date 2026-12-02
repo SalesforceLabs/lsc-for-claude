@@ -178,8 +178,16 @@ exports[`tool-schemas > tool schema snapshot > should match the snapshot of all 
   {
     "name": "get_lsc_module_docs",
     "params": {
+      "file": {
+        "optional": true,
+        "type": "ZodString",
+      },
       "module": {
         "optional": false,
+        "type": "ZodString",
+      },
+      "section": {
+        "optional": true,
         "type": "ZodString",
       },
     },

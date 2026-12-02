@@ -185,7 +185,7 @@ The plugin includes an MCP server that provides these tools:
 | Tool | Description |
 |------|-------------|
 | `list_lsc_modules` | List all 28 LSC4CE modules with documentation |
-| `get_lsc_module_docs` | Get detailed documentation for a specific module |
+| `get_lsc_module_docs` | Get detailed documentation for a specific module. A module over 40k characters (order-management, visit-management, …) returns its contents (files, headings, sizes); `file` and `section` read one part (`src/tools/module-docs.ts`). `explain_lsc_concept` and `get_lsc_admin_setup` use the same limit |
 | `search_lsc_knowledge` | Search across all documentation for topics/terms |
 | `explain_lsc_concept` | Get explanation of LSC concepts (ARC, Sample Limits, etc.) |
 | `get_lsc_admin_setup` | Get admin configuration guidance for a feature |

@@ -162,6 +162,35 @@ export function getModuleContent(moduleSlug: string): string | null {
   return `# ${title}\n\n${content}`;
 }
 
+export interface ModuleFile {
+  /** File name without `.md` (the `file` argument of `get_lsc_module_docs`). */
+  slug: string;
+  title: string;
+  content: string;
+}
+
+/** A module's files in the order `getModuleContent` joins them, or null for an unknown module. */
+export function getModuleFiles(moduleSlug: string): ModuleFile[] | null {
+  const modulePath = join(KNOWLEDGE_BASE_PATH, moduleSlug);
+  if (!/^[a-z0-9-]+$/i.test(moduleSlug) || !existsSync(modulePath)) return null;
+  return readdirSync(modulePath)
+    .filter((f) => f.endsWith(".md") && f !== "_index.md")
+    .map((f) => {
+      const slug = basename(f, ".md");
+      return {
+        slug,
+        title: slugToTitle(slug),
+        content: readFileSync(join(modulePath, f), "utf-8"),
+      };
+    });
+}
+
+/** The module's `_index.md` overview, if it has one. */
+export function getModuleOverview(moduleSlug: string): string | null {
+  const p = join(KNOWLEDGE_BASE_PATH, moduleSlug, "_index.md");
+  return /^[a-z0-9-]+$/i.test(moduleSlug) && existsSync(p) ? readFileSync(p, "utf-8") : null;
+}
+
 /**
  * Search knowledge base for a term (searches all sources)
  */

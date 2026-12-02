@@ -65,7 +65,24 @@ from step 0.
   history is read from cache too. That should take roughly 60–80% off input cost on multi-round turns, and
   time to first token should drop on later rounds. Step 0 measures the real number.
 
+**Done.** On the 7 diagnosis cases (peter-lsc-260-trial, Sonnet 5.5 via the gateway): passed 5/7 → 6/7,
+cost 2,440k → 692k input-token equivalents (−72%), 88% of prompt tokens read from cache, median 58.6 s →
+44.0 s per case, first text 56.2 s → 24.2 s. The one failure left asked a clarifying question; that's
+run-to-run variance, not caching.
+
 ### 2. Stop big results from staying in the history (eval-gated)
+
+**Done for module docs.** `get_lsc_module_docs` returns a contents page for a module over 40k characters
+(`src/tools/module-docs.ts`, headings from `src/knowledge-outline.ts`), and `file` / `section` read one part
+(a section over 40k is cut, with its sub-headings listed). `explain_lsc_concept` and `get_lsc_admin_setup`
+go through the same limit: a big module gives the matching file or section, not the whole module. 11 of 43
+modules change (order-management 1,007k → 9k characters, visit-management 306k → 8k); the other 32 come back
+byte for byte as before. Eval on the five doc cases: 5/5 pass, 244k total; org-big-doc read the contents and
+then four files (46k for the case, where the first call alone used to be about 250k tokens).
+
+Not done: a 60k cap for knowledge tools. The only other documents over 40k are the two hands-on exercises
+(130k and 150k), and cutting them would lose content the model gets today. Guides and help docs are under
+the limit (help is served live).
 
 - `get_lsc_module_docs`, `get_lsc_guide`, `get_lsc_help_doc`: when the content is over about 40k chars,
   return the module's table of contents (file and section headings with sizes) plus the overview. Add a
@@ -108,6 +125,10 @@ In `chatInstructions` (keep CLAUDE.md as it is for developers):
 - Don't hide or defer tools. Tool choice accuracy matters more than about 18k tokens that are cached.
 
 ### 6. Speed outside the model (no behavior change)
+
+**Skipped after measuring.** `searchKnowledge` takes 30–60 ms per query, and most of that is matching, not
+disk reads, so an index would save little. `readSkillTool` plus `buildSystemPrompt` take about 4 ms. Both
+are under 1% of a message's time.
 
 - `searchKnowledge` reads all of `knowledge/` (about 9.4 MB) from disk on every call. Build an in-memory index
   once, the first time it's used (content, titles, sections), and reuse it. Results stay the same, and a

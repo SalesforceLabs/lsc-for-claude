@@ -9,7 +9,7 @@ description: Guides Life Sciences Cloud (LSC) Visit Management configuration and
 
 | User asks about... | Call this tool |
 |---------------------|---------------|
-| Visit concepts, lifecycle, best practices, test cases | `get_lsc_module_docs({ module: "visit-management" })` |
+| Visit concepts, lifecycle, best practices, test cases | `get_lsc_module_docs({ module: "visit-management" })` (returns contents; read a part with `file` and `section`) |
 | A Visit field is read-only on the layout or by field-level security but editable on create, Status shows every value, or Set Audit Fields was suggested | `search_lsc_knowledge({ query: "Visit read-only lock cleared on create package 264.5" })` then follow **Status editable on create** below. Do **not** start with Set Audit Fields. |
 | Late Visit submits on web with an empty Submit Delay Reason, and iPad blocks it | `search_lsc_knowledge({ query: "submit delay reason package 264" })` then follow **Web submit delay reason** below. |
 | Additional Information (`AdditionalInformation`) on Visit Engagement, attendee add fails, or the attendee screen is read-only | `search_lsc_knowledge({ query: "AdditionalInformation Visit Engagement not supported JSON" })` then follow **Additional Information** below. Do **not** move the field onto ProviderVisit. |
@@ -226,7 +226,7 @@ Load `support-engineering-visit-sync-not-data-loss.md`. Query `DeviceSyncTransac
 
 When the user asks about configuring or enabling a Visit Management feature, **ask them which mode they prefer**:
 
-1. **Show me the documentation** — call `get_lsc_module_docs({ module: "visit-management" })` and present the relevant sections
+1. **Show me the documentation** — call `get_lsc_module_docs({ module: "visit-management" })`, read the files or sections that fit with `file` / `section`, and present them
 2. **Walk me through it** — configure it directly in their org step-by-step (guided setup below)
 
 Default to **guided setup** when connected to an org, or documentation mode if no org is connected.

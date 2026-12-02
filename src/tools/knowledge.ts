@@ -2,7 +2,6 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import {
   getModuleList,
-  getModuleContent,
   searchKnowledge,
   getHelpDocList,
   getHelpDocContent,
@@ -15,6 +14,7 @@ import {
   formatCitation,
 } from "../knowledge-loader.js";
 import { searchGuides } from "../guide-loader.js";
+import { conceptDocs, moduleDocs } from "./module-docs.js";
 
 /** How many of the top search results show their whole matching section. */
 const SECTION_RESULTS = 3;
@@ -91,18 +91,28 @@ export function register(server: McpServer) {
   // Tool: Get Module Documentation
   server.tool(
     "get_lsc_module_docs",
-    "Get detailed documentation for a specific LSC module",
+    "Get detailed documentation for a specific LSC module. A module too long to read at once (over 40k characters, e.g. order-management, visit-management) returns its contents instead: its files and their headings with sizes; call again with `file`, and optionally `section`, to read one part.",
     {
       module: z
         .string()
         .describe(
           "The module slug (e.g., 'account-management', 'sample-management', 'visit-management')"
         ),
+      file: z
+        .string()
+        .optional()
+        .describe(
+          "One file of the module, by the name its contents list (e.g., 'release-264-pricing')"
+        ),
+      section: z
+        .string()
+        .optional()
+        .describe("A heading from the contents: returns only that heading's section"),
     },
-    async ({ module }) => {
-      const content = getModuleContent(module);
+    async ({ module, file, section }) => {
+      const answer = moduleDocs(module, file, section);
 
-      if (!content) {
+      if (!answer) {
         const modules = getModuleList();
         const availableModules = modules.map((m) => m.slug).join(", ");
         return {
@@ -115,13 +125,16 @@ export function register(server: McpServer) {
         };
       }
 
-      const citation = formatCitation(module, module);
+      if (answer.notFound) return { content: [{ type: "text", text: answer.text }] };
+      const citation = answer.file
+        ? formatCitation(answer.file, module)
+        : formatCitation(module, module);
       const guideCitations = getGuideSectionCitations(module.replace(/-/g, " "));
       return {
         content: [
           {
             type: "text",
-            text: content + citation + guideCitations,
+            text: answer.text + citation + guideCitations,
           },
         ],
       };
@@ -234,7 +247,7 @@ export function register(server: McpServer) {
 
       // Get the full content from the most relevant module
       const topResult = results[0];
-      const moduleContent = getModuleContent(topResult.module);
+      const moduleContent = conceptDocs(topResult);
       const citation = topResult.sourceFile
         ? formatCitation(
             topResult.sourceFile,
@@ -274,7 +287,7 @@ export function register(server: McpServer) {
       const allResults = [...adminResults, ...configResults, ...setupResults];
 
       if (allResults.length === 0) {
-        const moduleContent = getModuleContent(feature);
+        const moduleContent = moduleDocs(feature)?.text;
         if (moduleContent) {
           return {
             content: [
@@ -301,7 +314,7 @@ export function register(server: McpServer) {
       let combinedContent = `# Admin Setup Guide: ${feature}\n\n`;
 
       for (const moduleSlug of uniqueModules.slice(0, 3)) {
-        const content = getModuleContent(moduleSlug);
+        const content = moduleDocs(moduleSlug)?.text;
         if (content) {
           const citation = formatCitation(moduleSlug, moduleSlug);
           combinedContent += `\n\n---\n\n${content}${citation}`;
