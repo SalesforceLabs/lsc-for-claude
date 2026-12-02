@@ -8,7 +8,17 @@ import {
   usageRow,
 } from "../../../src-electron/engine/usage-store.js";
 
-describe("usage store", () => {
+// The Release workflow installs with --ignore-scripts, so better-sqlite3 has no native build there.
+const sqlite = (() => {
+  try {
+    new Database(":memory:").close();
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+describe.skipIf(!sqlite)("usage store", () => {
   it("saves a row per request and sums a run", () => {
     const db = new Database(":memory:");
     ensureUsageTable(db);
