@@ -137,6 +137,13 @@ model comes out.
 
 ### 5. Trim tool schemas (low priority once step 1 is in)
 
+**Skipped after measuring.** The 76 chat tools are 60.3k characters (18.8k of descriptions, the rest
+parameter schemas). The longest are `simulate_initial_sync` 3.4k, `update_db_schema` 2.2k,
+`upload_presentation` 2.1k, `create_db_schema` 1.8k, `assign_presentation_content` 1.7k. Most of that is
+parameter descriptions the model needs to call the tool right. Halving the top five saves about 1.3k
+tokens, which with tools cached is about 130 input-token equivalents a round: under 1% of a diagnosis
+message, for a real risk to tool calls.
+
 - Shorten the longest descriptions (`simulate_initial_sync` 3.4k chars, `update_db_schema`,
   `upload_presentation`, `check_om_config` 1.2k of description). Move long explanations into the skill the
   model reads on demand. The schema snapshot test will show the diff.
