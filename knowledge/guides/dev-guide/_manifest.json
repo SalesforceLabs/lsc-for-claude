@@ -16,14 +16,14 @@
       "title": "LSC Overview",
       "startPage": 5,
       "endPage": 5,
-      "file": "002-life-sciences-cloud-overview.md"
+      "file": "002-lsc-overview.md"
     },
     {
       "slug": "life-sciences-cloud-data-model",
       "title": "LSC Data Model",
       "startPage": 6,
       "endPage": 6,
-      "file": "003-life-sciences-cloud-data-model.md"
+      "file": "003-lsc-data-model.md"
     },
     {
       "slug": "clinical-engagement",
@@ -58,7 +58,7 @@
       "title": "LSC Associated Objects",
       "startPage": 1430,
       "endPage": 1430,
-      "file": "008-life-sciences-cloud-associated-objects.md"
+      "file": "008-lsc-associated-objects.md"
     },
     {
       "slug": "standardobjectnamechangeevent",
@@ -114,7 +114,7 @@
       "title": "LSC Fields on Standard Objects",
       "startPage": 1452,
       "endPage": 1452,
-      "file": "016-life-sciences-cloud-fields-on-standard-objects.md"
+      "file": "016-lsc-fields-on-standard-objects.md"
     },
     {
       "slug": "fields-on-account",
@@ -233,7 +233,7 @@
       "title": "LSC Platform Events",
       "startPage": 1480,
       "endPage": 1480,
-      "file": "033-life-sciences-cloud-platform-events.md"
+      "file": "033-lsc-platform-events.md"
     },
     {
       "slug": "carebnftvrfyrqststschgevent",
@@ -268,7 +268,7 @@
       "title": "LSC Business APIs",
       "startPage": 1606,
       "endPage": 1606,
-      "file": "038-life-sciences-cloud-business-apis.md"
+      "file": "038-lsc-business-apis.md"
     },
     {
       "slug": "resources",
@@ -317,7 +317,7 @@
       "title": "LSC Standard Invocable Actions",
       "startPage": 1870,
       "endPage": 1870,
-      "file": "045-life-sciences-cloud-standard-invocable-actions.md"
+      "file": "045-lsc-standard-invocable-actions.md"
     },
     {
       "slug": "assign-candidate-to-research-study-group-action",
@@ -373,7 +373,7 @@
       "title": "LSC Tooling API Objects",
       "startPage": 1885,
       "endPage": 1885,
-      "file": "053-life-sciences-cloud-tooling-api-objects.md"
+      "file": "053-lsc-tooling-api-objects.md"
     },
     {
       "slug": "assessmentconfiguration",
@@ -464,7 +464,7 @@
       "title": "LSC Metadata Types",
       "startPage": 1938,
       "endPage": 1938,
-      "file": "066-life-sciences-cloud-metadata-types.md"
+      "file": "066-lsc-metadata-types.md"
     },
     {
       "slug": "carebenefitverifysettings-2",
@@ -506,7 +506,7 @@
       "title": "Flow for LSC",
       "startPage": 1949,
       "endPage": 1949,
-      "file": "072-flow-for-life-sciences-cloud.md"
+      "file": "072-flow-for-lsc.md"
     },
     {
       "slug": "industriessettings",

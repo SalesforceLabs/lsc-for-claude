@@ -93905,6 +93905,27 @@ function getCitation(slug, moduleName) {
 // src/guide-loader.ts
 import { readFileSync, readdirSync, existsSync } from "fs";
 
+// src/guide-headings.ts
+var GENERIC = /^(see also|description|properties|supported calls|associated objects|special access rules|usage|fields?|relationship name|refers to|details|examples?|example code|prerequisites|requirements|request|response|syntax|inputs|outputs|parameters)$/i;
+function isJunkHeading(title) {
+  return title.length < 3 || title.length > 90 || GENERIC.test(title) || / on page \d+$/.test(title) || /^[a-z]/.test(title) || /\s{3,}/.test(title) || /[.:,;]$/.test(title);
+}
+function nearestHeading(content, page, startPage = 1) {
+  let current2 = startPage;
+  let found = null;
+  for (const line of content.split("\n")) {
+    const marker = /^<!-- page:(\d+) -->/.exec(line);
+    if (marker) {
+      current2 = Number(marker[1]);
+      if (current2 > page) break;
+      continue;
+    }
+    const heading = /^##\s+(.+?)\s*$/.exec(line);
+    if (heading && !isJunkHeading(heading[1])) found = heading[1];
+  }
+  return found;
+}
+
 // src/search-match.ts
 var STOPWORDS = new Set(
   "a an and are as at be by can do does for from has have how i in is it its my of on or set the this that to up what when where which why with".split(
@@ -94014,6 +94035,15 @@ import { dirname } from "path";
 var __filename = fileURLToPath(import.meta.url);
 var __dirname = dirname(__filename);
 var GUIDES_PATH = join(__dirname, "..", "knowledge", "guides");
+var DOCUMENTATION_PATH = join(__dirname, "..", "documentation");
+function availablePdf(pdfFileName) {
+  return pdfFileName && existsSync(join(DOCUMENTATION_PATH, pdfFileName)) ? pdfFileName : "";
+}
+function isContentsSection(content) {
+  const lines2 = content.split("\n").filter((l) => l.trim());
+  const leaders = lines2.filter((l) => /(\. ){5,}/.test(l)).length;
+  return lines2.length > 0 && leaders / lines2.length > 0.5;
+}
 var manifestCache = /* @__PURE__ */ new Map();
 var sectionContentCache = /* @__PURE__ */ new Map();
 function loadGuideManifests() {
@@ -94058,6 +94088,7 @@ function searchGuides(query2) {
         content = readFileSync(filePath, "utf-8");
         sectionContentCache.set(cacheKey, content);
       }
+      if (isContentsSection(content)) continue;
       const match = matchText(content, query2, section.title);
       if (!match) continue;
       const matchIdx = match.index;
@@ -94076,7 +94107,8 @@ function searchGuides(query2) {
         startPage: section.startPage,
         endPage: section.endPage,
         matchPage,
-        pdfFileName: manifest2.pdfFileName,
+        matchHeading: nearestHeading(content, matchPage, section.startPage),
+        pdfFileName: availablePdf(manifest2.pdfFileName),
         excerpt,
         score: match.score
       });
@@ -94180,6 +94212,7 @@ function searchKnowledge(query2) {
       startPage: gr.startPage,
       endPage: gr.endPage,
       matchPage: gr.matchPage,
+      matchHeading: gr.matchHeading,
       pdfFileName: gr.pdfFileName,
       score: gr.score
     });
@@ -94379,9 +94412,9 @@ function getGuideSectionCitations(topic, max = 3) {
   for (const r of top) {
     const guideLabel = r.guideSlug === "admin-guide" ? "Admin Guide" : "Developer Guide";
     const sectionUrl = `lsc-section://${r.guideSlug}/${r.sectionSlug}?page=${r.matchPage}&highlight=${encodeURIComponent(topic)}`;
-    const pdfUrl = `lsc-pdf://${r.pdfFileName}?page=${r.matchPage}`;
+    const pdfLink = r.pdfFileName ? ` | [Open PDF](lsc-pdf://${r.pdfFileName}?page=${r.matchPage})` : "";
     lines2.push(
-      `> **${guideLabel}:** [${r.sectionTitle}, page ${r.matchPage}](${sectionUrl}) | [Open PDF](${pdfUrl})`
+      `> **${guideLabel}:** [${r.matchHeading ?? r.sectionTitle}](${sectionUrl})${pdfLink}`
     );
   }
   block += lines2.join("\n>\n");
@@ -94491,9 +94524,9 @@ ${body}`;
         if (r.source === "guide-section" && r.guideSlug && r.sectionSlug) {
           const guideLabel = r.guideSlug === "admin-guide" ? "Admin Guide" : "Developer Guide";
           const sectionUrl = `lsc-section://${r.guideSlug}/${r.sectionSlug}?page=${r.matchPage || r.startPage}&highlight=${encodeURIComponent(query2)}`;
-          const pdfUrl = `lsc-pdf://${r.pdfFileName}?page=${r.matchPage || r.startPage}`;
+          const pdfLink = r.pdfFileName ? ` | [Open PDF](lsc-pdf://${r.pdfFileName}?page=${r.matchPage || r.startPage})` : "";
           citations.push(
-            `> **${guideLabel}:** [${r.title}, page ${r.matchPage || r.startPage}](${sectionUrl}) | [Open PDF](${pdfUrl})`
+            `> **${guideLabel}:** [${r.matchHeading ?? r.title}](${sectionUrl})${pdfLink}`
           );
         } else if (r.sourceFile) {
           const info = r.source === "modules" ? formatCitation(r.sourceFile, r.module) : formatCitation(r.sourceFile);

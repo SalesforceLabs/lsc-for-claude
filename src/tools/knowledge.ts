@@ -43,9 +43,11 @@ function getGuideSectionCitations(topic: string, max = 3): string {
   for (const r of top) {
     const guideLabel = r.guideSlug === "admin-guide" ? "Admin Guide" : "Developer Guide";
     const sectionUrl = `lsc-section://${r.guideSlug}/${r.sectionSlug}?page=${r.matchPage}&highlight=${encodeURIComponent(topic)}`;
-    const pdfUrl = `lsc-pdf://${r.pdfFileName}?page=${r.matchPage}`;
+    const pdfLink = r.pdfFileName
+      ? ` | [Open PDF](lsc-pdf://${r.pdfFileName}?page=${r.matchPage})`
+      : "";
     lines.push(
-      `> **${guideLabel}:** [${r.sectionTitle}, page ${r.matchPage}](${sectionUrl}) | [Open PDF](${pdfUrl})`
+      `> **${guideLabel}:** [${r.matchHeading ?? r.sectionTitle}](${sectionUrl})${pdfLink}`
     );
   }
   block += lines.join("\n>\n");
@@ -171,9 +173,11 @@ export function register(server: McpServer) {
         if (r.source === "guide-section" && r.guideSlug && r.sectionSlug) {
           const guideLabel = r.guideSlug === "admin-guide" ? "Admin Guide" : "Developer Guide";
           const sectionUrl = `lsc-section://${r.guideSlug}/${r.sectionSlug}?page=${r.matchPage || r.startPage}&highlight=${encodeURIComponent(query)}`;
-          const pdfUrl = `lsc-pdf://${r.pdfFileName}?page=${r.matchPage || r.startPage}`;
+          const pdfLink = r.pdfFileName
+            ? ` | [Open PDF](lsc-pdf://${r.pdfFileName}?page=${r.matchPage || r.startPage})`
+            : "";
           citations.push(
-            `> **${guideLabel}:** [${r.title}, page ${r.matchPage || r.startPage}](${sectionUrl}) | [Open PDF](${pdfUrl})`
+            `> **${guideLabel}:** [${r.matchHeading ?? r.title}](${sectionUrl})${pdfLink}`
           );
         } else if (r.sourceFile) {
           const info =

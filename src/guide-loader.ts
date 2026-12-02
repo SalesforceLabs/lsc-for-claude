@@ -6,6 +6,7 @@
  */
 
 import { readFileSync, readdirSync, existsSync } from "fs";
+import { nearestHeading } from "./guide-headings.js";
 import { matchText } from "./search-match.js";
 import { join } from "path";
 import { fileURLToPath } from "url";
@@ -15,6 +16,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const GUIDES_PATH = join(__dirname, "..", "knowledge", "guides");
+const DOCUMENTATION_PATH = join(__dirname, "..", "documentation");
+
+/** The guide's PDF file name when the PDF is in documentation/, else "" (they aren't checked in). */
+export function availablePdf(pdfFileName: string): string {
+  return pdfFileName && existsSync(join(DOCUMENTATION_PATH, pdfFileName)) ? pdfFileName : "";
+}
+
+/** A section that is mostly the PDF's table of contents (dot-leader lines), which matches every search. */
+export function isContentsSection(content: string): boolean {
+  const lines = content.split("\n").filter((l) => l.trim());
+  const leaders = lines.filter((l) => /(\. ){5,}/.test(l)).length;
+  return lines.length > 0 && leaders / lines.length > 0.5;
+}
 
 export interface ManifestSection {
   slug: string;
@@ -40,6 +54,8 @@ export interface GuideSectionSearchResult {
   startPage: number;
   endPage: number;
   matchPage: number;
+  /** The article heading nearest the match page, else null (the section's own article). */
+  matchHeading: string | null;
   pdfFileName: string;
   excerpt: string;
   /** Match strength from `matchText`. */
@@ -153,6 +169,7 @@ export function searchGuides(query: string): GuideSectionSearchResult[] {
         sectionContentCache.set(cacheKey, content);
       }
 
+      if (isContentsSection(content)) continue;
       const match = matchText(content, query, section.title);
       if (!match) continue;
       const matchIdx = match.index;
@@ -176,7 +193,8 @@ export function searchGuides(query: string): GuideSectionSearchResult[] {
         startPage: section.startPage,
         endPage: section.endPage,
         matchPage,
-        pdfFileName: manifest.pdfFileName,
+        matchHeading: nearestHeading(content, matchPage, section.startPage),
+        pdfFileName: availablePdf(manifest.pdfFileName),
         excerpt,
         score: match.score,
       });
