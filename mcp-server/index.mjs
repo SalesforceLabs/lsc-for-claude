@@ -94170,6 +94170,22 @@ function getModuleContent(moduleSlug) {
 
 ${content}`;
 }
+function getModuleFiles(moduleSlug) {
+  const modulePath = join2(KNOWLEDGE_BASE_PATH, moduleSlug);
+  if (!/^[a-z0-9-]+$/i.test(moduleSlug) || !existsSync2(modulePath)) return null;
+  return readdirSync2(modulePath).filter((f) => f.endsWith(".md") && f !== "_index.md").map((f) => {
+    const slug = basename(f, ".md");
+    return {
+      slug,
+      title: slugToTitle(slug),
+      content: readFileSync2(join2(modulePath, f), "utf-8")
+    };
+  });
+}
+function getModuleOverview(moduleSlug) {
+  const p = join2(KNOWLEDGE_BASE_PATH, moduleSlug, "_index.md");
+  return /^[a-z0-9-]+$/i.test(moduleSlug) && existsSync2(p) ? readFileSync2(p, "utf-8") : null;
+}
 function searchKnowledge(query2) {
   const results = [];
   if (existsSync2(KNOWLEDGE_BASE_PATH)) {
@@ -94394,6 +94410,171 @@ After changing mobile configuration (DB Schema, actions, tabs, mobile settings),
 
 Ask before writing to a production org. For implementation guidance, search the knowledge base (search_lsc_knowledge, get_lsc_module_docs, explain_lsc_concept) and cite the source rather than answering from memory.`;
 
+// src/knowledge-outline.ts
+function markdownHeadings(text12) {
+  const found = [];
+  let fence = null;
+  let offset2 = 0;
+  for (const line of text12.split("\n")) {
+    const fenceMatch = /^\s{0,3}(```|~~~)/.exec(line);
+    if (fenceMatch) {
+      if (fence === null) fence = fenceMatch[1];
+      else if (fenceMatch[1] === fence) fence = null;
+    } else if (fence === null) {
+      const m = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+      if (m) found.push({ level: m[1].length, title: m[2].trim(), start: offset2 });
+    }
+    offset2 += line.length + 1;
+  }
+  return found.map((h, i) => {
+    const next = found.slice(i + 1).find((n2) => n2.level <= h.level);
+    return { ...h, end: next ? next.start : text12.length };
+  });
+}
+function sizeLabel(chars) {
+  return chars >= 1e3 ? `${Math.round(chars / 1e3)}k characters` : `${chars} characters`;
+}
+function outlineLines(text12, maxLevel, indent = "") {
+  const headings = markdownHeadings(text12);
+  const ones = headings.filter((h) => h.level === 1);
+  const skipTitle = ones.length === 1 && ones[0].start === headings[0]?.start ? ones[0] : null;
+  const shown2 = headings.filter((h) => h !== skipTitle && h.level <= maxLevel);
+  if (!shown2.length) return [];
+  const top = Math.min(...shown2.map((h) => h.level));
+  return shown2.map(
+    (h) => `${indent}${"  ".repeat(h.level - top)}- ${h.title} (${sizeLabel(h.end - h.start)})`
+  );
+}
+var normalizeHeading = (s11) => s11.toLowerCase().replace(/[`*_]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+function findSection(text12, query2) {
+  const q2 = normalizeHeading(query2);
+  if (!q2) return null;
+  const headings = markdownHeadings(text12);
+  return headings.find((h) => normalizeHeading(h.title) === q2) ?? headings.find((h) => normalizeHeading(h.title).startsWith(q2)) ?? headings.find((h) => normalizeHeading(h.title).includes(q2)) ?? null;
+}
+function cutAt(text12, max) {
+  if (text12.length <= max) return { text: text12, cut: false };
+  const lastLine = text12.lastIndexOf("\n", max);
+  return { text: text12.slice(0, lastLine > max * 0.8 ? lastLine : max), cut: true };
+}
+
+// src/tools/module-docs.ts
+var MODULE_DOC_MAX = 4e4;
+var OVERVIEW_MAX = 8e3;
+var formatCount = (n2) => n2.toLocaleString("en-US");
+function findFile(files, name) {
+  const n2 = name.trim().replace(/\.md$/i, "").toLowerCase();
+  return files.find((f) => f.slug.toLowerCase() === n2) ?? files.find((f) => f.title.toLowerCase() === n2) ?? files.find((f) => f.slug.toLowerCase().includes(n2));
+}
+function moduleContents(module, title, files, total) {
+  const lines2 = [
+    `# ${title}: contents`,
+    "",
+    `This module's documentation is ${formatCount(total)} characters, too long to read at once. Call \`get_lsc_module_docs\` again with \`file\` to read one file, or with \`file\` and \`section\` (a heading listed below) to read one part. \`search_lsc_knowledge\` finds passages across every module.`
+  ];
+  const overview = getModuleOverview(module);
+  if (overview && overview.length <= OVERVIEW_MAX)
+    lines2.push("", "## Overview", "", overview.trim());
+  lines2.push("", "## Files", "");
+  for (const f of files) {
+    lines2.push(`- \`${f.slug}\`: ${f.title} (${sizeLabel(f.content.length)})`);
+    if (f.content.length > MODULE_DOC_MAX / 4) lines2.push(...outlineLines(f.content, 2, "  "));
+  }
+  return lines2.join("\n");
+}
+function fileContents(f) {
+  return [
+    `# ${f.title}: contents`,
+    "",
+    `This file is ${formatCount(f.content.length)} characters, too long to read at once. Call \`get_lsc_module_docs\` again with this \`file\` and a \`section\` (a heading below) to read one part.`,
+    "",
+    ...outlineLines(f.content, 3)
+  ].join("\n");
+}
+function readSection(f, query2) {
+  const h = findSection(f.content, query2);
+  if (!h) {
+    return {
+      file: f.slug,
+      notFound: true,
+      text: `No heading in \`${f.slug}\` matches "${query2}". Its headings:
+
+${outlineLines(f.content, 3).join("\n")}`
+    };
+  }
+  const body = f.content.slice(h.start, h.end);
+  const { text: text12, cut } = cutAt(body, MODULE_DOC_MAX);
+  if (!cut) return { file: f.slug, text: `# ${f.title}
+
+${text12}` };
+  const subs = markdownHeadings(body).filter((s11) => s11.start > 0 && s11.level <= h.level + 2).map((s11) => `${"  ".repeat(s11.level - h.level - 1)}- ${s11.title} (${sizeLabel(s11.end - s11.start)})`).join("\n");
+  return {
+    file: f.slug,
+    text: `# ${f.title}
+
+${text12}
+
+[Section cut: the first ${formatCount(text12.length)} of ${formatCount(body.length)} characters are shown. Read a smaller part with one of its headings as \`section\`:]
+${subs}`
+  };
+}
+function moduleDocs(module, file, sectionName2) {
+  const files = getModuleFiles(module);
+  if (!files) return null;
+  const title = module.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  if (!file && !sectionName2) {
+    const whole = getModuleContent(module) ?? "";
+    if (whole.length <= MODULE_DOC_MAX) return { text: whole };
+    return { text: moduleContents(module, title, files, whole.length) };
+  }
+  if (!file) {
+    const hit = files.find((f2) => findSection(f2.content, sectionName2));
+    if (hit) return readSection(hit, sectionName2);
+    return {
+      notFound: true,
+      text: `No heading in ${title} matches "${sectionName2}".
+
+${moduleContents(
+        module,
+        title,
+        files,
+        files.reduce((n2, f2) => n2 + f2.content.length, 0)
+      )}`
+    };
+  }
+  const f = findFile(files, file);
+  if (!f) {
+    return {
+      notFound: true,
+      text: `${title} has no file "${file}". Its files: ${files.map((x) => `\`${x.slug}\``).join(", ")}.`
+    };
+  }
+  if (sectionName2) return readSection(f, sectionName2);
+  if (f.content.length <= MODULE_DOC_MAX)
+    return { file: f.slug, text: `# ${f.title}
+
+${f.content}` };
+  return { file: f.slug, text: fileContents(f) };
+}
+function conceptDocs(hit) {
+  const whole = getModuleContent(hit.module);
+  if (hit.source !== "modules" || !hit.sourceFile) return whole ?? hit.section ?? hit.excerpt;
+  if (whole && whole.length <= MODULE_DOC_MAX) return whole;
+  const more = `
+
+_The rest of this module: call \`get_lsc_module_docs\` with \`module: "${hit.module}"\` for its contents._`;
+  const file = moduleDocs(hit.module, hit.sourceFile);
+  const match = hit.section ?? hit.excerpt;
+  if (!file || file.notFound) return match + more;
+  const f = getModuleFiles(hit.module)?.find((x) => x.slug === hit.sourceFile);
+  if (f && f.content.length <= MODULE_DOC_MAX) return file.text + more;
+  return `${match}
+
+---
+
+${file.text}${more}`;
+}
+
 // src/tools/knowledge.ts
 var SECTION_RESULTS = 3;
 function getGuideSectionCitations(topic, max = 3) {
@@ -94454,15 +94635,19 @@ Use \`get_lsc_module_docs\` with a module slug to get detailed documentation.`
   );
   server2.tool(
     "get_lsc_module_docs",
-    "Get detailed documentation for a specific LSC module",
+    "Get detailed documentation for a specific LSC module. A module too long to read at once (over 40k characters, e.g. order-management, visit-management) returns its contents instead: its files and their headings with sizes; call again with `file`, and optionally `section`, to read one part.",
     {
       module: external_exports.string().describe(
         "The module slug (e.g., 'account-management', 'sample-management', 'visit-management')"
-      )
+      ),
+      file: external_exports.string().optional().describe(
+        "One file of the module, by the name its contents list (e.g., 'release-264-pricing')"
+      ),
+      section: external_exports.string().optional().describe("A heading from the contents: returns only that heading's section")
     },
-    async ({ module }) => {
-      const content = getModuleContent(module);
-      if (!content) {
+    async ({ module, file, section }) => {
+      const answer = moduleDocs(module, file, section);
+      if (!answer) {
         const modules = getModuleList();
         const availableModules = modules.map((m) => m.slug).join(", ");
         return {
@@ -94476,13 +94661,14 @@ Available modules: ${availableModules}`
           ]
         };
       }
-      const citation = formatCitation(module, module);
+      if (answer.notFound) return { content: [{ type: "text", text: answer.text }] };
+      const citation = answer.file ? formatCitation(answer.file, module) : formatCitation(module, module);
       const guideCitations = getGuideSectionCitations(module.replace(/-/g, " "));
       return {
         content: [
           {
             type: "text",
-            text: content + citation + guideCitations
+            text: answer.text + citation + guideCitations
           }
         ]
       };
@@ -94580,7 +94766,7 @@ This concept may not be covered in the current knowledge base, or try a differen
         };
       }
       const topResult = results[0];
-      const moduleContent = getModuleContent(topResult.module);
+      const moduleContent = conceptDocs(topResult);
       const citation = topResult.sourceFile ? formatCitation(
         topResult.sourceFile,
         topResult.source === "modules" ? topResult.module : void 0
@@ -94616,7 +94802,7 @@ ${moduleContent}${citation}${guideCitations}`
       const setupResults = searchKnowledge(`${feature} setup`);
       const allResults = [...adminResults, ...configResults, ...setupResults];
       if (allResults.length === 0) {
-        const moduleContent = getModuleContent(feature);
+        const moduleContent = moduleDocs(feature)?.text;
         if (moduleContent) {
           return {
             content: [
@@ -94645,7 +94831,7 @@ Use \`list_lsc_modules\` to see available modules.`
 
 `;
       for (const moduleSlug of uniqueModules.slice(0, 3)) {
-        const content = getModuleContent(moduleSlug);
+        const content = moduleDocs(moduleSlug)?.text;
         if (content) {
           const citation = formatCitation(moduleSlug, moduleSlug);
           combinedContent += `
@@ -103156,11 +103342,11 @@ var SUFFIX = {
   ListView: ".listView-meta.xml",
   CustomApplication: ".app-meta.xml"
 };
-function findFile(dir, suffix) {
+function findFile2(dir, suffix) {
   for (const entry of fs9.readdirSync(dir, { withFileTypes: true })) {
     const full = path8.join(dir, entry.name);
     if (entry.isDirectory()) {
-      const found = findFile(full, suffix);
+      const found = findFile2(full, suffix);
       if (found) return found;
     } else if (entry.name.endsWith(suffix)) return full;
   }
@@ -103171,7 +103357,7 @@ async function retrieveDoc(type, fullName, org, onStatus) {
   if (!result2.success || !result2.data)
     throw new Error(`Couldn't retrieve ${fullName}: ${result2.error ?? "unknown error"}`);
   const { outputDir } = result2.data;
-  const filePath = fs9.existsSync(outputDir) ? findFile(outputDir, SUFFIX[type]) : void 0;
+  const filePath = fs9.existsSync(outputDir) ? findFile2(outputDir, SUFFIX[type]) : void 0;
   if (!filePath) {
     discardDir(outputDir);
     throw new Error(`${fullName} wasn't found in the org. It may have been renamed or deleted.`);
@@ -103193,7 +103379,7 @@ async function retrieveDocs(entries2, org, onStatus) {
   const { outputDir } = result2.data;
   try {
     return entries2.map(({ type, fullName }) => {
-      const filePath = fs9.existsSync(outputDir) ? findFile(outputDir, SUFFIX[type]) : void 0;
+      const filePath = fs9.existsSync(outputDir) ? findFile2(outputDir, SUFFIX[type]) : void 0;
       if (!filePath)
         throw new Error(
           `${fullName} wasn't found in the org. It may have been renamed or deleted.`
@@ -133922,7 +134108,7 @@ function refOf2(root2, sec2) {
     nth: sections(root2).filter((s11) => sectionLabel(s11) === label3).indexOf(sec2)
   };
 }
-function findSection(root2, ref3) {
+function findSection2(root2, ref3) {
   const sec2 = sections(root2).filter((s11) => sectionLabel(s11) === ref3.label)[ref3.nth];
   if (!sec2)
     throw new StaleLayoutError(`The section ${sectionName(ref3.label)} isn't on the layout.`);
@@ -133935,7 +134121,7 @@ function nextSection(root2, sec2) {
 }
 function placeSection(root2, sec2, before) {
   if (!before) return insertInOrder(root2, sec2, LAYOUT_ORDER);
-  const target3 = findSection(root2, before);
+  const target3 = findSection2(root2, before);
   root2.children.splice(root2.children.indexOf(target3), 0, sec2);
 }
 function detach5(parent, node) {
@@ -133971,7 +134157,7 @@ function slotOf(root2, at2) {
   };
 }
 function placeField2(root2, item2, slot) {
-  const section = findSection(root2, slot.section);
+  const section = findSection2(root2, slot.section);
   const column = columnsOf(section)[slot.column];
   if (!column)
     throw new StaleLayoutError(
@@ -134112,7 +134298,7 @@ function applyLayoutOp(root2, op) {
       };
     }
     case "moveSection": {
-      const sec2 = findSection(root2, op.section);
+      const sec2 = findSection2(root2, op.section);
       const was = position5(root2, sec2);
       const next = nextSection(root2, sec2);
       detach5(root2, sec2);
@@ -134131,7 +134317,7 @@ function applyLayoutOp(root2, op) {
       };
     }
     case "removeSection": {
-      const sec2 = findSection(root2, op.section);
+      const sec2 = findSection2(root2, op.section);
       const was = position5(root2, sec2);
       const next = nextSection(root2, sec2);
       const fields = columnsOf(sec2).reduce((n2, c) => n2 + c.children.filter(fieldOf).length, 0);
@@ -134162,7 +134348,7 @@ function applyLayoutOp(root2, op) {
       };
     }
     case "setSectionHeading": {
-      const sec2 = findSection(root2, op.section);
+      const sec2 = findSection2(root2, op.section);
       const now = childText(sec2, "detailHeading") === "true";
       if (now !== op.from)
         throw new StaleLayoutError(

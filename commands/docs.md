@@ -26,7 +26,7 @@ $ARGUMENTS
 3. When the user selects **Modules**:
    - Use `list_lsc_modules` to show all available modules with doc counts
    - Ask which module they want to read
-   - Use `get_lsc_module_docs` to retrieve and display the full content
+   - Use `get_lsc_module_docs` to retrieve the content (a long module returns its contents first; read a part with `file` and `section`)
 
 4. When the user selects **Help Docs**:
    - Use `list_lsc_help_docs` with type `help` to list available articles

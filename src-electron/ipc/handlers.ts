@@ -52,6 +52,8 @@ import {
   startMobileLogin,
 } from "../mobile-login.js";
 import { PromptBuilder } from "../engine/prompt-builder.js";
+import { formatUsage, sumUsage, usageRow } from "../engine/usage-store.js";
+import type { RoundUsage } from "../engine/conversation.js";
 import {
   runScriptAssist,
   type ScriptAssistHost,
@@ -105,6 +107,7 @@ import {
   addMessage,
   updateConversationTitle,
   togglePinConversation,
+  recordUsage,
 } from "../engine/history.js";
 import {
   listLibraryItems,
@@ -653,6 +656,9 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
         isError?: boolean;
         status: string;
       }> = [];
+      // Tokens and time per model request of this run (`usage-store.ts`).
+      const runId = `${Date.now().toString(36)}-${nonce}`;
+      const rounds: RoundUsage[] = [];
 
       // ALL events are always sent — tagged with convId so the renderer decides what to display.
       // No nonce filtering on the main process side.
@@ -690,6 +696,10 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
           onToolEnd: (id) => {
             mainWindow.webContents.send("chat:tool-end", { id, nonce, convId });
           },
+          onUsage: (round) => {
+            rounds.push(round);
+            if (convId) recordUsage(convId, runId, round);
+          },
           onComplete: () => {
             mainWindow.webContents.send("chat:complete", { nonce, convId });
           },
@@ -704,6 +714,9 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
       runPromise.finally(() => {
         runningConvs.delete(convId);
         engines.trim();
+        if (process.env.LSC_LLM_DEBUG && rounds.length) {
+          console.log(`[usage] ${convId}: ${formatUsage(sumUsage(rounds.map((r) => usageRow(convId, runId, r))))}`);
+        }
         if (convId && (accumulatedText || accumulatedTools.length > 0)) {
           addMessage(
             convId,

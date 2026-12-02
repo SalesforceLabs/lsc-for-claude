@@ -1,4 +1,12 @@
-import { LLMProvider, Message, ContentBlock, StreamChunk, ToolDefinition } from "../llm/provider.js";
+import {
+  LLMProvider,
+  Message,
+  ContentBlock,
+  StreamChunk,
+  ToolDefinition,
+  type SystemPrompt,
+  type Usage,
+} from "../llm/provider.js";
 import { STUDIO_TOOL_PREFIX } from "../mcp/client.js";
 import type { ToolHost } from "../mcp/pool.js";
 import { PromptBuilder, READ_SKILL_TOOL } from "./prompt-builder.js";
@@ -22,6 +30,29 @@ export interface ConversationCallbacks {
   onToolEnd: (id: string) => void;
   onComplete: (message: Message) => void;
   onError: (error: string) => void;
+  /** After each model request of the run, with what it used and how long it took. */
+  onUsage?: (round: RoundUsage) => void;
+}
+
+/** One model request of a run. */
+export interface RoundUsage {
+  /** 0 for the first request of the user's message. */
+  round: number;
+  model?: string;
+  /** Undefined when the endpoint reported no usage. */
+  usage?: Usage;
+  /** From sending the request to the end of the reply. */
+  ms: number;
+  /** From sending the request to the first streamed text or tool call, when there was one. */
+  firstChunkMs?: number;
+}
+
+/**
+ * Whether chat requests ask the endpoint to cache the tools, system prompt and history
+ * (`addCacheBreakpoints`). `LSC_CHAT_CACHE=0` turns it off; endpoints that don't cache ignore it.
+ */
+export function chatCacheEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.LSC_CHAT_CACHE !== "0";
 }
 
 /**
@@ -94,7 +125,8 @@ export class ConversationEngine {
   /** The org this session works in — its tools run there and nowhere else. */
   private org: SessionOrg | null;
   private messages: Message[] = [];
-  private systemPrompt: string = "";
+  /** [the prompt every session shares, this session's org]: cached as two prefixes. */
+  private systemPrompt: SystemPrompt = [];
   private currentAbort: AbortToken | null = null;
   /** Runs started and not yet finished (an aborted one stays until it unwinds). */
   private activeRuns = 0;
@@ -116,8 +148,56 @@ export class ConversationEngine {
   }
 
   initialize(): void {
-    // Last, so the shared prompt above it stays identical across sessions.
-    this.systemPrompt = `${this.promptBuilder.buildSystemPrompt()}\n\n${orgPromptSection(this.org)}\n`;
+    // The org comes last and in its own block, so the shared prompt before it is one cached prefix
+    // (with the tools) for every session and org.
+    this.systemPrompt = [this.promptBuilder.buildSystemPrompt(), `${orgPromptSection(this.org)}\n`];
+  }
+
+  /** The system prompt as sent: the shared part, then the session's org. */
+  getSystemPrompt(): SystemPrompt {
+    return this.systemPrompt;
+  }
+
+  /** One model request, timed and reported through `onUsage`. */
+  private async request(
+    round: number,
+    messages: Message[],
+    tools: ToolDefinition[],
+    callbacks: ConversationCallbacks,
+    abort: AbortToken,
+    onChunk: (chunk: StreamChunk) => void,
+    toolChoice?: "none"
+  ): Promise<Message> {
+    const started = Date.now();
+    let firstChunkMs: number | undefined;
+    const response = await this.llm.chat(
+      this.systemPrompt,
+      messages,
+      tools,
+      { model: this.model, cache: chatCacheEnabled(), ...(toolChoice ? { toolChoice } : {}) },
+      (chunk) => {
+        if (firstChunkMs === undefined && (chunk.type === "text_delta" || chunk.type === "tool_use_start")) {
+          firstChunkMs = Date.now() - started;
+        }
+        onChunk(chunk);
+      }
+    );
+    if (!abort.aborted) {
+      try {
+        callbacks.onUsage?.({
+          round,
+          model: this.model,
+          usage: response.usage,
+          ms: Date.now() - started,
+          firstChunkMs,
+        });
+      } catch {
+        // Recording usage never stops a run
+      }
+    }
+    // The history keeps only what the model reads.
+    const { usage: _usage, ...message } = response;
+    return message;
   }
 
   getMessages(): Message[] {
@@ -322,20 +402,14 @@ export class ConversationEngine {
     for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
       if (abort.aborted) throw new Error("aborted");
 
-      const response = await this.llm.chat(
-        this.systemPrompt,
-        messages,
-        tools,
-        { model: this.model },
-        (chunk: StreamChunk) => {
-          if (abort.aborted) return;
-          if (chunk.type === "text_delta" && chunk.text) {
-            callbacks.onTextDelta(chunk.text);
-          } else if (chunk.type === "tool_use_start") {
-            callbacks.onToolStart(chunk.id!, chunk.name!);
-          }
+      const response = await this.request(round, messages, tools, callbacks, abort, (chunk: StreamChunk) => {
+        if (abort.aborted) return;
+        if (chunk.type === "text_delta" && chunk.text) {
+          callbacks.onTextDelta(chunk.text);
+        } else if (chunk.type === "tool_use_start") {
+          callbacks.onToolStart(chunk.id!, chunk.name!);
         }
-      );
+      });
 
       if (abort.aborted) throw new Error("aborted");
 
@@ -489,15 +563,17 @@ export class ConversationEngine {
 
     let response: Message;
     try {
-      response = await this.llm.chat(
-        this.systemPrompt,
+      response = await this.request(
+        MAX_TOOL_ROUNDS,
         messages,
         tools,
-        { model: this.model, toolChoice: "none" },
+        callbacks,
+        abort,
         (chunk: StreamChunk) => {
           if (abort.aborted) return;
           if (chunk.type === "text_delta" && chunk.text) callbacks.onTextDelta(chunk.text);
-        }
+        },
+        "none"
       );
     } catch (error) {
       if (abort.aborted) throw new Error("aborted");

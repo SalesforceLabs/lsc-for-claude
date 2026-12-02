@@ -2,7 +2,12 @@ import { describe, it, expect } from "vitest";
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { AnthropicProvider, normalizeAnthropicUrl } from "../../../src-electron/llm/anthropic.js";
+import {
+  AnthropicProvider,
+  addCacheBreakpoints,
+  mergeAnthropicUsage,
+  normalizeAnthropicUrl,
+} from "../../../src-electron/llm/anthropic.js";
 import type { HttpOptions } from "../../../src-electron/llm/http.js";
 import { TokenSource } from "../../../src-electron/llm/token-source.js";
 
@@ -134,5 +139,92 @@ describe("normalizeAnthropicUrl", () => {
   it("strips trailing slashes, /bedrock and /v1", () => {
     expect(normalizeAnthropicUrl(" https://gw.example.com/bedrock/ ")).toBe("https://gw.example.com");
     expect(normalizeAnthropicUrl("https://gw.example.com/v1")).toBe("https://gw.example.com");
+  });
+});
+
+describe("usage", () => {
+  it("reads input and cache counts from message_start and output from message_delta", async () => {
+    const { fetch } = stubFetch([
+      {
+        status: 200,
+        text: sse([
+          {
+            type: "message_start",
+            message: { usage: { input_tokens: 12, output_tokens: 1, cache_read_input_tokens: 27000, cache_creation_input_tokens: 400 } },
+          },
+          { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "OK" } },
+          { type: "content_block_stop", index: 0 },
+          { type: "message_delta", delta: { stop_reason: "end_turn" }, usage: { output_tokens: 42 } },
+          { type: "message_stop" },
+        ]),
+      },
+    ]);
+    const message = await new AnthropicProvider(options({ fetch })).chat("s", [{ role: "user", content: "hi" }], []);
+    expect(message.usage).toEqual({ inputTokens: 12, outputTokens: 42, cacheReadTokens: 27000, cacheWriteTokens: 400 });
+  });
+
+  it("leaves usage out when the stream reports none", async () => {
+    const { fetch } = stubFetch([
+      {
+        status: 200,
+        text: sse([
+          { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "OK" } },
+          { type: "content_block_stop", index: 0 },
+          { type: "message_stop" },
+        ]),
+      },
+    ]);
+    const message = await new AnthropicProvider(options({ fetch })).chat("s", [{ role: "user", content: "hi" }], []);
+    expect(message.usage).toBeUndefined();
+  });
+
+  it("keeps the larger count when a gateway repeats counts as 0", () => {
+    const start = mergeAnthropicUsage(undefined, { input_tokens: 10, output_tokens: 1, cache_read_input_tokens: 5 });
+    expect(mergeAnthropicUsage(start, { input_tokens: 0, output_tokens: 30 })).toEqual({
+      inputTokens: 10,
+      outputTokens: 30,
+      cacheReadTokens: 5,
+      cacheWriteTokens: 0,
+    });
+    expect(mergeAnthropicUsage(start, {})).toBe(start);
+    expect(mergeAnthropicUsage(start, undefined)).toBe(start);
+  });
+});
+
+describe("addCacheBreakpoints with a system prompt in parts", () => {
+  const body = (system: unknown) => ({
+    system,
+    tools: [{ name: "a" }, { name: "b" }],
+    messages: [{ role: "user", content: "hi" }],
+  });
+  const marks = (b: Record<string, unknown>) => JSON.stringify(b).split('"cache_control"').length - 1;
+
+  it("marks the shared first part, not the per-session last part", async () => {
+    const { fetch, calls } = stubFetch([{ status: 200, text: sse([{ type: "message_stop" }]) }]);
+    await new AnthropicProvider(options({ fetch })).chat(["shared", "org"], [{ role: "user", content: "hi" }], [
+      { name: "t", description: "", input_schema: { type: "object" } },
+    ], { cache: true });
+    expect(calls[0].body!.system).toEqual([
+      { type: "text", text: "shared", cache_control: { type: "ephemeral" } },
+      { type: "text", text: "org" },
+    ]);
+    expect(marks(calls[0].body!)).toBe(3);
+  });
+
+  it("never uses more than 4 breakpoints", () => {
+    const b = body(["a", "b", "c", "d", "e"].map((text) => ({ type: "text", text })));
+    addCacheBreakpoints(b);
+    expect(marks(b)).toBe(4);
+    const one = body([{ type: "text", text: "only" }]);
+    addCacheBreakpoints(one);
+    expect((one.system as Array<Record<string, unknown>>)[0].cache_control).toEqual({ type: "ephemeral" });
+  });
+
+  it("drops empty parts", async () => {
+    const { fetch, calls } = stubFetch([{ status: 200, text: sse([{ type: "message_stop" }]) }]);
+    await new AnthropicProvider(options({ fetch })).chat(["shared", ""], [{ role: "user", content: "hi" }], []);
+    expect(calls[0].body!.system).toEqual([{ type: "text", text: "shared" }]);
   });
 });

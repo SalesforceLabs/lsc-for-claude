@@ -440,3 +440,69 @@ describe("ConversationEngine tool round limit", () => {
     }
   });
 });
+
+describe("ConversationEngine prompt caching and usage", () => {
+  const withUsage = (m: Message, inputTokens: number): Message => ({
+    ...m,
+    usage: { inputTokens, outputTokens: 5, cacheReadTokens: 1000, cacheWriteTokens: 0 },
+  });
+  const mcp = () => ({
+    getTools: () => offer("run_apex"),
+    callTool: vi.fn(async () => ({ content: [{ type: "text", text: "ran" }] })),
+  });
+  const callArgs = (llm: { chat: { mock: { calls: unknown[][] } } }, i = 0) =>
+    llm.chat.mock.calls[i] as [string[], Message[], unknown, { cache?: boolean }];
+
+  it("sends the shared prompt and the org part apart, with caching on", async () => {
+    const { llm } = fakeLlm([text("ok")]);
+    const engine = new ConversationEngine(llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    await engine.sendMessage("hi", callbacks());
+    const [system, , , config] = callArgs(llm);
+    expect(system).toHaveLength(2);
+    expect(system[0]).toBe("sys");
+    expect(config.cache).toBe(true);
+  });
+
+  it("turns caching off with LSC_CHAT_CACHE=0", async () => {
+    vi.stubEnv("LSC_CHAT_CACHE", "0");
+    try {
+      const { llm } = fakeLlm([text("ok")]);
+      const engine = new ConversationEngine(llm as never, mcp() as never, promptBuilder);
+      engine.initialize();
+      await engine.sendMessage("hi", callbacks());
+      expect(callArgs(llm)[3].cache).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("reports usage per round and keeps it out of the history", async () => {
+    const { llm, seen } = fakeLlm([withUsage(toolUse("a"), 100), withUsage(text("done"), 50)]);
+    const engine = new ConversationEngine(llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const onUsage = vi.fn();
+    await engine.sendMessage("run it", { ...callbacks(), onUsage });
+    expect(onUsage.mock.calls.map(([r]) => [r.round, r.usage?.inputTokens])).toEqual([
+      [0, 100],
+      [1, 50],
+    ]);
+    expect(onUsage.mock.calls[0][0].ms).toBeGreaterThanOrEqual(0);
+    for (const m of [...seen[1], ...engine.getMessages()]) expect(m).not.toHaveProperty("usage");
+  });
+
+  it("keeps running when recording usage throws", async () => {
+    const { llm } = fakeLlm([withUsage(text("done"), 10)]);
+    const engine = new ConversationEngine(llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = {
+      ...callbacks(),
+      onUsage: () => {
+        throw new Error("disk full");
+      },
+    };
+    await engine.sendMessage("hi", cb);
+    expect(cb.onComplete).toHaveBeenCalled();
+    expect(cb.onError).not.toHaveBeenCalled();
+  });
+});

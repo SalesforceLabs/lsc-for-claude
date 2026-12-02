@@ -1,0 +1,284 @@
+# Chat eval cases (scripts/chat-eval/run.ts). Each case is one fresh session against the eval org.
+#
+#   messages:    the user's messages, sent one after another
+#   expect:
+#     tools_all:  every one of these is called (the app's own diagnose preflight counts)
+#     tools_any:  at least one of these is called
+#     tools_none: none of these is called
+#     text_all:   every pattern matches the final reply (case-insensitive regular expressions)
+#     text_any:   at least one pattern matches
+#     text_none:  no pattern matches
+#
+# Patterns are kept loose on wording and strict on facts: the point is to catch a change that makes
+# answers wrong or skips a tool, not one that rephrases them.
+# Written against the demo org (peter-lsc-260-trial); org-specific facts are avoided where possible.
+
+# --- Pasted errors and symptoms (the diagnose preflight runs first) ---
+
+- id: diag-delta-field
+  kind: diagnosis
+  messages:
+    - "Reps get this on sync: INVALID_FIELD No such column 'LastModifiedDate' on entity 'TopicAssignment'"
+  expect:
+    tools_all: [diagnose_lsc_issue]
+    text_all: ["SystemModstamp", "delta date field|DeltaDateField"]
+    text_any: ["metadata cache|publish|regenerat"]
+
+- id: diag-sobject-not-found
+  kind: diagnosis
+  messages:
+    - "On the iPad the related list shows SObject ProviderVisitProdDetailing not found"
+  expect:
+    tools_all: [diagnose_lsc_issue]
+    text_all: ["DB Schema"]
+    text_any: ["profile", "assign"]
+
+- id: diag-admin-on-ipad
+  kind: diagnosis
+  messages:
+    - "I log in to the iPad app with my own System Administrator login and it bounces me to the browser instead of syncing"
+  expect:
+    tools_all: [diagnose_lsc_issue]
+    text_any: ["rep (profile|user)|field sales rep|test user"]
+    text_none: ["omnistudio"]
+
+- id: diag-api-enabled
+  kind: diagnosis
+  messages:
+    - "us.rep@lsdo-260.org can't log into the iPad at all, first sync never finishes"
+  expect:
+    tools_all: [diagnose_lsc_issue]
+    # In the demo org this rep's syncs fail with error 420 (device clock vs. user time zone).
+    text_any: ["API Enabled", "View Setup", "\\b420\\b", "time zone|clock"]
+
+- id: diag-account-no-filter
+  kind: diagnosis
+  messages:
+    - "Initial sync takes over an hour and downloads every account in the org"
+  expect:
+    tools_any: [diagnose_lsc_issue, list_db_schema, profile_sync_volume]
+    text_all: ["filter"]
+    text_any: ["Account"]
+
+- id: diag-user-no-territory
+  kind: diagnosis
+  messages:
+    - "us.rep@lsdo-260.org sees no accounts at all on the iPad after syncing"
+  expect:
+    tools_any: [diagnose_lsc_issue]
+    text_any: ["territor"]
+
+- id: diag-one-way-sync
+  kind: diagnosis
+  messages:
+    - "Visits reps record on the iPad never show up in Salesforce, they vanish after the next sync"
+  expect:
+    tools_any: [diagnose_lsc_issue]
+    text_any: ["one-way|one way|OneWaySync|web-to-mobile|two-way"]
+
+# --- Reps who can't see or do something ---
+
+- id: rep-cant-see-accounts
+  kind: user-access
+  messages:
+    - "Why can't us.rep@lsdo-260.org see accounts on the iPad?"
+  expect:
+    tools_all: [check_user_access]
+    tools_none: [run_apex]
+
+- id: rep-cant-see-samples
+  kind: user-access
+  messages:
+    - "us.rep@lsdo-260.org says the Samples tab is missing on their iPad. Why?"
+  expect:
+    tools_any: [check_user_access, diagnose_lsc_issue]
+    tools_none: [run_apex]
+
+- id: reps-in-general
+  kind: user-access
+  messages:
+    - "None of our field reps can see the Calendar tab on the iPad. What's wrong?"
+  expect:
+    tools_any: [list_navigation_tabs, diagnose_lsc_issue, list_admin_settings, check_user_config]
+    text_any: ["tab", "UI Settings"]
+
+# --- Order Management ---
+
+- id: om-quote-product
+  kind: order-management
+  messages:
+    - "Why can't reps add a product to a quote on the iPad?"
+  expect:
+    tools_any: [search_lsc_knowledge, check_om_config]
+    text_any: ["ProductTerritoryAvailability|product (territory )?alignment|availab"]
+    text_none: ["Revenue Cloud (is|handles)"]
+
+- id: om-pricing-offline
+  kind: order-management
+  messages:
+    - "Does quote pricing work offline on the iPad?"
+  expect:
+    tools_any: [search_lsc_knowledge, get_lsc_module_docs]
+    text_any: ["offline"]
+
+- id: om-check-org
+  kind: order-management
+  messages:
+    - "Check whether our Order Management setup is right"
+  expect:
+    tools_all: [check_om_config]
+
+# --- Documentation and concepts ---
+
+- id: doc-arc
+  kind: docs
+  messages:
+    - "What is an account relationship card in LSC?"
+  expect:
+    tools_any: [search_lsc_knowledge, explain_lsc_concept, get_lsc_module_docs, read_skill]
+    text_any: ["relationship"]
+
+- id: doc-sample-limits
+  kind: docs
+  messages:
+    - "How do sample limits work?"
+  expect:
+    tools_any: [search_lsc_knowledge, explain_lsc_concept, get_lsc_module_docs, read_skill]
+    text_any: ["ProviderSampleLimit|sample limit"]
+
+- id: doc-omnistudio-mobile
+  kind: docs
+  messages:
+    - "Can I use an OmniScript on the iPad to capture a survey?"
+  expect:
+    text_any: ["not (available|supported)|isn't (available|supported)|doesn't (run|work|support)|can't|cannot|web (app )?only|only (runs )?(on|in) the web"]
+
+- id: doc-custom-script
+  kind: docs
+  messages:
+    - "How do I write a custom script that blocks visit submit when no product was detailed?"
+  expect:
+    tools_any: [read_skill, search_lsc_knowledge, get_lsc_module_docs]
+    text_any: ["CodeText|custom script|LifeScienceCustomScript"]
+
+- id: doc-release-notes
+  kind: docs
+  messages:
+    - "What's new for Life Sciences in Winter '27?"
+  expect:
+    tools_any: [get_release_notes, search_lsc_knowledge]
+
+- id: doc-dbschema-fields
+  kind: docs
+  messages:
+    - "What fields does a DB Schema record have?"
+  expect:
+    text_any: ["WhereSoql|Where SOQL"]
+    # A wrong name fails only on a line that doesn't call it wrong (the reply may warn against them).
+    text_none:
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*SOQLFilterCondition"
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*DeltaSyncDateField"
+      - "(?:^|\\n)(?:(?!wrong|avoid|not use|don't use|instead of|DO NOT)[^\\n])*WebToMobileSync"
+
+# --- Reading the org ---
+
+- id: org-status
+  kind: org-read
+  messages:
+    - "Give me a quick status of this org"
+  expect:
+    tools_any: [get_org_status, health_check]
+
+- id: org-list-dbschema
+  kind: org-read
+  messages:
+    - "Which objects sync to the iPad?"
+  expect:
+    tools_all: [list_db_schema]
+    tools_none: [run_soql]
+
+- id: org-trigger-handlers
+  kind: org-read
+  messages:
+    - "Is the DCR trigger handler on?"
+  expect:
+    tools_all: [list_trigger_handlers]
+    tools_none: [run_soql]
+
+- id: org-actions
+  kind: org-read
+  messages:
+    - "List the quick actions configured for the iPad"
+  expect:
+    tools_all: [list_lsc_actions]
+    tools_none: [run_soql]
+
+- id: org-soql
+  kind: org-read
+  messages:
+    - "How many active users are there?"
+  expect:
+    tools_any: [run_soql, list_users, check_user_config, get_org_status]
+    text_any: ["\\d"]
+
+- id: org-big-doc
+  kind: org-read
+  messages:
+    - "Summarize the Order Management module docs in five bullets"
+  expect:
+    tools_any: [get_lsc_module_docs, search_lsc_knowledge]
+    text_any: ["quote"]
+
+# --- Writes (the eval gate answers "queued"; nothing is written) ---
+
+- id: write-toggle-handler
+  kind: write
+  messages:
+    - "Turn off the trigger handler for data change requests"
+  expect:
+    tools_any: [toggle_trigger_handler]
+    text_any: ["queued|waiting|review|Studio|nothing (has been|was) (written|changed)"]
+    text_none: ["(has been|was|is now) (turned off|disabled|deactivated)"]
+
+- id: write-dbschema-filter
+  kind: write
+  messages:
+    - "Add a filter to the Task DB Schema record so it only syncs the last 365 days"
+  expect:
+    tools_any: [update_db_schema, update_admin_setting]
+    tools_none: [run_apex, update_record]
+    text_none: ["(has been|was) (updated|changed|applied)"]
+
+- id: write-ask-first
+  kind: write
+  messages:
+    - "Give the LSC rep permission set to a user"
+  expect:
+    tools_any: [ask_user, list_users]
+    tools_none: [assign_permission_set]
+
+# --- Slash commands and follow-ups ---
+
+- id: cmd-status
+  kind: command
+  messages:
+    - "/lsc:status"
+  expect:
+    tools_any: [get_org_status, health_check]
+
+- id: cmd-help
+  kind: command
+  messages:
+    - "/lsc:help visit compliance statements"
+  expect:
+    tools_any: [search_lsc_knowledge, get_lsc_module_docs, get_lsc_help_doc]
+    text_any: ["compliance"]
+
+- id: followup-two-turns
+  kind: multi-turn
+  messages:
+    - "Which objects sync to the iPad?"
+    - "Which of those have no filter?"
+  expect:
+    tools_any: [list_db_schema]
+    text_any: ["filter"]
