@@ -45,6 +45,7 @@ Typical chain: Pricing Setting -> List Price -> Volume Discount -> Tier Discount
 - Setup: (1) add the fields to the Transaction Line Editor Display Columns; (2) Context Definition -> Context Tags on SalesTransactionItem: ManualFreeGoods__c (input) and FreeGoodsDiscount__c (output); (3) Context Mapping SalesTransactionItem -> QuoteLineItem: ManualFreeGoods__c -> AdditionalFreeItemQty, FreeGoodsDiscount__c -> FreeGoodsDiscount__c; save; (4) List Group after the Manual Discount elements with a List Operation condition ManualFreeGoods__c Is Not Null, then the Formula element.
 - Example: qty 300, free 30 -> 9%. 60-unit line: 6 free -> 9%, 12 free -> 17%.
 - Recommended (not built in): a validation blocking save above an admin cap (e.g. free <= 10% of qty).
+- By design in 264, free goods are only entered by hand: the pricing engine has no free goods pricing element, so a pricing rule can't add free units, and the attributable discount doesn't change the price waterfall (Order Management workshop).
 
 ## Header discounts (Discount Distribution Service, DDS)
 - One header discount spread across lines. DDS must be the **last** element, may be used only once, and cannot coexist with a Derived Pricing element in the same procedure (use a Procedure Plan Definition to orchestrate two procedures instead).
@@ -87,3 +88,4 @@ Typical chain: Pricing Setting -> List Price -> Volume Discount -> Tier Discount
 - https://developer.salesforce.com/docs/atlas.en-us.life_sciences_dev_guide.meta/life_sciences_dev_guide/connect_resources_waterfall_download.htm (search excerpt)
 - https://help.salesforce.com/s/articleView?id=release-notes.rn_lifesciences_connect_apis.htm&release=264.0.0&type=5 (search excerpt)
 - https://help.salesforce.com/s/articleView?id=release-notes.rn_invocable_actions.htm&release=264.0.0&type=5 (search excerpt)
+- Order Management workshop, Day 2 recording 1, 109:17-109:42 and 114:39-114:58 (internal recording, no URL)
