@@ -1,6 +1,6 @@
 ---
 name: lsc-custom-scripts
-description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, a visit script that passes institution accounts, or Visit Save and Submit hanging on a spinner in Safari and Chrome on iPadOS 27.
+description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, a visit script that passes institution accounts, Visit Save and Submit hanging on a spinner in Safari and Chrome on iPadOS 27, or a script that hangs or behaves differently in Safari or on the iPad than in Chrome (date parsing).
 ---
 
 ## How to Answer Custom Script Questions
@@ -100,6 +100,58 @@ The same `CodeText` script runs in two completely different JavaScript engines d
 **Why this matters:**
 - The `unwrapProxy(results)` requirement (gotcha #2) exists to strip **Locker Service** proxies on web. On iPad there is no Locker Service, but `JSON.parse(JSON.stringify(results))` is still the correct way to return plain data across the JavaScriptCore bridge — keep it for both platforms.
 - When debugging, look in the **browser console on web** and in **device logs on iPad**. A script that "works on web but not on iPad" usually differs because of the engine/bridge, not the logic — check the runtime before rewriting the validation.
+
+### Browser-Safe Dates (Safari, iPad, Chrome)
+
+**Never call `Date.parse(x)` or `new Date(x)` on a date string from Salesforce directly.** Parse every date through one helper. Chrome's V8 date parser is lenient. Safari's JavaScriptCore parser is strict. It returns `Invalid Date` / `NaN` for forms Salesforce sends:
+
+| Value | Chrome (V8) | Safari / JavaScriptCore |
+|---|---|---|
+| `2026-12-05T10:00:00.000Z` | ✅ | ✅ |
+| `2026-12-05T10:00:00.000+00:00` | ✅ | ✅ |
+| `2026-12-05T10:00:00.000+0000` (offset without a colon, common from Salesforce) | ✅ | ❌ `NaN` |
+| `2026-12-05 10:00:00` (space instead of `T`) | ✅ | ❌ `NaN` |
+| `2026-12-05` (date only) | ✅ UTC midnight | ✅ UTC midnight |
+
+**Why it breaks scripts silently:** `NaN` doesn't throw. It makes every comparison `false`, and code like `if (Number.isNaN(t)) return true;` treats an unreadable date as "in range". So the script takes a different branch on Safari than on Chrome. Typically it skips a cheap "visit is in the past" guard or applies every limit window, which runs extra `db.query` calls. The symptom looks unrelated to dates: a spinner that never clears on Sign / Submit or on a Visit tab such as Files, a validation firing only in Safari, or a limit counted wrongly. A Save that hangs in Safari or Chrome on iPadOS 27 has a second known cause, `async` under Lightning Web Security (see **Save spinner on iPadOS 27**). Read the script for both raw date parsing and `async` before settling on one.
+
+**The iPad uses the same engine.** LSC Mobile runs scripts in JavaScriptCore, the engine Safari uses. Treat any Safari-only date bug as an iPad bug too unless you've confirmed the iPad passes that field in a form JavaScriptCore parses. iPad values come from the offline database, not the web's context data, so they can be in a different form.
+
+**Use this helper for every date string** (inside the IIFE):
+
+```javascript
+// Parse a Salesforce date/datetime the same way in Chrome, Safari and on the iPad.
+// Returns a Date, or null when the value is empty or unreadable — never Invalid Date.
+function parseDateSafe(value) {
+    if (value === null || value === undefined || value === '') return null;
+    if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+    if (typeof value === 'number') return Number.isFinite(value) ? new Date(value) : null;
+    let raw = String(value).trim();
+    if (!raw) return null;
+    // "2026-12-05 10:00:00" → "2026-12-05T10:00:00"
+    raw = raw.replace(/^(\d{4}-\d{2}-\d{2}) (\d)/, '$1T$2');
+    // "+0000" → "+00:00"
+    raw = raw.replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+    // A datetime with no zone is UTC in Salesforce; say so, or engines read it as local time.
+    if (/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)) raw += 'Z';
+    const parsed = new Date(raw);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+// Milliseconds, or null. Use this when comparing.
+function timeOf(value) {
+    const d = parseDateSafe(value);
+    return d ? d.getTime() : null;
+}
+```
+
+**Rules:**
+- **Every date string goes through `parseDateSafe` / `timeOf`.** That includes guards, window checks, sorting and "is this in the past" checks. One raw `Date.parse` left anywhere brings the bug back. Before saying a script is browser safe, search it for `Date.parse(` and `new Date(` with a string argument.
+- **Decide what an unreadable date means, explicitly.** Check for `null` before comparing. Pick the branch that is safe for that rule. For a guard that skips work (for example "visit is in the past, skip the call-limit check"), a missing date should not cause extra queries. For a compliance check, an unreadable date should usually warn, not pass silently. Log it with `env.log(...)` so it can be found.
+- **Compare numbers, not strings or `Date` objects.** Use `timeOf(a) <= timeOf(b)` after the null check. Don't use `a <= b` on ISO strings with mixed offsets.
+- **Date-only values (`ExpirationDate`, `StartDate`) parse as UTC midnight.** Shown or compared in local time, they're the previous day west of UTC. For "is this date today or later", compare `YYYY-MM-DD` strings (`value.slice(0, 10)`) against today's local date built from `getFullYear()` / `getMonth()` / `getDate()`. Don't compare against `new Date()`.
+- **Prefer accessor values when they exist.** If `record.dateValue('Field')` returns a `Date` or a number on a platform, `parseDateSafe` passes it through unchanged. Test it on both web and iPad rather than assuming either form.
+- **Test in Safari as well as Chrome** before calling a date fix done. Use Studio's script **Test** (web and iPad runs), or the browser consoles with `env.log` output.
 
 ---
 
@@ -384,6 +436,8 @@ When helping users write or debug custom scripts, **always warn about these**:
 17. **AccountId not in contextData on mobile.** On web, `contextData.ProviderVisit.AccountId` works. On mobile, `ProviderVisit` doesn't exist in the context. Fall back to `record.stringValue('AccountId')`.
 
 18. **`async` hangs Save and Submit on iPadOS 27.** In Safari and Chrome on iPadOS 27.0.1, Lightning Web Security leaves a sandboxed `async` promise in the custom validation script unsettled, so submit never fires and the spinner stays up. The same script finishes on iPadOS 26.6.1. Remove `async`. Do not stop at a console or HAR capture, or at Visit Engagement versus Log a Visit. This is the browser, not the native iPad app.
+
+19. **Dates must be parsed browser-safe.** `Date.parse` / `new Date(string)` return `NaN` in Safari and on the iPad (JavaScriptCore) for Salesforce's `+0000` offset and space-separated datetimes. Chrome parses both, so the bug only shows outside Chrome. A `NaN` date silently changes which branch runs, which can mean extra queries and a hung Save, or a wrong limit check. Parse every date with `parseDateSafe` and handle `null` explicitly. See "Browser-Safe Dates" above.
 
 ---
 
