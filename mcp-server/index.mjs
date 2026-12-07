@@ -7024,6 +7024,22 @@ var init_api_version = __esm({
   }
 });
 
+// src/salesforce/client-id.ts
+function clientName(env = process.env) {
+  return env.LSC_STUDIO_FIXES === "1" ? "RozForLSC" : "LSCforClaude";
+}
+function callOptionsHeader(env = process.env) {
+  return { "Sforce-Call-Options": `client=${clientName(env)}` };
+}
+function soapCallOptions(env = process.env) {
+  return `<CallOptions><client>${clientName(env)}</client></CallOptions>`;
+}
+var init_client_id = __esm({
+  "src/salesforce/client-id.ts"() {
+    "use strict";
+  }
+});
+
 // src/salesforce/direct.ts
 import { createWriteStream, renameSync, rmSync } from "node:fs";
 import { Readable, Transform } from "node:stream";
@@ -7089,6 +7105,7 @@ async function getOnce(org, pathAndQuery, fetcher, timeoutMs, request) {
           headers: {
             Authorization: `Bearer ${creds.accessToken}`,
             Accept: "application/json",
+            ...callOptionsHeader(),
             ...request?.body !== void 0 ? { "Content-Type": "application/json" } : {}
           },
           signal: AbortSignal.timeout(timeoutMs)
@@ -7199,13 +7216,17 @@ async function directMetadataSoap(org, body, fetcher, timeoutMs = DEFAULT_TIMEOU
   for (let attempt = 0; attempt < 2; attempt++) {
     const version3 = resolveApiVersion(creds.instanceUrl, creds.apiVersion);
     const url = `${creds.instanceUrl.replace(/\/$/, "")}/services/Soap/m/${version3}`;
-    const envelope = `<?xml version="1.0" encoding="UTF-8"?><env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://soap.sforce.com/2006/04/metadata"><env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader></env:Header><env:Body>${body}</env:Body></env:Envelope>`;
+    const envelope = `<?xml version="1.0" encoding="UTF-8"?><env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://soap.sforce.com/2006/04/metadata"><env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader>${soapCallOptions()}</env:Header><env:Body>${body}</env:Body></env:Envelope>`;
     let res;
     try {
       res = await sfLimiter.run(
         () => fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "text/xml; charset=utf-8", SOAPAction: '""' },
+          headers: {
+            "Content-Type": "text/xml; charset=utf-8",
+            SOAPAction: '""',
+            ...callOptionsHeader()
+          },
           body: envelope,
           signal: AbortSignal.timeout(timeoutMs)
         })
@@ -7272,7 +7293,7 @@ async function directDownload(endpoint, dest, org, fetcher, timeoutMs = DEFAULT_
     try {
       const res = await sfLimiter.run(async () => {
         const r = await fetch(url, {
-          headers: { Authorization: `Bearer ${creds.accessToken}` },
+          headers: { Authorization: `Bearer ${creds.accessToken}`, ...callOptionsHeader() },
           signal: AbortSignal.timeout(timeoutMs)
         });
         if (r.status !== 200 || !r.body)
@@ -7370,6 +7391,7 @@ var init_direct = __esm({
   "src/salesforce/direct.ts"() {
     "use strict";
     init_api_version();
+    init_client_id();
     init_limiter();
     MAX_GET_URL_CHARS = 15e3;
     DEFAULT_TIMEOUT_MS = 12e4;
