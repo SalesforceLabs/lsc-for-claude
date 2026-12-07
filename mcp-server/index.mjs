@@ -24422,7 +24422,7 @@ import { execFile } from "node:child_process";
 import { createHash as createHash2 } from "node:crypto";
 import { mkdtempSync as mkdtempSync3, readFileSync as readFileSync8, rmSync as rmSync4, writeFileSync as writeFileSync4, existsSync as existsSync7 } from "node:fs";
 import { tmpdir as tmpdir3 } from "node:os";
-import { join as join9 } from "node:path";
+import { join as join10 } from "node:path";
 import { promisify as promisify2 } from "node:util";
 function todayIn(timeZone, now = /* @__PURE__ */ new Date()) {
   try {
@@ -24596,7 +24596,7 @@ async function addThumbnails(cards, linked, org) {
       const f = first2.get(c.id);
       const version3 = f && versionOf.get(f.doc);
       if (!f || !version3 || !/^068[a-zA-Z0-9]{12,15}$/.test(version3)) return;
-      const file = join9(
+      const file = join10(
         cache4,
         `${createHash2("sha1").update(`${version3}:${c.type}:${f.page}`).digest("hex")}.jpg`
       );
@@ -24654,7 +24654,7 @@ async function addPageThumbnails(cards, linked, org) {
           out.push(null);
           continue;
         }
-        const file = join9(
+        const file = join10(
           cache4,
           `${createHash2("sha1").update(`${version3}:${c.type}:${w.page}`).digest("hex")}.jpg`
         );
@@ -24690,7 +24690,7 @@ function sourceFile(org, version3, type) {
   const held = sources.get(key5);
   if (held) return held;
   const dir = privateTmp("lsc-studio-content-src");
-  const file = join9(
+  const file = join10(
     dir,
     `${createHash2("sha1").update(key5).digest("hex")}.${type === "PDF" ? "pdf" : "zip"}`
   );
@@ -24707,10 +24707,10 @@ function sourceFile(org, version3, type) {
   return fetched;
 }
 async function renderThumbnail(version3, type, page, org) {
-  const dir = mkdtempSync3(join9(tmpdir3(), "lsc-content-"));
+  const dir = mkdtempSync3(join10(tmpdir3(), "lsc-content-"));
   try {
     const src = await sourceFile(org, version3, type);
-    const out = join9(dir, "out.jpg");
+    const out = join10(dir, "out.jpg");
     if (type === "PDF") {
       try {
         await run(
@@ -24725,7 +24725,7 @@ async function renderThumbnail(version3, type, page, org) {
             "-scale-to",
             "640",
             src,
-            join9(dir, "out")
+            join10(dir, "out")
           ],
           { timeout: 6e4 }
         );
@@ -24740,7 +24740,7 @@ async function renderThumbnail(version3, type, page, org) {
       const names5 = stdout.split("\n").map((n2) => n2.trim());
       const entry = names5.find((n2) => /(^|\/)01_thumbnail\.jpg$/.test(n2)) ?? names5.find((n2) => /^([^/]+\/)?thumbnail\.jpg$/.test(n2));
       if (!entry) return void 0;
-      await run("unzip", ["-o", "-j", src, entry, "-d", join9(dir, "x")], { timeout: 3e4 });
+      await run("unzip", ["-o", "-j", src, entry, "-d", join10(dir, "x")], { timeout: 3e4 });
       await run(
         "sips",
         [
@@ -24752,7 +24752,7 @@ async function renderThumbnail(version3, type, page, org) {
           "70",
           "-Z",
           "640",
-          join9(dir, "x", entry.split("/").pop()),
+          join10(dir, "x", entry.split("/").pop()),
           "--out",
           out
         ],
@@ -100499,8 +100499,15 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
 // src/validation/rules-loader.ts
 var import_yaml = __toESM(require_dist2(), 1);
 import { readFileSync as readFileSync7, readdirSync as readdirSync7, existsSync as existsSync6 } from "fs";
-import { join as join8, dirname as dirname5 } from "path";
-import { fileURLToPath as fileURLToPath3 } from "url";
+import { join as join9 } from "path";
+
+// src/knowledge-root.ts
+import { dirname as dirname5, join as join8 } from "node:path";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
+var PROJECT_ROOT = join8(dirname5(fileURLToPath3(import.meta.url)), "..");
+function knowledgePath(...parts) {
+  return join8(PROJECT_ROOT, "knowledge", ...parts);
+}
 
 // src/validation/symptom-match.ts
 var STOP_WORDS = /* @__PURE__ */ new Set([
@@ -100805,9 +100812,7 @@ function possibleCauses(query2, causes, matched, max = MAX_POSSIBLE, minScore = 
 }
 
 // src/validation/rules-loader.ts
-var __filename3 = fileURLToPath3(import.meta.url);
-var __dirname3 = dirname5(__filename3);
-var RULES_DIR = join8(__dirname3, "../../knowledge/validation-rules");
+var RULES_DIR = knowledgePath("validation-rules");
 function loadAllRules() {
   const ruleFiles = [];
   if (!existsSync6(RULES_DIR)) {
@@ -100818,7 +100823,7 @@ function loadAllRules() {
   for (const file of files) {
     if (file.startsWith("_")) continue;
     try {
-      const content = readFileSync7(join8(RULES_DIR, file), "utf-8");
+      const content = readFileSync7(join9(RULES_DIR, file), "utf-8");
       const parsed = (0, import_yaml.parse)(content);
       ruleFiles.push({ ...parsed, file });
     } catch (error2) {
@@ -101376,10 +101381,7 @@ function formatFailedCheck(result2) {
 // src/validation/known-causes.ts
 var import_yaml2 = __toESM(require_dist2(), 1);
 import { readFileSync as readFileSync10, existsSync as existsSync9 } from "fs";
-import { join as join11, dirname as dirname6 } from "path";
-import { fileURLToPath as fileURLToPath4 } from "url";
-var __dirname4 = dirname6(fileURLToPath4(import.meta.url));
-var CAUSES_FILE = join11(__dirname4, "../../knowledge/troubleshooting/known-causes.yaml");
+var CAUSES_FILE = knowledgePath("troubleshooting", "known-causes.yaml");
 var cached2 = null;
 function getKnownCauses() {
   if (cached2) return cached2;
@@ -126120,6 +126122,13 @@ async function omInUse(org) {
   );
   return r.unavailable ? null : r.passed;
 }
+var OM_NO_CHECKS = "No Order Management checks were loaded, so nothing was checked. The known causes file (knowledge/troubleshooting/known-causes.yaml) is missing or couldn't be read.";
+function omOverall(checks) {
+  if (checks.some((c) => c.status === "fail")) return "NEEDS ATTENTION";
+  if (checks.some((c) => c.status === "warn")) return "READY WITH WARNINGS";
+  if (!checks.some((c) => c.status === "pass")) return "NOT CHECKED";
+  return "READY";
+}
 function renderOmReport(org, checks, inUse) {
   let out = `# Order Management Configuration Report
 
@@ -126127,14 +126136,20 @@ function renderOmReport(org, checks, inUse) {
 
 `;
   if (inUse === false)
-    out += "No product is aligned to a territory for quotes (`ProductTerritoryAvailability` with Purpose Quote), so Order Management doesn't look set up here. The checks still ran.\n\n";
+    out += `No product is aligned to a territory for quotes (\`ProductTerritoryAvailability\` with Purpose Quote), so Order Management doesn't look set up here.${checks.length ? " The checks still ran." : ""}
+
+`;
+  if (!checks.length) return `${out}## Overall: NOT CHECKED
+
+${OM_NO_CHECKS}
+`;
   out += "| Check | Result | Detail |\n|---|---|---|\n";
   for (const c of checks)
     out += `| ${c.title} | ${c.status.toUpperCase()} | ${c.detail.replace(/\|/g, "\\|")} |
 `;
   const bad = checks.filter((c) => c.status === "fail" || c.status === "warn");
   out += `
-## Overall: ${checks.some((c) => c.status === "fail") ? "NEEDS ATTENTION" : bad.length ? "READY WITH WARNINGS" : "READY"}
+## Overall: ${omOverall(checks)}
 
 `;
   const fixes = bad.filter((c) => c.fix);
@@ -126359,6 +126374,8 @@ ${cacheInfo}`);
       const omUsed = await omInUse(effectiveOrg);
       if (omUsed) {
         const omChecks = await collectOmChecks(effectiveOrg);
+        if (!omChecks.length)
+          issues.push({ severity: "warning", area: "Order Management", message: OM_NO_CHECKS });
         const bad = omChecks.filter((c) => c.status === "fail" || c.status === "warn");
         const skipped = omChecks.filter((c) => c.status === "skip").length;
         for (const c of bad)
@@ -126369,8 +126386,9 @@ ${cacheInfo}`);
             fix: c.fix
           });
         sections2.push(
-          `## Order Management
-${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.`
+          omChecks.length ? `## Order Management
+${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.` : `## Order Management
+${OM_NO_CHECKS}`
         );
       } else if (omUsed === null) {
         sections2.push("## Order Management\nCouldn't tell whether Order Management is in use.");
@@ -127756,10 +127774,7 @@ function applyMessage(result2, backupPath, resultPath) {
 import * as fs12 from "fs";
 import * as path12 from "path";
 function register17(server2) {
-  const releaseNotesDir = path12.join(
-    path12.dirname(new URL(import.meta.url).pathname),
-    "../../knowledge/release-notes"
-  );
+  const releaseNotesDir = knowledgePath("release-notes");
   server2.tool(
     "get_release_notes",
     "Get LSC release notes for a specific Salesforce release (e.g., 'Spring 26', 'Winter 26'). Lists available releases if no release is specified.",
@@ -137255,7 +137270,7 @@ import {
   statSync as statSync6,
   writeFileSync as writeFileSync10
 } from "node:fs";
-import { dirname as dirname10, join as join22 } from "node:path";
+import { dirname as dirname8, join as join22 } from "node:path";
 
 // src/studio/screens/clm-bridge.ts
 var CLM_BRIDGE_FILE = "Common_3i0p1.js";
@@ -137984,7 +137999,7 @@ function writeDraft(id2, files, replace) {
   }
   for (const f of files) {
     const at2 = join22(dir, f.path);
-    mkdirSync10(dirname10(at2), { recursive: true, mode: 448 });
+    mkdirSync10(dirname8(at2), { recursive: true, mode: 448 });
     writeFileSync10(at2, f.base64 ? Buffer.from(f.content, "base64") : f.content, { mode: 384 });
   }
   const total = listFiles(dir).reduce((n2, f) => n2 + statSync6(join22(dir, f)).size, 0);
@@ -151429,16 +151444,8 @@ async function appSource(name, org) {
 
 // src/studio/apps/starters.ts
 import { readFileSync as readFileSync23, readdirSync as readdirSync20 } from "node:fs";
-import { dirname as dirname13, join as join26 } from "node:path";
-import { fileURLToPath as fileURLToPath5 } from "node:url";
-var STARTERS_DIR = join26(
-  dirname13(fileURLToPath5(import.meta.url)),
-  "..",
-  "..",
-  "..",
-  "knowledge",
-  "app-starters"
-);
+import { join as join26 } from "node:path";
+var STARTERS_DIR = knowledgePath("app-starters");
 var ID_RE3 = /^[a-z0-9-]{1,60}$/;
 function readManifest(dir) {
   const data2 = JSON.parse(readFileSync23(join26(dir, "manifest.json"), "utf8"));

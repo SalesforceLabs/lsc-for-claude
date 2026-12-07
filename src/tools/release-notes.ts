@@ -2,12 +2,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import * as fs from "fs";
 import * as path from "path";
+import { knowledgePath } from "../knowledge-root.js";
 
 export function register(server: McpServer) {
-  const releaseNotesDir = path.join(
-    path.dirname(new URL(import.meta.url).pathname),
-    "../../knowledge/release-notes"
-  );
+  const releaseNotesDir = knowledgePath("release-notes");
 
   server.tool(
     "get_release_notes",
