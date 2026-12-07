@@ -7026,7 +7026,7 @@ var init_api_version = __esm({
 
 // src/salesforce/client-id.ts
 function clientName(env = process.env) {
-  return env.LSC_STUDIO_FIXES === "1" ? "RozForLSC" : "LSCforClaude";
+  return env.LSC_CLIENT === "roz" ? "RozForLSC" : "LSCforClaude";
 }
 function callOptionsHeader(env = process.env) {
   return { "Sforce-Call-Options": `client=${clientName(env)}` };
