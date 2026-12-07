@@ -19,6 +19,7 @@ import { createWriteStream, renameSync, rmSync } from "node:fs";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { resolveApiVersion } from "./api-version.js";
+import { callOptionsHeader, soapCallOptions } from "./client-id.js";
 import { sfLimiter } from "./limiter.js";
 
 export interface DirectCredentials {
@@ -153,6 +154,7 @@ async function getOnce(
           headers: {
             Authorization: `Bearer ${creds!.accessToken}`,
             Accept: "application/json",
+            ...callOptionsHeader(),
             ...(request?.body !== undefined ? { "Content-Type": "application/json" } : {}),
           },
           signal: AbortSignal.timeout(timeoutMs),
@@ -311,13 +313,17 @@ export async function directMetadataSoap(
     const url = `${creds.instanceUrl.replace(/\/$/, "")}/services/Soap/m/${version}`;
     const envelope =
       `<?xml version="1.0" encoding="UTF-8"?><env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://soap.sforce.com/2006/04/metadata">` +
-      `<env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader></env:Header><env:Body>${body}</env:Body></env:Envelope>`;
+      `<env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader>${soapCallOptions()}</env:Header><env:Body>${body}</env:Body></env:Envelope>`;
     let res: Response;
     try {
       res = await sfLimiter.run(() =>
         fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "text/xml; charset=utf-8", SOAPAction: '""' },
+          headers: {
+            "Content-Type": "text/xml; charset=utf-8",
+            SOAPAction: '""',
+            ...callOptionsHeader(),
+          },
           body: envelope,
           signal: AbortSignal.timeout(timeoutMs),
         })
@@ -410,7 +416,7 @@ export async function directDownload(
     try {
       const res = await sfLimiter.run(async () => {
         const r = await fetch(url, {
-          headers: { Authorization: `Bearer ${creds!.accessToken}` },
+          headers: { Authorization: `Bearer ${creds!.accessToken}`, ...callOptionsHeader() },
           signal: AbortSignal.timeout(timeoutMs),
         });
         if (r.status !== 200 || !r.body)

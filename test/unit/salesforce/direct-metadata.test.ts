@@ -126,6 +126,8 @@ describe("directRetrieve", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://acme.my.salesforce.com/services/Soap/m/62.0");
     expect(init.body).toContain("<sessionId>tok-1</sessionId>");
+    expect(init.body).toMatch(/<\/SessionHeader><CallOptions><client>(LSCforClaude|RozForLSC)<\/client><\/CallOptions><\/env:Header>/);
+    expect(init.headers["Sforce-Call-Options"]).toMatch(/^client=/);
     expect(init.body).toContain("<types><members>Visit-Visit Layout</members><name>Layout</name></types><types><members>Visit.My_Next_Visits</members><name>ListView</name></types>");
   });
 
