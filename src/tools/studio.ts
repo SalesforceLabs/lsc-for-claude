@@ -4,6 +4,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { refreshSharedReads, withSharedReads } from "../config/read-cache.js";
 import { z } from "zod";
 import { validateOrgConnection } from "../salesforce/auth.js";
+import { ORG_READ_MAX_BYTES, ORG_READ_PATHS, orgRead, parseReadPath } from "../studio/org-read.js";
 import { getFeature, listFeatures } from "../studio/features.js";
 import { collectFeatureMap, collectItemDetail, collectProfileOptions } from "../studio/collect.js";
 import { findProfileApp, readLiveApp } from "../studio/metadata/live-app.js";
@@ -1703,7 +1704,38 @@ export function register(server: McpServer) {
   registerPerfTools(server);
   registerSyncHealthTools(server);
   registerAppTools(server);
-  if (process.env.LSC_STUDIO_FIXES === "1") registerFixTools(server);
+  if (process.env.LSC_STUDIO_FIXES === "1") {
+    registerFixTools(server);
+    registerOrgReadTool(server);
+  }
+}
+
+/**
+ * Only when the Electron app starts the server: it serves the app's guided
+ * setup runner, not other MCP clients (they have the org tools).
+ */
+function registerOrgReadTool(server: McpServer) {
+  server.tool(
+    "studio_org_read",
+    `LSC Studio (GUI only): one GET from the connected org's REST API at its API version, for a setup step no dedicated tool covers. \`path\` is relative to /services/data/v<version>/ (e.g. "headless/metadata?type=QuoteSettings&fullName=Quote", "setup/org/preferences/InventoryCountEnabled"), or a full /services/data/vNN.N/ path such as a query's nextRecordsUrl; \`params\` are added to the query string, encoded (use them for SOQL: path "query", params { q: "SELECT …" }). It reads only these paths: ${ORG_READ_PATHS.map((p) => p.join("/")).join(", ")}. Never changes the org. Returns JSON { ok: true, version, path, bytes, data } or { ok: false, version, path, error } with Salesforce's own error; answers over ${ORG_READ_MAX_BYTES / 1048576} MB or not JSON are refused.`,
+    {
+      path: z.string().min(1).max(16000),
+      params: z.record(z.string().max(100), z.string().max(16000)).optional(),
+    },
+    async ({ path, params }) => {
+      const parsed = parseReadPath(path, params);
+      if (!parsed.ok) return jsonError(parsed.error);
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(await orgRead(connection.targetOrg, parsed.path));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
 }
 
 const appFileSchema = z.object({
