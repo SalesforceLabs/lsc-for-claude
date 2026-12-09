@@ -24,6 +24,7 @@ import {
   validateOrgConnection,
   setTargetOrg,
   getTargetOrg,
+  orgNamed,
 } from "../salesforce/auth.js";
 import { describeText, fieldHintForError } from "./soql-hints.js";
 
@@ -193,34 +194,29 @@ export function register(server: McpServer) {
       org: z.string().describe("The org alias or username to use as the target for operations"),
     },
     async ({ org }) => {
-      // Validate the org exists. A fresh probe, so the next tool call's connection check reuses this `sf org list`.
+      // Validate the org exists. A fresh probe, so the next tool call's connection check reuses this listing.
       const status = await checkSetupStatus({ fresh: true });
+      // Failures are errors, so a client (the Electron app's per-org servers) never works on in no org.
+      const failed = (text: string) => ({
+        content: [{ type: "text" as const, text }],
+        isError: true,
+      });
 
-      if (!status.cliInstalled || !status.hasAuthenticatedOrgs) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Failed to verify org: ${status.cliInstalled ? "no authenticated orgs found" : "Salesforce CLI is not installed"}`,
-            },
-          ],
-        };
-      }
+      if (!status.cliInstalled)
+        return failed("Failed to verify org: Salesforce CLI is not installed");
+      if (status.orgListError)
+        return failed(
+          `Failed to verify org: couldn't read the sf CLI's logins (${status.orgListError})`
+        );
+      if (!status.hasAuthenticatedOrgs)
+        return failed("Failed to verify org: no authenticated orgs found");
 
       const allOrgs = status.orgs;
 
-      const matchedOrg = allOrgs.find((o) => o.alias === org || o.username === org);
+      const matchedOrg = allOrgs.find((o) => orgNamed(o, org));
 
-      if (!matchedOrg) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Org '${org}' not found.\n\nAvailable orgs:\n${formatOrgList(allOrgs)}`,
-            },
-          ],
-        };
-      }
+      if (!matchedOrg)
+        return failed(`Org '${org}' not found.\n\nAvailable orgs:\n${formatOrgList(allOrgs)}`);
 
       setTargetOrg(org);
       primeSetupStatus(allOrgs);
