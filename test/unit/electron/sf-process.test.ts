@@ -22,13 +22,15 @@ let savedPath: string | undefined;
 const OUTER = `#!/bin/bash
 "$(dirname "$0")/sf-inner" "$@"
 `;
+// Its pid is written once it is ready, so a test that waits for the pid never stops it too early.
 const INNER = `#!/bin/bash
+[ "$1" = stubborn ] && trap '' TERM
 echo $$ >> "$SF_FAKE_PIDS"
 case "$1" in
   echo) echo "out:$2"; exit 0 ;;
   fail) echo "bad" >&2; exit 3 ;;
   sleep) exec sleep 30 ;;
-  stubborn) trap '' TERM; while true; do sleep 0.1; done ;;
+  stubborn) while true; do sleep 0.1; done ;;
 esac
 `;
 
@@ -58,7 +60,9 @@ function pids(): number[] {
 /** The pid the next fake sf writes, once it has started. */
 async function nextPid(before: number): Promise<number> {
   await until(() => pids().length > before, 3000);
-  return pids()[before];
+  const pid = pids()[before];
+  if (pid === undefined) throw new Error("The fake sf never started.");
+  return pid;
 }
 
 beforeAll(() => {
@@ -86,10 +90,12 @@ afterAll(() => {
 describe.skipIf(!posix)("sf process tree", () => {
   it("the fake sf leaks like the real one when only the launcher is killed", async () => {
     const before = pids().length;
-    await new Promise<void>((resolve) =>
-      execFile("sf", ["sleep"], { timeout: 300 }, () => resolve())
-    );
+    const child = execFile("sf", ["sleep"], () => {});
+    const closed = new Promise<void>((resolve) => child.on("exit", () => resolve()));
     const inner = await nextPid(before);
+    child.kill();
+    await closed;
+    await new Promise((r) => setTimeout(r, 300));
     expect(alive(inner)).toBe(true);
     process.kill(inner, "SIGKILL");
   });
@@ -113,7 +119,7 @@ describe.skipIf(!posix)("sf process tree", () => {
   it("stops every process of a command that runs past its time", async () => {
     const before = pids().length;
     const error = await new Promise<(Error & { killed?: boolean }) | null>((resolve) =>
-      execSf(["sleep"], { timeout: 300 }, (e) => resolve(e))
+      execSf(["sleep"], { timeout: 1500 }, (e) => resolve(e))
     );
     expect(error?.killed).toBe(true);
     const inner = await nextPid(before);
@@ -122,14 +128,14 @@ describe.skipIf(!posix)("sf process tree", () => {
 
   it("kills a process that ignores SIGTERM after a short grace", async () => {
     const before = pids().length;
-    const done = new Promise<void>((resolve) =>
-      execSf(["stubborn"], { timeout: 200 }, () => resolve())
-    );
+    const child = spawnSf(["stubborn"], ["ignore", "pipe", "ignore"]);
+    const closed = new Promise<void>((resolve) => child.on("close", () => resolve()));
     const inner = await nextPid(before);
+    stopSf(child);
     await new Promise((r) => setTimeout(r, 900));
     expect(alive(inner)).toBe(true);
     expect(await until(() => !alive(inner), 4000)).toBe(true);
-    await done;
+    await closed;
   });
 
   it("stopSf stops a spawned command and remembers it", async () => {
@@ -153,6 +159,7 @@ describe.skipIf(!posix)("sf process tree", () => {
     const closed = new Promise<void>((resolve) => child.on("close", () => resolve()));
     await until(() => pids().length >= before + 2, 3000);
     const started = pids().slice(before);
+    expect(started).toHaveLength(2);
     stopAllSf();
     await closed;
     for (const pid of started) expect(await until(() => !alive(pid), 3000)).toBe(true);

@@ -126,7 +126,10 @@ export function execSf(args: string[], options: { timeout: number }, callback: S
   });
 }
 
-/** `spawn("sf", args, { stdio })` as its own process group, for `stopSf`. Throws once Roz is quitting. */
+/**
+ * `spawn("sf", args, { stdio })` as its own process group, for `stopSf`. Throws once Roz is
+ * quitting. Pipe at least one stream: `stopSf` kills what's left only while its output is open.
+ */
 export function spawnSf(args: string[], stdio: StdioOptions): ChildProcess {
   if (quitting) throw new Error("Roz is quitting.");
   return start(args, stdio);
