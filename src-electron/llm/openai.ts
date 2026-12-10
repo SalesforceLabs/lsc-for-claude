@@ -147,7 +147,11 @@ export class OpenAIStreamAssembler {
       this.onChunk?.({ type: "error", error: message });
       throw new Error(message);
     }
-    this.usage = openAIUsage(event.usage) ?? this.usage;
+    const reported = openAIUsage(event.usage);
+    if (reported) {
+      this.usage = reported;
+      this.onChunk?.({ type: "usage", usage: reported });
+    }
     const delta = event.choices?.[0]?.delta;
     if (!delta) return;
     if (delta.content) {

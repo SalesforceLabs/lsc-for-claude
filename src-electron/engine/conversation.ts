@@ -34,6 +34,13 @@ export interface ConversationCallbacks {
   onUsage?: (round: RoundUsage) => void;
 }
 
+/**
+ * How a model request ended: `done` when the reply finished (even if the user pressed Stop meanwhile),
+ * `stopped` when it ended before finishing after the user pressed Stop, `failed` when it broke or was
+ * refused. Only `done` counts are the whole request; the others are what the stream had reported by then.
+ */
+export type RequestEnd = "done" | "stopped" | "failed";
+
 /** One model request of a run. */
 export interface RoundUsage {
   /** 0 for the first request of the user's message. */
@@ -41,10 +48,12 @@ export interface RoundUsage {
   model?: string;
   /** Undefined when the endpoint reported no usage. */
   usage?: Usage;
-  /** From sending the request to the end of the reply. */
+  /** From sending the request to the end of the reply, or to when it stopped or failed. */
   ms: number;
   /** From sending the request to the first streamed text or tool call, when there was one. */
   firstChunkMs?: number;
+  /** Undefined is `done`. */
+  ended?: RequestEnd;
 }
 
 /**
@@ -158,7 +167,10 @@ export class ConversationEngine {
     return this.systemPrompt;
   }
 
-  /** One model request, timed and reported through `onUsage`. */
+  /**
+   * One model request, timed and reported through `onUsage` however it ends: a stopped or failed one
+   * with the usage its stream reported before it ended, since those still count with the endpoint.
+   */
   private async request(
     round: number,
     messages: Message[],
@@ -170,31 +182,37 @@ export class ConversationEngine {
   ): Promise<Message> {
     const started = Date.now();
     let firstChunkMs: number | undefined;
-    const response = await this.llm.chat(
-      this.systemPrompt,
-      messages,
-      tools,
-      { model: this.model, cache: chatCacheEnabled(), ...(toolChoice ? { toolChoice } : {}) },
-      (chunk) => {
-        if (firstChunkMs === undefined && (chunk.type === "text_delta" || chunk.type === "tool_use_start")) {
-          firstChunkMs = Date.now() - started;
-        }
-        onChunk(chunk);
-      }
-    );
-    if (!abort.aborted) {
+    let reported: Usage | undefined;
+    const report = (usage: Usage | undefined, ended: RequestEnd) => {
       try {
-        callbacks.onUsage?.({
-          round,
-          model: this.model,
-          usage: response.usage,
-          ms: Date.now() - started,
-          firstChunkMs,
-        });
+        callbacks.onUsage?.({ round, model: this.model, usage, ms: Date.now() - started, firstChunkMs, ended });
       } catch {
         // Recording usage never stops a run
       }
+    };
+    let response: Message;
+    try {
+      response = await this.llm.chat(
+        this.systemPrompt,
+        messages,
+        tools,
+        { model: this.model, cache: chatCacheEnabled(), ...(toolChoice ? { toolChoice } : {}) },
+        (chunk) => {
+          if (chunk.type === "usage") {
+            reported = chunk.usage;
+            return;
+          }
+          if (firstChunkMs === undefined && (chunk.type === "text_delta" || chunk.type === "tool_use_start")) {
+            firstChunkMs = Date.now() - started;
+          }
+          onChunk(chunk);
+        }
+      );
+    } catch (error) {
+      report(reported, abort.aborted ? "stopped" : "failed");
+      throw error;
     }
+    report(response.usage ?? reported, "done");
     // The history keeps only what the model reads.
     const { usage: _usage, ...message } = response;
     return message;

@@ -9,6 +9,7 @@ import {
   normalizeAnthropicUrl,
 } from "../../../src-electron/llm/anthropic.js";
 import type { HttpOptions } from "../../../src-electron/llm/http.js";
+import type { StreamChunk } from "../../../src-electron/llm/provider.js";
 import { TokenSource } from "../../../src-electron/llm/token-source.js";
 
 interface Call {
@@ -178,6 +179,30 @@ describe("usage", () => {
     ]);
     const message = await new AnthropicProvider(options({ fetch })).chat("s", [{ role: "user", content: "hi" }], []);
     expect(message.usage).toBeUndefined();
+  });
+
+  it("reports usage as chunks while streaming, so a reply that breaks off still says what it used", async () => {
+    const { fetch } = stubFetch([
+      {
+        status: 200,
+        text: sse([
+          { type: "message_start", message: { usage: { input_tokens: 12, output_tokens: 1, cache_read_input_tokens: 300 } } },
+          { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } },
+          { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Part" } },
+          { type: "message_delta", delta: {}, usage: { output_tokens: 9 } },
+          { type: "message_delta", delta: {}, usage: {} },
+          { type: "error", error: { type: "overloaded_error", message: "Overloaded" } },
+        ]),
+      },
+    ]);
+    const chunks: StreamChunk[] = [];
+    await expect(
+      new AnthropicProvider(options({ fetch })).chat("s", [{ role: "user", content: "hi" }], [], {}, (c) => chunks.push(c))
+    ).rejects.toThrow("Overloaded");
+    expect(chunks.filter((c) => c.type === "usage").map((c) => c.usage)).toEqual([
+      { inputTokens: 12, outputTokens: 1, cacheReadTokens: 300, cacheWriteTokens: 0 },
+      { inputTokens: 12, outputTokens: 9, cacheReadTokens: 300, cacheWriteTokens: 0 },
+    ]);
   });
 
   it("keeps the larger count when a gateway repeats counts as 0", () => {

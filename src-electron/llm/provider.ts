@@ -44,12 +44,18 @@ export interface ToolDefinition {
 }
 
 export interface StreamChunk {
-  type: "text_delta" | "tool_use_start" | "tool_use_delta" | "tool_use_end" | "message_stop" | "error";
+  type: "text_delta" | "tool_use_start" | "tool_use_delta" | "tool_use_end" | "message_stop" | "error" | "usage";
   text?: string;
   id?: string;
   name?: string;
   input_json?: string;
   error?: string;
+  /**
+   * With `usage`: the tokens the stream has reported so far (each count is cumulative). A request
+   * that is stopped or breaks before it finishes never returns its `Message`, so this is how a caller
+   * still learns what it used.
+   */
+  usage?: Usage;
 }
 
 export interface LLMProviderConfig {

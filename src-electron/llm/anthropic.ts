@@ -196,7 +196,9 @@ async function processAnthropicStream(
       const reported = ((event.message as Record<string, unknown> | undefined)?.usage ??
         event.usage) as Record<string, unknown> | undefined;
       if (process.env.LSC_LLM_DEBUG) console.log(`[anthropic] ${eventType} usage`, JSON.stringify(reported));
-      usage = mergeAnthropicUsage(usage, reported);
+      const merged = mergeAnthropicUsage(usage, reported);
+      if (merged && merged !== usage) onChunk?.({ type: "usage", usage: merged });
+      usage = merged;
     }
 
     if (eventType === "content_block_start") {
