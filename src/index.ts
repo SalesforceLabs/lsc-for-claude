@@ -11,6 +11,7 @@ import {
   getTroubleshootingList,
 } from "./knowledge-loader.js";
 import { SERVER_INSTRUCTIONS } from "./server-instructions.js";
+import { stopSfWhenExiting } from "./salesforce/sf-process.js";
 
 // Import tool modules
 import { register as registerKnowledge } from "./tools/knowledge.js";
@@ -84,6 +85,9 @@ registerPerfSimulate(server);
 // ============================================================================
 
 async function main() {
+  // Told to end (Roz quitting, a restart, Ctrl-C): stop the sf commands still running first.
+  stopSfWhenExiting();
+
   // Log available documentation on startup
   const modules = getModuleList();
   const helpDocs = getHelpDocList();

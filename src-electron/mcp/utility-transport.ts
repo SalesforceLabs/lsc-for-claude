@@ -14,6 +14,11 @@ export type ForkServer = (script: string, options: { cwd: string; env: Record<st
 /** Must match `READY_MESSAGE` in src/parent-port-transport.ts. */
 const READY_TYPE = "lsc-mcp-ready";
 const READY_TIMEOUT_MS = 60_000;
+/**
+ * How long closing waits for the server to exit. Told to stop, it stops its running sf commands
+ * first and kills any still there after two seconds (src/salesforce/sf-process.ts).
+ */
+const EXIT_WAIT_MS = 3_000;
 
 const isReady = (m: unknown) => typeof m === "object" && m !== null && (m as { type?: unknown }).type === READY_TYPE;
 
@@ -27,6 +32,7 @@ export class UtilityProcessTransport implements Transport {
   onerror?: (error: Error) => void;
   onmessage?: (message: JSONRPCMessage) => void;
   private child?: ServerProcess;
+  private exited?: Promise<void>;
   private closed = false;
 
   constructor(
@@ -38,6 +44,7 @@ export class UtilityProcessTransport implements Transport {
   async start(): Promise<void> {
     const child = await this.fork(this.script, { ...this.options, serviceName: "LSC MCP server" });
     this.child = child;
+    this.exited = new Promise((resolve) => child.on("exit", () => resolve()));
     return new Promise((resolve, reject) => {
       let ready = false;
       const timer = setTimeout(() => {
@@ -68,11 +75,13 @@ export class UtilityProcessTransport implements Transport {
     this.child.postMessage(message);
   }
 
+  /** Stops the server and waits (a few seconds at most) for it to exit. */
   async close(): Promise<void> {
     const child = this.child;
     this.child = undefined;
     child?.kill();
     this.finish();
+    if (child && this.exited) await waitAtMost(this.exited, EXIT_WAIT_MS);
   }
 
   private finish(): void {
@@ -80,4 +89,9 @@ export class UtilityProcessTransport implements Transport {
     this.closed = true;
     this.onclose?.();
   }
+}
+
+function waitAtMost(done: Promise<void>, ms: number): Promise<void> {
+  let timer: NodeJS.Timeout | undefined;
+  return Promise.race([done, new Promise<void>((resolve) => (timer = setTimeout(resolve, ms)))]).finally(() => clearTimeout(timer));
 }

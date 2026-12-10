@@ -470,6 +470,12 @@ function watchMcpServer(): void {
   }
 }
 
+/** For quitting: stops every org's MCP server and waits for them to exit; null when none is running. */
+export function stopMcpServers(): Promise<void> | null {
+  if (!mcpPool?.running().length) return null;
+  return mcpPool.stopAll();
+}
+
 export function registerIpcHandlers(mainWindow: BrowserWindow): void {
   chatWindow = mainWindow;
   if (process.env.LSC_RENDERER_URL) watchMcpServer();

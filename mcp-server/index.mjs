@@ -6809,6 +6809,101 @@ var require_dist = __commonJS({
   }
 });
 
+// src/salesforce/sf-process.ts
+import { spawn } from "child_process";
+function spawnSf(args, options2) {
+  const child = spawn("sf", args, {
+    stdio: "pipe",
+    detached: GROUPS,
+    ...options2.cwd ? { cwd: options2.cwd } : {},
+    ...options2.env ? { env: options2.env } : {}
+  });
+  running.add(child);
+  const timer = setTimeout(() => {
+    pastTimeout.add(child);
+    stopSf(child);
+  }, options2.timeout);
+  timer.unref?.();
+  const settle2 = () => {
+    clearTimeout(timer);
+    running.delete(child);
+    if (running.size === 0) for (const done of [...idle]) done();
+  };
+  child.once("close", settle2);
+  child.once("error", () => {
+    if (child.pid === void 0) settle2();
+  });
+  return child;
+}
+function ranPastTimeout(child) {
+  return pastTimeout.has(child);
+}
+function stopSf(child) {
+  if (!running.has(child)) return;
+  if (!GROUPS || child.pid === void 0) {
+    child.kill();
+    return;
+  }
+  const pid = child.pid;
+  signalGroup(pid, "SIGTERM");
+  setTimeout(() => {
+    if (running.has(child)) signalGroup(pid, "SIGKILL");
+  }, GRACE_MS).unref?.();
+}
+function stopAllSf() {
+  for (const child of [...running]) stopSf(child);
+}
+function killAllSf() {
+  for (const child of [...running]) {
+    if (GROUPS && child.pid !== void 0) signalGroup(child.pid, "SIGKILL");
+    else child.kill("SIGKILL");
+  }
+}
+function signalGroup(pid, signal) {
+  try {
+    process.kill(-pid, signal);
+  } catch {
+  }
+}
+function whenIdle(ms2) {
+  if (running.size === 0) return Promise.resolve();
+  return new Promise((resolve4) => {
+    const done = () => {
+      clearTimeout(timer);
+      idle.delete(done);
+      resolve4();
+    };
+    const timer = setTimeout(done, ms2);
+    idle.add(done);
+  });
+}
+function stopSfWhenExiting(proc = process) {
+  if (watched.has(proc)) return;
+  watched.add(proc);
+  proc.once("exit", () => stopAllSf());
+  for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"]) {
+    proc.once(signal, () => {
+      stopAllSf();
+      void whenIdle(GRACE_MS).then(() => {
+        killAllSf();
+        proc.kill(proc.pid, signal);
+      });
+    });
+  }
+}
+var GROUPS, GRACE_MS, running, pastTimeout, idle, watched;
+var init_sf_process = __esm({
+  "src/salesforce/sf-process.ts"() {
+    "use strict";
+    GROUPS = process.platform !== "win32";
+    GRACE_MS = 2e3;
+    running = /* @__PURE__ */ new Set();
+    pastTimeout = /* @__PURE__ */ new WeakSet();
+    idle = /* @__PURE__ */ new Set();
+    watched = /* @__PURE__ */ new WeakSet();
+  }
+});
+
 // src/cache.ts
 function compositeKey(org, key5) {
   return `${org}:${key5}`;
@@ -13136,7 +13231,7 @@ var init_token_org = __esm({
 });
 
 // src/salesforce/cli.ts
-import { exec, spawn } from "child_process";
+import { exec, spawn as spawn2 } from "child_process";
 import { promisify } from "util";
 import * as fs5 from "fs";
 import * as path4 from "path";
@@ -13165,7 +13260,7 @@ async function installSfCli() {
     return new Promise((resolve4) => {
       const isWindows = process.platform === "win32";
       const npmCmd = isWindows ? "npm.cmd" : "npm";
-      const child = spawn(npmCmd, ["install", "-g", "@salesforce/cli"], {
+      const child = spawn2(npmCmd, ["install", "-g", "@salesforce/cli"], {
         stdio: "pipe"
       });
       let stdout = "";
@@ -13263,13 +13358,11 @@ function spawnSfJson(command, args, options2) {
       fullArgs.push("--target-org", options2.targetOrg);
     }
     const timeout = options2.timeout || 12e4;
-    const child = spawn("sf", fullArgs, {
-      stdio: "pipe",
+    const child = spawnSf(fullArgs, {
       timeout,
       ...options2.cwd ? { cwd: options2.cwd } : {},
       ...options2.env ? { env: { ...process.env, ...options2.env } } : {}
     });
-    const started = Date.now();
     let stdout = "";
     let stderr = "";
     child.stdout?.on("data", (data2) => {
@@ -13278,8 +13371,8 @@ function spawnSfJson(command, args, options2) {
     child.stderr?.on("data", (data2) => {
       stderr += data2.toString();
     });
-    child.on("close", (code, signal) => {
-      if (code === null && signal && Date.now() - started >= timeout - 50) {
+    child.on("close", (code) => {
+      if (code !== 0 && ranPastTimeout(child)) {
         resolve4({
           success: false,
           timedOut: true,
@@ -13825,18 +13918,16 @@ async function downloadToFile(endpoint, dest, targetOrg, timeoutMs) {
   if (isTokenOrg(targetOrg)) return { success: false, error: TOKEN_ORG_NO_CLI };
   return sfLimiter.run(
     () => new Promise((resolve4) => {
-      const child = spawn(
-        "sf",
+      const child = spawnSf(
         ["api", "request", "rest", endpoint, "--stream-to-file", dest, "--target-org", targetOrg],
-        { stdio: "pipe", timeout: timeoutMs }
+        { timeout: timeoutMs }
       );
-      const started = Date.now();
       let stderr = "";
       child.stderr?.on("data", (d) => stderr += d.toString());
       child.on("error", (e) => resolve4({ success: false, error: e.message }));
-      child.on("close", (code, signal) => {
+      child.on("close", (code) => {
         if (code === 0) return resolve4({ success: true });
-        if (signal && Date.now() - started >= timeoutMs - 50)
+        if (ranPastTimeout(child))
           return resolve4({ success: false, timedOut: true, error: timeoutMessage(timeoutMs) });
         resolve4({ success: false, error: stderr.trim() || `Download failed (exit ${code})` });
       });
@@ -13854,11 +13945,7 @@ function spawnApiRequest(endpoint, method, body, targetOrg) {
     }
     args.push("--target-org", targetOrg);
     const timeout = 12e4;
-    const child = spawn("sf", args, {
-      stdio: "pipe",
-      timeout
-    });
-    const started = Date.now();
+    const child = spawnSf(args, { timeout });
     let stdout = "";
     let stderr = "";
     child.stdout?.on("data", (data2) => {
@@ -13867,8 +13954,8 @@ function spawnApiRequest(endpoint, method, body, targetOrg) {
     child.stderr?.on("data", (data2) => {
       stderr += data2.toString();
     });
-    child.on("close", (code, signal) => {
-      if (code === null && signal && Date.now() - started >= timeout - 50) {
+    child.on("close", (code) => {
+      if (code !== 0 && ranPastTimeout(child)) {
         resolve4({
           success: false,
           timedOut: true,
@@ -14097,6 +14184,7 @@ var init_cli = __esm({
     "use strict";
     init_cache();
     init_limiter();
+    init_sf_process();
     init_private_tmp();
     init_direct();
     init_direct_metadata();
@@ -31020,8 +31108,8 @@ function loadPublishedIpad(profile, org, userId, mobileLogins = [], language) {
     language ?? "",
     mobileLogins.map((l) => `${l.userId ?? l.username}`).sort().join(",")
   ].join("\0");
-  const running = inflight.get(key5);
-  if (running) return running;
+  const running2 = inflight.get(key5);
+  if (running2) return running2;
   const track = new LoadTracker(profile);
   const load = loadWithProgress(profile, org, userId, track, mobileLogins, language).finally(() => {
     track.finish();
@@ -55466,29 +55554,29 @@ var require_async2 = __commonJS({
         let done = false;
         let canceled = false;
         let awaiting = false;
-        let running = 0;
+        let running2 = 0;
         let idx = 0;
         function replenish() {
-          if (running >= limit || awaiting || done) return;
+          if (running2 >= limit || awaiting || done) return;
           awaiting = true;
           generator.next().then(({ value: value4, done: iterDone }) => {
             if (canceled || done) return;
             awaiting = false;
             if (iterDone) {
               done = true;
-              if (running <= 0) {
+              if (running2 <= 0) {
                 callback(null);
               }
               return;
             }
-            running++;
+            running2++;
             iteratee(value4, idx, iterateeCallback);
             idx++;
             replenish();
           }).catch(handleError);
         }
         function iterateeCallback(err, result2) {
-          running -= 1;
+          running2 -= 1;
           if (canceled) return;
           if (err) return handleError(err);
           if (err === false) {
@@ -55496,7 +55584,7 @@ var require_async2 = __commonJS({
             canceled = true;
             return;
           }
-          if (result2 === breakLoop || done && running <= 0) {
+          if (result2 === breakLoop || done && running2 <= 0) {
             done = true;
             return callback(null);
           }
@@ -55528,18 +55616,18 @@ var require_async2 = __commonJS({
           var nextElem = createIterator(obj12);
           var done = false;
           var canceled = false;
-          var running = 0;
+          var running2 = 0;
           var looping = false;
           function iterateeCallback(err, value4) {
             if (canceled) return;
-            running -= 1;
+            running2 -= 1;
             if (err) {
               done = true;
               callback(err);
             } else if (err === false) {
               done = true;
               canceled = true;
-            } else if (value4 === breakLoop || done && running <= 0) {
+            } else if (value4 === breakLoop || done && running2 <= 0) {
               done = true;
               return callback(null);
             } else if (!looping) {
@@ -55548,16 +55636,16 @@ var require_async2 = __commonJS({
           }
           function replenish() {
             looping = true;
-            while (running < limit && !done) {
+            while (running2 < limit && !done) {
               var elem = nextElem();
               if (elem === null) {
                 done = true;
-                if (running <= 0) {
+                if (running2 <= 0) {
                   callback(null);
                 }
                 return;
               }
-              running += 1;
+              running2 += 1;
               iteratee(elem.value, elem.key, onlyOnce(iterateeCallback));
             }
             looping = false;
@@ -94410,6 +94498,9 @@ After changing mobile configuration (DB Schema, actions, tabs, mobile settings),
 
 Ask before writing to a production org. For implementation guidance, search the knowledge base (search_lsc_knowledge, get_lsc_module_docs, explain_lsc_concept) and cite the source rather than answering from memory.`;
 
+// src/index.ts
+init_sf_process();
+
 // src/knowledge-outline.ts
 function markdownHeadings(text12) {
   const found = [];
@@ -104117,8 +104208,8 @@ async function loadAppsViaTooling(org) {
   }
 }
 function appOverridesViaTooling(org) {
-  const running = appLoads.get(org);
-  if (running) return running;
+  const running2 = appLoads.get(org);
+  if (running2) return running2;
   const load = loadAppsViaTooling(org).finally(() => appLoads.delete(org));
   appLoads.set(org, load);
   return load;
@@ -113531,26 +113622,26 @@ var readiness = {
               detail: "No Visit Action Validation scripts \u2014 optional."
             };
           const problems = [];
-          const [running, ...ignored] = rows5;
+          const [running2, ...ignored] = rows5;
           if (ignored.length)
             problems.push(
-              `${ignored.map((r) => r.Name).join(", ")} will not run \u2014 only "${running.Name}" does`
+              `${ignored.map((r) => r.Name).join(", ")} will not run \u2014 only "${running2.Name}" does`
             );
-          if (running.ObjectName !== "ProviderVisit")
+          if (running2.ObjectName !== "ProviderVisit")
             problems.push(
-              `"${running.Name}" has Object Name ${running.ObjectName ?? "blank"}, not ProviderVisit`
+              `"${running2.Name}" has Object Name ${running2.ObjectName ?? "blank"}, not ProviderVisit`
             );
-          if (running.OperationEventType !== "OnUpdate")
+          if (running2.OperationEventType !== "OnUpdate")
             problems.push(
-              `"${running.Name}" has Operation Event Type ${running.OperationEventType ?? "blank"}, not OnUpdate`
+              `"${running2.Name}" has Operation Event Type ${running2.OperationEventType ?? "blank"}, not OnUpdate`
             );
-          for (const f of scriptCodeFindings(String(running.CodeText ?? "")).filter(
+          for (const f of scriptCodeFindings(String(running2.CodeText ?? "")).filter(
             (f2) => f2.severity === "warning"
           ))
-            problems.push(`"${running.Name}": ${f.title}`);
+            problems.push(`"${running2.Name}": ${f.title}`);
           return problems.length ? { pass: false, detail: problems.join("; ") + ".", examples: problems } : {
             pass: true,
-            detail: `"${running.Name}" is the running script and is set up correctly.`
+            detail: `"${running2.Name}" is the running script and is set up correctly.`
           };
         }
       ),
@@ -129576,7 +129667,7 @@ async function loadConsent(org, accountId, now = /* @__PURE__ */ new Date()) {
 // src/studio/metadata-cache.ts
 init_helpers();
 init_helpers2();
-import { execFile as execFile4, spawn as spawn2 } from "child_process";
+import { execFile as execFile4, spawn as spawn3 } from "child_process";
 import * as fs14 from "fs";
 import * as path14 from "path";
 import { promisify as promisify5 } from "util";
@@ -131339,7 +131430,7 @@ async function cacheFile(recordId, file, org) {
 }
 function readEntry(zipPath, file, limit) {
   return new Promise((resolve4, reject) => {
-    const child = spawn2("unzip", ["-p", zipPath, file]);
+    const child = spawn3("unzip", ["-p", zipPath, file]);
     const chunks8 = [];
     let size = 0;
     let done = false;
@@ -146595,10 +146686,10 @@ var SmartQueue = class {
   }
   recompute() {
     if (this.ops.length === 0) return;
-    const running = this.ops.filter((o) => o.started).reduce((sum, o) => sum + o.complexity, 0);
+    const running2 = this.ops.filter((o) => o.started).reduce((sum, o) => sum + o.complexity, 0);
     const next = this.nextReady === "oldestUnfinished" ? this.ops[0] : this.ops.find((o) => !o.started);
     if (!next) return;
-    this.desired = running + next.complexity <= this.maxComplexity ? Math.min(this.desired + 1, this.maxConcurrent) : Math.max(this.desired - 1, 1);
+    this.desired = running2 + next.complexity <= this.maxComplexity ? Math.min(this.desired + 1, this.maxConcurrent) : Math.max(this.desired - 1, 1);
   }
 };
 var MIN_BATCH = 25;
@@ -155955,6 +156046,7 @@ register24(server);
 register25(server);
 register23(server);
 async function main() {
+  stopSfWhenExiting();
   const modules = getModuleList();
   const helpDocs = getHelpDocList();
   const guides = getGuideList();

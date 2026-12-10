@@ -1,7 +1,8 @@
 import { app, BrowserWindow, protocol, net, session } from "electron";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import { registerIpcHandlers } from "./ipc/handlers.js";
+import { registerIpcHandlers, stopMcpServers } from "./ipc/handlers.js";
+import { holdQuitFor } from "./quit-guard.js";
 import { STUDIO_BROWSER_PARTITION } from "./studio-browser.js";
 import { DOC_HELP_PARTITION, isDocsUrl } from "./help-article.js";
 import { applyAppIcon } from "./app-icon.js";
@@ -236,6 +237,10 @@ app.whenReady().then(() => {
   applyAppIcon(settings.appIcon, mainWindow);
   startUpdater(() => mainWindow);
 });
+
+// Electron's own quit ends the MCP servers without running any of their code, so they couldn't stop
+// the sf commands they started. Stop them first, and quit once they've exited (a few seconds at most).
+app.on("will-quit", holdQuitFor(stopMcpServers, () => app.quit()));
 
 app.on("window-all-closed", () => {
   app.quit();
