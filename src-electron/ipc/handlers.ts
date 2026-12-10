@@ -1,5 +1,4 @@
 import { app, ipcMain, BrowserWindow, dialog, shell, net } from "electron";
-import { execFile } from "child_process";
 import { watch } from "fs";
 import { copyFile, readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "url";
@@ -70,6 +69,7 @@ import {
 } from "../llm/connection.js";
 import { chatModels, cleanConnection, createProvider, testConnection } from "../llm/create.js";
 import { loadSettings, migrateSettings, saveSettings, Settings } from "../settings.js";
+import { execSf } from "../sf-process.js";
 import { applyAppIcon } from "../app-icon.js";
 import { sourceControlFor, withSourceControl } from "../source-control.js";
 import { loadCompare, saveCompare } from "../compare-store.js";
@@ -1421,7 +1421,7 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
       ...(path ? ["--path", path] : []),
     ];
     return new Promise((resolve) => {
-      execFile("sf", args, { timeout: 30000 }, (error, stdout) => {
+      execSf(args, { timeout: 30000 }, (error, stdout) => {
         try {
           const url = JSON.parse(stdout)?.result?.url;
           if (typeof url === "string" && url.startsWith("https://")) {

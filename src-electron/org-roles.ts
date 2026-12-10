@@ -1,7 +1,7 @@
-import { execFile } from "child_process";
 import fs from "fs";
 import path from "path";
 import type { OrgKind } from "./orgs.js";
+import { execSf } from "./sf-process.js";
 
 /**
  * Which sf CLI connections are LSC admins. Only an admin's connection makes sense as the app's
@@ -177,7 +177,7 @@ export class OrgRoles {
 
 function sfQuery(username: string, query: string): Promise<string> {
   return new Promise((resolve) => {
-    execFile("sf", ["data", "query", "--target-org", username, "--query", query, "--json"], { timeout: 30_000 }, (_error, stdout) =>
+    execSf(["data", "query", "--target-org", username, "--query", query, "--json"], { timeout: 30_000 }, (_error, stdout) =>
       resolve(stdout ?? "")
     );
   });

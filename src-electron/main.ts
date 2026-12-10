@@ -14,6 +14,7 @@ import { CLM_HOST, clmResponse } from "./clm-files.js";
 import { answerOnlyFromApp } from "./ipc-guard.js";
 import { fixPathForPackagedApp } from "./shell-path.js";
 import { startUpdater } from "./updater.js";
+import { stopAllSf } from "./sf-process.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -240,6 +241,10 @@ app.whenReady().then(() => {
 app.on("window-all-closed", () => {
   app.quit();
 });
+
+// An sf command still running (a full org listing takes minutes with many logins) would otherwise
+// outlive Roz.
+app.on("will-quit", () => stopAllSf());
 
 app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) {
