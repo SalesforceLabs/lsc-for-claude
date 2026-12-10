@@ -35,8 +35,8 @@ export interface ConversationCallbacks {
 }
 
 /**
- * How a model request ended: `done` when the reply finished (even if the user pressed Stop meanwhile),
- * `stopped` when it ended before finishing after the user pressed Stop, `failed` when it broke or was
+ * How a model request ended: `done` when the reply finished (even if the user pressed Stop as it did),
+ * `stopped` when Stop cancelled it or it ended early after the user pressed Stop, `failed` when it broke or was
  * refused. Only `done` counts are the whole request; the others are what the stream had reported by then.
  */
 export type RequestEnd = "done" | "stopped" | "failed";
@@ -196,7 +196,13 @@ export class ConversationEngine {
         this.systemPrompt,
         messages,
         tools,
-        { model: this.model, cache: chatCacheEnabled(), ...(toolChoice ? { toolChoice } : {}) },
+        {
+          model: this.model,
+          cache: chatCacheEnabled(),
+          // Stop cancels the request itself, so the run ends now instead of when the reply would have.
+          signal: abort.controller.signal,
+          ...(toolChoice ? { toolChoice } : {}),
+        },
         (chunk) => {
           if (chunk.type === "usage") {
             reported = chunk.usage;
@@ -226,7 +232,10 @@ export class ConversationEngine {
     return this.activeRuns > 0;
   }
 
-  /** Abort the current run. Fire-and-forget — the run will stop at the next checkpoint. */
+  /**
+   * Abort the current run. Fire-and-forget: a model request in flight is cancelled, and anything
+   * else (a tool call, a gate waiting on the user) stops at its next checkpoint.
+   */
   abort(): void {
     if (this.currentAbort) stopRun(this.currentAbort);
   }
@@ -356,10 +365,9 @@ export class ConversationEngine {
         this.activeRuns--;
       })
       .catch((error) => {
-        const msg = error instanceof Error ? error.message : String(error);
-        if (msg !== "aborted") {
-          callbacks.onError(msg);
-        }
+        // A stopped run reports no error: its request was cancelled, or failed after the user had moved on.
+        if (abort.aborted) return;
+        callbacks.onError(error instanceof Error ? error.message : String(error));
       });
   }
 

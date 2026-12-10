@@ -582,3 +582,109 @@ describe("ConversationEngine prompt caching and usage", () => {
     expect(again.onError).toHaveBeenCalledWith("The gateway refused the request");
   });
 });
+
+describe("ConversationEngine Stop cancels the model request", () => {
+  const mcp = () => ({
+    getTools: () => offer("run_apex"),
+    callTool: vi.fn(async () => ({ content: [{ type: "text", text: "ran" }] })),
+  });
+  const partial = { inputTokens: 40, outputTokens: 3, cacheReadTokens: 900, cacheWriteTokens: 0 };
+
+  /**
+   * An LLM whose replies the test streams and settles by hand. With `honour`, a request rejects
+   * with an AbortError when its signal fires, as Electron's net.fetch does mid-stream.
+   */
+  function cancellableLlm(honour = true) {
+    let onChunk!: (chunk: StreamChunk) => void;
+    let settle!: { resolve: (m: Message) => void; reject: (e: Error) => void };
+    const chat = vi.fn(
+      (_s: unknown, _m: unknown, _t: unknown, config: { signal?: AbortSignal }, chunk: (c: StreamChunk) => void) =>
+        new Promise<Message>((resolve, reject) => {
+          onChunk = chunk;
+          settle = { resolve, reject };
+          if (honour) {
+            config.signal?.addEventListener(
+              "abort",
+              () => reject(new DOMException("This operation was aborted", "AbortError")),
+              { once: true }
+            );
+          }
+        })
+    );
+    return {
+      llm: { id: "fake", name: "Fake", validateCredentials: async () => true, chat },
+      stream: (c: StreamChunk) => onChunk(c),
+      settle: () => settle,
+      signal: (i = 0) => (chat.mock.calls[i][3] as { signal?: AbortSignal }).signal,
+    };
+  }
+
+  it("gives each request a signal that Stop aborts", async () => {
+    const held = cancellableLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const run = engine.sendMessage("hi", callbacks());
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    expect(held.signal()).toBeInstanceOf(AbortSignal);
+    expect(held.signal()?.aborted).toBe(false);
+    engine.abort();
+    expect(held.signal()?.aborted).toBe(true);
+    await run;
+  });
+
+  it("ends a run Stop cancels mid-reply at once, with no error, recording what the stream reported", async () => {
+    const held = cancellableLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = { ...callbacks(), onUsage: vi.fn() };
+    const run = engine.sendMessage("hi", cb);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    held.stream({ type: "usage", usage: partial });
+    held.stream({ type: "text_delta", text: "Part" });
+    engine.abort();
+    // Settles without the reply ever arriving.
+    await run;
+    expect(engine.isRunning()).toBe(false);
+    expect(cb.onError).not.toHaveBeenCalled();
+    expect(cb.onComplete).not.toHaveBeenCalled();
+    expect(cb.onTextDelta.mock.calls).toEqual([["Part"]]);
+    expect(cb.onUsage).toHaveBeenCalledTimes(1);
+    expect(cb.onUsage.mock.calls[0][0]).toMatchObject({ round: 0, ended: "stopped", usage: partial });
+    expect(engine.getMessages().filter((m) => m.role === "assistant")).toEqual([]);
+  });
+
+  it("reports no error for a request that fails after Stop", async () => {
+    const held = cancellableLlm(false);
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = { ...callbacks(), onUsage: vi.fn() };
+    const run = engine.sendMessage("hi", cb);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    engine.abort();
+    held.settle().reject(new Error("The reply broke off"));
+    await run;
+    expect(cb.onError).not.toHaveBeenCalled();
+    expect(cb.onUsage.mock.calls[0][0]).toMatchObject({ ended: "stopped" });
+  });
+
+  it("cancels the previous request when a new message replaces its run", async () => {
+    const held = cancellableLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const first = callbacks();
+    const firstRun = engine.sendMessage("first", first);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalledTimes(1));
+    const second = callbacks();
+    const secondRun = engine.sendMessage("second", second);
+    expect(held.signal(0)?.aborted).toBe(true);
+    await firstRun;
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalledTimes(2));
+    expect(held.signal(1)?.aborted).toBe(false);
+    held.settle().resolve(text("answer"));
+    await secondRun;
+    expect(first.onError).not.toHaveBeenCalled();
+    expect(first.onComplete).not.toHaveBeenCalled();
+    expect(second.onError).not.toHaveBeenCalled();
+    expect(second.onComplete).toHaveBeenCalledWith(text("answer"));
+  });
+});
