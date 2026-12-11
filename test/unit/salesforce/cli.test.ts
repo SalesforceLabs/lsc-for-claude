@@ -215,11 +215,31 @@ describe("cli.ts", () => {
           "sf",
           ["org", "list", "auth", "--json"],
           expect.objectContaining({
-            timeout: 30_000,
             env: expect.objectContaining({ SF_TEMP_SHOW_SECRETS: "false" }),
           })
         );
         expect(result).toEqual({ success: true, data: { nonScratchOrgs: [], scratchOrgs: [] } });
+      });
+
+      it("stops the listing, with everything it started, after 30 seconds", async () => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        try {
+          const promise = listOrgs({ connectionStatus: false });
+          for (let i = 0; i < 100 && mockSpawn.mock.calls.length === 0; i++) {
+            await new Promise((resolve) => setImmediate(resolve));
+          }
+          vi.advanceTimersByTime(29_999);
+          expect(process.kill).not.toHaveBeenCalled();
+          expect(mockProc.kill).not.toHaveBeenCalled();
+          vi.advanceTimersByTime(1);
+          if (process.platform === "win32") expect(mockProc.kill).toHaveBeenCalled();
+          else expect(process.kill).toHaveBeenCalledWith(-12345, "SIGTERM");
+
+          mockProc.emit("close", null, "SIGTERM");
+          expect((await promise).success).toBe(false);
+        } finally {
+          vi.useRealTimers();
+        }
       });
 
       it("names each org by its newest alias, as sf org list does, and keeps them all", async () => {

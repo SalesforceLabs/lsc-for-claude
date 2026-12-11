@@ -464,8 +464,11 @@ function watchMcpServer(): void {
 
 /** For quitting: stops every org's MCP server and waits for them to exit; null when none is running. */
 export function stopMcpServers(): Promise<void> | null {
-  if (!mcpPool?.running().length) return null;
-  return mcpPool.stopAll();
+  if (!mcpPool) return null;
+  const running = mcpPool.running().length > 0;
+  // Close the pool even when nothing runs, so a call arriving while the app quits starts nothing.
+  const stopped = mcpPool.stopAll();
+  return running ? stopped : null;
 }
 
 export function registerIpcHandlers(mainWindow: BrowserWindow): void {
