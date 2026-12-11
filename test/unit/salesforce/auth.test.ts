@@ -226,6 +226,31 @@ describe("auth.ts", () => {
       expect(getTargetOrg()).toBeUndefined();
     });
 
+    it("keeps a target named by any of the org's aliases, not only the newest", async () => {
+      setTargetOrg("older");
+      mockCli({
+        nonScratchOrgs: [{ ...MOCK_ORG, alias: "newer", aliases: ["older", "newer"] }],
+        scratchOrgs: [],
+      });
+
+      await checkSetupStatus();
+      expect(getTargetOrg()).toBe("older");
+    });
+
+    it("keeps the target, and says why, when the logins can't be read", async () => {
+      setTargetOrg("my-lsc-org");
+      vi.mocked(isSfCliInstalled).mockResolvedValue(true);
+      vi.mocked(getSfCliVersion).mockResolvedValue({ success: true, data: "2.30.0" });
+      vi.mocked(listOrgs).mockResolvedValue({
+        success: false,
+        error: "The sf command was stopped",
+      });
+
+      const status = await checkSetupStatus();
+      expect(getTargetOrg()).toBe("my-lsc-org");
+      expect(status.orgListError).toBe("The sf command was stopped");
+    });
+
     it("returns ready when default org exists", async () => {
       vi.mocked(isSfCliInstalled).mockResolvedValue(true);
       vi.mocked(getSfCliVersion).mockResolvedValue({
@@ -356,6 +381,31 @@ describe("auth.ts", () => {
       const result = await validateOrgConnection();
       expect(result.valid).toBe(false);
       expect(result.error).toContain("not installed");
+    });
+
+    describe("when the logins can't be read", () => {
+      beforeEach(() => {
+        vi.mocked(isSfCliInstalled).mockResolvedValue(true);
+        vi.mocked(getSfCliVersion).mockResolvedValue({ success: true, data: "2.30.0" });
+        vi.mocked(listOrgs).mockResolvedValue({
+          success: false,
+          error: "The sf command was stopped",
+        });
+      });
+
+      it("works on with the org already chosen", async () => {
+        setTargetOrg("my-lsc-org");
+        const result = await validateOrgConnection();
+        expect(result).toEqual({ valid: true, targetOrg: "my-lsc-org" });
+      });
+
+      it("says the logins couldn't be read, not that there are none", async () => {
+        const result = await validateOrgConnection();
+        expect(result.valid).toBe(false);
+        expect(result.error).toContain("Couldn't read the sf CLI's logins");
+        expect(result.error).toContain("The sf command was stopped");
+        expect(result.error).not.toContain("No authenticated");
+      });
     });
   });
 

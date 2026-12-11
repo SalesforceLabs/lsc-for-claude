@@ -186,16 +186,114 @@ describe("cli.ts", () => {
       expect(result.success).toBe(true);
     });
 
-    it("skips the per-org connection check when asked", async () => {
-      const promise = listOrgs({ connectionStatus: false });
-      simulateSfSuccess(mockProc, { nonScratchOrgs: [], scratchOrgs: [] });
-      await promise;
+    describe("without connection status", () => {
+      // One entry of `sf org list auth --json`.
+      const login = (over: Record<string, unknown> = {}) => ({
+        username: "admin@example.com",
+        orgId: "00D000000000001AAA",
+        instanceUrl: "https://example.my.salesforce.com",
+        alias: "",
+        configs: [],
+        isScratchOrg: false,
+        isDevHub: false,
+        isSandbox: false,
+        isExpired: "Unknown",
+        oauthMethod: "web",
+        accessToken: "<redacted>",
+        ...over,
+      });
 
-      expect(mockSpawn).toHaveBeenCalledWith(
-        "sf",
-        expect.arrayContaining(["org", "list", "--skip-connection-status"]),
-        expect.any(Object)
-      );
+      it("reads the sf CLI's own logins, which contacts no org", async () => {
+        const promise = listOrgs({ connectionStatus: false });
+        simulateSfSuccess(mockProc, []);
+        const result = await promise;
+
+        expect(mockSpawn).toHaveBeenCalledWith(
+          "sf",
+          ["org", "list", "auth", "--json"],
+          expect.objectContaining({
+            timeout: 30_000,
+            env: expect.objectContaining({ SF_TEMP_SHOW_SECRETS: "false" }),
+          })
+        );
+        expect(result).toEqual({ success: true, data: { nonScratchOrgs: [], scratchOrgs: [] } });
+      });
+
+      it("names each org by its newest alias, as sf org list does, and keeps them all", async () => {
+        const promise = listOrgs({ connectionStatus: false });
+        simulateSfSuccess(mockProc, [
+          login({ username: "a@example.com", alias: "older,newer", configs: ["target-org"] }),
+          login({ username: "hub@example.com", configs: ["target-dev-hub"], isDevHub: true }),
+          login({ username: "scratch@example.com", alias: "s1", isScratchOrg: true }),
+        ]);
+        const result = await promise;
+
+        const at = {
+          orgId: "00D000000000001AAA",
+          instanceUrl: "https://example.my.salesforce.com",
+        };
+        expect(result.data).toEqual({
+          nonScratchOrgs: [
+            {
+              ...at,
+              username: "a@example.com",
+              alias: "newer",
+              aliases: ["older", "newer"],
+              isDefaultUsername: true,
+              isDefaultDevHub: false,
+            },
+            {
+              ...at,
+              username: "hub@example.com",
+              aliases: [],
+              isDefaultUsername: false,
+              isDefaultDevHub: true,
+            },
+          ],
+          scratchOrgs: [
+            {
+              ...at,
+              username: "scratch@example.com",
+              alias: "s1",
+              aliases: ["s1"],
+              isDefaultUsername: false,
+              isDefaultDevHub: false,
+            },
+          ],
+        });
+      });
+
+      it("reads defaults set under the old config names", async () => {
+        const promise = listOrgs({ connectionStatus: false });
+        simulateSfSuccess(mockProc, [
+          login({ configs: ["defaultusername", "defaultdevhubusername"] }),
+        ]);
+        const result = await promise;
+
+        expect(result.data?.nonScratchOrgs[0]).toMatchObject({
+          isDefaultUsername: true,
+          isDefaultDevHub: true,
+        });
+      });
+
+      it("never hands back a login's token or the CLI's raw output", async () => {
+        const promise = listOrgs({ connectionStatus: false });
+        simulateSfSuccess(mockProc, [login({ accessToken: "00D!NOT-FOR-OUTPUT" })]);
+        const result = await promise;
+
+        expect(JSON.stringify(result)).not.toContain("NOT-FOR-OUTPUT");
+        expect(result).not.toHaveProperty("rawOutput");
+      });
+
+      it("says why when the logins can't be read", async () => {
+        const promise = listOrgs({ connectionStatus: false });
+        simulateSfJsonError(mockProc, "The auth files can't be read");
+        const result = await promise;
+
+        expect(result.success).toBe(false);
+        expect(result.error).toContain("The auth files can't be read");
+        expect(result).not.toHaveProperty("rawOutput");
+      });
     });
   });
 

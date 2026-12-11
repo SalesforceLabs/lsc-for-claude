@@ -57,7 +57,10 @@ export interface CliResult<T = unknown> {
 }
 
 export interface SfOrg {
+  /** The alias the sf CLI shows for the org: the newest one set. */
   alias?: string;
+  /** Every alias the org has, when the listing reports them (`listOrgs({ connectionStatus: false })`). */
+  aliases?: string[];
   username: string;
   orgId: string;
   instanceUrl: string;
@@ -378,16 +381,69 @@ function spawnSfJson<T>(
 }
 
 /**
- * List all authenticated orgs. Checking each org's connection status takes about half a
- * second per org; `connectionStatus: false` skips it when only which orgs exist matters.
+ * List all authenticated orgs. `sf org list` checks each org's connection and asks every
+ * Dev Hub for its scratch orgs, which can take minutes on a machine with many logins.
+ * `connectionStatus: false` reads only the sf CLI's own login files (`sf org list auth`,
+ * a second or two, contacting no org) for when only which orgs exist matters.
  */
 export async function listOrgs(
   options: { connectionStatus?: boolean } = {}
 ): Promise<CliResult<SfOrgListResult>> {
-  return execSfCommand<SfOrgListResult>(
-    "org",
-    options.connectionStatus === false ? ["list", "--skip-connection-status"] : ["list"]
-  );
+  if (options.connectionStatus === false) return listLogins();
+  return execSfCommand<SfOrgListResult>("org", ["list"]);
+}
+
+/** One login as `sf org list auth --json` reports it (only the fields read here). */
+interface SfLogin {
+  username: string;
+  orgId?: string;
+  instanceUrl?: string;
+  /** Comma-separated, oldest first. */
+  alias?: string | null;
+  /** The config keys naming this login, e.g. "target-org". */
+  configs?: string[] | null;
+  isScratchOrg?: boolean;
+}
+
+/** The login files are local, so this answers quickly unless something is wrong with them. */
+const LOGIN_LIST_TIMEOUT_MS = 30_000;
+
+async function listLogins(): Promise<CliResult<SfOrgListResult>> {
+  // The listing redacts access tokens; say so explicitly, so none can appear even if that default changes.
+  const result = await execSfCommand<SfLogin[]>("org", ["list", "auth"], {
+    timeout: LOGIN_LIST_TIMEOUT_MS,
+    env: { SF_TEMP_SHOW_SECRETS: "false" },
+  });
+  // Only what callers need: never the logins' raw output, which holds their token fields.
+  if (!result.success) return { success: false, error: result.error, timedOut: result.timedOut };
+  const nonScratchOrgs: SfOrg[] = [];
+  const scratchOrgs: SfOrg[] = [];
+  for (const login of Array.isArray(result.data) ? result.data : []) {
+    if (!login?.username) continue;
+    (login.isScratchOrg ? scratchOrgs : nonScratchOrgs).push(orgFromLogin(login));
+  }
+  return { success: true, data: { nonScratchOrgs, scratchOrgs } };
+}
+
+function orgFromLogin(login: SfLogin): SfOrg {
+  const aliases = (login.alias ?? "")
+    .split(",")
+    .map((a) => a.trim())
+    .filter(Boolean);
+  const configs = login.configs ?? [];
+  const org: SfOrg = {
+    username: login.username,
+    orgId: login.orgId ?? "",
+    instanceUrl: login.instanceUrl ?? "",
+    aliases,
+    // The current config names, or the ones older sf CLI configs still use.
+    isDefaultUsername: configs.includes("target-org") || configs.includes("defaultusername"),
+    isDefaultDevHub:
+      configs.includes("target-dev-hub") || configs.includes("defaultdevhubusername"),
+  };
+  // `sf org list` names an org by its newest alias.
+  if (aliases.length) org.alias = aliases[aliases.length - 1];
+  return org;
 }
 
 /**

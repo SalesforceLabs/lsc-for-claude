@@ -15,6 +15,8 @@ export interface SetupStatus {
   defaultOrg?: SfOrg;
   setupComplete: boolean;
   nextStep?: SetupStep;
+  /** Why the sf CLI's logins couldn't be read, when they couldn't — not the same as having none. */
+  orgListError?: string;
 }
 
 export type SetupStep = "install_cli" | "authenticate_org" | "select_default_org" | "ready";
@@ -61,10 +63,17 @@ interface CliProbe {
   cliInstalled: boolean;
   cliVersion?: string;
   orgs?: SfOrg[];
+  /** Why the logins couldn't be read (`orgs` is then undefined). */
+  orgsError?: string;
+}
+
+/** Whether `name` is the org's username or one of its aliases. */
+export function orgNamed(org: SfOrg, name: string): boolean {
+  return org.username === name || org.alias === name || (org.aliases?.includes(name) ?? false);
 }
 
 /**
- * `sf org list` takes several seconds and every tool call validates the
+ * Listing the logins spawns the sf CLI and every tool call validates the
  * connection, so a probe that found authenticated orgs is reused for a few
  * minutes. Probes that found no CLI or no orgs aren't kept, so installing the
  * CLI or logging in takes effect on the next call.
@@ -74,7 +83,8 @@ let cachedProbe: { at: number; promise: Promise<CliProbe> } | undefined;
 
 async function probeCli(): Promise<CliProbe> {
   // Three CLI spawns: run them together rather than one after another. Validating a target only needs
-  // which orgs exist, so the list skips the per-org connection check (~9 s with a dozen orgs, under 1 s without).
+  // which orgs exist, so this reads the sf CLI's own logins and contacts no org: `sf org list` checks every
+  // connection and asks every Dev Hub for its scratch orgs, which can take minutes with many logins.
   const [installed, versionResult, orgsResult] = await Promise.all([
     isSfCliInstalled(),
     getSfCliVersion(),
@@ -88,6 +98,7 @@ async function probeCli(): Promise<CliProbe> {
       orgsResult.success && orgsResult.data
         ? [...(orgsResult.data.nonScratchOrgs || []), ...(orgsResult.data.scratchOrgs || [])]
         : undefined,
+    orgsError: orgsResult.success ? undefined : orgsResult.error || "the sf CLI didn't say why",
   };
 }
 
@@ -96,7 +107,7 @@ let refreshing: Promise<unknown> | undefined;
 function probe(fresh: boolean): Promise<CliProbe> {
   if (!fresh && cachedProbe && Date.now() - cachedProbe.at < PROBE_TTL_MS)
     return cachedProbe.promise;
-  // An old probe that found orgs is served while a new one runs in the background, so no call waits on `sf org list`.
+  // An old probe that found orgs is served while a new one runs in the background, so no call waits on the listing.
   if (!fresh && cachedProbe) {
     if (!refreshing) {
       const old = cachedProbe;
@@ -125,8 +136,8 @@ function probe(fresh: boolean): Promise<CliProbe> {
 }
 
 /**
- * Keep an `sf org list` that was just run (to validate an org) as the setup probe, so the next tool call doesn't
- * run it again. Does nothing if it found no orgs.
+ * Keep a login listing that was just read (to validate an org) as the setup probe, so the next tool call doesn't
+ * read it again. Does nothing if it found no orgs.
  */
 export function primeSetupStatus(orgs: SfOrg[]): void {
   if (!orgs.length) return;
@@ -140,7 +151,7 @@ export function primeSetupStatus(orgs: SfOrg[]): void {
   });
 }
 
-/** Forget the cached CLI/org probe so the next check runs `sf org list` again. */
+/** Forget the cached CLI/org probe so the next check lists the logins again. */
 export function invalidateSetupStatus(): void {
   cachedProbe = undefined;
 }
@@ -165,6 +176,8 @@ export async function checkSetupStatus(options: { fresh?: boolean } = {}): Promi
   }
 
   status.cliVersion = cli.cliVersion;
+  // Logins that couldn't be read say nothing about the target, so it's kept.
+  status.orgListError = cli.orgsError;
 
   if (cli.orgs) {
     const allOrgs = cli.orgs;
@@ -177,12 +190,8 @@ export async function checkSetupStatus(options: { fresh?: boolean } = {}): Promi
 
     // If we have a current target org set, validate it still exists
     if (currentTargetOrg) {
-      const targetExists = allOrgs.some(
-        (org) => org.alias === currentTargetOrg || org.username === currentTargetOrg
-      );
-      if (!targetExists) {
-        clearTargetOrg();
-      }
+      const target = currentTargetOrg;
+      if (!allOrgs.some((org) => orgNamed(org, target))) clearTargetOrg();
     }
   }
 
@@ -322,6 +331,16 @@ export async function validateOrgConnection(): Promise<{
       valid: false,
       error: "Salesforce CLI is not installed",
       setupInstructions: getSetupInstructions("install_cli"),
+    };
+  }
+
+  if (status.orgListError) {
+    // An org already chosen was checked when it was set; tools name it, so they never fall back to another.
+    if (currentTargetOrg) return { valid: true, targetOrg: currentTargetOrg };
+    return {
+      valid: false,
+      error: `Couldn't read the sf CLI's logins: ${status.orgListError}`,
+      setupInstructions: getSetupInstructions("authenticate_org"),
     };
   }
 

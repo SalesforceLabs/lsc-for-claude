@@ -13346,10 +13346,37 @@ function spawnSfJson(command, args, options2) {
   });
 }
 async function listOrgs(options2 = {}) {
-  return execSfCommand(
-    "org",
-    options2.connectionStatus === false ? ["list", "--skip-connection-status"] : ["list"]
-  );
+  if (options2.connectionStatus === false) return listLogins();
+  return execSfCommand("org", ["list"]);
+}
+async function listLogins() {
+  const result2 = await execSfCommand("org", ["list", "auth"], {
+    timeout: LOGIN_LIST_TIMEOUT_MS,
+    env: { SF_TEMP_SHOW_SECRETS: "false" }
+  });
+  if (!result2.success) return { success: false, error: result2.error, timedOut: result2.timedOut };
+  const nonScratchOrgs = [];
+  const scratchOrgs = [];
+  for (const login of Array.isArray(result2.data) ? result2.data : []) {
+    if (!login?.username) continue;
+    (login.isScratchOrg ? scratchOrgs : nonScratchOrgs).push(orgFromLogin(login));
+  }
+  return { success: true, data: { nonScratchOrgs, scratchOrgs } };
+}
+function orgFromLogin(login) {
+  const aliases = (login.alias ?? "").split(",").map((a) => a.trim()).filter(Boolean);
+  const configs = login.configs ?? [];
+  const org = {
+    username: login.username,
+    orgId: login.orgId ?? "",
+    instanceUrl: login.instanceUrl ?? "",
+    aliases,
+    // The current config names, or the ones older sf CLI configs still use.
+    isDefaultUsername: configs.includes("target-org") || configs.includes("defaultusername"),
+    isDefaultDevHub: configs.includes("target-dev-hub") || configs.includes("defaultdevhubusername")
+  };
+  if (aliases.length) org.alias = aliases[aliases.length - 1];
+  return org;
 }
 async function getOrgDisplay(targetOrg) {
   return execSfCommand("org", ["display"], { targetOrg });
@@ -14114,7 +14141,7 @@ async function openOrg(targetOrg, pagePath) {
     targetOrg
   });
 }
-var execAsync, DEFAULT_MAX_QUERY_ROWS, QueryTruncatedError, TMP_PROJECT_API_VERSION, Uncacheable, COUNT_ONLY, orgVersionInfo, usableToken;
+var execAsync, DEFAULT_MAX_QUERY_ROWS, QueryTruncatedError, TMP_PROJECT_API_VERSION, LOGIN_LIST_TIMEOUT_MS, Uncacheable, COUNT_ONLY, orgVersionInfo, usableToken;
 var init_cli = __esm({
   "src/salesforce/cli.ts"() {
     "use strict";
@@ -14141,6 +14168,7 @@ var init_cli = __esm({
       }
     };
     TMP_PROJECT_API_VERSION = FALLBACK_API_VERSION;
+    LOGIN_LIST_TIMEOUT_MS = 3e4;
     Uncacheable = class {
       constructor(result2) {
         this.result = result2;
@@ -95213,6 +95241,9 @@ function setTargetOrg(orgAliasOrUsername) {
 function clearTargetOrg() {
   currentTargetOrg = void 0;
 }
+function orgNamed(org, name) {
+  return org.username === name || org.alias === name || (org.aliases?.includes(name) ?? false);
+}
 var PROBE_TTL_MS = 5 * 60 * 1e3;
 var cachedProbe;
 async function probeCli() {
@@ -95225,7 +95256,8 @@ async function probeCli() {
   return {
     cliInstalled: true,
     cliVersion: versionResult.success ? versionResult.data : void 0,
-    orgs: orgsResult.success && orgsResult.data ? [...orgsResult.data.nonScratchOrgs || [], ...orgsResult.data.scratchOrgs || []] : void 0
+    orgs: orgsResult.success && orgsResult.data ? [...orgsResult.data.nonScratchOrgs || [], ...orgsResult.data.scratchOrgs || []] : void 0,
+    orgsError: orgsResult.success ? void 0 : orgsResult.error || "the sf CLI didn't say why"
   };
 }
 var refreshing;
@@ -95283,18 +95315,15 @@ async function checkSetupStatus(options2 = {}) {
     return status;
   }
   status.cliVersion = cli.cliVersion;
+  status.orgListError = cli.orgsError;
   if (cli.orgs) {
     const allOrgs = cli.orgs;
     status.orgs = allOrgs;
     status.hasAuthenticatedOrgs = allOrgs.length > 0;
     status.defaultOrg = allOrgs.find((org) => org.isDefaultUsername);
     if (currentTargetOrg) {
-      const targetExists = allOrgs.some(
-        (org) => org.alias === currentTargetOrg || org.username === currentTargetOrg
-      );
-      if (!targetExists) {
-        clearTargetOrg();
-      }
+      const target3 = currentTargetOrg;
+      if (!allOrgs.some((org) => orgNamed(org, target3))) clearTargetOrg();
     }
   }
   if (!status.hasAuthenticatedOrgs) {
@@ -95398,6 +95427,14 @@ async function validateOrgConnection() {
       valid: false,
       error: "Salesforce CLI is not installed",
       setupInstructions: getSetupInstructions("install_cli")
+    };
+  }
+  if (status.orgListError) {
+    if (currentTargetOrg) return { valid: true, targetOrg: currentTargetOrg };
+    return {
+      valid: false,
+      error: `Couldn't read the sf CLI's logins: ${status.orgListError}`,
+      setupInstructions: getSetupInstructions("authenticate_org")
     };
   }
   if (!status.hasAuthenticatedOrgs) {
@@ -95730,31 +95767,25 @@ ${formatOrgList(allOrgs)}
     },
     async ({ org }) => {
       const status = await checkSetupStatus({ fresh: true });
-      if (!status.cliInstalled || !status.hasAuthenticatedOrgs) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Failed to verify org: ${status.cliInstalled ? "no authenticated orgs found" : "Salesforce CLI is not installed"}`
-            }
-          ]
-        };
-      }
+      const failed2 = (text12) => ({
+        content: [{ type: "text", text: text12 }],
+        isError: true
+      });
+      if (!status.cliInstalled)
+        return failed2("Failed to verify org: Salesforce CLI is not installed");
+      if (status.orgListError)
+        return failed2(
+          `Failed to verify org: couldn't read the sf CLI's logins (${status.orgListError})`
+        );
+      if (!status.hasAuthenticatedOrgs)
+        return failed2("Failed to verify org: no authenticated orgs found");
       const allOrgs = status.orgs;
-      const matchedOrg = allOrgs.find((o) => o.alias === org || o.username === org);
-      if (!matchedOrg) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Org '${org}' not found.
+      const matchedOrg = allOrgs.find((o) => orgNamed(o, org));
+      if (!matchedOrg)
+        return failed2(`Org '${org}' not found.
 
 Available orgs:
-${formatOrgList(allOrgs)}`
-            }
-          ]
-        };
-      }
+${formatOrgList(allOrgs)}`);
       setTargetOrg(org);
       primeSetupStatus(allOrgs);
       return {
