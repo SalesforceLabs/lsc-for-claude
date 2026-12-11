@@ -112,6 +112,15 @@ describe("parseReadPath", () => {
       /FOR UPDATE/
     );
   });
+
+  it("refuses a second q, so a locking one can't follow a plain one", () => {
+    expect(
+      refused("query?q=SELECT+Id+FROM+Account", { q: "SELECT Id FROM Account FOR VIEW" })
+    ).toMatch(/one q/);
+    expect(refused("tooling/query?q=SELECT+Id+FROM+ApexClass&q=SELECT+Id+FROM+ApexClass")).toMatch(
+      /one q/
+    );
+  });
 });
 
 describe("orgRead", () => {

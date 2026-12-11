@@ -120,7 +120,10 @@ export function parseReadPath(input: string, params: Record<string, string> = {}
   if (extra) search = search ? `${search}&${extra}` : extra;
 
   if (SOQL_PATHS.has(segments.slice(0, segments[0] === "tooling" ? 2 : 1).join("/"))) {
-    const soql = (new URLSearchParams(search).get("q") ?? "").replace(SOQL_STRING, "''");
+    // With two q's Salesforce might run the one not checked, so allow only one.
+    const queries = new URLSearchParams(search).getAll("q");
+    if (queries.length > 1) return { ok: false, error: "Give one q, not several." };
+    const soql = (queries[0] ?? "").replace(SOQL_STRING, "''");
     if (LOCKS_OR_VIEWS.test(soql)) {
       return {
         ok: false,

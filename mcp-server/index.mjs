@@ -131602,7 +131602,9 @@ function parseReadPath(input, params = {}) {
   const extra = Object.entries(params).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
   if (extra) search = search ? `${search}&${extra}` : extra;
   if (SOQL_PATHS.has(segments.slice(0, segments[0] === "tooling" ? 2 : 1).join("/"))) {
-    const soql6 = (new URLSearchParams(search).get("q") ?? "").replace(SOQL_STRING, "''");
+    const queries = new URLSearchParams(search).getAll("q");
+    if (queries.length > 1) return { ok: false, error: "Give one q, not several." };
+    const soql6 = (queries[0] ?? "").replace(SOQL_STRING, "''");
     if (LOCKS_OR_VIEWS.test(soql6)) {
       return {
         ok: false,
