@@ -6,19 +6,12 @@
  */
 
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { knowledgePath } from "../../knowledge-root.js";
 import { objectsRead } from "./objects.js";
 import type { AppFile, AppInput, AppTarget } from "./types.js";
 
-const STARTERS_DIR = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "..",
-  "knowledge",
-  "app-starters"
-);
+const STARTERS_DIR = knowledgePath("app-starters");
 
 interface ManifestEntry {
   id: string;

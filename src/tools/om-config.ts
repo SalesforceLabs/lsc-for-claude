@@ -124,16 +124,28 @@ export async function omInUse(org: string): Promise<boolean | null> {
   return r.unavailable ? null : r.passed;
 }
 
+/** Said when no check was loaded: nothing ran, so there is no result to give. */
+export const OM_NO_CHECKS =
+  "No Order Management checks were loaded, so nothing was checked. The known causes file (knowledge/troubleshooting/known-causes.yaml) is missing or couldn't be read.";
+
+/** The report's one-line result. Never READY unless at least one check ran. */
+export function omOverall(checks: OmCheck[]): string {
+  if (checks.some((c) => c.status === "fail")) return "NEEDS ATTENTION";
+  if (checks.some((c) => c.status === "warn")) return "READY WITH WARNINGS";
+  if (!checks.some((c) => c.status === "pass")) return "NOT CHECKED";
+  return "READY";
+}
+
 export function renderOmReport(org: string, checks: OmCheck[], inUse: boolean | null): string {
   let out = `# Order Management Configuration Report\n\n**Org:** ${org}\n\n`;
   if (inUse === false)
-    out +=
-      "No product is aligned to a territory for quotes (`ProductTerritoryAvailability` with Purpose Quote), so Order Management doesn't look set up here. The checks still ran.\n\n";
+    out += `No product is aligned to a territory for quotes (\`ProductTerritoryAvailability\` with Purpose Quote), so Order Management doesn't look set up here.${checks.length ? " The checks still ran." : ""}\n\n`;
+  if (!checks.length) return `${out}## Overall: NOT CHECKED\n\n${OM_NO_CHECKS}\n`;
   out += "| Check | Result | Detail |\n|---|---|---|\n";
   for (const c of checks)
     out += `| ${c.title} | ${c.status.toUpperCase()} | ${c.detail.replace(/\|/g, "\\|")} |\n`;
   const bad = checks.filter((c) => c.status === "fail" || c.status === "warn");
-  out += `\n## Overall: ${checks.some((c) => c.status === "fail") ? "NEEDS ATTENTION" : bad.length ? "READY WITH WARNINGS" : "READY"}\n\n`;
+  out += `\n## Overall: ${omOverall(checks)}\n\n`;
   const fixes = bad.filter((c) => c.fix);
   if (fixes.length) {
     out += "### Fixes\n\n";

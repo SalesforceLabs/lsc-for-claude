@@ -7,14 +7,11 @@
  */
 
 import { readFileSync, existsSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
 import { parse as parseYaml } from "yaml";
+import { knowledgePath } from "../knowledge-root.js";
 import type { RuleCheck } from "./rules-loader.js";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-const CAUSES_FILE = join(__dirname, "../../knowledge/troubleshooting/known-causes.yaml");
+const CAUSES_FILE = knowledgePath("troubleshooting", "known-causes.yaml");
 
 export interface KnownCause {
   id: string;
