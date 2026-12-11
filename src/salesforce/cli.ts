@@ -32,6 +32,7 @@ import {
   type StatusHook,
 } from "./direct-metadata.js";
 import { toolingWriteMetadata } from "./tooling-metadata.js";
+import { callOptionsHeader } from "./client-id.js";
 import { invalidateSharedReads, sharedRead, sharedReadsActive } from "../config/read-cache.js";
 import { isTokenOrg, tokenOrgCredentials, TOKEN_ORG_NO_CLI } from "./token-org.js";
 import {
@@ -1532,6 +1533,7 @@ export async function uploadContentVersion(
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": `multipart/form-data; boundary=${boundary}`,
+        ...callOptionsHeader(),
       },
       body,
     });

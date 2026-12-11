@@ -53,7 +53,8 @@ export class McpClient {
       // Inside a packaged app the server folder is app.asar, which can't be a working directory.
       cwd: isInsideAsar(this.serverDir) ? await userDataDir() : this.serverDir,
       // LSC_STUDIO_FIXES registers the Studio fix tools — applied only from the Studio UI.
-      env: { ...serverEnv(process.env), LSC_STUDIO_FIXES: "1" },
+      // LSC_CLIENT=roz names Roz as the client on direct Salesforce calls (src/salesforce/client-id.ts).
+      env: { ...serverEnv(process.env), LSC_STUDIO_FIXES: "1", LSC_CLIENT: "roz" },
     });
 
     const client = new Client(

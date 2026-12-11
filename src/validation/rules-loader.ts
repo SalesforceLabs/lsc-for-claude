@@ -5,16 +5,12 @@
  */
 
 import { readFileSync, readdirSync, existsSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { join } from "path";
 import { parse as parseYaml } from "yaml";
+import { knowledgePath } from "../knowledge-root.js";
 import { matchSymptom } from "./symptom-match.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-// Path to validation rules directory (relative to project root)
-const RULES_DIR = join(__dirname, "../../knowledge/validation-rules");
+const RULES_DIR = knowledgePath("validation-rules");
 
 // ============================================================================
 // TYPES

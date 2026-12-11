@@ -40,7 +40,7 @@ if [ -f mcp-server/index.mjs ]; then
   fi
 fi
 
-step "Smoke-test MCP server (initialize + tools/list)"
+step "Smoke-test MCP server (initialize, tools/list, knowledge folders)"
 node scripts/mcp-smoke.mjs
 
 echo
