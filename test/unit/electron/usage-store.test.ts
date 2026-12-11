@@ -64,4 +64,38 @@ describe.skipIf(process.env.LSC_NO_NATIVE_SQLITE === "1")("usage store", () => {
       "1 request: no usage reported, 0.1 s"
     );
   });
+
+  it("keeps how each request ended, and gives an older table the column", () => {
+    const db = new Database(":memory:");
+    // The table as it was before requests that didn't finish were saved.
+    db.exec(`CREATE TABLE llm_usage (
+      conversation_id TEXT NOT NULL, run_id TEXT NOT NULL, round INTEGER NOT NULL, model TEXT,
+      input_tokens INTEGER NOT NULL, output_tokens INTEGER NOT NULL, cache_read_tokens INTEGER NOT NULL,
+      cache_write_tokens INTEGER NOT NULL, reported INTEGER NOT NULL, ms INTEGER NOT NULL,
+      first_chunk_ms INTEGER, created_at TEXT NOT NULL)`);
+    db.exec(`INSERT INTO llm_usage VALUES ('c1', 'r0', 0, 'm', 1, 1, 0, 0, 1, 10, NULL, '2026-01-01')`);
+    ensureUsageTable(db);
+    ensureUsageTable(db);
+
+    const usage = { inputTokens: 40, outputTokens: 3, cacheReadTokens: 900, cacheWriteTokens: 0 };
+    const stopped = usageRow("c1", "r1", { round: 0, usage, ms: 900, ended: "stopped" });
+    const failed = usageRow("c1", "r1", { round: 1, ms: 300, ended: "failed" });
+    const done = usageRow("c1", "r1", { round: 2, usage, ms: 1000 });
+    for (const row of [stopped, failed, done]) insertUsage(db, row);
+    const ended = db.prepare("SELECT run_id, round, ended FROM llm_usage ORDER BY run_id, round").all();
+    expect(ended).toEqual([
+      { run_id: "r0", round: 0, ended: "done" },
+      { run_id: "r1", round: 0, ended: "stopped" },
+      { run_id: "r1", round: 1, ended: "failed" },
+      { run_id: "r1", round: 2, ended: "done" },
+    ]);
+
+    const totals = sumUsage([stopped, failed, done]);
+    expect(totals).toMatchObject({ requests: 3, reported: 2, unfinished: 2, inputTokens: 80 });
+    expect(formatUsage(totals)).toBe(
+      "3 requests: in 80 + cache read 1,800 + cache write 0, out 6, 2.2 s, 2 cut short (counts so far)"
+    );
+    // Anything else read back as how it ended counts as done.
+    expect(usageRow("c", "r", { round: 0, ms: 1, ended: "odd" as never }).ended).toBe("done");
+  });
 });

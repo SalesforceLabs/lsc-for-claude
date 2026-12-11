@@ -207,6 +207,16 @@ describe("OpenAI usage", () => {
     expect(a.finish().usage).toEqual({ inputTokens: 2000, outputTokens: 20, cacheReadTokens: 28000, cacheWriteTokens: 0 });
   });
 
+  it("reports usage as a chunk when the server sends it", () => {
+    const chunks: StreamChunk[] = [];
+    const a = new OpenAIStreamAssembler((c) => chunks.push(c));
+    a.push({ choices: [{ delta: { content: "Hi" } }], usage: null });
+    a.push({ choices: [], usage: { prompt_tokens: 50, completion_tokens: 4 } });
+    expect(chunks.filter((c) => c.type === "usage").map((c) => c.usage)).toEqual([
+      { inputTokens: 50, outputTokens: 4, cacheReadTokens: 0, cacheWriteTokens: 0 },
+    ]);
+  });
+
   it("has no usage when the server sends none", () => {
     const a = new OpenAIStreamAssembler();
     a.push({ choices: [{ delta: { content: "Hi" } }] });

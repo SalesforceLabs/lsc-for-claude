@@ -5,7 +5,7 @@ import {
   STOPPED_TEXT,
   TOOL_BUDGET_SPENT_TEXT,
 } from "../../../src-electron/engine/conversation.js";
-import type { ContentBlock, Message } from "../../../src-electron/llm/provider.js";
+import type { ContentBlock, Message, StreamChunk } from "../../../src-electron/llm/provider.js";
 import { ORG_QUERY_LIMIT } from "../../../src-electron/engine/tool-budget.js";
 
 type Reply = Message | ((messages: Message[]) => Message);
@@ -504,5 +504,81 @@ describe("ConversationEngine prompt caching and usage", () => {
     await engine.sendMessage("hi", cb);
     expect(cb.onComplete).toHaveBeenCalled();
     expect(cb.onError).not.toHaveBeenCalled();
+  });
+
+  /** An LLM whose one reply the test streams and settles by hand. */
+  function heldLlm() {
+    let onChunk!: (chunk: StreamChunk) => void;
+    let settle!: { resolve: (m: Message) => void; reject: (e: Error) => void };
+    const chat = vi.fn(
+      (_s: unknown, _m: unknown, _t: unknown, _c: unknown, chunk: (c: StreamChunk) => void) =>
+        new Promise<Message>((resolve, reject) => {
+          onChunk = chunk;
+          settle = { resolve, reject };
+        })
+    );
+    return {
+      llm: { id: "fake", name: "Fake", validateCredentials: async () => true, chat },
+      stream: (c: StreamChunk) => onChunk(c),
+      settle: () => settle,
+    };
+  }
+  const partial = { inputTokens: 40, outputTokens: 3, cacheReadTokens: 900, cacheWriteTokens: 0 };
+
+  it("records a reply that finishes after Stop as done, with all it used", async () => {
+    const held = heldLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = { ...callbacks(), onUsage: vi.fn() };
+    const run = engine.sendMessage("hi", cb);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    held.stream({ type: "usage", usage: partial });
+    engine.abort();
+    held.settle().resolve(withUsage(text("late"), 70));
+    await run;
+    expect(cb.onUsage).toHaveBeenCalledTimes(1);
+    expect(cb.onUsage.mock.calls[0][0]).toMatchObject({ round: 0, ended: "done", usage: { inputTokens: 70 } });
+    expect(cb.onComplete).not.toHaveBeenCalled();
+  });
+
+  it("records a reply that breaks off as failed, with what its stream reported", async () => {
+    const held = heldLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = { ...callbacks(), onUsage: vi.fn() };
+    const run = engine.sendMessage("hi", cb);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    held.stream({ type: "usage", usage: partial });
+    held.stream({ type: "text_delta", text: "Part" });
+    held.settle().reject(new Error("The reply broke off"));
+    await run;
+    expect(cb.onUsage).toHaveBeenCalledTimes(1);
+    expect(cb.onUsage.mock.calls[0][0]).toMatchObject({ ended: "failed", usage: partial });
+    expect(cb.onUsage.mock.calls[0][0].firstChunkMs).toBeGreaterThanOrEqual(0);
+    expect(cb.onError).toHaveBeenCalledWith("The reply broke off");
+    // Usage chunks are the engine's own; the text still streams.
+    expect(cb.onTextDelta.mock.calls).toEqual([["Part"]]);
+  });
+
+  it("records a reply Stop cuts short as stopped, and one that fails before streaming with no counts", async () => {
+    const held = heldLlm();
+    const engine = new ConversationEngine(held.llm as never, mcp() as never, promptBuilder);
+    engine.initialize();
+    const cb = { ...callbacks(), onUsage: vi.fn() };
+    const run = engine.sendMessage("hi", cb);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalled());
+    held.stream({ type: "usage", usage: partial });
+    engine.abort();
+    held.settle().reject(new Error("This operation was aborted"));
+    await run;
+    expect(cb.onUsage.mock.calls[0][0]).toMatchObject({ ended: "stopped", usage: partial });
+
+    const again = { ...callbacks(), onUsage: vi.fn() };
+    const second = engine.sendMessage("again", again);
+    await vi.waitFor(() => expect(held.llm.chat).toHaveBeenCalledTimes(2));
+    held.settle().reject(new Error("The gateway refused the request"));
+    await second;
+    expect(again.onUsage.mock.calls[0][0]).toMatchObject({ ended: "failed", usage: undefined });
+    expect(again.onError).toHaveBeenCalledWith("The gateway refused the request");
   });
 });

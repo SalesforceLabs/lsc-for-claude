@@ -250,10 +250,16 @@ export function deleteConversation(id: string): void {
   d.prepare("DELETE FROM conversations WHERE id = ?").run(id);
 }
 
-/** Save one model request's tokens and time; a failure is logged, never thrown into the run. */
+/**
+ * Save one model request's tokens and time; a failure is logged, never thrown into the run. Deleting a
+ * session stops its run first, so its last request can end after the session is gone; that one isn't
+ * saved.
+ */
 export function recordUsage(conversationId: string, runId: string, round: RoundUsage): void {
   try {
-    insertUsage(getDb(), usageRow(conversationId, runId, round));
+    const d = getDb();
+    if (!d.prepare("SELECT 1 FROM conversations WHERE id = ?").get(conversationId)) return;
+    insertUsage(d, usageRow(conversationId, runId, round));
   } catch (error) {
     console.warn("[usage] could not save:", error instanceof Error ? error.message : error);
   }
