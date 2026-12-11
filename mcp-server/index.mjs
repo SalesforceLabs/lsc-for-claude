@@ -14025,7 +14025,8 @@ Content-Type: ${contentType || detectContentType(filePath)}\r
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "Content-Type": `multipart/form-data; boundary=${boundary}`
+        "Content-Type": `multipart/form-data; boundary=${boundary}`,
+        ...callOptionsHeader()
       },
       body
     });
@@ -14123,6 +14124,7 @@ var init_cli = __esm({
     init_direct();
     init_direct_metadata();
     init_tooling_metadata();
+    init_client_id();
     init_read_cache();
     init_token_org();
     init_api_version();
