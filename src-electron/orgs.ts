@@ -1,5 +1,6 @@
-import { execFile, spawn, type ChildProcess } from "child_process";
+import type { ChildProcess } from "child_process";
 import type { OrgRole } from "./org-roles.js";
+import { execSf, spawnSf, stopSf, wasStopped } from "./sf-process.js";
 
 /**
  * The sf CLI connections the app can work in. A connection is a username on an org;
@@ -185,7 +186,7 @@ export function pendingOrgList(): Promise<OrgList> | undefined {
 /** One listing in flight at a time; only one that worked is kept. */
 function spawnOrgList(args: string[], timeout: number): Promise<OrgList> {
   return new Promise<OrgList>((resolve) => {
-    execFile("sf", ["org", "list", "--json", ...args], { timeout }, (error, stdout) => {
+    execSf(["org", "list", "--json", ...args], { timeout }, (error, stdout) => {
       if (error && !stdout) {
         resolve({ orgs: [], error: error.message });
         return;
@@ -270,8 +271,9 @@ let loginChild: ChildProcess | undefined;
  * fixed local port for the browser's callback, so a login left waiting would make the next fail.
  */
 export function startOrgLogin(args: string[], onDone: (result: { username: string } | { error: string }) => void): void {
-  loginChild?.kill();
-  const child = spawn("sf", ["org", "login", "web", "--json", ...args], { stdio: ["ignore", "pipe", "ignore"] });
+  // All of it: a launcher stopped on its own leaves the login holding the port.
+  if (loginChild) stopSf(loginChild);
+  const child = spawnSf(["org", "login", "web", "--json", ...args], ["ignore", "pipe", "ignore"]);
   loginChild = child;
   let stdout = "";
   let settled = false;
@@ -280,7 +282,7 @@ export function startOrgLogin(args: string[], onDone: (result: { username: strin
     settled = true;
     if (loginChild === child) loginChild = undefined;
     // A login replaced by a newer one isn't reported; the newer one will be.
-    if (child.killed && "error" in result) return;
+    if (wasStopped(child) && "error" in result) return;
     onDone(result);
   };
   child.stdout?.on("data", (chunk) => (stdout += chunk));

@@ -8,10 +8,10 @@
  * renderer. Other https pages load as they are, signed out.
  */
 
-import { execFile } from "child_process";
 import { session, webContents, type WebContents } from "electron";
 import { loadSettings } from "./settings.js";
 import { mobileLoginFrontdoor } from "./mobile-login.js";
+import { execSf } from "./sf-process.js";
 
 /** Prefix of the guest sessions: in-memory, one per identity for the app session, never the app's own. */
 export const STUDIO_BROWSER_PARTITION = "studio-browser";
@@ -51,7 +51,7 @@ function frontdoorFor(path: string): Promise<OrgOpen> {
   const args = ["org", "open", "--url-only", "--json", "--path", path];
   if (org) args.push("--target-org", org);
   return new Promise((resolve, reject) => {
-    execFile("sf", args, { timeout: 30000 }, (error, stdout) => {
+    execSf(args, { timeout: 30000 }, (error, stdout) => {
       try {
         const data = JSON.parse(stdout);
         if (data?.result?.url) return resolve({ url: data.result.url, username: data.result.username });
