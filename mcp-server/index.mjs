@@ -131570,6 +131570,131 @@ async function loadSurveyForm(org, cacheRecordId, developerName, version3) {
 // src/tools/studio.ts
 init_read_cache();
 
+// src/studio/org-read.ts
+init_cli();
+var ORG_READ_PATHS = [
+  ["query"],
+  ["queryAll"],
+  ["sobjects"],
+  ["tooling", "query"],
+  ["tooling", "sobjects"],
+  ["headless", "metadata"],
+  ["metadata", "deployRequest"],
+  ["setup", "org"],
+  ["connect"],
+  ["ui-api"],
+  ["tabs"]
+];
+var ORG_READ_MAX_BYTES = 5 * 1024 * 1024;
+var realDeps = {
+  versionedPath: dataPath2,
+  get: (endpoint, org) => apiRequest(endpoint, "GET", void 0, org)
+};
+var VERSIONED = /^\/services\/data\/v\d{2,3}\.\d\/(.*)$/;
+var SOQL_PATHS = /* @__PURE__ */ new Set(["query", "queryAll", "tooling/query"]);
+var LOCKS_OR_VIEWS = /\bFOR\s+(UPDATE|VIEW|REFERENCE)\b/i;
+var SOQL_STRING = /'(?:[^'\\]|\\.)*'/g;
+var pathList = () => ORG_READ_PATHS.map((p) => p.join("/")).join(", ");
+function parseReadPath(input, params = {}) {
+  const raw = input.trim();
+  if (!raw)
+    return {
+      ok: false,
+      error: 'Give a path, e.g. query with params { q: "SELECT Id FROM Account LIMIT 1" }.'
+    };
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith("//")) {
+    return { ok: false, error: "Give a path in the org's API, not a full URL." };
+  }
+  let rest;
+  const versioned = VERSIONED.exec(raw);
+  if (versioned) rest = versioned[1];
+  else if (raw.startsWith("/services/")) {
+    return { ok: false, error: "Only paths under /services/data/v<version>/ can be read." };
+  } else rest = raw.replace(/^\/+/, "");
+  const q2 = rest.indexOf("?");
+  const pathPart = q2 < 0 ? rest : rest.slice(0, q2);
+  let search = q2 < 0 ? "" : rest.slice(q2 + 1).replace(/ /g, "%20");
+  if (/[#\\\u0000-\u001f\u007f]/.test(search))
+    return { ok: false, error: "The query string has a character that can't be sent." };
+  const segments = pathPart.split("/");
+  if (segments.length > 1 && segments[segments.length - 1] === "") segments.pop();
+  for (const seg of segments) {
+    let decoded;
+    try {
+      decoded = decodeURIComponent(seg);
+    } catch {
+      return { ok: false, error: `"${seg}" isn't valid URL encoding.` };
+    }
+    if (!decoded || decoded === "." || decoded === ".." || /[/\\\s\u0000-\u001f\u007f]/.test(decoded)) {
+      return {
+        ok: false,
+        error: `The path has an empty, "." or ".." part or a character that can't be in one.`
+      };
+    }
+  }
+  if (!ORG_READ_PATHS.some((prefix) => prefix.every((p, i) => segments[i] === p))) {
+    return {
+      ok: false,
+      error: `${segments.slice(0, 2).join("/")} isn't a path this tool reads. It reads: ${pathList()}.`
+    };
+  }
+  const extra = Object.entries(params).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+  if (extra) search = search ? `${search}&${extra}` : extra;
+  if (SOQL_PATHS.has(segments.slice(0, segments[0] === "tooling" ? 2 : 1).join("/"))) {
+    const queries = new URLSearchParams(search).getAll("q");
+    if (queries.length > 1) return { ok: false, error: "Give one q, not several." };
+    const soql6 = (queries[0] ?? "").replace(SOQL_STRING, "''");
+    if (LOCKS_OR_VIEWS.test(soql6)) {
+      return {
+        ok: false,
+        error: "FOR UPDATE, FOR VIEW and FOR REFERENCE change records (lock them or mark them viewed); leave it out."
+      };
+    }
+  }
+  return { ok: true, path: segments.join("/") + (search ? `?${search}` : "") };
+}
+function errorList(data2) {
+  if (!Array.isArray(data2) || data2.length === 0) return null;
+  const parts = data2.map(
+    (e) => e && typeof e === "object" && typeof e.errorCode === "string" ? `${e.errorCode}: ${String(e.message ?? "")}`.trim() : null
+  );
+  return parts.every((p) => p !== null) ? parts.join("; ") : null;
+}
+async function orgRead(org, path25, deps = realDeps) {
+  const endpoint = await deps.versionedPath(org, `/${path25}`);
+  const version3 = /\/v(\d+\.\d+)\//.exec(endpoint)?.[1] ?? "";
+  const res = await deps.get(endpoint, org);
+  if (!res.success) {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: res.error || "The read failed.",
+      ...res.timedOut ? { timedOut: true } : {}
+    };
+  }
+  const sfError = errorList(res.data);
+  if (sfError) return { ok: false, version: version3, path: endpoint, error: sfError };
+  if (typeof res.data === "string") {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: "The org didn't answer with JSON; this tool returns JSON only."
+    };
+  }
+  const bytes = Buffer.byteLength(JSON.stringify(res.data ?? null), "utf8");
+  if (bytes > ORG_READ_MAX_BYTES) {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: `The answer is ${(bytes / 1048576).toFixed(1)} MB, over the ${ORG_READ_MAX_BYTES / 1048576} MB limit. Ask for less (fewer fields, a LIMIT, one record).`
+    };
+  }
+  return { ok: true, version: version3, path: endpoint, bytes, data: res.data ?? null };
+}
+
 // src/studio/setup-links.ts
 init_read_cache();
 init_helpers2();
@@ -154931,7 +155056,33 @@ function register24(server2) {
   registerPerfTools(server2);
   registerSyncHealthTools(server2);
   registerAppTools(server2);
-  if (process.env.LSC_STUDIO_FIXES === "1") registerFixTools(server2);
+  if (process.env.LSC_STUDIO_FIXES === "1") {
+    registerFixTools(server2);
+    registerOrgReadTool(server2);
+  }
+}
+function registerOrgReadTool(server2) {
+  server2.tool(
+    "studio_org_read",
+    `LSC Studio (GUI only): one GET from the connected org's REST API at its API version, for a setup step no dedicated tool covers. \`path\` is relative to /services/data/v<version>/ (e.g. "headless/metadata?type=QuoteSettings&fullName=Quote", "setup/org/preferences/InventoryCountEnabled"), or a full /services/data/vNN.N/ path such as a query's nextRecordsUrl; \`params\` are added to the query string, encoded (use them for SOQL: path "query", params { q: "SELECT \u2026" }). It reads only these paths: ${ORG_READ_PATHS.map((p) => p.join("/")).join(", ")}. Never changes the org. Returns JSON { ok: true, version, path, bytes, data } or { ok: false, version, path, error } with Salesforce's own error; answers over ${ORG_READ_MAX_BYTES / 1048576} MB or not JSON are refused.`,
+    {
+      path: external_exports.string().min(1).max(16e3),
+      params: external_exports.record(external_exports.string().max(100), external_exports.string().max(16e3)).optional()
+    },
+    async ({ path: path25, params }) => {
+      const parsed = parseReadPath(path25, params);
+      if (!parsed.ok) return jsonError(parsed.error);
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(await orgRead(connection.targetOrg, parsed.path));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
 }
 var appFileSchema = external_exports.object({
   bundle: external_exports.string().regex(/^\w{1,80}$/),
