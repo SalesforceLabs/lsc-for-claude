@@ -7119,6 +7119,22 @@ var init_api_version = __esm({
   }
 });
 
+// src/salesforce/client-id.ts
+function clientName(env = process.env) {
+  return env.LSC_CLIENT === "roz" ? "RozForLSC" : "LSCforClaude";
+}
+function callOptionsHeader(env = process.env) {
+  return { "Sforce-Call-Options": `client=${clientName(env)}` };
+}
+function soapCallOptions(env = process.env) {
+  return `<CallOptions><client>${clientName(env)}</client></CallOptions>`;
+}
+var init_client_id = __esm({
+  "src/salesforce/client-id.ts"() {
+    "use strict";
+  }
+});
+
 // src/salesforce/direct.ts
 import { createWriteStream, renameSync, rmSync } from "node:fs";
 import { Readable, Transform } from "node:stream";
@@ -7184,6 +7200,7 @@ async function getOnce(org, pathAndQuery, fetcher, timeoutMs, request) {
           headers: {
             Authorization: `Bearer ${creds.accessToken}`,
             Accept: "application/json",
+            ...callOptionsHeader(),
             ...request?.body !== void 0 ? { "Content-Type": "application/json" } : {}
           },
           signal: AbortSignal.timeout(timeoutMs)
@@ -7294,13 +7311,17 @@ async function directMetadataSoap(org, body, fetcher, timeoutMs = DEFAULT_TIMEOU
   for (let attempt = 0; attempt < 2; attempt++) {
     const version3 = resolveApiVersion(creds.instanceUrl, creds.apiVersion);
     const url = `${creds.instanceUrl.replace(/\/$/, "")}/services/Soap/m/${version3}`;
-    const envelope = `<?xml version="1.0" encoding="UTF-8"?><env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://soap.sforce.com/2006/04/metadata"><env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader></env:Header><env:Body>${body}</env:Body></env:Envelope>`;
+    const envelope = `<?xml version="1.0" encoding="UTF-8"?><env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns="http://soap.sforce.com/2006/04/metadata"><env:Header><SessionHeader><sessionId>${soapEscape(creds.accessToken)}</sessionId></SessionHeader>${soapCallOptions()}</env:Header><env:Body>${body}</env:Body></env:Envelope>`;
     let res;
     try {
       res = await sfLimiter.run(
         () => fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "text/xml; charset=utf-8", SOAPAction: '""' },
+          headers: {
+            "Content-Type": "text/xml; charset=utf-8",
+            SOAPAction: '""',
+            ...callOptionsHeader()
+          },
           body: envelope,
           signal: AbortSignal.timeout(timeoutMs)
         })
@@ -7367,7 +7388,7 @@ async function directDownload(endpoint, dest, org, fetcher, timeoutMs = DEFAULT_
     try {
       const res = await sfLimiter.run(async () => {
         const r = await fetch(url, {
-          headers: { Authorization: `Bearer ${creds.accessToken}` },
+          headers: { Authorization: `Bearer ${creds.accessToken}`, ...callOptionsHeader() },
           signal: AbortSignal.timeout(timeoutMs)
         });
         if (r.status !== 200 || !r.body)
@@ -7465,6 +7486,7 @@ var init_direct = __esm({
   "src/salesforce/direct.ts"() {
     "use strict";
     init_api_version();
+    init_client_id();
     init_limiter();
     MAX_GET_URL_CHARS = 15e3;
     DEFAULT_TIMEOUT_MS = 12e4;
@@ -13417,10 +13439,37 @@ function spawnSfJson(command, args, options2) {
   });
 }
 async function listOrgs(options2 = {}) {
-  return execSfCommand(
-    "org",
-    options2.connectionStatus === false ? ["list", "--skip-connection-status"] : ["list"]
-  );
+  if (options2.connectionStatus === false) return listLogins();
+  return execSfCommand("org", ["list"]);
+}
+async function listLogins() {
+  const result2 = await execSfCommand("org", ["list", "auth"], {
+    timeout: LOGIN_LIST_TIMEOUT_MS,
+    env: { SF_TEMP_SHOW_SECRETS: "false" }
+  });
+  if (!result2.success) return { success: false, error: result2.error, timedOut: result2.timedOut };
+  const nonScratchOrgs = [];
+  const scratchOrgs = [];
+  for (const login of Array.isArray(result2.data) ? result2.data : []) {
+    if (!login?.username) continue;
+    (login.isScratchOrg ? scratchOrgs : nonScratchOrgs).push(orgFromLogin(login));
+  }
+  return { success: true, data: { nonScratchOrgs, scratchOrgs } };
+}
+function orgFromLogin(login) {
+  const aliases = (login.alias ?? "").split(",").map((a) => a.trim()).filter(Boolean);
+  const configs = login.configs ?? [];
+  const org = {
+    username: login.username,
+    orgId: login.orgId ?? "",
+    instanceUrl: login.instanceUrl ?? "",
+    aliases,
+    // The current config names, or the ones older sf CLI configs still use.
+    isDefaultUsername: configs.includes("target-org") || configs.includes("defaultusername"),
+    isDefaultDevHub: configs.includes("target-dev-hub") || configs.includes("defaultdevhubusername")
+  };
+  if (aliases.length) org.alias = aliases[aliases.length - 1];
+  return org;
 }
 async function getOrgDisplay(targetOrg) {
   return execSfCommand("org", ["display"], { targetOrg });
@@ -14090,7 +14139,8 @@ Content-Type: ${contentType || detectContentType(filePath)}\r
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        "Content-Type": `multipart/form-data; boundary=${boundary}`
+        "Content-Type": `multipart/form-data; boundary=${boundary}`,
+        ...callOptionsHeader()
       },
       body
     });
@@ -14178,7 +14228,7 @@ async function openOrg(targetOrg, pagePath) {
     targetOrg
   });
 }
-var execAsync, DEFAULT_MAX_QUERY_ROWS, QueryTruncatedError, TMP_PROJECT_API_VERSION, Uncacheable, COUNT_ONLY, orgVersionInfo, usableToken;
+var execAsync, DEFAULT_MAX_QUERY_ROWS, QueryTruncatedError, TMP_PROJECT_API_VERSION, LOGIN_LIST_TIMEOUT_MS, Uncacheable, COUNT_ONLY, orgVersionInfo, usableToken;
 var init_cli = __esm({
   "src/salesforce/cli.ts"() {
     "use strict";
@@ -14189,6 +14239,7 @@ var init_cli = __esm({
     init_direct();
     init_direct_metadata();
     init_tooling_metadata();
+    init_client_id();
     init_read_cache();
     init_token_org();
     init_api_version();
@@ -14205,6 +14256,7 @@ var init_cli = __esm({
       }
     };
     TMP_PROJECT_API_VERSION = FALLBACK_API_VERSION;
+    LOGIN_LIST_TIMEOUT_MS = 3e4;
     Uncacheable = class {
       constructor(result2) {
         this.result = result2;
@@ -24510,7 +24562,7 @@ import { execFile } from "node:child_process";
 import { createHash as createHash2 } from "node:crypto";
 import { mkdtempSync as mkdtempSync3, readFileSync as readFileSync8, rmSync as rmSync4, writeFileSync as writeFileSync4, existsSync as existsSync7 } from "node:fs";
 import { tmpdir as tmpdir3 } from "node:os";
-import { join as join9 } from "node:path";
+import { join as join10 } from "node:path";
 import { promisify as promisify2 } from "node:util";
 function todayIn(timeZone, now = /* @__PURE__ */ new Date()) {
   try {
@@ -24684,7 +24736,7 @@ async function addThumbnails(cards, linked, org) {
       const f = first2.get(c.id);
       const version3 = f && versionOf.get(f.doc);
       if (!f || !version3 || !/^068[a-zA-Z0-9]{12,15}$/.test(version3)) return;
-      const file = join9(
+      const file = join10(
         cache4,
         `${createHash2("sha1").update(`${version3}:${c.type}:${f.page}`).digest("hex")}.jpg`
       );
@@ -24742,7 +24794,7 @@ async function addPageThumbnails(cards, linked, org) {
           out.push(null);
           continue;
         }
-        const file = join9(
+        const file = join10(
           cache4,
           `${createHash2("sha1").update(`${version3}:${c.type}:${w.page}`).digest("hex")}.jpg`
         );
@@ -24778,7 +24830,7 @@ function sourceFile(org, version3, type) {
   const held = sources.get(key5);
   if (held) return held;
   const dir = privateTmp("lsc-studio-content-src");
-  const file = join9(
+  const file = join10(
     dir,
     `${createHash2("sha1").update(key5).digest("hex")}.${type === "PDF" ? "pdf" : "zip"}`
   );
@@ -24795,10 +24847,10 @@ function sourceFile(org, version3, type) {
   return fetched;
 }
 async function renderThumbnail(version3, type, page, org) {
-  const dir = mkdtempSync3(join9(tmpdir3(), "lsc-content-"));
+  const dir = mkdtempSync3(join10(tmpdir3(), "lsc-content-"));
   try {
     const src = await sourceFile(org, version3, type);
-    const out = join9(dir, "out.jpg");
+    const out = join10(dir, "out.jpg");
     if (type === "PDF") {
       try {
         await run(
@@ -24813,7 +24865,7 @@ async function renderThumbnail(version3, type, page, org) {
             "-scale-to",
             "640",
             src,
-            join9(dir, "out")
+            join10(dir, "out")
           ],
           { timeout: 6e4 }
         );
@@ -24828,7 +24880,7 @@ async function renderThumbnail(version3, type, page, org) {
       const names5 = stdout.split("\n").map((n2) => n2.trim());
       const entry = names5.find((n2) => /(^|\/)01_thumbnail\.jpg$/.test(n2)) ?? names5.find((n2) => /^([^/]+\/)?thumbnail\.jpg$/.test(n2));
       if (!entry) return void 0;
-      await run("unzip", ["-o", "-j", src, entry, "-d", join9(dir, "x")], { timeout: 3e4 });
+      await run("unzip", ["-o", "-j", src, entry, "-d", join10(dir, "x")], { timeout: 3e4 });
       await run(
         "sips",
         [
@@ -24840,7 +24892,7 @@ async function renderThumbnail(version3, type, page, org) {
           "70",
           "-Z",
           "640",
-          join9(dir, "x", entry.split("/").pop()),
+          join10(dir, "x", entry.split("/").pop()),
           "--out",
           out
         ],
@@ -95280,6 +95332,9 @@ function setTargetOrg(orgAliasOrUsername) {
 function clearTargetOrg() {
   currentTargetOrg = void 0;
 }
+function orgNamed(org, name) {
+  return org.username === name || org.alias === name || (org.aliases?.includes(name) ?? false);
+}
 var PROBE_TTL_MS = 5 * 60 * 1e3;
 var cachedProbe;
 async function probeCli() {
@@ -95292,7 +95347,8 @@ async function probeCli() {
   return {
     cliInstalled: true,
     cliVersion: versionResult.success ? versionResult.data : void 0,
-    orgs: orgsResult.success && orgsResult.data ? [...orgsResult.data.nonScratchOrgs || [], ...orgsResult.data.scratchOrgs || []] : void 0
+    orgs: orgsResult.success && orgsResult.data ? [...orgsResult.data.nonScratchOrgs || [], ...orgsResult.data.scratchOrgs || []] : void 0,
+    orgsError: orgsResult.success ? void 0 : orgsResult.error || "the sf CLI didn't say why"
   };
 }
 var refreshing;
@@ -95350,18 +95406,15 @@ async function checkSetupStatus(options2 = {}) {
     return status;
   }
   status.cliVersion = cli.cliVersion;
+  status.orgListError = cli.orgsError;
   if (cli.orgs) {
     const allOrgs = cli.orgs;
     status.orgs = allOrgs;
     status.hasAuthenticatedOrgs = allOrgs.length > 0;
     status.defaultOrg = allOrgs.find((org) => org.isDefaultUsername);
     if (currentTargetOrg) {
-      const targetExists = allOrgs.some(
-        (org) => org.alias === currentTargetOrg || org.username === currentTargetOrg
-      );
-      if (!targetExists) {
-        clearTargetOrg();
-      }
+      const target3 = currentTargetOrg;
+      if (!allOrgs.some((org) => orgNamed(org, target3))) clearTargetOrg();
     }
   }
   if (!status.hasAuthenticatedOrgs) {
@@ -95465,6 +95518,14 @@ async function validateOrgConnection() {
       valid: false,
       error: "Salesforce CLI is not installed",
       setupInstructions: getSetupInstructions("install_cli")
+    };
+  }
+  if (status.orgListError) {
+    if (currentTargetOrg) return { valid: true, targetOrg: currentTargetOrg };
+    return {
+      valid: false,
+      error: `Couldn't read the sf CLI's logins: ${status.orgListError}`,
+      setupInstructions: getSetupInstructions("authenticate_org")
     };
   }
   if (!status.hasAuthenticatedOrgs) {
@@ -95797,31 +95858,25 @@ ${formatOrgList(allOrgs)}
     },
     async ({ org }) => {
       const status = await checkSetupStatus({ fresh: true });
-      if (!status.cliInstalled || !status.hasAuthenticatedOrgs) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Failed to verify org: ${status.cliInstalled ? "no authenticated orgs found" : "Salesforce CLI is not installed"}`
-            }
-          ]
-        };
-      }
+      const failed2 = (text12) => ({
+        content: [{ type: "text", text: text12 }],
+        isError: true
+      });
+      if (!status.cliInstalled)
+        return failed2("Failed to verify org: Salesforce CLI is not installed");
+      if (status.orgListError)
+        return failed2(
+          `Failed to verify org: couldn't read the sf CLI's logins (${status.orgListError})`
+        );
+      if (!status.hasAuthenticatedOrgs)
+        return failed2("Failed to verify org: no authenticated orgs found");
       const allOrgs = status.orgs;
-      const matchedOrg = allOrgs.find((o) => o.alias === org || o.username === org);
-      if (!matchedOrg) {
-        return {
-          content: [
-            {
-              type: "text",
-              text: `Org '${org}' not found.
+      const matchedOrg = allOrgs.find((o) => orgNamed(o, org));
+      if (!matchedOrg)
+        return failed2(`Org '${org}' not found.
 
 Available orgs:
-${formatOrgList(allOrgs)}`
-            }
-          ]
-        };
-      }
+${formatOrgList(allOrgs)}`);
       setTargetOrg(org);
       primeSetupStatus(allOrgs);
       return {
@@ -100590,8 +100645,15 @@ ${error2 instanceof Error ? error2.message : String(error2)}`
 // src/validation/rules-loader.ts
 var import_yaml = __toESM(require_dist2(), 1);
 import { readFileSync as readFileSync7, readdirSync as readdirSync7, existsSync as existsSync6 } from "fs";
-import { join as join8, dirname as dirname5 } from "path";
-import { fileURLToPath as fileURLToPath3 } from "url";
+import { join as join9 } from "path";
+
+// src/knowledge-root.ts
+import { dirname as dirname5, join as join8 } from "node:path";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
+var PROJECT_ROOT = join8(dirname5(fileURLToPath3(import.meta.url)), "..");
+function knowledgePath(...parts) {
+  return join8(PROJECT_ROOT, "knowledge", ...parts);
+}
 
 // src/validation/symptom-match.ts
 var STOP_WORDS = /* @__PURE__ */ new Set([
@@ -100896,9 +100958,7 @@ function possibleCauses(query2, causes, matched, max = MAX_POSSIBLE, minScore = 
 }
 
 // src/validation/rules-loader.ts
-var __filename3 = fileURLToPath3(import.meta.url);
-var __dirname3 = dirname5(__filename3);
-var RULES_DIR = join8(__dirname3, "../../knowledge/validation-rules");
+var RULES_DIR = knowledgePath("validation-rules");
 function loadAllRules() {
   const ruleFiles = [];
   if (!existsSync6(RULES_DIR)) {
@@ -100909,7 +100969,7 @@ function loadAllRules() {
   for (const file of files) {
     if (file.startsWith("_")) continue;
     try {
-      const content = readFileSync7(join8(RULES_DIR, file), "utf-8");
+      const content = readFileSync7(join9(RULES_DIR, file), "utf-8");
       const parsed = (0, import_yaml.parse)(content);
       ruleFiles.push({ ...parsed, file });
     } catch (error2) {
@@ -101467,10 +101527,7 @@ function formatFailedCheck(result2) {
 // src/validation/known-causes.ts
 var import_yaml2 = __toESM(require_dist2(), 1);
 import { readFileSync as readFileSync10, existsSync as existsSync9 } from "fs";
-import { join as join11, dirname as dirname6 } from "path";
-import { fileURLToPath as fileURLToPath4 } from "url";
-var __dirname4 = dirname6(fileURLToPath4(import.meta.url));
-var CAUSES_FILE = join11(__dirname4, "../../knowledge/troubleshooting/known-causes.yaml");
+var CAUSES_FILE = knowledgePath("troubleshooting", "known-causes.yaml");
 var cached2 = null;
 function getKnownCauses() {
   if (cached2) return cached2;
@@ -126211,6 +126268,13 @@ async function omInUse(org) {
   );
   return r.unavailable ? null : r.passed;
 }
+var OM_NO_CHECKS = "No Order Management checks were loaded, so nothing was checked. The known causes file (knowledge/troubleshooting/known-causes.yaml) is missing or couldn't be read.";
+function omOverall(checks) {
+  if (checks.some((c) => c.status === "fail")) return "NEEDS ATTENTION";
+  if (checks.some((c) => c.status === "warn")) return "READY WITH WARNINGS";
+  if (!checks.some((c) => c.status === "pass")) return "NOT CHECKED";
+  return "READY";
+}
 function renderOmReport(org, checks, inUse) {
   let out = `# Order Management Configuration Report
 
@@ -126218,14 +126282,20 @@ function renderOmReport(org, checks, inUse) {
 
 `;
   if (inUse === false)
-    out += "No product is aligned to a territory for quotes (`ProductTerritoryAvailability` with Purpose Quote), so Order Management doesn't look set up here. The checks still ran.\n\n";
+    out += `No product is aligned to a territory for quotes (\`ProductTerritoryAvailability\` with Purpose Quote), so Order Management doesn't look set up here.${checks.length ? " The checks still ran." : ""}
+
+`;
+  if (!checks.length) return `${out}## Overall: NOT CHECKED
+
+${OM_NO_CHECKS}
+`;
   out += "| Check | Result | Detail |\n|---|---|---|\n";
   for (const c of checks)
     out += `| ${c.title} | ${c.status.toUpperCase()} | ${c.detail.replace(/\|/g, "\\|")} |
 `;
   const bad = checks.filter((c) => c.status === "fail" || c.status === "warn");
   out += `
-## Overall: ${checks.some((c) => c.status === "fail") ? "NEEDS ATTENTION" : bad.length ? "READY WITH WARNINGS" : "READY"}
+## Overall: ${omOverall(checks)}
 
 `;
   const fixes = bad.filter((c) => c.fix);
@@ -126450,6 +126520,8 @@ ${cacheInfo}`);
       const omUsed = await omInUse(effectiveOrg);
       if (omUsed) {
         const omChecks = await collectOmChecks(effectiveOrg);
+        if (!omChecks.length)
+          issues.push({ severity: "warning", area: "Order Management", message: OM_NO_CHECKS });
         const bad = omChecks.filter((c) => c.status === "fail" || c.status === "warn");
         const skipped = omChecks.filter((c) => c.status === "skip").length;
         for (const c of bad)
@@ -126460,8 +126532,9 @@ ${cacheInfo}`);
             fix: c.fix
           });
         sections2.push(
-          `## Order Management
-${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.`
+          omChecks.length ? `## Order Management
+${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.` : `## Order Management
+${OM_NO_CHECKS}`
         );
       } else if (omUsed === null) {
         sections2.push("## Order Management\nCouldn't tell whether Order Management is in use.");
@@ -127847,10 +127920,7 @@ function applyMessage(result2, backupPath, resultPath) {
 import * as fs12 from "fs";
 import * as path12 from "path";
 function register17(server2) {
-  const releaseNotesDir = path12.join(
-    path12.dirname(new URL(import.meta.url).pathname),
-    "../../knowledge/release-notes"
-  );
+  const releaseNotesDir = knowledgePath("release-notes");
   server2.tool(
     "get_release_notes",
     "Get LSC release notes for a specific Salesforce release (e.g., 'Spring 26', 'Winter 26'). Lists available releases if no release is specified.",
@@ -131621,6 +131691,131 @@ async function loadSurveyForm(org, cacheRecordId, developerName, version3) {
 
 // src/tools/studio.ts
 init_read_cache();
+
+// src/studio/org-read.ts
+init_cli();
+var ORG_READ_PATHS = [
+  ["query"],
+  ["queryAll"],
+  ["sobjects"],
+  ["tooling", "query"],
+  ["tooling", "sobjects"],
+  ["headless", "metadata"],
+  ["metadata", "deployRequest"],
+  ["setup", "org"],
+  ["connect"],
+  ["ui-api"],
+  ["tabs"]
+];
+var ORG_READ_MAX_BYTES = 5 * 1024 * 1024;
+var realDeps = {
+  versionedPath: dataPath2,
+  get: (endpoint, org) => apiRequest(endpoint, "GET", void 0, org)
+};
+var VERSIONED = /^\/services\/data\/v\d{2,3}\.\d\/(.*)$/;
+var SOQL_PATHS = /* @__PURE__ */ new Set(["query", "queryAll", "tooling/query"]);
+var LOCKS_OR_VIEWS = /\bFOR\s+(UPDATE|VIEW|REFERENCE)\b/i;
+var SOQL_STRING = /'(?:[^'\\]|\\.)*'/g;
+var pathList = () => ORG_READ_PATHS.map((p) => p.join("/")).join(", ");
+function parseReadPath(input, params = {}) {
+  const raw = input.trim();
+  if (!raw)
+    return {
+      ok: false,
+      error: 'Give a path, e.g. query with params { q: "SELECT Id FROM Account LIMIT 1" }.'
+    };
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith("//")) {
+    return { ok: false, error: "Give a path in the org's API, not a full URL." };
+  }
+  let rest;
+  const versioned = VERSIONED.exec(raw);
+  if (versioned) rest = versioned[1];
+  else if (raw.startsWith("/services/")) {
+    return { ok: false, error: "Only paths under /services/data/v<version>/ can be read." };
+  } else rest = raw.replace(/^\/+/, "");
+  const q2 = rest.indexOf("?");
+  const pathPart = q2 < 0 ? rest : rest.slice(0, q2);
+  let search = q2 < 0 ? "" : rest.slice(q2 + 1).replace(/ /g, "%20");
+  if (/[#\\\u0000-\u001f\u007f]/.test(search))
+    return { ok: false, error: "The query string has a character that can't be sent." };
+  const segments = pathPart.split("/");
+  if (segments.length > 1 && segments[segments.length - 1] === "") segments.pop();
+  for (const seg of segments) {
+    let decoded;
+    try {
+      decoded = decodeURIComponent(seg);
+    } catch {
+      return { ok: false, error: `"${seg}" isn't valid URL encoding.` };
+    }
+    if (!decoded || decoded === "." || decoded === ".." || /[/\\\s\u0000-\u001f\u007f]/.test(decoded)) {
+      return {
+        ok: false,
+        error: `The path has an empty, "." or ".." part or a character that can't be in one.`
+      };
+    }
+  }
+  if (!ORG_READ_PATHS.some((prefix) => prefix.every((p, i) => segments[i] === p))) {
+    return {
+      ok: false,
+      error: `${segments.slice(0, 2).join("/")} isn't a path this tool reads. It reads: ${pathList()}.`
+    };
+  }
+  const extra = Object.entries(params).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+  if (extra) search = search ? `${search}&${extra}` : extra;
+  if (SOQL_PATHS.has(segments.slice(0, segments[0] === "tooling" ? 2 : 1).join("/"))) {
+    const queries = new URLSearchParams(search).getAll("q");
+    if (queries.length > 1) return { ok: false, error: "Give one q, not several." };
+    const soql6 = (queries[0] ?? "").replace(SOQL_STRING, "''");
+    if (LOCKS_OR_VIEWS.test(soql6)) {
+      return {
+        ok: false,
+        error: "FOR UPDATE, FOR VIEW and FOR REFERENCE change records (lock them or mark them viewed); leave it out."
+      };
+    }
+  }
+  return { ok: true, path: segments.join("/") + (search ? `?${search}` : "") };
+}
+function errorList(data2) {
+  if (!Array.isArray(data2) || data2.length === 0) return null;
+  const parts = data2.map(
+    (e) => e && typeof e === "object" && typeof e.errorCode === "string" ? `${e.errorCode}: ${String(e.message ?? "")}`.trim() : null
+  );
+  return parts.every((p) => p !== null) ? parts.join("; ") : null;
+}
+async function orgRead(org, path25, deps = realDeps) {
+  const endpoint = await deps.versionedPath(org, `/${path25}`);
+  const version3 = /\/v(\d+\.\d+)\//.exec(endpoint)?.[1] ?? "";
+  const res = await deps.get(endpoint, org);
+  if (!res.success) {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: res.error || "The read failed.",
+      ...res.timedOut ? { timedOut: true } : {}
+    };
+  }
+  const sfError = errorList(res.data);
+  if (sfError) return { ok: false, version: version3, path: endpoint, error: sfError };
+  if (typeof res.data === "string") {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: "The org didn't answer with JSON; this tool returns JSON only."
+    };
+  }
+  const bytes = Buffer.byteLength(JSON.stringify(res.data ?? null), "utf8");
+  if (bytes > ORG_READ_MAX_BYTES) {
+    return {
+      ok: false,
+      version: version3,
+      path: endpoint,
+      error: `The answer is ${(bytes / 1048576).toFixed(1)} MB, over the ${ORG_READ_MAX_BYTES / 1048576} MB limit. Ask for less (fewer fields, a LIMIT, one record).`
+    };
+  }
+  return { ok: true, version: version3, path: endpoint, bytes, data: res.data ?? null };
+}
 
 // src/studio/setup-links.ts
 init_read_cache();
@@ -137346,7 +137541,7 @@ import {
   statSync as statSync6,
   writeFileSync as writeFileSync10
 } from "node:fs";
-import { dirname as dirname10, join as join22 } from "node:path";
+import { dirname as dirname8, join as join22 } from "node:path";
 
 // src/studio/screens/clm-bridge.ts
 var CLM_BRIDGE_FILE = "Common_3i0p1.js";
@@ -138075,7 +138270,7 @@ function writeDraft(id2, files, replace) {
   }
   for (const f of files) {
     const at2 = join22(dir, f.path);
-    mkdirSync10(dirname10(at2), { recursive: true, mode: 448 });
+    mkdirSync10(dirname8(at2), { recursive: true, mode: 448 });
     writeFileSync10(at2, f.base64 ? Buffer.from(f.content, "base64") : f.content, { mode: 384 });
   }
   const total = listFiles(dir).reduce((n2, f) => n2 + statSync6(join22(dir, f)).size, 0);
@@ -151520,16 +151715,8 @@ async function appSource(name, org) {
 
 // src/studio/apps/starters.ts
 import { readFileSync as readFileSync23, readdirSync as readdirSync20 } from "node:fs";
-import { dirname as dirname13, join as join26 } from "node:path";
-import { fileURLToPath as fileURLToPath5 } from "node:url";
-var STARTERS_DIR = join26(
-  dirname13(fileURLToPath5(import.meta.url)),
-  "..",
-  "..",
-  "..",
-  "knowledge",
-  "app-starters"
-);
+import { join as join26 } from "node:path";
+var STARTERS_DIR = knowledgePath("app-starters");
 var ID_RE3 = /^[a-z0-9-]{1,60}$/;
 function readManifest(dir) {
   const data2 = JSON.parse(readFileSync23(join26(dir, "manifest.json"), "utf8"));
@@ -154991,7 +155178,33 @@ function register24(server2) {
   registerPerfTools(server2);
   registerSyncHealthTools(server2);
   registerAppTools(server2);
-  if (process.env.LSC_STUDIO_FIXES === "1") registerFixTools(server2);
+  if (process.env.LSC_STUDIO_FIXES === "1") {
+    registerFixTools(server2);
+    registerOrgReadTool(server2);
+  }
+}
+function registerOrgReadTool(server2) {
+  server2.tool(
+    "studio_org_read",
+    `LSC Studio (GUI only): one GET from the connected org's REST API at its API version, for a setup step no dedicated tool covers. \`path\` is relative to /services/data/v<version>/ (e.g. "headless/metadata?type=QuoteSettings&fullName=Quote", "setup/org/preferences/InventoryCountEnabled"), or a full /services/data/vNN.N/ path such as a query's nextRecordsUrl; \`params\` are added to the query string, encoded (use them for SOQL: path "query", params { q: "SELECT \u2026" }). It reads only these paths: ${ORG_READ_PATHS.map((p) => p.join("/")).join(", ")}. Never changes the org. Returns JSON { ok: true, version, path, bytes, data } or { ok: false, version, path, error } with Salesforce's own error; answers over ${ORG_READ_MAX_BYTES / 1048576} MB or not JSON are refused.`,
+    {
+      path: external_exports.string().min(1).max(16e3),
+      params: external_exports.record(external_exports.string().max(100), external_exports.string().max(16e3)).optional()
+    },
+    async ({ path: path25, params }) => {
+      const parsed = parseReadPath(path25, params);
+      if (!parsed.ok) return jsonError(parsed.error);
+      const connection = await validateOrgConnection();
+      if (!connection.valid || !connection.targetOrg) {
+        return jsonError(connection.error || "No Salesforce org connected.");
+      }
+      try {
+        return json(await orgRead(connection.targetOrg, parsed.path));
+      } catch (err) {
+        return jsonError(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
 }
 var appFileSchema = external_exports.object({
   bundle: external_exports.string().regex(/^\w{1,80}$/),

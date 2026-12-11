@@ -46,6 +46,7 @@ Controls what a rep can do to a Quoted Order at each stage; admins define allowe
 - In Document Builder create a Quote document template mapped to the quote and line items; lay out header, pricing table, and terms with merge fields.
 - First add **Default** as a value of the Digital Signature object's **Signature Type** picklist (Object Manager > Digital Signature > Type). The template's signature component is set to that type, so without the value the signature can't be configured (Help step 1; also shown in the admin setup video).
 - Template: Object = Quote, **Default Quote Template**; delete the existing signature component and drag in **Life Sciences Flexi Signature** (before the footer, or in the footer to repeat it on every page); set its Signature Type to Default; save and activate (Help).
+- The signature component is what turns on signature capture on the iPad: with it on the template the rep captures a signature, without it there is no signature step. The template has no optional or mandatory setting for the signature, so it can't make the signature required (Order Management workshop).
 - Then add a quick action on the Quote page that generates the PDF with this template (Help).
 - Disclaimers: insert records in **Compliance Statement Definition**; review-screen disclaimer text can be filtered by market/territory on account/territory fields (same pattern as Consent and Visit Management).
 - Reps generate the PDF from the iPad after the manager's signature is captured.
@@ -103,6 +104,7 @@ Quoted Orders are launched from the Visit (Visit tabs include Store Check and Qu
 - https://help.salesforce.com/s/articleView?id=ind.lsc_order_management_mobile_app_configuration.htm&release=264.0.0&type=5
 - https://help.salesforce.com/s/articleView?id=ind.lsc_order_management_store_check_setup_generic_workflow.htm&release=264.0.0&type=5
 - Order Management and Store Check admin setup enablement videos (internal recordings, no URL)
+- Order Management workshop, Day 2 recording 2, 00:22-02:07 (internal recording, no URL)
 - https://help.salesforce.com/s/articleView?id=ind.lsc_order_management_setup_basics.htm&release=264.0.0&type=5
 - https://help.salesforce.com/s/articleView?id=ind.lsc_order_management_setup_om_basics.htm&release=264.0.0&type=5
 - https://help.salesforce.com/s/articleView?id=ind.lsc_order_management_get_org_ready_users.htm&release=264.0.0&type=5

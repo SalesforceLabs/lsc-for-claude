@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { runSoqlQuery, runToolingQuery } from "../salesforce/cli.js";
 import { validateOrgConnection } from "../salesforce/auth.js";
-import { collectOmChecks, omInUse } from "./om-config.js";
+import { OM_NO_CHECKS, collectOmChecks, omInUse } from "./om-config.js";
 
 /** The newest Active mobile metadata cache record. (`MobileApplicationDetail` isn't an object in the org.) */
 export const MOBILE_CACHE_QUERY = `SELECT Id, LastModifiedDate FROM LifeSciMobileMetadataRecord WHERE Status = 'Active' ORDER BY LastModifiedDate DESC LIMIT 1`;
@@ -188,6 +188,8 @@ export function register(server: McpServer) {
       const omUsed = await omInUse(effectiveOrg);
       if (omUsed) {
         const omChecks = await collectOmChecks(effectiveOrg);
+        if (!omChecks.length)
+          issues.push({ severity: "warning", area: "Order Management", message: OM_NO_CHECKS });
         const bad = omChecks.filter((c) => c.status === "fail" || c.status === "warn");
         const skipped = omChecks.filter((c) => c.status === "skip").length;
         for (const c of bad)
@@ -198,7 +200,9 @@ export function register(server: McpServer) {
             fix: c.fix,
           });
         sections.push(
-          `## Order Management\n${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.`
+          omChecks.length
+            ? `## Order Management\n${omChecks.length - bad.length - skipped} of ${omChecks.length} checks passed${skipped ? `, ${skipped} couldn't run` : ""}. Run \`check_om_config\` for the full report.`
+            : `## Order Management\n${OM_NO_CHECKS}`
         );
       } else if (omUsed === null) {
         sections.push("## Order Management\nCouldn't tell whether Order Management is in use.");

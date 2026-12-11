@@ -1,5 +1,4 @@
 import { app, ipcMain, BrowserWindow, dialog, shell, net } from "electron";
-import { execFile } from "child_process";
 import { watch } from "fs";
 import { copyFile, readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "url";
@@ -23,6 +22,7 @@ import { pickCauses } from "../engine/cause-picker.js";
 import { ApprovalBroker, createWriteGate } from "../engine/write-gate.js";
 import { McpClient, STUDIO_TOOL_PREFIX } from "../mcp/client.js";
 import { McpPool, type PoolOrg } from "../mcp/pool.js";
+import { targetServer } from "../mcp/org-target.js";
 import { cacheArgsWithRepLogins, repLoginsFor, type RepLoginRef } from "../engine/rep-logins.js";
 import {
   listAfterLogin,
@@ -70,6 +70,7 @@ import {
 } from "../llm/connection.js";
 import { chatModels, cleanConnection, createProvider, testConnection } from "../llm/create.js";
 import { loadSettings, migrateSettings, saveSettings, Settings } from "../settings.js";
+import { execSf } from "../sf-process.js";
 import { applyAppIcon } from "../app-icon.js";
 import { sourceControlFor, withSourceControl } from "../source-control.js";
 import { loadCompare, saveCompare } from "../compare-store.js";
@@ -199,18 +200,9 @@ let mcpReady = new Promise<void>((resolve) => (resolveMcpReady = resolve));
 
 /** A server for `org`, pointed at it every time it (re)starts — the target lives in the server's memory. */
 function createOrgClient(org: PoolOrg): McpClient {
-  return new McpClient(undefined, async (client) => {
-    if (!org.target) return;
-    try {
-      await client.callTool("set_target_org", { org: org.target });
-    } catch {
-      // The org may have been logged out; tools report the connection problem themselves.
-      return;
-    }
-    const pinned = apiVersionFor(loadSettings(), org.username);
-    if (pinned)
-      await client.callTool("studio_set_api_version", { version: pinned }).catch(() => {});
-  });
+  return new McpClient(undefined, (client) =>
+    targetServer(client, org, apiVersionFor(loadSettings(), org.username))
+  );
 }
 
 interface SelectedOrg {
@@ -1427,7 +1419,7 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
       ...(path ? ["--path", path] : []),
     ];
     return new Promise((resolve) => {
-      execFile("sf", args, { timeout: 30000 }, (error, stdout) => {
+      execSf(args, { timeout: 30000 }, (error, stdout) => {
         try {
           const url = JSON.parse(stdout)?.result?.url;
           if (typeof url === "string" && url.startsWith("https://")) {

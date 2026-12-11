@@ -32,6 +32,7 @@ describe("directQuery", () => {
     const [url1, init1] = fetchMock.mock.calls[0];
     expect(url1).toBe(`https://acme.my.salesforce.com/services/data/v62.0/query?q=${encodeURIComponent("SELECT Id FROM Account")}`);
     expect(init1.headers.Authorization).toBe("Bearer tok-1");
+    expect(init1.headers["Sforce-Call-Options"]).toMatch(/^client=(LSCforClaude|RozForLSC)$/);
     expect(fetchMock.mock.calls[1][0]).toBe("https://acme.my.salesforce.com/services/data/v62.0/query/01g-2");
     expect(fetcher).toHaveBeenCalledTimes(1);
   });

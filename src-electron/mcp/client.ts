@@ -32,7 +32,8 @@ export class McpClient {
 
   /**
    * @param onStarted runs after every successful (re)start — e.g. to re-apply the
-   *   target org, which lives in the server process's memory.
+   *   target org, which lives in the server process's memory. If it throws, the server
+   *   is stopped and `start` fails, so none runs half set up; the next call starts again.
    */
   constructor(serverDir?: string, private onStarted?: (client: McpClient) => Promise<void>) {
     this.serverDir = serverDir ?? path.resolve(__dirname, "..", "..");
@@ -52,7 +53,8 @@ export class McpClient {
       // Inside a packaged app the server folder is app.asar, which can't be a working directory.
       cwd: isInsideAsar(this.serverDir) ? await userDataDir() : this.serverDir,
       // LSC_STUDIO_FIXES registers the Studio fix tools — applied only from the Studio UI.
-      env: { ...serverEnv(process.env), LSC_STUDIO_FIXES: "1" },
+      // LSC_CLIENT=roz names Roz as the client on direct Salesforce calls (src/salesforce/client-id.ts).
+      env: { ...serverEnv(process.env), LSC_STUDIO_FIXES: "1", LSC_CLIENT: "roz" },
     });
 
     const client = new Client(
@@ -73,6 +75,7 @@ export class McpClient {
       this.transport = transport;
       // Discover available tools
       await this.refreshTools();
+      await this.onStarted?.(this);
     } catch (error) {
       if (this.client === client) {
         this.client = null;
@@ -81,7 +84,6 @@ export class McpClient {
       await client.close().catch(() => {});
       throw error;
     }
-    await this.onStarted?.(this);
   }
 
   async stop(): Promise<void> {

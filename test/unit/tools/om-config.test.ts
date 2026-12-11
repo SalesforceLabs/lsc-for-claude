@@ -6,10 +6,13 @@ vi.mock("../../../src/validation/rules-executor.js", () => exec);
 import {
   collectOmChecks,
   omCheckableCauses,
+  omOverall,
   omUncheckedCauses,
   renderOmReport,
   toOmCheck,
+  OM_NO_CHECKS,
   OM_WARN_ONLY,
+  type OmCheck,
 } from "../../../src/tools/om-config.js";
 import { getKnownCauses, type KnownCause } from "../../../src/validation/known-causes.js";
 
@@ -136,8 +139,47 @@ describe("renderOmReport()", () => {
     expect(out).toContain("`diagnose_lsc_issue` still matches these");
   });
 
+  const row = (status: OmCheck["status"]): OmCheck => ({
+    id: status,
+    title: status,
+    status,
+    detail: "",
+  });
+
   it("says when Order Management doesn't look set up", () => {
-    expect(renderOmReport("demo", [], false)).toContain("doesn't look set up");
-    expect(renderOmReport("demo", [], true)).toContain("## Overall: READY");
+    expect(renderOmReport("demo", [row("pass")], false)).toContain("doesn't look set up");
+    expect(renderOmReport("demo", [row("pass")], false)).toContain("The checks still ran.");
+    expect(renderOmReport("demo", [row("pass")], true)).toContain("## Overall: READY\n");
+  });
+
+  it("never says READY when no check ran", () => {
+    const empty = renderOmReport("demo", [], true);
+    expect(empty).toContain("## Overall: NOT CHECKED");
+    expect(empty).toContain(OM_NO_CHECKS);
+    expect(empty).not.toContain("| Check |");
+    const unset = renderOmReport("demo", [], false);
+    expect(unset).toContain("doesn't look set up");
+    expect(unset).not.toContain("The checks still ran.");
+    expect(renderOmReport("demo", [row("skip"), row("skip")], true)).toContain(
+      "## Overall: NOT CHECKED"
+    );
+  });
+});
+
+describe("omOverall()", () => {
+  const row = (status: OmCheck["status"]): OmCheck => ({
+    id: status,
+    title: status,
+    status,
+    detail: "",
+  });
+
+  it("ranks fail, then warn, then no pass, then READY", () => {
+    expect(omOverall([row("pass"), row("warn"), row("fail")])).toBe("NEEDS ATTENTION");
+    expect(omOverall([row("pass"), row("warn")])).toBe("READY WITH WARNINGS");
+    expect(omOverall([row("skip"), row("warn")])).toBe("READY WITH WARNINGS");
+    expect(omOverall([])).toBe("NOT CHECKED");
+    expect(omOverall([row("skip")])).toBe("NOT CHECKED");
+    expect(omOverall([row("pass"), row("skip")])).toBe("READY");
   });
 });

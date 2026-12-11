@@ -26,6 +26,7 @@ describe("directPostRead", () => {
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body)).toEqual({ sql: "SELECT 1" });
     expect(init.headers.Authorization).toBe("Bearer tok-1");
+    expect(init.headers["Sforce-Call-Options"]).toMatch(/^client=/);
   });
 
   it("reports an HTTP error instead of throwing", async () => {
