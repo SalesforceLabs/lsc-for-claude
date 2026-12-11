@@ -82,6 +82,9 @@ describe("cli.ts", () => {
   beforeEach(() => {
     mockProc = createMockChildProcess();
     mockSpawn.mockReturnValue(mockProc);
+    // A command that runs past its timeout is stopped by signalling its process group; the mock's
+    // pid is made up, so no test may signal a real one.
+    vi.spyOn(process, "kill").mockImplementation(() => true);
   });
 
   // ==========================================================================
@@ -212,11 +215,31 @@ describe("cli.ts", () => {
           "sf",
           ["org", "list", "auth", "--json"],
           expect.objectContaining({
-            timeout: 30_000,
             env: expect.objectContaining({ SF_TEMP_SHOW_SECRETS: "false" }),
           })
         );
         expect(result).toEqual({ success: true, data: { nonScratchOrgs: [], scratchOrgs: [] } });
+      });
+
+      it("stops the listing, with everything it started, after 30 seconds", async () => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        try {
+          const promise = listOrgs({ connectionStatus: false });
+          for (let i = 0; i < 100 && mockSpawn.mock.calls.length === 0; i++) {
+            await new Promise((resolve) => setImmediate(resolve));
+          }
+          vi.advanceTimersByTime(29_999);
+          expect(process.kill).not.toHaveBeenCalled();
+          expect(mockProc.kill).not.toHaveBeenCalled();
+          vi.advanceTimersByTime(1);
+          if (process.platform === "win32") expect(mockProc.kill).toHaveBeenCalled();
+          else expect(process.kill).toHaveBeenCalledWith(-12345, "SIGTERM");
+
+          mockProc.emit("close", null, "SIGTERM");
+          expect((await promise).success).toBe(false);
+        } finally {
+          vi.useRealTimers();
+        }
       });
 
       it("names each org by its newest alias, as sf org list does, and keeps them all", async () => {
@@ -758,21 +781,39 @@ describe("cli.ts", () => {
   // ==========================================================================
   describe("deployMetadata()", () => {
     it("passes source-dir and uses 5-minute timeout", async () => {
-      const promise = deployMetadata("/path/to/source", "my-org");
-      simulateSfSuccess(mockProc, { status: "Succeeded" });
-      await promise;
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      try {
+        const promise = deployMetadata("/path/to/source", "my-org");
+        for (let i = 0; i < 100 && mockSpawn.mock.calls.length === 0; i++) {
+          await new Promise((resolve) => setImmediate(resolve));
+        }
+        expect(mockSpawn).toHaveBeenCalledWith(
+          "sf",
+          expect.arrayContaining([
+            "project",
+            "deploy",
+            "start",
+            "--source-dir",
+            "/path/to/source",
+          ]),
+          expect.any(Object)
+        );
 
-      expect(mockSpawn).toHaveBeenCalledWith(
-        "sf",
-        expect.arrayContaining([
-          "project",
-          "deploy",
-          "start",
-          "--source-dir",
-          "/path/to/source",
-        ]),
-        expect.objectContaining({ timeout: 300000 })
-      );
+        // Still running just before five minutes; stopped, with everything it started, at five.
+        vi.advanceTimersByTime(299_999);
+        expect(process.kill).not.toHaveBeenCalled();
+        expect(mockProc.kill).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(1);
+        if (process.platform === "win32") expect(mockProc.kill).toHaveBeenCalled();
+        else expect(process.kill).toHaveBeenCalledWith(-12345, "SIGTERM");
+
+        mockProc.emit("close", null, "SIGTERM");
+        const result = await promise;
+        expect(result).toMatchObject({ success: false, timedOut: true });
+        expect(result.error).toMatch(/within 300s/);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 

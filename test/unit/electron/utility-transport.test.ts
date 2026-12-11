@@ -83,6 +83,50 @@ describe("utility process transport", () => {
     expect(onclose).toHaveBeenCalledTimes(1);
   });
 
+  it("waits for the server to exit on close, but not for long", async () => {
+    // The server stops its sf commands before it exits; one that never exits doesn't hold up a quit.
+    const { child, port } = pair();
+    let exit = () => {};
+    child.kill = () => {
+      child.killed = true;
+      exit = () => child.emit("exit", 0);
+      return true;
+    };
+    const client = new UtilityProcessTransport(async () => child, "/x.js", { cwd: "/tmp", env: {} });
+    const started = client.start();
+    await new Promise((r) => setTimeout(r, 0));
+    await new ParentPortServerTransport(port).start();
+    await started;
+
+    let closed = false;
+    const closing = client.close().then(() => (closed = true));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(child.killed).toBe(true);
+    expect(closed).toBe(false);
+    exit();
+    await closing;
+
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const other = pair();
+      other.child.kill = () => true;
+      const stuck = new UtilityProcessTransport(async () => other.child, "/x.js", { cwd: "/tmp", env: {} });
+      const up = stuck.start();
+      await new Promise((r) => setImmediate(r));
+      await new ParentPortServerTransport(other.port).start();
+      await up;
+      let done = false;
+      const stopping = stuck.close().then(() => (done = true));
+      await vi.advanceTimersByTimeAsync(2_999);
+      expect(done).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      await stopping;
+      expect(done).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("drops messages that aren't JSON-RPC at the server", async () => {
     const { child, port } = pair();
     const server = new ParentPortServerTransport(port);

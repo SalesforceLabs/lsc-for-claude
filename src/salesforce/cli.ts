@@ -10,6 +10,7 @@ import * as path from "path";
 import * as crypto from "crypto";
 import { cacheGet, cacheSet, queryCacheKey, describeCacheKey } from "../cache.js";
 import { sfLimiter } from "./limiter.js";
+import { ranPastTimeout, spawnSf } from "./sf-process.js";
 import { privateTmp } from "../private-tmp.js";
 import {
   directDownload,
@@ -311,13 +312,11 @@ function spawnSfJson<T>(
 
     const timeout = options.timeout || 120000; // 2 minute default
 
-    const child = spawn("sf", fullArgs, {
-      stdio: "pipe",
+    const child = spawnSf(fullArgs, {
       timeout,
       ...(options.cwd ? { cwd: options.cwd } : {}),
       ...(options.env ? { env: { ...process.env, ...options.env } } : {}),
     });
-    const started = Date.now();
 
     let stdout = "";
     let stderr = "";
@@ -330,9 +329,9 @@ function spawnSfJson<T>(
       stderr += data.toString();
     });
 
-    child.on("close", (code, signal) => {
-      // Killed by the spawn timeout: stdout is partial, so say what happened.
-      if (code === null && signal && Date.now() - started >= timeout - 50) {
+    child.on("close", (code) => {
+      // Stopped for running past its timeout: stdout is partial, so say what happened.
+      if (code !== 0 && ranPastTimeout(child)) {
         resolve({
           success: false,
           timedOut: true,
@@ -1280,18 +1279,16 @@ export async function downloadToFile(
   return sfLimiter.run(
     () =>
       new Promise<CliResult<void>>((resolve) => {
-        const child = spawn(
-          "sf",
+        const child = spawnSf(
           ["api", "request", "rest", endpoint, "--stream-to-file", dest, "--target-org", targetOrg],
-          { stdio: "pipe", timeout: timeoutMs }
+          { timeout: timeoutMs }
         );
-        const started = Date.now();
         let stderr = "";
         child.stderr?.on("data", (d) => (stderr += d.toString()));
         child.on("error", (e) => resolve({ success: false, error: e.message }));
-        child.on("close", (code, signal) => {
+        child.on("close", (code) => {
           if (code === 0) return resolve({ success: true });
-          if (signal && Date.now() - started >= timeoutMs - 50)
+          if (ranPastTimeout(child))
             return resolve({ success: false, timedOut: true, error: timeoutMessage(timeoutMs) });
           resolve({ success: false, error: stderr.trim() || `Download failed (exit ${code})` });
         });
@@ -1319,11 +1316,7 @@ function spawnApiRequest<T>(
     args.push("--target-org", targetOrg);
 
     const timeout = 120000;
-    const child = spawn("sf", args, {
-      stdio: "pipe",
-      timeout,
-    });
-    const started = Date.now();
+    const child = spawnSf(args, { timeout });
 
     let stdout = "";
     let stderr = "";
@@ -1336,8 +1329,8 @@ function spawnApiRequest<T>(
       stderr += data.toString();
     });
 
-    child.on("close", (code, signal) => {
-      if (code === null && signal && Date.now() - started >= timeout - 50) {
+    child.on("close", (code) => {
+      if (code !== 0 && ranPastTimeout(child)) {
         resolve({
           success: false,
           timedOut: true,

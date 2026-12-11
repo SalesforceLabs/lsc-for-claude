@@ -26,6 +26,8 @@ export class McpClient {
   private serverDir: string;
   /** The (re)connect in flight, so concurrent calls share one respawn. */
   private starting: Promise<void> | null = null;
+  /** Counts `stop` calls, so a start that a stop overtook closes its server instead of keeping it. */
+  private stops = 0;
   /** Tool calls in flight, and when the last one finished — the pool only stops idle servers. */
   private inFlight = 0;
   private lastUsedAt = Date.now();
@@ -69,13 +71,19 @@ export class McpClient {
       }
     };
 
+    const stops = this.stops;
+    const stopped = () => {
+      if (this.stops !== stops) throw new Error("MCP server stopped while starting");
+    };
     try {
       await client.connect(transport);
+      stopped();
       this.client = client;
       this.transport = transport;
       // Discover available tools
       await this.refreshTools();
       await this.onStarted?.(this);
+      stopped();
     } catch (error) {
       if (this.client === client) {
         this.client = null;
@@ -86,11 +94,16 @@ export class McpClient {
     }
   }
 
+  /** Stops the server — one still starting too, waiting until it has closed. */
   async stop(): Promise<void> {
+    this.stops++;
+    const starting = this.starting;
     const client = this.client;
     this.client = null;
     this.transport = null;
     await client?.close();
+    // A start in progress sees the stop and closes its own server; wait for that.
+    await starting?.catch(() => {});
   }
 
   /** Respawn the server in place (dev reload) — engines keep their reference to this client. */

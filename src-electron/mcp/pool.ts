@@ -27,12 +27,15 @@ const idOf = (username: string) => username.toLowerCase();
 export class McpPool {
   private clients = new Map<string, McpClient>();
   private tools: ToolDefinition[] = [];
+  /** Set by `stopAll`: nothing starts after it, so quitting can't leave a server behind. */
+  private closed = false;
 
   /** @param create a client that targets `org` every time it (re)starts. */
   constructor(private create: (org: PoolOrg) => McpClient) {}
 
   /** The running (or starting) server for `org`, started if there isn't one. */
   async get(org: PoolOrg): Promise<McpClient> {
+    if (this.closed) throw new Error("The MCP servers have been stopped");
     const id = idOf(org.username);
     let client = this.clients.get(id);
     if (!client) {
@@ -82,7 +85,9 @@ export class McpPool {
     }
   }
 
+  /** Stops every server and closes the pool for good; `get` refuses from now on. */
   async stopAll(): Promise<void> {
+    this.closed = true;
     const clients = this.running();
     this.clients.clear();
     this.tools = [];
