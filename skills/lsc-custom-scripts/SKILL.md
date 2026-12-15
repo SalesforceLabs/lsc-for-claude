@@ -1,6 +1,6 @@
 ---
 name: lsc-custom-scripts
-description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, a visit script that passes institution accounts, Visit Save and Submit hanging on a spinner in Safari and Chrome on iPadOS 27, or a script that hangs or behaves differently in Safari or on the iPad than in Chrome (date parsing).
+description: Guides Life Sciences Cloud (LSC) Custom Script configuration for validation, checklists, and Visit Action Validation. Use when user asks about custom scripts, visit validation scripts, CodeText, LifeScienceCustomScript, IIFE patterns, Locker Service proxy issues, headless LWC validation components, a visit script that passes institution accounts, Visit Save and Submit hanging on a spinner in Safari and Chrome on iPadOS 27, or a script that hangs or behaves differently in Safari or on the iPad than in Chrome (date parsing), a Provider Visit Document ID validation rule that fires on web and not on iPad, or a detailing product with Is Message Required for Provider Visit that saves and submits with no Key Message.
 ---
 
 ## How to Answer Custom Script Questions
@@ -18,12 +18,22 @@ description: Guides Life Sciences Cloud (LSC) Custom Script configuration for va
 | Visit configuration (related) | `check_visit_config()` |
 | Visit validation passes for institutions, or does not run on Save | `search_lsc_knowledge({ query: "Visit Action Validation institution guard Save" })` then follow **Institution script guard** below. |
 | Visit Save or Submit hangs on a spinner in Safari or Chrome on iPadOS 27, and the same save works on iPadOS 26 | `search_lsc_knowledge({ query: "async Visit validation script Lightning Web Security iPadOS 27" })` then follow **Save spinner on iPadOS 27** below. Read the script for `async` before asking for a HAR or which form is open. |
+| A Document ID validation rule fires on web and not when Document ID is added on iPad | `search_lsc_knowledge({ query: "Document ID saveOnly ISCHANGED ISNEW validation rule" })` then follow **Document ID validation on iPad** below. |
+| A detailing product with Is Message Required for Provider Visit saves and submits with no Key Message | `search_lsc_knowledge({ query: "messageOnSelectedDetailsRequired validationsByChannelValue IsMsgReqdForProvVisit" })` then follow **Message required** below. |
 
 Always preserve the citation block (lines starting with > 📖, > 🔗, > 📂) from the tool response verbatim in your answer.
 
 ## Save spinner on iPadOS 27
 
 Load `knowledge/modules/visit-management/support-engineering-visit-submit-async-lws.md`. Finish only when the reply states every fact under **Required answer**. Save and Submit hang in Safari and Chrome on iPadOS 27.0.1 because Lightning Web Security leaves an `async` promise in the custom validation script unsettled, so submit never fires. The same save works on iPadOS 26.6.1. Remove `async`. Do not stop at a HAR or at which visit form is open.
+
+## Document ID validation on iPad
+
+Load `knowledge/modules/visit-management/support-engineering-visit-document-id-validation.md`. Finish only when the reply states every fact under **Required answer**. iPad Add Document ID uses `saveOnly` and skips the Provider Visit validation rule. At Submit, `ISCHANGED` and `ISNEW` are false, so the rule never fires. `REGEX` works. Do not say the value was not saved.
+
+## Message required
+
+Load `knowledge/modules/visit-management/support-engineering-visit-message-required.md`. Finish only when the reply states every fact under **Required answer**. `messageOnSelectedDetailsRequired` has `actions: []` and runs only through `validationsByChannelValue`, gated on a missing custom permission or metadata. Web has no configuration path. `IsMsgReqdForProvVisit` alone does not require a Key Message.
 
 ## Institution script guard
 
@@ -42,6 +52,8 @@ Before building a custom script, help the user choose the right mechanism:
 | **Apex Trigger** | Last resort — validation requires data not available on mobile | Yes | No |
 
 **Guidance:** Start with validation rules whenever possible. Move to Custom Script Visit Action Validation when the logic spans multiple objects or needs conditional checks that validation rules can't express. Use Apex triggers only when the required data isn't synced to the mobile app.
+
+A Provider Visit Document ID rule is an exception on iPad. Add Document ID uses `saveOnly` and skips the rule. At Submit, `ISCHANGED` and `ISNEW` are false, so the rule never fires. `REGEX` still works. See **Document ID validation on iPad**.
 
 ---
 
