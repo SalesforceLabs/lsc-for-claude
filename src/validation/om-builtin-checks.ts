@@ -395,6 +395,91 @@ const pricingProcedureSelectors = guarded(async (org) => {
       );
 });
 
+// ── Pricing context ──────────────────────────────────────────────────────────
+
+const QUOTE_MAPPING = "QuoteEntitiesMapping";
+
+/** Each active LSC procedure's context definition must default to QuoteEntitiesMapping. */
+const pricingContextDefaultMapping = guarded(async (org) => {
+  const procs = await soql(
+    "pricing procedures",
+    "SELECT ApiName FROM ExpressionSet WHERE UsageSubtype = 'LifeSciencesCommercial' AND Id IN (SELECT ExpressionSetId FROM ExpressionSetVersion WHERE IsActive = true)",
+    org
+  );
+  const names = [...new Set(procs.map((r) => str(r.ApiName)).filter(Boolean))];
+  if (!names.length) return pass("No active Life Sciences Commercial pricing procedure.");
+
+  // context definition id -> its name and the procedures using it
+  const contexts = new Map<string, { name: string; procedures: Set<string> }>();
+  for (const l of await inChunks(
+    "pricing procedure contexts",
+    names,
+    org,
+    (list) =>
+      `SELECT ContextDefinitionId, ContextDefinitionApiName, ExpressionSetApiName FROM ExpressionSetDefinitionContextDefinition WHERE ExpressionSetApiName IN (${list})`
+  )) {
+    const id = str(l.ContextDefinitionId);
+    if (!id) continue;
+    const c = contexts.get(id) ?? {
+      name: str(l.ContextDefinitionApiName) || id,
+      procedures: new Set(),
+    };
+    c.procedures.add(str(l.ExpressionSetApiName));
+    contexts.set(id, c);
+  }
+  if (!contexts.size)
+    return pass(
+      `None of the ${names.length} active pricing procedures names a context definition.`
+    );
+
+  const versions = await inChunks(
+    "context definition versions",
+    [...contexts.keys()],
+    org,
+    (list) =>
+      `SELECT Id, ContextDefinitionId FROM ContextDefinitionVersion WHERE IsActive = true AND ContextDefinitionId IN (${list})`
+  );
+  const defaults = new Map<string, string[]>();
+  for (const m of versions.length
+    ? await inChunks(
+        "context mappings",
+        versions.map((v) => str(v.Id)),
+        org,
+        (list) =>
+          `SELECT ContextDefinitionVersionId, Title FROM ContextMapping WHERE IsDefault = true AND ContextDefinitionVersionId IN (${list})`
+      )
+    : [])
+    defaults.set(str(m.ContextDefinitionVersionId), [
+      ...(defaults.get(str(m.ContextDefinitionVersionId)) ?? []),
+      str(m.Title),
+    ]);
+
+  const checked = new Set<string>();
+  const problems: string[] = [];
+  for (const v of versions) {
+    const c = contexts.get(str(v.ContextDefinitionId));
+    if (!c) continue;
+    checked.add(str(v.ContextDefinitionId));
+    const titles = defaults.get(str(v.Id)) ?? [];
+    if (titles.length !== 1 || titles[0] !== QUOTE_MAPPING)
+      problems.push(
+        `${c.name} (${[...c.procedures].join(", ")}): default mapping ${titles.join(", ") || "none"}`
+      );
+  }
+  const unchecked = contexts.size - checked.size;
+  const note = unchecked
+    ? ` Not checked, with no active version of their own (a standard context, or not activated): ${unchecked}.`
+    : "";
+  return problems.length
+    ? fail(
+        `Pricing context definitions without ${QUOTE_MAPPING} as their only default mapping: ${problems.length}.${note}`,
+        problems
+      )
+    : pass(
+        `Pricing context definitions checked, each with ${QUOTE_MAPPING} as its only default mapping: ${checked.size}.${note}`
+      );
+});
+
 // ── Quote approval flow ──────────────────────────────────────────────────────
 
 const quoteApprovalRunAs = guarded(async (org) => {
@@ -497,6 +582,7 @@ export const OM_BUILTIN: Record<string, BuiltinCheck> = {
     "Translation Workbench"
   ),
   "pricing-rounding-step": pricingRoundingStep,
+  "pricing-context-default-mapping": pricingContextDefaultMapping,
   "pam-effective-dates": pamEffectiveDates,
   "pricing-procedure-selectors": pricingProcedureSelectors,
   "quote-approval-run-as": quoteApprovalRunAs,

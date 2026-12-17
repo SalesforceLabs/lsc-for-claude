@@ -260,6 +260,61 @@ describe("pricing-procedure-selectors", () => {
   });
 });
 
+describe("pricing-context-default-mapping", () => {
+  const base = (defaults: Row[]): Array<[string, Row[] | string]> => [
+    ["FROM ExpressionSet WHERE UsageSubtype", [{ ApiName: "Proc" }, { ApiName: "Proc Two" }]],
+    [
+      "FROM ExpressionSetDefinitionContextDefinition",
+      [
+        {
+          ContextDefinitionId: "11Oa",
+          ContextDefinitionApiName: "QuoteCtx",
+          ExpressionSetApiName: "Proc",
+        },
+        {
+          ContextDefinitionId: "11Oa",
+          ContextDefinitionApiName: "QuoteCtx",
+          ExpressionSetApiName: "Proc Two",
+        },
+        {
+          ContextDefinitionId: "11Ob",
+          ContextDefinitionApiName: "StandardCtx",
+          ExpressionSetApiName: "Proc Two",
+        },
+      ],
+    ],
+    ["FROM ContextDefinitionVersion", [{ Id: "11pa", ContextDefinitionId: "11Oa" }]],
+    ["FROM ContextMapping", defaults],
+  ];
+
+  it("passes when the active version defaults to QuoteEntitiesMapping", async () => {
+    answer(base([{ ContextDefinitionVersionId: "11pa", Title: "QuoteEntitiesMapping" }]));
+    const r = await run("pricing-context-default-mapping");
+    expect(r.passed).toBe(true);
+    expect(r.message).toContain(
+      "Not checked, with no active version of their own (a standard context, or not activated): 1."
+    );
+  });
+
+  it("fails naming the context, its procedures and the default it has", async () => {
+    answer(base([{ ContextDefinitionVersionId: "11pa", Title: "SalesTransaction" }]));
+    const r = await run("pricing-context-default-mapping");
+    expect(r.passed).toBe(false);
+    expect(recordNames(r)).toEqual(["QuoteCtx (Proc, Proc Two): default mapping SalesTransaction"]);
+    answer(base([]));
+    expect(recordNames(await run("pricing-context-default-mapping"))).toEqual([
+      "QuoteCtx (Proc, Proc Two): default mapping none",
+    ]);
+  });
+
+  it("passes with no active LSC procedure and couldn't check on a failed read", async () => {
+    answer([["FROM ExpressionSet WHERE UsageSubtype", []]]);
+    expect((await run("pricing-context-default-mapping")).passed).toBe(true);
+    answer([...base([]).slice(0, 2), ["FROM ContextDefinitionVersion", "denied"]]);
+    expect((await run("pricing-context-default-mapping")).unavailable).toBe(true);
+  });
+});
+
 describe("quote-approval-run-as", () => {
   const flow = (runAs: string) =>
     `<Flow xmlns="x"><orchestratedStages><stageSteps><label>Send</label><runAsUser>${runAs}</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps><stageSteps><label>Approve</label><runAsUser>false</runAsUser><stepSubtype>ApprovalStep</stepSubtype></stageSteps></orchestratedStages></Flow>`;

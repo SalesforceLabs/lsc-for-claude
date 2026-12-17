@@ -3822,3 +3822,90 @@ causes:
       - "Can't tap Net Unit Price: confirm Price Waterfall is on and statuses are configured, then have the rep log out and back in."
       - "Regenerate the metadata cache and sync after changing the settings."
     no_check_reason: "The status lists are Admin Console values compared against each quote's status; read them with list_admin_settings and compare with the Quote Status picklist."
+
+  - id: om-pricing-context-default-mapping
+    title: The iPad's pricing engine returns an empty result because the pricing context's default mapping isn't QuoteEntitiesMapping
+    module: order-management
+    symptoms:
+      - "Empty result from pricing engine"
+      - "the pricing engine returned an empty result for the quote"
+      - "QuoteEntitiesMapping isn't marked as the default"
+      - "SalesTransaction is the default mapping instead of QuoteEntitiesMapping"
+    keywords:
+      [
+        QuoteEntitiesMapping,
+        SalesTransaction,
+        default mapping,
+        ContextMapping,
+        Context Definition,
+        Sales Transaction Context,
+      ]
+    cause: |
+      The iPad prices a quote through the context definition that its Life
+      Sciences Commercial pricing procedure uses. When that definition's
+      default mapping is another one, such as SalesTransaction, the iPad's
+      pricing engine returns an empty result and the quote doesn't save. Making
+      QuoteEntitiesMapping the only default mapping fixes it. Revenue Cloud's
+      steps for extending the Sales Transaction context mark the Sales
+      Transaction mapping as the default, so an org set up from those steps
+      has this problem.
+    fix:
+      - "Open the context definition the pricing procedure uses. If its version can't be deactivated while the procedure uses it, unlink it from the procedure first and note which procedure it was."
+      - "Deactivate the version, clear Default on the other mapping, mark QuoteEntitiesMapping as the only default, then activate the version again."
+      - "Link the context definition to the procedure again if you unlinked it, and check the procedure's version is still active."
+      - "Regenerate the mobile metadata cache, sync the iPad and save the quote again."
+    ui_path: "Setup > Context Definitions"
+    check:
+      type: builtin
+      name: pricing-context-default-mapping
+      expect: "none"
+    check_scope: "Reads the context definitions linked to active Life Sciences Commercial pricing procedures and checks that each active version has QuoteEntitiesMapping as its only default mapping. A standard context definition with no version of its own isn't checked. It reads the org, not the published metadata cache, so iPads keep failing after the fix until the cache is regenerated."
+
+  - id: workflow-stage-action-blank-label
+    title: The iPad Actions menu shows a blank row because a stage action has no Label
+    module: workflow
+    symptoms:
+      - "a blank row in the Actions menu of a quote on the iPad"
+      - "one of the actions in the iPad Actions menu has no name"
+      - "empty entry in the list of actions on the iPad"
+      - "an action with no name or an empty action in the iPad Actions menu"
+    keywords: [LifeSciStageAction, Label, Workflow Actions, stage action, Actions menu]
+    cause: |
+      The iPad shows each stage action by its Label. A stage action created
+      without a Label (through the API, for example) shows as a blank row in
+      the Actions menu.
+    fix:
+      - "Give each stage action with no Label the text reps should see."
+      - "Regenerate the mobile metadata cache and sync the iPad."
+    ui_path: "Admin Console > Workflow Actions"
+    check:
+      type: soql
+      query: "SELECT Id, Name FROM LifeSciStageAction WHERE Label = null LIMIT 200"
+      expect: "records.length == 0"
+    check_scope: "Reads every stage action, on every object. It reads the org, not the published metadata cache."
+
+  - id: om-quote-document-upload-failed
+    title: The device sync transaction that uploads a signed iPad quote's document fails with SYNC_SAVE_FAILED
+    module: order-management
+    symptoms:
+      - "SYNC_SAVE_FAILED on QuoteDocument"
+      - "the device sync transaction for the quote document failed"
+      - "DeviceSyncTransactionLog shows SYNC_SAVE_FAILED for QuoteDocument"
+      - "UNKNOWN_EXCEPTION when the iPad uploads the quote document"
+    keywords: [DeviceSyncTransaction, DeviceSyncTransactionLog, SYNC_SAVE_FAILED, QuoteDocument upload]
+    cause: |
+      After a signed Submit the iPad uploads the quote document and the
+      signature in a device sync transaction. When the server rejects the
+      upload, the transaction ends Failed after its retries, its log shows
+      SYNC_SAVE_FAILED for QuoteDocument, and no QuoteDocument or
+      DigitalSignature is created. The error seen so far is an
+      UNKNOWN_EXCEPTION on the server; no setting is known to cause it.
+    fix:
+      - "Open the failed device sync transaction and its log, and send the transaction number and the log's error to Salesforce Support."
+      - "Don't re-send the transaction, and don't create the document, signature or recipient records by hand."
+      - "Once Support has fixed it, test with a new signed Submit."
+    check:
+      type: soql
+      query: "SELECT Id, Name FROM DeviceSyncTransaction WHERE Status = 'Failed' AND Id IN (SELECT DeviceSyncTransactionId FROM DeviceSyncTransactionLog WHERE ExceptionCode = 'SYNC_SAVE_FAILED' AND ObjectName = 'QuoteDocument' AND CreatedDate = LAST_N_DAYS:30) LIMIT 50"
+      expect: "records.length == 0"
+    check_scope: "Reads failed device sync transactions whose log shows SYNC_SAVE_FAILED on QuoteDocument in the last 30 days. It reads only the transaction and its log, never the uploaded values."
