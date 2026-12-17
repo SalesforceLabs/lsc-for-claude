@@ -4,6 +4,8 @@ import * as path from "path";
 
 const ROOT = path.resolve(__dirname, "../..");
 const CLAUDE_MD_PATH = path.join(ROOT, "CLAUDE.md");
+// The studio_* tool table lives here, out of CLAUDE.md (kept under Claude Code's size limit).
+const STUDIO_MD_PATH = path.join(ROOT, "docs/studio.md");
 const SRC_INDEX_PATH = path.join(ROOT, "src/index.ts");
 const SRC_TOOLS_DIR = path.join(ROOT, "src/tools");
 const SKILLS_DIR = path.join(ROOT, "skills");
@@ -11,10 +13,13 @@ const COMMANDS_DIR = path.join(ROOT, "commands");
 const AGENTS_DIR = path.join(ROOT, "agents");
 
 let claudeMd: string;
+/** CLAUDE.md plus docs/studio.md: every tool table. */
+let toolDocs: string;
 let srcIndex: string;
 
 beforeAll(() => {
   claudeMd = fs.readFileSync(CLAUDE_MD_PATH, "utf-8");
+  toolDocs = claudeMd + "\n" + fs.readFileSync(STUDIO_MD_PATH, "utf-8");
   // Read index.ts plus all tool module files
   let combined = fs.readFileSync(SRC_INDEX_PATH, "utf-8");
   if (fs.existsSync(SRC_TOOLS_DIR)) {
@@ -281,7 +286,7 @@ describe("CLAUDE.md self-consistency", () => {
     let registeredTools: string[];
 
     beforeAll(() => {
-      documentedTools = extractToolNamesFromClaudeMd(claudeMd);
+      documentedTools = extractToolNamesFromClaudeMd(toolDocs);
       registeredTools = extractRegisteredToolNames(srcIndex);
     });
 
@@ -299,7 +304,7 @@ describe("CLAUDE.md self-consistency", () => {
       expect(missing).toEqual([]);
     });
 
-    it("every registered tool should be documented in CLAUDE.md", () => {
+    it("every registered tool should be documented in CLAUDE.md or docs/studio.md", () => {
       const documentedSet = new Set(documentedTools);
       const undocumented = registeredTools.filter(
         (t) => !documentedSet.has(t)
@@ -482,7 +487,7 @@ describe("CLAUDE.md self-consistency", () => {
   // =========================================================================
   describe("no duplicate tool names across tables", () => {
     it("every tool name should appear at most once in CLAUDE.md tool tables", () => {
-      const tools = extractToolNamesFromClaudeMd(claudeMd);
+      const tools = extractToolNamesFromClaudeMd(toolDocs);
       const seen = new Map<string, number>();
       for (const t of tools) {
         seen.set(t, (seen.get(t) || 0) + 1);
