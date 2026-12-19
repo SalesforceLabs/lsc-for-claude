@@ -3039,24 +3039,43 @@ causes:
     check_scope: "The users listed are quote owners (quotes created in the last year) whose manager has no active territory. Owners with no manager are the cause above. The approver may be someone other than the manager if the flow was changed."
 
   - id: om-approve-automated-process-user
-    title: Approve fails when notifications run as the Automated Process user
+    title: Quote approval notification steps fail when they run as the Automated Process user
     module: order-management
     symptoms:
       - "Send Approved Notifications UNKNOWN_EXCEPTION, quote stays In Review"
       - "approving a quote leaves it stuck with a notification error"
       - "approved quote notification step fails with unknown exception"
-    keywords: [Automated Process, approval notification, In Review, Approve]
+      - "ApprovalSubmission is Errored right after the quote is submitted"
+      - "the quote's approval submission goes to Errored when the rep submits"
+      - "approving the unlock request fails and the quote is left In Review"
+      - "Send_Notifications_When_Quote_is_Locked step failed"
+    keywords:
+      [
+        Automated Process,
+        approval notification,
+        In Review,
+        Approve,
+        ApprovalSubmission,
+        Errored,
+        Send_Notifications_When_Quote_is_Locked,
+      ]
     cause: |
-      The approval-decision steps update the quote as the Automated Process
-      user, which can't update it, so the step fails.
+      The quote's lock and unlock approval flow calls its notification
+      subflow (status, custom notification, email, app alert) from background
+      steps. A background step that runs as the Automated Process user fails
+      there. On Approve the quote stays In Review. On Submit the lock step
+      fails as soon as the quote syncs, so the ApprovalSubmission reads
+      Errored and the rep gets no "Quote is Locked" alert. A step whose
+      subflow only updates the quote, such as Set_Status_In_Review, works as
+      Automated Process.
     fix:
-      - "Set the approval-decision steps that update the quote to run as a named admin user with full quote access. A step that only sends the lock notification can stay on the Automated Process user."
+      - "In the approval flow, set every background step that calls the notification subflow, the lock step (Send_Notifications_When_Quote_is_Locked) included, to run as a named user (runAsUser on) with one User assignee: an admin with full quote access. Save and activate the new version."
       - "Don't move a stuck quote back to Draft without the customer's agreement."
     check:
       type: builtin
       name: quote-approval-run-as
       expect: "none"
-    check_scope: "Reads active Quote approval flows and flags background steps that don't run as a named user. It can't tell which steps update the quote; a step that only sends a notification can stay on the Automated Process user."
+    check_scope: "Reads active Quote approval flows and the subflows their background steps call, and flags each step that doesn't run as a named user and whose subflow sends notifications or email or creates records (or can't be read). It doesn't check who the assignee is."
 
   - id: om-last-order-org-permission
     title: Org lacks the permission for the Last Order product view
@@ -3107,15 +3126,19 @@ causes:
     cause: |
       Seen when setup is scripted through the API or CLI.
       A LifeSciConfigRecord deploy fails until its category exists.
-      QuoteDocumentSettings can only be configured in the Admin Console.
+      QuoteDocumentSettings is not a LifeSciConfig category at all, so it
+      never deploys as one: it's stored in LifeSciMetadataCategory,
+      LifeSciMetadataRecord, LifeSciMetadataFieldValue and
+      LifeSciMetadataAssignment, which REST can create and SOQL can read.
     fix:
-      - "Save the setting once in the Admin Console, or deploy the category with the record."
+      - "For OrderProductViewsSettings and QuoteSettings, save the setting once in the Admin Console, or deploy the category with the record."
+      - "For QuoteDocumentSettings, set it in the Admin Console (Order Management > Quote Document Settings), or create its LifeSciMetadataCategory, LifeSciMetadataRecord, DefaultQuoteDocumentTemplateId LifeSciMetadataFieldValue and profile LifeSciMetadataAssignment records through REST."
     ui_path: "Admin Console > Orders and Pricing Settings"
     check:
       type: tooling_soql_count
       query: "SELECT COUNT() FROM LifeSciConfigCategory WHERE DeveloperName IN ('OrderProductViewsSettings','QuoteSettings')"
       expect: "count >= 2"
-    check_scope: "Checks the OrderProductViewsSettings and QuoteSettings categories. QuoteDocumentSettings has no way to be read through the API, so it isn't checked."
+    check_scope: "Checks the OrderProductViewsSettings and QuoteSettings categories. QuoteDocumentSettings isn't a LifeSciConfig category; om-quote-document-upload-failed checks it."
 
   - id: om-admin-no-document-builder
     title: Deploying admin has no Document Builder access
@@ -3885,27 +3908,49 @@ causes:
     check_scope: "Reads every stage action, on every object. It reads the org, not the published metadata cache."
 
   - id: om-quote-document-upload-failed
-    title: The device sync transaction that uploads a signed iPad quote's document fails with SYNC_SAVE_FAILED
+    title: A signed iPad quote's document fails to upload because Quote Document Settings has no default template
     module: order-management
     symptoms:
       - "SYNC_SAVE_FAILED on QuoteDocument"
       - "the device sync transaction for the quote document failed"
       - "DeviceSyncTransactionLog shows SYNC_SAVE_FAILED for QuoteDocument"
       - "UNKNOWN_EXCEPTION when the iPad uploads the quote document"
-    keywords: [DeviceSyncTransaction, DeviceSyncTransactionLog, SYNC_SAVE_FAILED, QuoteDocument upload]
+      - "NullPointerException Cannot invoke QueryString.get because RequestContext.getQueryString() is null"
+      - "signed iPad quote submitted but no quote document PDF reached the org"
+      - "submitted with a signature but no signature record was created"
+      - "the signature and PDF are missing after the iPad syncs"
+    keywords:
+      [
+        DeviceSyncTransaction,
+        DeviceSyncTransactionLog,
+        SYNC_SAVE_FAILED,
+        QuoteDocument upload,
+        Quote Document Settings,
+        DefaultQuoteDocumentTemplateId,
+        getQueryString,
+      ]
     cause: |
-      After a signed Submit the iPad uploads the quote document and the
-      signature in a device sync transaction. When the server rejects the
-      upload, the transaction ends Failed after its retries, its log shows
-      SYNC_SAVE_FAILED for QuoteDocument, and no QuoteDocument or
-      DigitalSignature is created. The error seen so far is an
-      UNKNOWN_EXCEPTION on the server; no setting is known to cause it.
+      After a signed Submit the iPad uploads the signature and the quote
+      document in a device sync transaction, and the server makes the
+      document from the default template in Quote Document Settings. With no
+      default template for the rep, the server throws a NullPointerException
+      (RequestContext.getQueryString() is null), the log shows
+      SYNC_SAVE_FAILED for QuoteDocument, and no DigitalSignature,
+      QuoteDocument or PDF is created, though the quote reads Submitted.
+      Seen on two test orgs; it stopped once the reps' profile had a default
+      template.
     fix:
-      - "Open the failed device sync transaction and its log, and send the transaction number and the log's error to Salesforce Support."
-      - "Don't re-send the transaction, and don't create the document, signature or recipient records by hand."
-      - "Once Support has fixed it, test with a new signed Submit."
+      - "Set a default quote document template for the reps' profile, and at org level, in Quote Document Settings. Scripted setups can create the LifeSciMetadataCategory (Category QuoteDocumentSettings), its LifeSciMetadataRecord, the DefaultQuoteDocumentTemplateId LifeSciMetadataFieldValue (the Quote Document page's Id) and the profile's LifeSciMetadataAssignment through REST."
+      - "Regenerate the reps' mobile metadata cache and sync the iPad."
+      - "A failed upload isn't sent again after three attempts: test with a new signed Submit. Don't create the document, signature or recipient records by hand."
+      - "If a default template is set and the upload still fails, send the failed transaction number and its log's error to Salesforce Support."
+    ui_path: "Admin Console > Order Management > Quote Document Settings"
     check:
-      type: soql
-      query: "SELECT Id, Name FROM DeviceSyncTransaction WHERE Status = 'Failed' AND Id IN (SELECT DeviceSyncTransactionId FROM DeviceSyncTransactionLog WHERE ExceptionCode = 'SYNC_SAVE_FAILED' AND ObjectName = 'QuoteDocument' AND CreatedDate = LAST_N_DAYS:30) LIMIT 50"
-      expect: "records.length == 0"
-    check_scope: "Reads failed device sync transactions whose log shows SYNC_SAVE_FAILED on QuoteDocument in the last 30 days. It reads only the transaction and its log, never the uploaded values."
+      type: soql_count
+      query: >
+        SELECT COUNT() FROM LifeSciMetadataFieldValue
+        WHERE FieldName = 'DefaultQuoteDocumentTemplateId' AND PicklistValue != null
+        AND LifeScienceMetadataRecord.IsActive = true
+        AND LifeScienceMetadataRecord.LifeScienceMetadataCategory.Category = 'QuoteDocumentSettings'
+      expect: "count >= 1"
+    check_scope: "Counts active Quote Document Settings records, at any level, that name a default template. It doesn't check which profiles they're assigned to, or that the template still exists."

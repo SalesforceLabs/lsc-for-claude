@@ -482,6 +482,14 @@ const pricingContextDefaultMapping = guarded(async (org) => {
 
 // ── Quote approval flow ──────────────────────────────────────────────────────
 
+/**
+ * Subflow elements that make a background step need a named user. The thread's notification
+ * subflow (custom notifications, emails, app alerts) fails as the Automated Process user: Approve
+ * leaves the quote In Review, and the lock step fails when a Submit arrives. Its status-only
+ * subflow (Set_Status_In_Review, record updates alone) runs fine as Automated Process.
+ */
+const NEEDS_NAMED_USER = ["actionCalls", "recordCreates", "recordDeletes", "subflows"];
+
 const quoteApprovalRunAs = guarded(async (org) => {
   const flows = await soql(
     "Quote approval flows",
@@ -494,7 +502,7 @@ const quoteApprovalRunAs = guarded(async (org) => {
     org,
     names.map((n) => `Flow:${n}`)
   );
-  const found: string[] = [];
+  const steps: Array<{ where: string; subflow: string }> = [];
   let read = 0;
   for (const name of names) {
     const text = files.get(`${name}.flow-meta.xml`);
@@ -506,13 +514,42 @@ const quoteApprovalRunAs = guarded(async (org) => {
     for (const stage of asList(flow?.orchestratedStages))
       for (const step of asList(stage.stageSteps))
         if (step.stepSubtype === "BackgroundStep" && str(step.runAsUser) !== "true")
-          found.push(`${name}: ${str(step.label || step.name)}`);
+          steps.push({
+            where: `${name}: ${str(step.label || step.name)}`,
+            subflow: str(step.actionName),
+          });
   }
   if (!read)
     throw new ReadError("Couldn't read the Quote approval flow: the retrieve returned no file.");
+  if (!steps.length)
+    return pass(`${read} Quote approval flows read; every background step runs as a named user.`);
+
+  const subflows = [...new Set(steps.map((s) => s.subflow).filter(Boolean))];
+  const bodies = subflows.length
+    ? await retrieveFiles(
+        org,
+        subflows.map((n) => `Flow:${n}`)
+      )
+    : new Map<string, string>();
+  // A step whose subflow can't be read is reported: nothing shows it only updates records.
+  const updatesOnly = (subflow: string): boolean => {
+    const text = bodies.get(`${subflow}.flow-meta.xml`);
+    const flow = text ? ((xml.parse(text) as Row).Flow as Row | undefined) : undefined;
+    return !!flow && NEEDS_NAMED_USER.every((k) => flow[k] == null);
+  };
+  const found = steps.filter((s) => !updatesOnly(s.subflow)).map((s) => s.where);
+  const left = steps.length - found.length;
+  const note = left
+    ? ` Steps whose subflow only updates records, which works as the Automated Process user: ${left}.`
+    : "";
   return found.length
-    ? fail(`${found.length} background steps run as the Automated Process user.`, found)
-    : pass(`${read} Quote approval flows read; every background step runs as a named user.`);
+    ? fail(
+        `${found.length} background steps that send notifications or create records run as the Automated Process user.${note}`,
+        found
+      )
+    : pass(
+        `${read} Quote approval flows read; every background step that sends notifications or creates records runs as a named user.${note}`
+      );
 });
 
 // ── Standard price book first ────────────────────────────────────────────────

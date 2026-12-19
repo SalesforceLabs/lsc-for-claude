@@ -336,6 +336,31 @@ describe("quote-approval-run-as", () => {
     expect(recordNames(r)).toEqual(["Quote_Flow: Send"]);
   });
 
+  // Run-02: the lock step's notification subflow failed as Automated Process; the status-only
+  // Set_Status_In_Review step works there.
+  const steps = (runAs: string) =>
+    `<Flow xmlns="x"><orchestratedStages><stageSteps><label>Locked</label><actionName>Notify</actionName><runAsUser>${runAs}</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps><stageSteps><label>In Review</label><actionName>Set_Status</actionName><runAsUser>false</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps></orchestratedStages></Flow>`;
+  const subflows = {
+    "Notify.flow-meta.xml": `<Flow xmlns="x"><actionCalls><name>N</name><actionType>customNotificationAction</actionType></actionCalls><recordCreates><name>A</name><object>AppAlert</object></recordCreates></Flow>`,
+    "Set_Status.flow-meta.xml": `<Flow xmlns="x"><recordUpdates><name>U</name><object>Quote</object></recordUpdates></Flow>`,
+  };
+
+  it("leaves a step whose subflow only updates records on Automated Process", async () => {
+    answer([list]);
+    files({ "Quote_Flow.flow-meta.xml": steps("true"), ...subflows });
+    const r = await run("quote-approval-run-as");
+    expect(r.passed).toBe(true);
+    expect(r.message).toContain("only updates records");
+  });
+
+  it("flags a notification step left on Automated Process, not the status step", async () => {
+    answer([list]);
+    files({ "Quote_Flow.flow-meta.xml": steps("false"), ...subflows });
+    const r = await run("quote-approval-run-as");
+    expect(r.passed).toBe(false);
+    expect(recordNames(r)).toEqual(["Quote_Flow: Locked"]);
+  });
+
   it("couldn't check when the retrieve fails", async () => {
     answer([list]);
     files("nope");

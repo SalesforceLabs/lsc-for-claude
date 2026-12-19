@@ -31974,7 +31974,7 @@ async function activeProcedureSteps(org) {
   }
   return { steps, note };
 }
-var ReadError, pass, fail, soql2, tooling, str21, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, QUOTE_MAPPING, pricingContextDefaultMapping, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
+var ReadError, pass, fail, soql2, tooling, str21, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, QUOTE_MAPPING, pricingContextDefaultMapping, NEEDS_NAMED_USER, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
 var init_om_builtin_checks = __esm({
   "src/validation/om-builtin-checks.ts"() {
     "use strict";
@@ -32190,6 +32190,7 @@ var init_om_builtin_checks = __esm({
         `Pricing context definitions checked, each with ${QUOTE_MAPPING} as its only default mapping: ${checked.size}.${note}`
       );
     });
+    NEEDS_NAMED_USER = ["actionCalls", "recordCreates", "recordDeletes", "subflows"];
     quoteApprovalRunAs = guarded(async (org) => {
       const flows = await soql2(
         "Quote approval flows",
@@ -32202,7 +32203,7 @@ var init_om_builtin_checks = __esm({
         org,
         names5.map((n2) => `Flow:${n2}`)
       );
-      const found = [];
+      const steps = [];
       let read2 = 0;
       for (const name of names5) {
         const text12 = files.get(`${name}.flow-meta.xml`);
@@ -32212,11 +32213,34 @@ var init_om_builtin_checks = __esm({
         for (const stage of asList(flow?.orchestratedStages))
           for (const step3 of asList(stage.stageSteps))
             if (step3.stepSubtype === "BackgroundStep" && str21(step3.runAsUser) !== "true")
-              found.push(`${name}: ${str21(step3.label || step3.name)}`);
+              steps.push({
+                where: `${name}: ${str21(step3.label || step3.name)}`,
+                subflow: str21(step3.actionName)
+              });
       }
       if (!read2)
         throw new ReadError("Couldn't read the Quote approval flow: the retrieve returned no file.");
-      return found.length ? fail(`${found.length} background steps run as the Automated Process user.`, found) : pass(`${read2} Quote approval flows read; every background step runs as a named user.`);
+      if (!steps.length)
+        return pass(`${read2} Quote approval flows read; every background step runs as a named user.`);
+      const subflows = [...new Set(steps.map((s11) => s11.subflow).filter(Boolean))];
+      const bodies = subflows.length ? await retrieveFiles(
+        org,
+        subflows.map((n2) => `Flow:${n2}`)
+      ) : /* @__PURE__ */ new Map();
+      const updatesOnly = (subflow) => {
+        const text12 = bodies.get(`${subflow}.flow-meta.xml`);
+        const flow = text12 ? xml.parse(text12).Flow : void 0;
+        return !!flow && NEEDS_NAMED_USER.every((k) => flow[k] == null);
+      };
+      const found = steps.filter((s11) => !updatesOnly(s11.subflow)).map((s11) => s11.where);
+      const left = steps.length - found.length;
+      const note = left ? ` Steps whose subflow only updates records, which works as the Automated Process user: ${left}.` : "";
+      return found.length ? fail(
+        `${found.length} background steps that send notifications or create records run as the Automated Process user.${note}`,
+        found
+      ) : pass(
+        `${read2} Quote approval flows read; every background step that sends notifications or creates records runs as a named user.${note}`
+      );
     });
     ENTRY_LIMIT = { custom: 2e3, standard: 5e3 };
     standardPriceFirst = guarded(async (org) => {
