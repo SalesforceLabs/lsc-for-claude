@@ -17,7 +17,7 @@ type Rec = Record<string, any>; // eslint-disable-line @typescript-eslint/no-exp
 /** The two calls the engine needs, so tests can supply an org. */
 export interface OrgIo {
   query(soql: string): Promise<Rec[]>;
-  rest(path: string, method?: "GET" | "PATCH", body?: unknown): Promise<Rec>;
+  rest(path: string, method?: "GET" | "PATCH" | "POST", body?: unknown): Promise<Rec>;
 }
 
 export type Band = [number, number, number];
@@ -633,7 +633,7 @@ export function renderVerify(res: { rows: VerifyRow[]; cache: string }, org: str
 
 // ---------------------------------------------------------------- tools
 
-function orgIo(org: string): OrgIo {
+export function orgIo(org: string): OrgIo {
   return {
     async query(soql) {
       const r = await runSoqlQuery(soql, org);
@@ -649,7 +649,7 @@ function orgIo(org: string): OrgIo {
 }
 
 const bandSchema = z.tuple([z.number(), z.number(), z.number()]).describe("[lowerQty, upperQty, discountPercent]");
-const specSchema = z.object({
+export const specSchema = z.object({
   catalog: z.string().describe("Product catalog name (must exist once)"),
   pricebook: z.string().describe("Custom price book name (active)"),
   territory: z.string().describe("Territory Name or DeveloperName the products are aligned to"),
@@ -675,7 +675,7 @@ const specSchema = z.object({
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 
-async function resolveOrg(targetOrg?: string): Promise<{ org?: string; error?: string }> {
+export async function resolveOrg(targetOrg?: string): Promise<{ org?: string; error?: string }> {
   const v = await validateOrgConnection();
   const org = targetOrg || v.targetOrg;
   return org ? { org } : { error: v.error ?? "No target org" };
