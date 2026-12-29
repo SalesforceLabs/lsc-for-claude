@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `162`;
+exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `165`;
 
 exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
 [
@@ -64,6 +64,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "list_users",
   "list_validation_groups",
   "open_org",
+  "plan_om_pricing_setup",
   "profile_sync_volume",
   "retrieve_metadata",
   "run_apex",
@@ -72,6 +73,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "search_lsc_knowledge",
   "set_target_org",
   "simulate_initial_sync",
+  "simulate_om_pricing",
   "studio_access_options",
   "studio_api_version",
   "studio_app_check",
@@ -166,6 +168,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "update_lsc_action",
   "update_record",
   "upload_presentation",
+  "verify_om_pricing_setup",
 ]
 `;
 
@@ -1339,6 +1342,53 @@ exports[`tool-schemas > tool schema snapshot > should match the snapshot of all 
   {
     "name": "check_om_config",
     "params": {
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "plan_om_pricing_setup",
+    "params": {
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "simulate_om_pricing",
+    "params": {
+      "regressionCodes": {
+        "optional": true,
+        "type": "ZodArray",
+      },
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "verify_om_pricing_setup",
+    "params": {
+      "codes": {
+        "optional": true,
+        "type": "ZodArray",
+      },
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
       "targetOrg": {
         "optional": true,
         "type": "ZodString",

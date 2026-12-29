@@ -92,6 +92,7 @@ export const READ_TOOLS: ReadonlySet<string> = new Set([
   "list_users",
   "list_validation_groups",
   "open_org",
+  "plan_om_pricing_setup",
   "profile_sync_volume",
   "retrieve_metadata",
   "run_perf_assessment",
@@ -99,6 +100,8 @@ export const READ_TOOLS: ReadonlySet<string> = new Set([
   "search_lsc_knowledge",
   "set_target_org", // refused for sessions by the engine before the gate
   "simulate_initial_sync",
+  "simulate_om_pricing",
+  "verify_om_pricing_setup",
 ]);
 
 /** Whether this call changes anything. Unknown tools count as writes: a new tool is reviewed until classified. */
