@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  Blocked,
   buildPlan,
   discover,
   expectedNetUnit,
@@ -205,6 +206,21 @@ describe("verify", () => {
     expect(by["custom entry USD active+PSM"]).toBe(true);
     expect(by["Quote PTA active"]).toBe(false);
     expect(by["tiers with empty dates (must be 0)"]).toBe(true);
+  });
+});
+
+describe("query input validation", () => {
+  it("refuses product codes carrying quotes or SOQL fragments before any query runs", async () => {
+    const queries: string[] = [];
+    const io = fakeIo([]);
+    const spy: OrgIo = { ...io, query: async (q: string) => { queries.push(q); return io.query(q); } };
+    await expect(verify(ctx(), ["P-1' OR Name!=''"], spy)).rejects.toBeInstanceOf(Blocked);
+    expect(queries).toEqual([]);
+  });
+
+  it("refuses a non-Id value where a record Id is interpolated", async () => {
+    const io = fakeIo([[/FROM Product2/, [{ Id: "p1' OR '1'='1", ProductCode: "P-1", IsActive: true }]]]);
+    await expect(verify(ctx(), ["P-1"], io)).rejects.toBeInstanceOf(Blocked);
   });
 });
 

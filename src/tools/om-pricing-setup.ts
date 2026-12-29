@@ -67,7 +67,17 @@ export interface OrgContext {
 export class Blocked extends Error {}
 
 const MAX_UPPER = 999999;
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+// Allow-list instead of escaping: names, codes and usernames from the spec never carry quotes or backslashes.
+const SAFE_VALUE = /^[\p{L}\p{N} _.,:@()&+/#-]+$/u;
+const SALESFORCE_ID = /^[A-Za-z0-9]{1,18}$/;
+const esc = (s: string): string => {
+  if (!SAFE_VALUE.test(s)) throw new Blocked(`Unsupported characters in "${s}". Use letters, digits, spaces and _ . , : @ ( ) & + / # - only.`);
+  return s;
+};
+const sid = (id: string): string => {
+  if (!SALESFORCE_ID.test(id)) throw new Blocked(`"${id}" is not a Salesforce record Id.`);
+  return id;
+};
 const inList = (ids: string[]) => (ids.length ? `(${ids.map((i) => `'${esc(i)}'`).join(",")})` : "('')");
 const nowIso = () => new Date().toISOString();
 
@@ -281,24 +291,24 @@ export interface Plan {
 
 async function planData(spec: PricingSpec, c: OrgContext, io: OrgIo, pids: string[]) {
   const cats = spec.category
-    ? await io.query(`SELECT Id FROM ProductCategory WHERE Name='${esc(spec.category)}' AND CatalogId='${c.catalogId}'`)
+    ? await io.query(`SELECT Id FROM ProductCategory WHERE Name='${esc(spec.category)}' AND CatalogId='${sid(c.catalogId)}'`)
     : [];
   const catId: string | undefined = cats[0]?.Id;
   const [psmo, pcp, pbes, ptas, aps, tiers] = await Promise.all([
-    io.query(`SELECT Product2Id FROM ProductSellingModelOption WHERE ProductSellingModelId='${c.psmId}' AND Product2Id IN ${inList(pids)}`),
+    io.query(`SELECT Product2Id FROM ProductSellingModelOption WHERE ProductSellingModelId='${sid(c.psmId)}' AND Product2Id IN ${inList(pids)}`),
     catId
-      ? io.query(`SELECT ProductId FROM ProductCategoryProduct WHERE ProductCategoryId='${catId}' AND ProductId IN ${inList(pids)}`)
+      ? io.query(`SELECT ProductId FROM ProductCategoryProduct WHERE ProductCategoryId='${sid(catId)}' AND ProductId IN ${inList(pids)}`)
       : Promise.resolve([]),
     io.query(
       "SELECT Id, Pricebook2Id, Product2Id, CurrencyIsoCode, UnitPrice, IsActive FROM PricebookEntry " +
-        `WHERE Product2Id IN ${inList(pids)} AND Pricebook2Id IN ('${c.standardPbId}','${c.pricebookId}')`
+        `WHERE Product2Id IN ${inList(pids)} AND Pricebook2Id IN ('${sid(c.standardPbId)}','${sid(c.pricebookId)}')`
     ),
     io.query(
       "SELECT Id, ProductId, Purpose, Status FROM ProductTerritoryAvailability " +
-        `WHERE TerritoryId='${c.territoryId}' AND ProductId IN ${inList(pids)}`
+        `WHERE TerritoryId='${sid(c.territoryId)}' AND ProductId IN ${inList(pids)}`
     ),
     c.assortmentId
-      ? io.query(`SELECT ProductId FROM AssortmentProduct WHERE AssortmentId='${c.assortmentId}' AND ProductId IN ${inList(pids)}`)
+      ? io.query(`SELECT ProductId FROM AssortmentProduct WHERE AssortmentId='${sid(c.assortmentId)}' AND ProductId IN ${inList(pids)}`)
       : Promise.resolve([]),
     io.query(
       "SELECT Id, PriceAdjustmentScheduleId, Product2Id, LowerBound, UpperBound, TierValue, EffectiveFrom, EffectiveTo " +
@@ -449,8 +459,8 @@ async function regressionCases(codes: string[], c: OrgContext, io: OrgIo): Promi
         `WHERE Product2.ProductCode='${esc(code)}' AND (EffectiveTo=null OR EffectiveTo>${now})`
     );
     const lp = await io.query(
-      `SELECT UnitPrice FROM PricebookEntry WHERE Product2.ProductCode='${esc(code)}' AND Pricebook2Id='${c.pricebookId}'` +
-        (c.pricebookCcy ? ` AND CurrencyIsoCode='${c.pricebookCcy}'` : "")
+      `SELECT UnitPrice FROM PricebookEntry WHERE Product2.ProductCode='${esc(code)}' AND Pricebook2Id='${sid(c.pricebookId)}'` +
+        (c.pricebookCcy ? ` AND CurrencyIsoCode='${sid(c.pricebookCcy)}'` : "")
     );
     if (!lp.length) throw new Blocked(`regression product ${code} has no price entry in the price book`);
     const bands = tiers
@@ -552,14 +562,14 @@ async function productChecks(p: Rec, c: OrgContext, io: OrgIo): Promise<VerifyRo
   add("product active", !!p.IsActive);
   add(
     "selling model option",
-    (await io.query(`SELECT Id FROM ProductSellingModelOption WHERE Product2Id='${pid}' AND ProductSellingModelId='${c.psmId}'`)).length > 0
+    (await io.query(`SELECT Id FROM ProductSellingModelOption WHERE Product2Id='${sid(pid)}' AND ProductSellingModelId='${sid(c.psmId)}'`)).length > 0
   );
   add(
     "in catalog category",
-    (await io.query(`SELECT Id FROM ProductCategoryProduct WHERE ProductId='${pid}' AND ProductCategory.CatalogId='${c.catalogId}'`)).length > 0
+    (await io.query(`SELECT Id FROM ProductCategoryProduct WHERE ProductId='${sid(pid)}' AND ProductCategory.CatalogId='${sid(c.catalogId)}'`)).length > 0
   );
   const pbes = await io.query(
-    `SELECT Pricebook2Id, CurrencyIsoCode, IsActive, ProductSellingModelId FROM PricebookEntry WHERE Product2Id='${pid}'`
+    `SELECT Pricebook2Id, CurrencyIsoCode, IsActive, ProductSellingModelId FROM PricebookEntry WHERE Product2Id='${sid(pid)}'`
   );
   for (const ccy of Object.keys(c.currencies).sort()) {
     for (const [book, tag] of [[c.standardPbId, "standard"], [c.pricebookId, "custom"]] as const) {
@@ -569,20 +579,20 @@ async function productChecks(p: Rec, c: OrgContext, io: OrgIo): Promise<VerifyRo
   }
   for (const purpose of ["Quote", "Visit"]) {
     const pta = await io.query(
-      `SELECT Id, Status FROM ProductTerritoryAvailability WHERE ProductId='${pid}' AND TerritoryId='${c.territoryId}' AND Purpose='${purpose}'`
+      `SELECT Id, Status FROM ProductTerritoryAvailability WHERE ProductId='${sid(pid)}' AND TerritoryId='${sid(c.territoryId)}' AND Purpose='${purpose}'`
     );
     add(`${purpose} PTA active`, pta[0]?.Status === "Active");
     if (!pta.length) continue;
-    const det = await io.query(`SELECT Id FROM ProductTerrDtlAvailability WHERE ProdtTerritoryAvailabilityId='${pta[0].Id}'`);
+    const det = await io.query(`SELECT Id FROM ProductTerrDtlAvailability WHERE ProdtTerritoryAvailabilityId='${sid(pta[0].Id)}'`);
     const acc = await io.query(
-      `SELECT RecordId, HasReadAccess FROM UserRecordAccess WHERE UserId='${c.repId}' AND RecordId IN ${inList([pta[0].Id, ...det.map((d) => d.Id)])}`
+      `SELECT RecordId, HasReadAccess FROM UserRecordAccess WHERE UserId='${sid(c.repId)}' AND RecordId IN ${inList([pta[0].Id, ...det.map((d) => d.Id)])}`
     );
     add(`${purpose} PTA+detail readable by rep`, det.length > 0 && acc.every((a) => a.HasReadAccess));
   }
   if (c.assortmentId) {
-    add("in store assortment", (await io.query(`SELECT Id FROM AssortmentProduct WHERE ProductId='${pid}' AND AssortmentId='${c.assortmentId}'`)).length > 0);
+    add("in store assortment", (await io.query(`SELECT Id FROM AssortmentProduct WHERE ProductId='${sid(pid)}' AND AssortmentId='${sid(c.assortmentId)}'`)).length > 0);
   }
-  const tiers = await io.query(`SELECT PriceAdjustmentScheduleId, EffectiveFrom, EffectiveTo FROM PriceAdjustmentTier WHERE Product2Id='${pid}'`);
+  const tiers = await io.query(`SELECT PriceAdjustmentScheduleId, EffectiveFrom, EffectiveTo FROM PriceAdjustmentTier WHERE Product2Id='${sid(pid)}'`);
   const sids = new Set(Object.values(c.schedules).map((s) => s.Id));
   const onSched = tiers.filter((t) => sids.has(t.PriceAdjustmentScheduleId)).length;
   const noDates = tiers.filter((t) => !t.EffectiveFrom || !t.EffectiveTo).length;
