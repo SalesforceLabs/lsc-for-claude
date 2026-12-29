@@ -70,15 +70,15 @@ const MAX_UPPER = 999999;
 // Allow-list instead of escaping: names, codes and usernames from the spec never carry quotes or backslashes.
 const SAFE_VALUE = /^[\p{L}\p{N} _.,:@()&+/#-]+$/u;
 const SALESFORCE_ID = /^[A-Za-z0-9]{1,18}$/;
-const esc = (s: string): string => {
+export const esc = (s: string): string => {
   if (!SAFE_VALUE.test(s)) throw new Blocked(`Unsupported characters in "${s}". Use letters, digits, spaces and _ . , : @ ( ) & + / # - only.`);
   return s;
 };
-const sid = (id: string): string => {
+export const sid = (id: string): string => {
   if (!SALESFORCE_ID.test(id)) throw new Blocked(`"${id}" is not a Salesforce record Id.`);
   return id;
 };
-const inList = (ids: string[]) => (ids.length ? `(${ids.map((i) => `'${esc(i)}'`).join(",")})` : "('')");
+export const inList = (ids: string[]) => (ids.length ? `(${ids.map((i) => `'${esc(i)}'`).join(",")})` : "('')");
 const nowIso = () => new Date().toISOString();
 
 // ---------------------------------------------------------------- spec

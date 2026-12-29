@@ -7,9 +7,12 @@ import {
   Blocked,
   buildPlan,
   discover,
+  esc,
+  inList,
   orgIo,
   priceIn,
   resolveOrg,
+  sid,
   specSchema,
   validateSpec,
   type OrgContext,
@@ -56,8 +59,6 @@ export const defaultDeps = (): WriteDeps => ({
   pollLimitMs: 180_000,
 });
 
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-const inList = (ids: string[]) => (ids.length ? `(${ids.map((i) => `'${esc(i)}'`).join(",")})` : "('')");
 const nowIso = () => new Date().toISOString();
 
 // ---------------------------------------------------------------- org writes
@@ -90,7 +91,7 @@ async function poll<T>(deps: WriteDeps, label: string, fn: () => Promise<{ ok: b
 async function ensureShares(io: OrgIo, c: OrgContext, shareObj: string, parentIds: string[], log: string[]): Promise<void> {
   if (!parentIds.length) return;
   const have = new Set(
-    (await io.query(`SELECT ParentId FROM ${shareObj} WHERE UserOrGroupId='${c.repId}' AND ParentId IN ${inList(parentIds)}`)).map((r) => r.ParentId)
+    (await io.query(`SELECT ParentId FROM ${shareObj} WHERE UserOrGroupId='${sid(c.repId)}' AND ParentId IN ${inList(parentIds)}`)).map((r) => r.ParentId)
   );
   const rows = parentIds
     .filter((p) => !have.has(p))
@@ -101,7 +102,7 @@ async function ensureShares(io: OrgIo, c: OrgContext, shareObj: string, parentId
 
 async function ensurePta(io: OrgIo, c: OrgContext, pids: string[], purpose: "Quote" | "Visit", deps: WriteDeps, log: string[]): Promise<void> {
   const sel = (cols: string) =>
-    `SELECT ${cols} FROM ProductTerritoryAvailability WHERE TerritoryId='${c.territoryId}' AND Purpose='${purpose}' AND ProductId IN ${inList(pids)}`;
+    `SELECT ${cols} FROM ProductTerritoryAvailability WHERE TerritoryId='${sid(c.territoryId)}' AND Purpose='${purpose}' AND ProductId IN ${inList(pids)}`;
   const have = new Set((await io.query(sel("Id, ProductId, Status"))).map((r) => r.ProductId));
   let created = 0;
   for (const pid of pids) {
@@ -199,9 +200,9 @@ async function takeBackup(io: OrgIo, c: OrgContext, pids: string[], deps: WriteD
   b.tiers = await io.query(
     `SELECT Id, PriceAdjustmentScheduleId, Product2Id, LowerBound, UpperBound, TierValue, EffectiveFrom, EffectiveTo FROM PriceAdjustmentTier WHERE PriceAdjustmentScheduleId IN ${inList(sids)}`
   );
-  b.ptas = await io.query(`SELECT Id, ProductId, Purpose, Status FROM ProductTerritoryAvailability WHERE TerritoryId='${c.territoryId}'`);
+  b.ptas = await io.query(`SELECT Id, ProductId, Purpose, Status FROM ProductTerritoryAvailability WHERE TerritoryId='${sid(c.territoryId)}'`);
   if (c.assortmentId) {
-    b.assortmentProducts = await io.query(`SELECT Id, ProductId, IsRequired FROM AssortmentProduct WHERE AssortmentId='${c.assortmentId}'`);
+    b.assortmentProducts = await io.query(`SELECT Id, ProductId, IsRequired FROM AssortmentProduct WHERE AssortmentId='${sid(c.assortmentId)}'`);
   }
   return deps.saveBackup(`backup-${nowIso().replace(/[:.]/g, "-")}.json`, b);
 }
@@ -310,7 +311,7 @@ export async function applySetup(
 
   let catId: string | undefined;
   if (spec.category) {
-    const cats = await io.query(`SELECT Id FROM ProductCategory WHERE Name='${esc(spec.category)}' AND CatalogId='${c.catalogId}'`);
+    const cats = await io.query(`SELECT Id FROM ProductCategory WHERE Name='${esc(spec.category)}' AND CatalogId='${sid(c.catalogId)}'`);
     catId = cats[0]?.Id;
     if (!catId) {
       catId = (await insertRows(io, "ProductCategory", [{ Name: spec.category, CatalogId: c.catalogId }]))[0];
@@ -329,14 +330,14 @@ export async function applySetup(
   const pids = Object.values(pid);
 
   const haveSm = new Set(
-    (await io.query(`SELECT Product2Id FROM ProductSellingModelOption WHERE ProductSellingModelId='${c.psmId}' AND Product2Id IN ${inList(pids)}`)).map((r) => r.Product2Id)
+    (await io.query(`SELECT Product2Id FROM ProductSellingModelOption WHERE ProductSellingModelId='${sid(c.psmId)}' AND Product2Id IN ${inList(pids)}`)).map((r) => r.Product2Id)
   );
   const smRows = pids.filter((i) => !haveSm.has(i)).map((i) => ({ Product2Id: i, ProductSellingModelId: c.psmId }));
   await insertRows(io, "ProductSellingModelOption", smRows);
   log.push(`Selling model options: created ${smRows.length}`);
 
   if (catId) {
-    const haveCat = new Set((await io.query(`SELECT ProductId FROM ProductCategoryProduct WHERE ProductCategoryId='${catId}'`)).map((r) => r.ProductId));
+    const haveCat = new Set((await io.query(`SELECT ProductId FROM ProductCategoryProduct WHERE ProductCategoryId='${sid(catId)}'`)).map((r) => r.ProductId));
     const rows = pids.filter((i) => !haveCat.has(i)).map((i) => ({ ProductId: i, ProductCategoryId: catId }));
     await insertRows(io, "ProductCategoryProduct", rows);
     log.push(`Category membership: created ${rows.length}`);
@@ -346,7 +347,7 @@ export async function applySetup(
   await ensurePta(io, c, pids, "Quote", deps, log);
   if (c.assortmentId) {
     const apids = spec.products.filter((p) => p.inAssortment !== false).map((p) => pid[p.code]);
-    const haveA = new Set((await io.query(`SELECT ProductId FROM AssortmentProduct WHERE AssortmentId='${c.assortmentId}'`)).map((r) => r.ProductId));
+    const haveA = new Set((await io.query(`SELECT ProductId FROM AssortmentProduct WHERE AssortmentId='${sid(c.assortmentId)}'`)).map((r) => r.ProductId));
     const prio = new Set(spec.products.filter((p) => p.priority).map((p) => pid[p.code]));
     const rows = apids.filter((i) => !haveA.has(i)).map((i) => ({ AssortmentId: c.assortmentId, ProductId: i, IsRequired: prio.has(i) }));
     await insertRows(io, "AssortmentProduct", rows);
