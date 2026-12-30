@@ -305,7 +305,7 @@ export async function applySetup(
   const log: string[] = [];
   const codes = spec.products.map((p) => p.code);
   const existing: Record<string, string> = {};
-  for (const r of await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`)) existing[r.ProductCode] = r.Id;
+  for (const r of await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN ('${codes.map((x) => esc(x)).join("','")}')`)) existing[r.ProductCode] = r.Id;
   const backupFile = await takeBackup(io, c, Object.values(existing), deps);
   log.push(`Backup saved to ${backupFile}`);
 
@@ -379,7 +379,7 @@ export async function retireSetup(
 ): Promise<string> {
   guardOrg(isSandbox, opts.orgKind);
   if (!codes.length) throw new Blocked("codes is empty");
-  const prods = await io.query(`SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`);
+  const prods = await io.query(`SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN ('${codes.map((x) => esc(x)).join("','")}')`);
   const missing = codes.filter((k) => !prods.some((r) => r.ProductCode === k));
   if (missing.length) throw new Blocked(`product codes not found in the org: ${missing.join(", ")}`);
   const pids = prods.map((r) => r.Id as string);
