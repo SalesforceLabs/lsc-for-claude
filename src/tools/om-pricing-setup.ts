@@ -488,7 +488,7 @@ export async function simulate(spec: PricingSpec, c: OrgContext, io: OrgIo, regr
   if (!c.context?.mappingId) throw new Blocked("no SalesTransaction context mapping found for the active procedure");
   const cases = [...simulationCases(spec), ...(await regressionCases(regression, c, io))];
   const codes = [...new Set(cases.map((x) => x.code))];
-  const prods = await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN ${inList(codes)}`);
+  const prods = await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`);
   const idOf = new Map(prods.map((r) => [r.ProductCode as string, r.Id as string]));
   const missing = codes.filter((x) => !idOf.has(x));
   if (missing.length) throw new Blocked(`products not in the org yet (apply the plan first): ${missing.join(", ")}`);
@@ -579,7 +579,7 @@ async function productChecks(p: Rec, c: OrgContext, io: OrgIo): Promise<VerifyRo
   }
   for (const purpose of ["Quote", "Visit"]) {
     const pta = await io.query(
-      `SELECT Id, Status FROM ProductTerritoryAvailability WHERE ProductId='${sid(pid)}' AND TerritoryId='${sid(c.territoryId)}' AND Purpose='${purpose}'`
+      `SELECT Id, Status FROM ProductTerritoryAvailability WHERE ProductId='${sid(pid)}' AND TerritoryId='${sid(c.territoryId)}' AND Purpose='${esc(purpose)}'`
     );
     add(`${purpose} PTA active`, pta[0]?.Status === "Active");
     if (!pta.length) continue;
@@ -603,7 +603,7 @@ async function productChecks(p: Rec, c: OrgContext, io: OrgIo): Promise<VerifyRo
 
 /** Check each product end to end: why it would not show on the iPad, or price at list. */
 export async function verify(c: OrgContext, codes: string[], io: OrgIo): Promise<{ rows: VerifyRow[]; cache: string }> {
-  const prods = await io.query(`SELECT Id, Name, ProductCode, IsActive FROM Product2 WHERE ProductCode IN ${inList(codes)}`);
+  const prods = await io.query(`SELECT Id, Name, ProductCode, IsActive FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`);
   const rows: VerifyRow[] = [];
   for (const code of codes) {
     const p = prods.find((x) => x.ProductCode === code);
