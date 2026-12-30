@@ -1,0 +1,4 @@
+false_positive:
+  - id: src/tools/om-pricing-setup.ts:19772bbb6fe0db572440293cf9357158a4eb10c67bdd26999aaebacf75dd3dca
+    justification: Every value interpolated into a SOQL string first passes esc() or sid() in src/tools/om-pricing-setup.ts. These are allow-list validators that throw on any character outside letters, digits, space and a few punctuation marks (no quotes or backslashes), or on a non-alphanumeric record Id. Unit tests cover quote and OR payloads.
+not_exploitable: []
