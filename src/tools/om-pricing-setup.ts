@@ -371,7 +371,7 @@ function pbeActions(p: ProductSpec, pid: string | undefined, spec: PricingSpec, 
 export async function buildPlan(spec: PricingSpec, c: OrgContext, io: OrgIo): Promise<Plan> {
   const conflicts: string[] = [];
   const prods = await io.query(
-    `SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN ${inList(spec.products.map((p) => p.code))}`
+    `SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN (${spec.products.map((p) => `'${esc(p.code)}'`).join(",")})`
   );
   const byCode = new Map(prods.map((r) => [r.ProductCode as string, r]));
   const pids = prods.map((r) => r.Id as string);

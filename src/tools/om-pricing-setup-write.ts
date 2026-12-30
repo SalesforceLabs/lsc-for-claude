@@ -91,7 +91,7 @@ async function poll<T>(deps: WriteDeps, label: string, fn: () => Promise<{ ok: b
 async function ensureShares(io: OrgIo, c: OrgContext, shareObj: string, parentIds: string[], log: string[]): Promise<void> {
   if (!parentIds.length) return;
   const have = new Set(
-    (await io.query(`SELECT ParentId FROM ${shareObj} WHERE UserOrGroupId='${sid(c.repId)}' AND ParentId IN ${inList(parentIds)}`)).map((r) => r.ParentId)
+    (await io.query(`SELECT ParentId FROM ${esc(shareObj)} WHERE UserOrGroupId='${sid(c.repId)}' AND ParentId IN (${parentIds.map((x) => `'${sid(x)}'`).join(",")})`)).map((r) => r.ParentId)
   );
   const rows = parentIds
     .filter((p) => !have.has(p))
@@ -305,7 +305,7 @@ export async function applySetup(
   const log: string[] = [];
   const codes = spec.products.map((p) => p.code);
   const existing: Record<string, string> = {};
-  for (const r of await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN ${inList(codes)}`)) existing[r.ProductCode] = r.Id;
+  for (const r of await io.query(`SELECT Id, ProductCode FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`)) existing[r.ProductCode] = r.Id;
   const backupFile = await takeBackup(io, c, Object.values(existing), deps);
   log.push(`Backup saved to ${backupFile}`);
 
@@ -379,12 +379,12 @@ export async function retireSetup(
 ): Promise<string> {
   guardOrg(isSandbox, opts.orgKind);
   if (!codes.length) throw new Blocked("codes is empty");
-  const prods = await io.query(`SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN ${inList(codes)}`);
+  const prods = await io.query(`SELECT Id, ProductCode, IsActive FROM Product2 WHERE ProductCode IN (${codes.map((x) => `'${esc(x)}'`).join(",")})`);
   const missing = codes.filter((k) => !prods.some((r) => r.ProductCode === k));
   if (missing.length) throw new Blocked(`product codes not found in the org: ${missing.join(", ")}`);
   const pids = prods.map((r) => r.Id as string);
   const cut = nowIso();
-  const tiers = await io.query(`SELECT Id, PriceAdjustmentScheduleId FROM PriceAdjustmentTier WHERE Product2Id IN ${inList(pids)} AND (EffectiveTo=null OR EffectiveTo>${cut})`);
+  const tiers = await io.query(`SELECT Id, PriceAdjustmentScheduleId FROM PriceAdjustmentTier WHERE Product2Id IN ${inList(pids)} AND (EffectiveTo=null OR EffectiveTo>${esc(cut)})`);
   const pbes = await io.query(`SELECT Id FROM PricebookEntry WHERE Product2Id IN ${inList(pids)} AND IsActive=true`);
   const log: string[] = [];
   const backup = await deps.saveBackup(`retire-${cut.replace(/[:.]/g, "-")}.json`, { codes, products: prods, tiers, pbes });
