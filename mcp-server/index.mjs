@@ -31974,7 +31974,7 @@ async function activeProcedureSteps(org) {
   }
   return { steps, note };
 }
-var ReadError, pass, fail, soql2, tooling, str21, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
+var ReadError, pass, fail, soql2, tooling, str21, quoteList2, xml, asList, quoteOwnerStatusEdit, quoteOwnerQuoteDocumentCreate, PROCEDURE_LIMIT, stepName, pricingRoundingStep, pamEffectiveDates, pricingProcedureSelectors, QUOTE_MAPPING, pricingContextDefaultMapping, NEEDS_NAMED_USER, quoteApprovalRunAs, ENTRY_LIMIT, standardPriceFirst, OM_BUILTIN;
 var init_om_builtin_checks = __esm({
   "src/validation/om-builtin-checks.ts"() {
     "use strict";
@@ -32123,6 +32123,74 @@ var init_om_builtin_checks = __esm({
         `All ${named2.length} pricing procedure choices are active Life Sciences Commercial procedures.`
       );
     });
+    QUOTE_MAPPING = "QuoteEntitiesMapping";
+    pricingContextDefaultMapping = guarded(async (org) => {
+      const procs = await soql2(
+        "pricing procedures",
+        "SELECT ApiName FROM ExpressionSet WHERE UsageSubtype = 'LifeSciencesCommercial' AND Id IN (SELECT ExpressionSetId FROM ExpressionSetVersion WHERE IsActive = true)",
+        org
+      );
+      const names5 = [...new Set(procs.map((r) => str21(r.ApiName)).filter(Boolean))];
+      if (!names5.length) return pass("No active Life Sciences Commercial pricing procedure.");
+      const contexts = /* @__PURE__ */ new Map();
+      for (const l of await inChunks(
+        "pricing procedure contexts",
+        names5,
+        org,
+        (list2) => `SELECT ContextDefinitionId, ContextDefinitionApiName, ExpressionSetApiName FROM ExpressionSetDefinitionContextDefinition WHERE ExpressionSetApiName IN (${list2})`
+      )) {
+        const id2 = str21(l.ContextDefinitionId);
+        if (!id2) continue;
+        const c = contexts.get(id2) ?? {
+          name: str21(l.ContextDefinitionApiName) || id2,
+          procedures: /* @__PURE__ */ new Set()
+        };
+        c.procedures.add(str21(l.ExpressionSetApiName));
+        contexts.set(id2, c);
+      }
+      if (!contexts.size)
+        return pass(
+          `None of the ${names5.length} active pricing procedures names a context definition.`
+        );
+      const versions = await inChunks(
+        "context definition versions",
+        [...contexts.keys()],
+        org,
+        (list2) => `SELECT Id, ContextDefinitionId FROM ContextDefinitionVersion WHERE IsActive = true AND ContextDefinitionId IN (${list2})`
+      );
+      const defaults = /* @__PURE__ */ new Map();
+      for (const m of versions.length ? await inChunks(
+        "context mappings",
+        versions.map((v) => str21(v.Id)),
+        org,
+        (list2) => `SELECT ContextDefinitionVersionId, Title FROM ContextMapping WHERE IsDefault = true AND ContextDefinitionVersionId IN (${list2})`
+      ) : [])
+        defaults.set(str21(m.ContextDefinitionVersionId), [
+          ...defaults.get(str21(m.ContextDefinitionVersionId)) ?? [],
+          str21(m.Title)
+        ]);
+      const checked = /* @__PURE__ */ new Set();
+      const problems = [];
+      for (const v of versions) {
+        const c = contexts.get(str21(v.ContextDefinitionId));
+        if (!c) continue;
+        checked.add(str21(v.ContextDefinitionId));
+        const titles = defaults.get(str21(v.Id)) ?? [];
+        if (titles.length !== 1 || titles[0] !== QUOTE_MAPPING)
+          problems.push(
+            `${c.name} (${[...c.procedures].join(", ")}): default mapping ${titles.join(", ") || "none"}`
+          );
+      }
+      const unchecked = contexts.size - checked.size;
+      const note = unchecked ? ` Not checked, with no active version of their own (a standard context, or not activated): ${unchecked}.` : "";
+      return problems.length ? fail(
+        `Pricing context definitions without ${QUOTE_MAPPING} as their only default mapping: ${problems.length}.${note}`,
+        problems
+      ) : pass(
+        `Pricing context definitions checked, each with ${QUOTE_MAPPING} as its only default mapping: ${checked.size}.${note}`
+      );
+    });
+    NEEDS_NAMED_USER = ["actionCalls", "recordCreates", "recordDeletes", "subflows"];
     quoteApprovalRunAs = guarded(async (org) => {
       const flows = await soql2(
         "Quote approval flows",
@@ -32135,7 +32203,7 @@ var init_om_builtin_checks = __esm({
         org,
         names5.map((n2) => `Flow:${n2}`)
       );
-      const found = [];
+      const steps = [];
       let read2 = 0;
       for (const name of names5) {
         const text12 = files.get(`${name}.flow-meta.xml`);
@@ -32145,11 +32213,34 @@ var init_om_builtin_checks = __esm({
         for (const stage of asList(flow?.orchestratedStages))
           for (const step3 of asList(stage.stageSteps))
             if (step3.stepSubtype === "BackgroundStep" && str21(step3.runAsUser) !== "true")
-              found.push(`${name}: ${str21(step3.label || step3.name)}`);
+              steps.push({
+                where: `${name}: ${str21(step3.label || step3.name)}`,
+                subflow: str21(step3.actionName)
+              });
       }
       if (!read2)
         throw new ReadError("Couldn't read the Quote approval flow: the retrieve returned no file.");
-      return found.length ? fail(`${found.length} background steps run as the Automated Process user.`, found) : pass(`${read2} Quote approval flows read; every background step runs as a named user.`);
+      if (!steps.length)
+        return pass(`${read2} Quote approval flows read; every background step runs as a named user.`);
+      const subflows = [...new Set(steps.map((s11) => s11.subflow).filter(Boolean))];
+      const bodies = subflows.length ? await retrieveFiles(
+        org,
+        subflows.map((n2) => `Flow:${n2}`)
+      ) : /* @__PURE__ */ new Map();
+      const updatesOnly = (subflow) => {
+        const text12 = bodies.get(`${subflow}.flow-meta.xml`);
+        const flow = text12 ? xml.parse(text12).Flow : void 0;
+        return !!flow && NEEDS_NAMED_USER.every((k) => flow[k] == null);
+      };
+      const found = steps.filter((s11) => !updatesOnly(s11.subflow)).map((s11) => s11.where);
+      const left = steps.length - found.length;
+      const note = left ? ` Steps whose subflow only updates records, which works as the Automated Process user: ${left}.` : "";
+      return found.length ? fail(
+        `${found.length} background steps that send notifications or create records run as the Automated Process user.${note}`,
+        found
+      ) : pass(
+        `${read2} Quote approval flows read; every background step that sends notifications or creates records runs as a named user.${note}`
+      );
     });
     ENTRY_LIMIT = { custom: 2e3, standard: 5e3 };
     standardPriceFirst = guarded(async (org) => {
@@ -32209,6 +32300,7 @@ var init_om_builtin_checks = __esm({
         "Translation Workbench"
       ),
       "pricing-rounding-step": pricingRoundingStep,
+      "pricing-context-default-mapping": pricingContextDefaultMapping,
       "pam-effective-dates": pamEffectiveDates,
       "pricing-procedure-selectors": pricingProcedureSelectors,
       "quote-approval-run-as": quoteApprovalRunAs,

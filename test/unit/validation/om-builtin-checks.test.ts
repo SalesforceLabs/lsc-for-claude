@@ -260,6 +260,61 @@ describe("pricing-procedure-selectors", () => {
   });
 });
 
+describe("pricing-context-default-mapping", () => {
+  const base = (defaults: Row[]): Array<[string, Row[] | string]> => [
+    ["FROM ExpressionSet WHERE UsageSubtype", [{ ApiName: "Proc" }, { ApiName: "Proc Two" }]],
+    [
+      "FROM ExpressionSetDefinitionContextDefinition",
+      [
+        {
+          ContextDefinitionId: "11Oa",
+          ContextDefinitionApiName: "QuoteCtx",
+          ExpressionSetApiName: "Proc",
+        },
+        {
+          ContextDefinitionId: "11Oa",
+          ContextDefinitionApiName: "QuoteCtx",
+          ExpressionSetApiName: "Proc Two",
+        },
+        {
+          ContextDefinitionId: "11Ob",
+          ContextDefinitionApiName: "StandardCtx",
+          ExpressionSetApiName: "Proc Two",
+        },
+      ],
+    ],
+    ["FROM ContextDefinitionVersion", [{ Id: "11pa", ContextDefinitionId: "11Oa" }]],
+    ["FROM ContextMapping", defaults],
+  ];
+
+  it("passes when the active version defaults to QuoteEntitiesMapping", async () => {
+    answer(base([{ ContextDefinitionVersionId: "11pa", Title: "QuoteEntitiesMapping" }]));
+    const r = await run("pricing-context-default-mapping");
+    expect(r.passed).toBe(true);
+    expect(r.message).toContain(
+      "Not checked, with no active version of their own (a standard context, or not activated): 1."
+    );
+  });
+
+  it("fails naming the context, its procedures and the default it has", async () => {
+    answer(base([{ ContextDefinitionVersionId: "11pa", Title: "SalesTransaction" }]));
+    const r = await run("pricing-context-default-mapping");
+    expect(r.passed).toBe(false);
+    expect(recordNames(r)).toEqual(["QuoteCtx (Proc, Proc Two): default mapping SalesTransaction"]);
+    answer(base([]));
+    expect(recordNames(await run("pricing-context-default-mapping"))).toEqual([
+      "QuoteCtx (Proc, Proc Two): default mapping none",
+    ]);
+  });
+
+  it("passes with no active LSC procedure and couldn't check on a failed read", async () => {
+    answer([["FROM ExpressionSet WHERE UsageSubtype", []]]);
+    expect((await run("pricing-context-default-mapping")).passed).toBe(true);
+    answer([...base([]).slice(0, 2), ["FROM ContextDefinitionVersion", "denied"]]);
+    expect((await run("pricing-context-default-mapping")).unavailable).toBe(true);
+  });
+});
+
 describe("quote-approval-run-as", () => {
   const flow = (runAs: string) =>
     `<Flow xmlns="x"><orchestratedStages><stageSteps><label>Send</label><runAsUser>${runAs}</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps><stageSteps><label>Approve</label><runAsUser>false</runAsUser><stepSubtype>ApprovalStep</stepSubtype></stageSteps></orchestratedStages></Flow>`;
@@ -279,6 +334,31 @@ describe("quote-approval-run-as", () => {
     const r = await run("quote-approval-run-as");
     expect(r.passed).toBe(false);
     expect(recordNames(r)).toEqual(["Quote_Flow: Send"]);
+  });
+
+  // Run-02: the lock step's notification subflow failed as Automated Process; the status-only
+  // Set_Status_In_Review step works there.
+  const steps = (runAs: string) =>
+    `<Flow xmlns="x"><orchestratedStages><stageSteps><label>Locked</label><actionName>Notify</actionName><runAsUser>${runAs}</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps><stageSteps><label>In Review</label><actionName>Set_Status</actionName><runAsUser>false</runAsUser><stepSubtype>BackgroundStep</stepSubtype></stageSteps></orchestratedStages></Flow>`;
+  const subflows = {
+    "Notify.flow-meta.xml": `<Flow xmlns="x"><actionCalls><name>N</name><actionType>customNotificationAction</actionType></actionCalls><recordCreates><name>A</name><object>AppAlert</object></recordCreates></Flow>`,
+    "Set_Status.flow-meta.xml": `<Flow xmlns="x"><recordUpdates><name>U</name><object>Quote</object></recordUpdates></Flow>`,
+  };
+
+  it("leaves a step whose subflow only updates records on Automated Process", async () => {
+    answer([list]);
+    files({ "Quote_Flow.flow-meta.xml": steps("true"), ...subflows });
+    const r = await run("quote-approval-run-as");
+    expect(r.passed).toBe(true);
+    expect(r.message).toContain("only updates records");
+  });
+
+  it("flags a notification step left on Automated Process, not the status step", async () => {
+    answer([list]);
+    files({ "Quote_Flow.flow-meta.xml": steps("false"), ...subflows });
+    const r = await run("quote-approval-run-as");
+    expect(r.passed).toBe(false);
+    expect(recordNames(r)).toEqual(["Quote_Flow: Locked"]);
   });
 
   it("couldn't check when the retrieve fails", async () => {

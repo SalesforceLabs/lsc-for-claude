@@ -346,6 +346,30 @@
       "expect": ["om-approve-automated-process-user"]
     },
     {
+      "says": "I submitted with a signature and there is no signature record",
+      "expect": ["om-quote-document-upload-failed"]
+    },
+    {
+      "says": "Quote stays Submitted but the signature and PDF are missing after sync",
+      "expect": ["om-quote-document-upload-failed"]
+    },
+    {
+      "says": "The quote document never got created after the rep signed on the iPad",
+      "expect": ["om-quote-document-upload-failed"]
+    },
+    {
+      "says": "NullPointerException Cannot invoke QueryString.get because RequestContext.getQueryString() is null",
+      "expect": ["om-quote-document-upload-failed"]
+    },
+    {
+      "says": "The approval submission shows Errored as soon as the rep submits",
+      "expect": ["om-approve-automated-process-user"]
+    },
+    {
+      "says": "Approving the unlock request fails and the quote is stuck in review",
+      "expect": ["om-approve-automated-process-user"]
+    },
+    {
       "says": "Locked/rejected quote has no View Line Items",
       "expect": ["om-locked-quote-no-view-line-items"]
     },
@@ -744,7 +768,6 @@
     "Quote cannot exceed N lines on iPad",
     "Quote created from Store Assortment fails",
     "Status went to Submitted but there's no signature",
-    "I submitted with a signature and there is no signature record",
     "Generate PDF on web says Unknown component",
     "Web PDF viewer says Data Not Available",
     "Where do I find the PDF?",

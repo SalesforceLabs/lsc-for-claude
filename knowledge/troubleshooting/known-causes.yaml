@@ -3039,24 +3039,43 @@ causes:
     check_scope: "The users listed are quote owners (quotes created in the last year) whose manager has no active territory. Owners with no manager are the cause above. The approver may be someone other than the manager if the flow was changed."
 
   - id: om-approve-automated-process-user
-    title: Approve fails when notifications run as the Automated Process user
+    title: Quote approval notification steps fail when they run as the Automated Process user
     module: order-management
     symptoms:
       - "Send Approved Notifications UNKNOWN_EXCEPTION, quote stays In Review"
       - "approving a quote leaves it stuck with a notification error"
       - "approved quote notification step fails with unknown exception"
-    keywords: [Automated Process, approval notification, In Review, Approve]
+      - "ApprovalSubmission is Errored right after the quote is submitted"
+      - "the quote's approval submission goes to Errored when the rep submits"
+      - "approving the unlock request fails and the quote is left In Review"
+      - "Send_Notifications_When_Quote_is_Locked step failed"
+    keywords:
+      [
+        Automated Process,
+        approval notification,
+        In Review,
+        Approve,
+        ApprovalSubmission,
+        Errored,
+        Send_Notifications_When_Quote_is_Locked,
+      ]
     cause: |
-      The approval-decision steps update the quote as the Automated Process
-      user, which can't update it, so the step fails.
+      The quote's lock and unlock approval flow calls its notification
+      subflow (status, custom notification, email, app alert) from background
+      steps. A background step that runs as the Automated Process user fails
+      there. On Approve the quote stays In Review. On Submit the lock step
+      fails as soon as the quote syncs, so the ApprovalSubmission reads
+      Errored and the rep gets no "Quote is Locked" alert. A step whose
+      subflow only updates the quote, such as Set_Status_In_Review, works as
+      Automated Process.
     fix:
-      - "Set the approval-decision steps that update the quote to run as a named admin user with full quote access. A step that only sends the lock notification can stay on the Automated Process user."
+      - "In the approval flow, set every background step that calls the notification subflow, the lock step (Send_Notifications_When_Quote_is_Locked) included, to run as a named user (runAsUser on) with one User assignee: an admin with full quote access. Save and activate the new version."
       - "Don't move a stuck quote back to Draft without the customer's agreement."
     check:
       type: builtin
       name: quote-approval-run-as
       expect: "none"
-    check_scope: "Reads active Quote approval flows and flags background steps that don't run as a named user. It can't tell which steps update the quote; a step that only sends a notification can stay on the Automated Process user."
+    check_scope: "Reads active Quote approval flows and the subflows their background steps call, and flags each step that doesn't run as a named user and whose subflow sends notifications or email or creates records (or can't be read). It doesn't check who the assignee is."
 
   - id: om-last-order-org-permission
     title: Org lacks the permission for the Last Order product view
@@ -3107,15 +3126,19 @@ causes:
     cause: |
       Seen when setup is scripted through the API or CLI.
       A LifeSciConfigRecord deploy fails until its category exists.
-      QuoteDocumentSettings can only be configured in the Admin Console.
+      QuoteDocumentSettings is not a LifeSciConfig category at all, so it
+      never deploys as one: it's stored in LifeSciMetadataCategory,
+      LifeSciMetadataRecord, LifeSciMetadataFieldValue and
+      LifeSciMetadataAssignment, which REST can create and SOQL can read.
     fix:
-      - "Save the setting once in the Admin Console, or deploy the category with the record."
+      - "For OrderProductViewsSettings and QuoteSettings, save the setting once in the Admin Console, or deploy the category with the record."
+      - "For QuoteDocumentSettings, set it in the Admin Console (Order Management > Quote Document Settings), or create its LifeSciMetadataCategory, LifeSciMetadataRecord, DefaultQuoteDocumentTemplateId LifeSciMetadataFieldValue and profile LifeSciMetadataAssignment records through REST."
     ui_path: "Admin Console > Orders and Pricing Settings"
     check:
       type: tooling_soql_count
       query: "SELECT COUNT() FROM LifeSciConfigCategory WHERE DeveloperName IN ('OrderProductViewsSettings','QuoteSettings')"
       expect: "count >= 2"
-    check_scope: "Checks the OrderProductViewsSettings and QuoteSettings categories. QuoteDocumentSettings has no way to be read through the API, so it isn't checked."
+    check_scope: "Checks the OrderProductViewsSettings and QuoteSettings categories. QuoteDocumentSettings isn't a LifeSciConfig category; om-quote-document-upload-failed checks it."
 
   - id: om-admin-no-document-builder
     title: Deploying admin has no Document Builder access
@@ -3822,3 +3845,112 @@ causes:
       - "Can't tap Net Unit Price: confirm Price Waterfall is on and statuses are configured, then have the rep log out and back in."
       - "Regenerate the metadata cache and sync after changing the settings."
     no_check_reason: "The status lists are Admin Console values compared against each quote's status; read them with list_admin_settings and compare with the Quote Status picklist."
+
+  - id: om-pricing-context-default-mapping
+    title: The iPad's pricing engine returns an empty result because the pricing context's default mapping isn't QuoteEntitiesMapping
+    module: order-management
+    symptoms:
+      - "Empty result from pricing engine"
+      - "the pricing engine returned an empty result for the quote"
+      - "QuoteEntitiesMapping isn't marked as the default"
+      - "SalesTransaction is the default mapping instead of QuoteEntitiesMapping"
+    keywords:
+      [
+        QuoteEntitiesMapping,
+        SalesTransaction,
+        default mapping,
+        ContextMapping,
+        Context Definition,
+        Sales Transaction Context,
+      ]
+    cause: |
+      The iPad prices a quote through the context definition that its Life
+      Sciences Commercial pricing procedure uses. When that definition's
+      default mapping is another one, such as SalesTransaction, the iPad's
+      pricing engine returns an empty result and the quote doesn't save. Making
+      QuoteEntitiesMapping the only default mapping fixes it. Revenue Cloud's
+      steps for extending the Sales Transaction context mark the Sales
+      Transaction mapping as the default, so an org set up from those steps
+      has this problem.
+    fix:
+      - "Open the context definition the pricing procedure uses. If its version can't be deactivated while the procedure uses it, unlink it from the procedure first and note which procedure it was."
+      - "Deactivate the version, clear Default on the other mapping, mark QuoteEntitiesMapping as the only default, then activate the version again."
+      - "Link the context definition to the procedure again if you unlinked it, and check the procedure's version is still active."
+      - "Regenerate the mobile metadata cache, sync the iPad and save the quote again."
+    ui_path: "Setup > Context Definitions"
+    check:
+      type: builtin
+      name: pricing-context-default-mapping
+      expect: "none"
+    check_scope: "Reads the context definitions linked to active Life Sciences Commercial pricing procedures and checks that each active version has QuoteEntitiesMapping as its only default mapping. A standard context definition with no version of its own isn't checked. It reads the org, not the published metadata cache, so iPads keep failing after the fix until the cache is regenerated."
+
+  - id: workflow-stage-action-blank-label
+    title: The iPad Actions menu shows a blank row because a stage action has no Label
+    module: workflow
+    symptoms:
+      - "a blank row in the Actions menu of a quote on the iPad"
+      - "one of the actions in the iPad Actions menu has no name"
+      - "empty entry in the list of actions on the iPad"
+      - "an action with no name or an empty action in the iPad Actions menu"
+    keywords: [LifeSciStageAction, Label, Workflow Actions, stage action, Actions menu]
+    cause: |
+      The iPad shows each stage action by its Label. A stage action created
+      without a Label (through the API, for example) shows as a blank row in
+      the Actions menu.
+    fix:
+      - "Give each stage action with no Label the text reps should see."
+      - "Regenerate the mobile metadata cache and sync the iPad."
+    ui_path: "Admin Console > Workflow Actions"
+    check:
+      type: soql
+      query: "SELECT Id, Name FROM LifeSciStageAction WHERE Label = null LIMIT 200"
+      expect: "records.length == 0"
+    check_scope: "Reads every stage action, on every object. It reads the org, not the published metadata cache."
+
+  - id: om-quote-document-upload-failed
+    title: A signed iPad quote's document fails to upload because Quote Document Settings has no default template
+    module: order-management
+    symptoms:
+      - "SYNC_SAVE_FAILED on QuoteDocument"
+      - "the device sync transaction for the quote document failed"
+      - "DeviceSyncTransactionLog shows SYNC_SAVE_FAILED for QuoteDocument"
+      - "UNKNOWN_EXCEPTION when the iPad uploads the quote document"
+      - "NullPointerException Cannot invoke QueryString.get because RequestContext.getQueryString() is null"
+      - "signed iPad quote submitted but no quote document PDF reached the org"
+      - "submitted with a signature but no signature record was created"
+      - "the signature and PDF are missing after the iPad syncs"
+    keywords:
+      [
+        DeviceSyncTransaction,
+        DeviceSyncTransactionLog,
+        SYNC_SAVE_FAILED,
+        QuoteDocument upload,
+        Quote Document Settings,
+        DefaultQuoteDocumentTemplateId,
+        getQueryString,
+      ]
+    cause: |
+      After a signed Submit the iPad uploads the signature and the quote
+      document in a device sync transaction, and the server makes the
+      document from the default template in Quote Document Settings. With no
+      default template for the rep, the server throws a NullPointerException
+      (RequestContext.getQueryString() is null), the log shows
+      SYNC_SAVE_FAILED for QuoteDocument, and no DigitalSignature,
+      QuoteDocument or PDF is created, though the quote reads Submitted.
+      Seen on two test orgs; it stopped once the reps' profile had a default
+      template.
+    fix:
+      - "Set a default quote document template for the reps' profile, and at org level, in Quote Document Settings. Scripted setups can create the LifeSciMetadataCategory (Category QuoteDocumentSettings), its LifeSciMetadataRecord, the DefaultQuoteDocumentTemplateId LifeSciMetadataFieldValue (the Quote Document page's Id) and the profile's LifeSciMetadataAssignment through REST."
+      - "Regenerate the reps' mobile metadata cache and sync the iPad."
+      - "A failed upload isn't sent again after three attempts: test with a new signed Submit. Don't create the document, signature or recipient records by hand."
+      - "If a default template is set and the upload still fails, send the failed transaction number and its log's error to Salesforce Support."
+    ui_path: "Admin Console > Order Management > Quote Document Settings"
+    check:
+      type: soql_count
+      query: >
+        SELECT COUNT() FROM LifeSciMetadataFieldValue
+        WHERE FieldName = 'DefaultQuoteDocumentTemplateId' AND PicklistValue != null
+        AND LifeScienceMetadataRecord.IsActive = true
+        AND LifeScienceMetadataRecord.LifeScienceMetadataCategory.Category = 'QuoteDocumentSettings'
+      expect: "count >= 1"
+    check_scope: "Counts active Quote Document Settings records, at any level, that name a default template. It doesn't check which profiles they're assigned to, or that the template still exists."
