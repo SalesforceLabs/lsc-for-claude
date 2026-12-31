@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Order Management:** read-only tools `plan_om_pricing_setup`, `simulate_om_pricing` and `verify_om_pricing_setup` to plan a product, price and volume tier setup against an org, simulate every tier band edge through the active pricing procedure, and check why a product does not show or prices at list on the iPad (release 264 features only)
 - **Knowledge:** `data-cloud-data-kit` module, a field-verified walkthrough from Life Sciences Data Kit deploy to a Tableau Next dashboard on the iPad Home screen (Winter '27, API 68.0)
 - **Troubleshooting:** `data-cloud-tableau-mobile-troubleshooting` (workspace sharing, iPad "Something went wrong" from an unnamed dashboard page, Data Kit deploy errors, `/tableau` REST errors)
 - **Knowledge:** `order-management` Store Check and Order Management setup steel thread v6 with its run guide, a symptom-to-fix troubleshooting index, and Help and enablement references (Winter '27)
