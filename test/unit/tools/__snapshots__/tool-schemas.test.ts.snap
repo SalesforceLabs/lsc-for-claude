@@ -1,12 +1,13 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `162`;
+exports[`tool-schemas > tool count > should report the exact count for documentation purposes 1`] = `167`;
 
 exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
 [
   "add_navigation_tab",
   "add_visit_engagement_sidebar_item",
   "analyze_sync_telemetry",
+  "apply_om_pricing_setup",
   "assign_permission_set",
   "assign_presentation_content",
   "audit_mobile_config",
@@ -64,7 +65,9 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "list_users",
   "list_validation_groups",
   "open_org",
+  "plan_om_pricing_setup",
   "profile_sync_volume",
+  "retire_om_pricing_setup",
   "retrieve_metadata",
   "run_apex",
   "run_perf_assessment",
@@ -72,6 +75,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "search_lsc_knowledge",
   "set_target_org",
   "simulate_initial_sync",
+  "simulate_om_pricing",
   "studio_access_options",
   "studio_api_version",
   "studio_app_check",
@@ -166,6 +170,7 @@ exports[`tool-schemas > tool inventory > lists all registered tool names 1`] = `
   "update_lsc_action",
   "update_record",
   "upload_presentation",
+  "verify_om_pricing_setup",
 ]
 `;
 
@@ -1339,6 +1344,95 @@ exports[`tool-schemas > tool schema snapshot > should match the snapshot of all 
   {
     "name": "check_om_config",
     "params": {
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "plan_om_pricing_setup",
+    "params": {
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "simulate_om_pricing",
+    "params": {
+      "regressionCodes": {
+        "optional": true,
+        "type": "ZodArray",
+      },
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "verify_om_pricing_setup",
+    "params": {
+      "codes": {
+        "optional": true,
+        "type": "ZodArray",
+      },
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "apply_om_pricing_setup",
+    "params": {
+      "allowScheduleToggle": {
+        "optional": true,
+        "type": "ZodBoolean",
+      },
+      "orgKind": {
+        "optional": true,
+        "type": "ZodLiteral",
+      },
+      "spec": {
+        "optional": false,
+        "type": "ZodObject",
+      },
+      "targetOrg": {
+        "optional": true,
+        "type": "ZodString",
+      },
+    },
+  },
+  {
+    "name": "retire_om_pricing_setup",
+    "params": {
+      "allowScheduleToggle": {
+        "optional": true,
+        "type": "ZodBoolean",
+      },
+      "codes": {
+        "optional": false,
+        "type": "ZodArray",
+      },
+      "orgKind": {
+        "optional": true,
+        "type": "ZodLiteral",
+      },
       "targetOrg": {
         "optional": true,
         "type": "ZodString",

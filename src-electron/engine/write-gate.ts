@@ -17,6 +17,7 @@ import type { SessionOrg } from "./session-org.js";
 export const WRITE_TOOLS: ReadonlySet<string> = new Set([
   "add_navigation_tab",
   "add_visit_engagement_sidebar_item",
+  "apply_om_pricing_setup",
   "assign_permission_set",
   "assign_presentation_content",
   "bulk_create_records",
@@ -33,6 +34,7 @@ export const WRITE_TOOLS: ReadonlySet<string> = new Set([
   "generate_mobile_metadata_cache",
   "import_config", // only its ui and apply modes — see isWrite
   "install_sf_cli",
+  "retire_om_pricing_setup",
   "run_apex",
   "toggle_db_schema",
   "toggle_trigger_handler",
@@ -92,6 +94,7 @@ export const READ_TOOLS: ReadonlySet<string> = new Set([
   "list_users",
   "list_validation_groups",
   "open_org",
+  "plan_om_pricing_setup",
   "profile_sync_volume",
   "retrieve_metadata",
   "run_perf_assessment",
@@ -99,6 +102,8 @@ export const READ_TOOLS: ReadonlySet<string> = new Set([
   "search_lsc_knowledge",
   "set_target_org", // refused for sessions by the engine before the gate
   "simulate_initial_sync",
+  "simulate_om_pricing",
+  "verify_om_pricing_setup",
 ]);
 
 /** Whether this call changes anything. Unknown tools count as writes: a new tool is reviewed until classified. */
@@ -176,6 +181,12 @@ export function describeWrite(name: string, input: Record<string, unknown>): str
       return `Add ${text(i.objectName)} to the visit engagement sidebar on ${text(i.layoutName) || "the Visit layout"}`;
     case "import_config":
       return i.mode === "apply" ? "Apply selected configuration from a snapshot to the org" : "Open the configuration import review and apply screen for the org";
+    case "apply_om_pricing_setup": {
+      const n = Array.isArray((i.spec as { products?: unknown } | undefined)?.products) ? ((i.spec as { products: unknown[] }).products.length) : 0;
+      return `Set up ${plural(n, "product")} for Order Management pricing (products, price entries, product alignments, volume tiers) in the org${i.allowScheduleToggle ? ", allowing a brief volume schedule deactivate and reactivate" : ""}`;
+    }
+    case "retire_om_pricing_setup":
+      return `Retire ${plural(countOf(i.codes), "product")} from Order Management pricing: end-date tiers, deactivate price entries and products (${list(i.codes)})`;
     case "install_sf_cli":
       return "Install the Salesforce CLI on this computer";
     default:
